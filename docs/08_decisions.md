@@ -189,4 +189,15 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Status:** Accepted (2026-11-27, second real run)
 - **Context:** The reviewer is strict (rubric means 3.2–4.2 against a 4.0 threshold). A retry triggered by the rubric alone made a carousel worse (3.7 → 3.2, plus new blockers).
 - **Decision:** Retry for blockers and concrete claim/language/format/asset issues, not for a rubric score alone (that goes to the human at Gate B). The previous attempt is kept on disk and restored if the retry scores worse (fewer blockers first, then higher rubric mean).
+- **Evidence:** Third real run: 9 AI calls instead of 21, 0 blockers, no rubric-only retries.
+
+### D30 — Line-heights that fit Croatian capitals
+- **Status:** Accepted (2026-11-27, fourth real run)
+- **Context:** The vision reviewer read "Sto" instead of "Što" on a reel cover: with line-height 0.96 and clipped text boxes, carons on capitals (Š Č Ć Ž) were cut on the first line and touched descenders on the next.
+- **Decision:** Headline line-heights 1.06 / 1.08 / 1.12 and 0.18 em of top room in auto-fit boxes; verified with a "Što … ČĆŽŠĐ" render.
+
+### D31 — A reel carries at most three on-screen messages
+- **Status:** Accepted (2026-11-27, fourth real run)
+- **Context:** The plan→production coverage check (every on-screen message must appear) met a plan with six on-screen messages; the reel reached 21.9 s and failed QA-FMT-02.
+- **Decision:** Plan rule + code check: reels have ≤ 3 on-screen key messages (one per fact scene); the rest go to the caption.
 

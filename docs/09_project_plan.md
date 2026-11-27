@@ -133,4 +133,6 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 10:33–11:00 | Sign-off questions, `uv` install (author) | 0:27 |
 | 2026-11-27 | 11:00–12:10 | Build: environment, spike script, skeleton, Phases 1–6 on stub data, templates, rendering, QA, delivery, self-tests (M3) | 1:10 |
 | 2026-11-27 | 12:10–12:18 | README, RUN_IN_CLAUDE_CODE, submission tooling (time report, PDF, ZIP), Instagram-path test + fix, clean-room test on stub | 0:08 |
-| | | **Total wall time so far** | **3:04** |
+| 2026-11-27 | 12:18–12:33 | EN claim restriction verified (HC-01), provider spike run via a clean-environment Terminal | 0:15 |
+| 2026-11-27 | 12:33–13:30 | Four real runs (AI) with fixes between them: colour roles, label icons, reel lists, overlap check, typesetting, retry policy + best-of, plan coverage (D24–D29) | 0:57 |
+| | | **Total wall time so far** | **4:16** |

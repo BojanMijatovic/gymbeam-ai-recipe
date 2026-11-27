@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.3.0
+version: 1.4.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -63,7 +63,7 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 
 1. Goals: each goal from the brief exactly once. Posts differ in goal **and** concept; at most two posts feature the same product.
 2. Formats only from the allowed list. If the profile has a dominant format, at least one post uses it.
-3. Format specs: carousel 4:5 with 5–7 slides; image 4:5 (slides: 1); reel 9:16 with 5–6 scenes and 15–18 s.
+3. Format specs: carousel 4:5 with 5–7 slides; image 4:5 (slides: 1); reel 9:16 with 5–6 scenes and 15–18 s — a reel carries at most 3 on-screen key messages (one per fact scene); everything else goes to the caption.
 4. Key messages cite only listed F-… facts or HC-… claims. Never use excluded claims. In reels, HC claims have placement `caption`.
 5. Education concepts use only statements the facts and claims can support — no "myth vs fact" framings that need safety or health answers.
 6. No prices, discounts, promo dates, ratings, review counts or superlatives. No people on visuals.

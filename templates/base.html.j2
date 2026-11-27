@@ -16,9 +16,9 @@ body { font-family: "BrandSans", sans-serif; color: var(--text); -webkit-font-sm
        font-feature-settings: "ss01" 0, "cv11" 1; text-rendering: geometricPrecision; }
 .canvas { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
 .txt { hyphens: none; overflow-wrap: normal; word-break: normal; }
-.h-xl { font-weight: 900; letter-spacing: -0.035em; line-height: 0.96; }
-.h-l  { font-weight: var(--hw); letter-spacing: -0.03em; line-height: 1.02; }
-.h-m  { font-weight: var(--hw); letter-spacing: -0.02em; line-height: 1.08; }
+.h-xl { font-weight: 900; letter-spacing: -0.035em; line-height: 1.06; }  /* ≥ 1.05: room for Š Č Ć Ž on line 2+ (D30) */
+.h-l  { font-weight: var(--hw); letter-spacing: -0.03em; line-height: 1.08; }
+.h-m  { font-weight: var(--hw); letter-spacing: -0.02em; line-height: 1.12; }
 .body { font-weight: var(--bw); line-height: 1.32; letter-spacing: -0.005em; }
 .label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
 .logo { position: absolute; height: 40px; }
@@ -30,7 +30,7 @@ body { font-family: "BrandSans", sans-serif; color: var(--text); -webkit-font-sm
         display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0,0,0,0.18); }
 .card img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
 .bar { position: absolute; background: var(--accent); }
-.fit { overflow: hidden; }
+.fit { overflow: hidden; padding-top: 0.18em; margin-top: -0.18em; }  /* room for carons/acutes on capitals (Š Č Ć Ž) above tight line-heights — D30 */
 {% block style %}{% endblock %}
 </style>
 </head>

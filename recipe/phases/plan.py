@@ -68,6 +68,10 @@ def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, finding
                 v.append(f"{tag}: asset {a} shows {ua['product']}, not {p.product}")
         if p.format == "reel" and not (p.format_spec.scenes and p.format_spec.duration_s):
             v.append(f"{tag}: reel needs scenes and duration_s")
+        if p.format == "reel":
+            on_screen = [m for m in p.key_messages if m.placement in ("on_screen", "both")]
+            if len(on_screen) > 3:  # D31: a 15–18 s reel fits at most three readable fact scenes
+                v.append(f"{tag}: reel has {len(on_screen)} on-screen messages (max 3; move the rest to the caption)")
         if p.format == "carousel" and not p.format_spec.slides:
             v.append(f"{tag}: carousel needs slides")
     if dominant and dominant not in [p.format for p in posts]:
