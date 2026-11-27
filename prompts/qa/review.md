@@ -1,6 +1,6 @@
 ---
 id: qa.review
-version: 1.0.0
+version: 1.1.0
 phase: qa
 model: claude-opus-5-5
 effort: medium
@@ -46,7 +46,7 @@ Goal: {{ post.goal }} · Format: {{ post.format }} · Concept: {{ post.concept_t
 
 1. `claims`: any sentence (caption or image) that implies an effect, property, promise or comparison **not supported by its referenced facts/claims**; any statement attributed to a real person; any price/promo/rating content. Severity blocker for unsupported health/effect statements, major otherwise.
 2. `language`: standard Croatian proofreading of caption and on-image text — spelling, grammar, diacritics, punctuation, Serbian/Bosnian/ekavian forms the word lists might miss, "da li", "da + present", wrong case endings, unnatural calques. Address form must be plural/formal ("vi"). Give the exact span and a fix.
-3. `label`: from the images — is the product label legible, is the product cropped or overlapped by text, does any image show a different flavour/variant than the text implies?
+3. `label`: from the images — `legible`: is the **product/brand name** on the pack readable at feed size (fine print such as the flavour line or net weight does not need to be readable); `overlapped_or_cropped`: is the pack cut off or covered by text/graphics; `wrong_variant_or_label`: does an image show a different product or flavour than the text **explicitly** names? A generic product post showing one flavour's pack is fine.
 4. `rubric` (1–5 each): goal fit, brand fit (colours, type, tone of {{ brand_name }}), hook strength, clarity/hierarchy, mobile readability, slide/scene coherence. 3 = acceptable, 4 = good, 5 = excellent.
 5. `top_improvement`: the one change that would improve the post most.
 
