@@ -134,13 +134,15 @@ def feedback_from(results: list[checks.CheckResult], review: ReviewOutput) -> li
 # ------------------------------------------------------------------ report
 def render_report(report: dict) -> str:
     lines = ["# QA report", "", f"_Generated {report['created_at']}_", "",
-             "| Post | Status | Retries | Rubric mean | Failed blocker / major / minor |", "|---|---|---|---|---|"]
+             "| Post | Status | Retries | Kept version | Rubric mean | Failed blocker / major / minor |",
+             "|---|---|---|---|---|---|"]
     for p in report["posts"]:
         res = p["results"]
         nb = sum(1 for r in res if not r["passed"] and r["severity"] == "blocker")
         nm = sum(1 for r in res if not r["passed"] and r["severity"] == "major")
         nn = sum(1 for r in res if not r["passed"] and r["severity"] == "minor")
-        lines.append(f"| {p['id']} | {p['status']} | {p['retries']} | {p['rubric_mean']:.1f} | {nb} / {nm} / {nn} |")
+        lines.append(f"| {p['id']} | {p['status']} | {p['retries']} | {p.get('kept', 'original')} | "
+                     f"{p['rubric_mean']:.1f} | {nb} / {nm} / {nn} |")
     for p in report["posts"]:
         lines += ["", f"## {p['id']} — {p['concept']}", "", "| Check | Severity | Result | Detail |", "|---|---|---|---|"]
         for r in p["results"]:
