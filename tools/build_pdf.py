@@ -89,7 +89,8 @@ def main() -> int:
     pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
     a.out.write_bytes(pdf)
     tmp.unlink()
-    print(f"{a.out.relative_to(ROOT)}: {pages} page(s), ~{words} words")
+    shown = a.out.relative_to(ROOT) if a.out.resolve().is_relative_to(ROOT) else a.out
+    print(f"{shown}: {pages} page(s), ~{words} words")
     if pages > 2 or words > 1000:
         print("✗ over budget (max 2 pages, 1,000 words)")
         return 1

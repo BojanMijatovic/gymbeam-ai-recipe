@@ -1,0 +1,133 @@
+{
+  "by_check": [
+    {
+      "check": "QA-CRE-01",
+      "posts": 2,
+      "runs": 1,
+      "severity": "major"
+    },
+    {
+      "check": "QA-LNG-03",
+      "posts": 1,
+      "runs": 1,
+      "severity": "major/minor"
+    },
+    {
+      "check": "QA-TRU-05",
+      "posts": 1,
+      "runs": 1,
+      "severity": "major"
+    }
+  ],
+  "counts": {
+    "human_edit": 0,
+    "qa_failure": 5,
+    "retry": 1,
+    "reviewer_note": 3
+  },
+  "created_at": "2026-11-27T14:26:40+01:00",
+  "runs": [
+    "20261127-1233_gymbeam-hr"
+  ],
+  "signals": [
+    {
+      "check": "QA-TRU-05",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "slide1.headline + slide1.sub: The framing says all four points are tests done on every batch. F-028 supports per-batch testing only for slide 2 (active ingredient, heavy metals, microbiology). No referenced fact says that every batch is HPLC-tested, Cologne List-tested or IFS/ISO/HACCP-certified. Certificates and 'made in Germany' are not batch tests at all. Reframe, e.g. 'Kako provjeravamo kvalit",
+        "caption.body[3]: F-026 only lists 'IFS · ISO · HACCP'. It doesn't say that the product itself holds these certificates. IFS, ISO and HACCP are normally production or facility certifications, so saying the product has them overstates the source. Safer: 'Proizvodnja je certificirana prema standardima IFS, ISO i HACCP'. ('Ima certifikate IFS, ISO i HACCP')",
+        "slide4.body: F-014 is only the title of a lab-test document. That the test is done 'u sklopu Cologne List®' is our interpretation, not source wording. It's broadly accurate but should stay close to the source, e.g. 'Neovisni antidopinški laboratorijski test (Cologne List®)'. ('Anti-Doping: neovisni laboratorijski test u sklopu Cologne L')"
+      ],
+      "id": "SG-01",
+      "message": "other claim issues",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "slide6.headline (rendered image): 'vegane' → 'Increase the line height or bottom padding of the headline box so that 'vegane' renders in full.' (The descender of 'g' is clipped by the text box, so at feed size the word reads as 'veqane'.)"
+      ],
+      "id": "SG-02",
+      "message": "proofreading",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "slide3.body: 'Navedena metoda laboratorijskog testiranja: HPLC.' → 'Use a short neutral explanation instead, e.g. 'HPLC – tekućinska kromatografija visoke djelotvornosti.', or remove the body text.' (This only repeats the headline. 'Navedena' (stated) also sounds like a translated product-spec label and adds no information.)",
+        "slide4.body; caption.body[2]: 'Anti-Doping' → ''antidopinški test' / 'antidoping'' (Written as an English-style capitalised compound. In standard Croatian this is a lowercase compound or adjective.)"
+      ],
+      "id": "SG-03",
+      "message": "proofreading (minor)",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [],
+      "id": "SG-04",
+      "message": "rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.8 — The numbered fact cards are a clean, save-worthy format, and the GymBeam orange, black and white with bold sans type fits the brand. The cover hook is clear but plain and has no tension or benefit for the reader. On slides 2–5 the pack is small and there's a lot of empty white space at the top and bottom, so the cards feel sparse. Slide 3's body repeats the headline. The clipped 'vegane' descender on slide 6 is a visible rendering defect. The 'every batch is tested' framing doesn't fit points 3–4.",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-05",
+      "notes": "The numbered fact cards are a clean, save-worthy format, and the GymBeam orange, black and white with bold sans type fits the brand. The cover hook is clear but plain and has no tension or benefit for the reader. On slides 2–5 the pack is small and there's a lot of empty white space at the top and bottom, so the cards feel sparse. Slide 3's body repeats the headline. The clipped 'vegane' descender on slide 6 is a visible rendering defect. The 'every batch is tested' framing doesn't fit points 3–4.",
+      "post": "P1",
+      "rubric_mean": 3.8333333333333335,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Fix the clipped 'g' in 'vegane' on slide 6 by increasing the headline line height or box padding. Then reframe the cover from 'Kako se testira svaka serija' to 'kvaliteta / 4 dokaza', so that the certificates and Cologne List aren't presented as per-batch tests.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-06",
+      "kept": "retry1",
+      "post": "P1",
+      "retries": 1,
+      "run": "20261127-1233_gymbeam-hr",
+      "type": "retry"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "Just Whey: što se krije u 30 g",
+      "details": [],
+      "id": "SG-07",
+      "message": "rubric {'goal_fit': 3, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 3} mean 3.5 — All facts on screen and in the caption match their sources. There are no health or effect claims and no price or promo content. The plan mentions an 'authorised protein claim', but none was used because HC-01–05 are unavailable. That is the safe outcome, not a fault. Brand fit is good: GymBeam orange, black and white, a bold grotesk typeface, the logo, and formal 'vi' address. Weak points: (1) Every frame has an empty colour block across the bottom ~30% (black on the cover and scene01, orange on scenes 02–04, black on the CTA). Combined with the small pack tile in the lower right, the layout looks unfinished and wastes about a third of the 9:16 frame. (2) The fact scenes have a large empty gap between the headline and the sub/pack. (3) Scene05 switches to an all-black layout with the tile left-aligned and a small 'Just Whey' headline, which breaks the rhythm of scenes 01–04. (4) The hook 'Što krije 30 g?' doesn't name the product or say what 30 g is, so it lands mainly because the pack is visible. (5) The CTA frame 'Saznajte više / Link u profilu' has no product and no reason to buy, which is weak for purchase_interest. (6) The alt text describes 'narančastoj i bijeloj pozadini', but the end frames are mostly black. This is a minor accuracy issue.",
+      "post": "P2",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-08",
+      "notes": "All facts on screen and in the caption match their sources. There are no health or effect claims and no price or promo content. The plan mentions an 'authorised protein claim', but none was used because HC-01–05 are unavailable. That is the safe outcome, not a fault. Brand fit is good: GymBeam orange, black and white, a bold grotesk typeface, the logo, and formal 'vi' address. Weak points: (1) Every frame has an empty colour block across the bottom ~30% (black on the cover and scene01, orange on scenes 02–04, black on the CTA). Combined with the small pack tile in the lower right, the layout l",
+      "post": "P2",
+      "rubric_mean": 3.5,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Rebuild the scene layout to use the whole 9:16 frame. Remove the empty colour block across the bottom ~30% of every frame. Make the Just Whey pack the large visual anchor in every scene, not a small tile in the lower right, and put it on the final CTA frame as well. Right now the reel looks unfinished and the product barely registers at feed size.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-09",
+      "notes": "It suits a comments goal: the numbered 1–9 grid makes answering easy, and the caption CTA ('dovoljan je i samo broj') matches the headline 'Odgovorite brojem.' The GymBeam orange, white cards, bold black type and logo all fit the brand. Every flavour name matches F-045 to F-055, and the 'bez sladila i aroma' line is backed by F-090. The caption numbering matches the order in the grid. Weaknesses: the packshot is small and set off in a corner card, so the product feels secondary. There is also empty orange space to the right of the bottom pill. The hook ('Devet okusa…, jedno pitanje') is clear ",
+      "post": "P3",
+      "rubric_mean": 4,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Make the Just Whey packshot bigger so it anchors the image. For example, let it extend into the empty space at the bottom right next to the pill, or widen the top-right card. Right now the product is the smallest element on the slide, and the name on the pack is only just readable at feed size.",
+      "type": "reviewer_note"
+    }
+  ]
+}

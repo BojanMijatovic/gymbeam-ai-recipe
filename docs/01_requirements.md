@@ -79,7 +79,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
-| R-32 | MUST | In the PDF, propose how to improve the recipe and how it could learn from comments, approvals and results of previous posts: which data, what changes, how to verify the new version is better. Implementation not required. | PDF section "Next version: learning loop" | in progress (written in the PDF template) |
+| R-32 | MUST | In the PDF, propose how to improve the recipe and how it could learn from comments, approvals and results of previous posts: which data, what changes, how to verify the new version is better. Implementation not required. | PDF section "Next version: learning loop" + working prototype `recipe learn` ([S09](10_specs/S09_learning.md), D32) | done (PDF built with the final run) |
 
 ## 9. Admin
 

@@ -14,7 +14,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D31) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D32) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
@@ -30,6 +30,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | S06 | [S06_qa_delivery.md](10_specs/S06_qa_delivery.md) | Phase 6 — check catalog, fix loop, Gate B, delivery package |
 | S07 | [S07_llm_provider.md](10_specs/S07_llm_provider.md) | `claude -p` and API providers, model & effort per task, cost, variability |
 | S08 | [S08_submission.md](10_specs/S08_submission.md) | PDF outline & generation, package contents, secret scan, clean-room test, self-tests, e-mail checklist |
+| S09 | [S09_learning.md](10_specs/S09_learning.md) | Learning loop prototype: signals, proposals, validation in code, apply, effect |
 
 ### Rules — [11_rules/](11_rules/)
 
@@ -67,6 +68,6 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
 | Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D31 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery, submission tooling; 21 self-tests |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 36 self-tests |
 | Real AI runs | ✅ five runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.8 / 3.5 / 4.0) |
 | **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |

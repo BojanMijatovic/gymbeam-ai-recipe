@@ -201,3 +201,14 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Context:** The plan→production coverage check (every on-screen message must appear) met a plan with six on-screen messages; the reel reached 21.9 s and failed QA-FMT-02.
 - **Decision:** Plan rule + code check: reels have ≤ 3 on-screen key messages (one per fact scene); the rest go to the caption.
 
+
+### D32 — The learning loop is built as a prototype, with code as the gatekeeper
+- **Status:** Accepted (2026-11-27, after the fifth real run)
+- **Context:** The task asks only for a proposal (R-32). During development the loop was run by hand five times (docs/13_evolution.md): a check finds a problem, a rule changes, a re-run shows whether it helped. A model that edits its own rules unchecked could weaken a safety rule, or block valid copy.
+- **Decision:** `recipe learn propose` collects signals in code: gate edit diffs, failed checks, reviewer notes, retries. One AI call (`learn.propose`) turns them into at most six proposals: a denylist pattern, a language rule, a prompt rule, or a manual change for a developer. Code then validates each proposal:
+  - a pattern must catch its own evidence;
+  - it must not match any approved copy from any run;
+  - it must not duplicate a rule that already exists.
+
+  `recipe learn apply <ID>` applies one validated proposal after a human chooses it. It re-checks the change through the real QA engine and restores the file if that check fails. It bumps the rules or prompt version and records the change in `learning/ledger.yaml`. The next `propose` reports how often the targeted checks failed before and after the change. Instagram performance data (Graph API) remains a proposal: it needs the brand's account.
+- **Spec:** [S09](10_specs/S09_learning.md).

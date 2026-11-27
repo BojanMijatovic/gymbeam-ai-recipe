@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 from typing import Optional
@@ -123,6 +124,50 @@ def status(run_dir: Path = typer.Option(..., "--run")) -> None:
         typer.echo(f"  gate {g:8} {v.get('decision')}")
     for w in ctx.manifest.data.get("warnings", []):
         typer.echo(f"  ! {w['message']}")
+
+
+learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")
+app.add_typer(learn_app, name="learn")
+
+
+@learn_app.command("propose")
+def learn_propose(
+    runs: Optional[list[Path]] = typer.Option(None, "--run", help="Run folders to learn from (default: all real runs)"),
+    include_stub: bool = typer.Option(False, "--include-stub", help="Also use stub runs (development)"),
+    no_ai: bool = typer.Option(False, "--no-ai", help="Signals and code-only proposals, no AI call"),
+    model: Optional[str] = typer.Option(None, "--model"),
+    provider: Optional[str] = typer.Option(None, "--provider", help="Override LLM_PROVIDER (claude_cli | stub)"),
+) -> None:
+    """Collect signals, ask for at most six proposals, validate them in code → learning/<session>/proposals.md."""
+    from recipe import learn
+
+    settings = load_settings(model_override=model, provider_override=provider)
+    selected = [r.resolve() for r in runs] if runs else learn.find_runs(include_stub=include_stub)
+    if not selected:
+        typer.echo("No finished runs (with 06_qa_report.json) to learn from.")
+        raise typer.Exit(1)
+    sdir = learn.propose(settings, selected, use_ai=not no_ai)
+    data = json.loads((sdir / "proposals.json").read_text(encoding="utf-8"))
+    for p in data["proposals"]:
+        typer.echo(f"  {p['id']}  {p['status']:9}  {p['kind']:16}  {p['title']}")
+    typer.echo(f"Report: {sdir.relative_to(REPO_ROOT)}/proposals.md — apply one with: recipe learn apply <ID>")
+
+
+@learn_app.command("apply")
+def learn_apply(
+    proposal_id: str = typer.Argument(..., help="e.g. L-20261127-1530-02"),
+    done: Optional[str] = typer.Option(None, "--done", help="Manual proposals: what the developer changed"),
+) -> None:
+    """Apply one validated proposal to rules/ or prompts/, verify it through QA, record it in learning/ledger.yaml."""
+    from recipe import learn
+
+    try:
+        entry = learn.apply(proposal_id, manual_done=done)
+    except learn.LearnError as exc:
+        typer.echo(f"✗ {exc}", err=True)
+        raise typer.Exit(1) from exc
+    typer.echo(f"Applied {entry['id']}: {entry['target']} ({entry['change']}, version {entry['version']}). "
+               "Re-run from the affected phase to measure the effect, e.g. recipe run --run <id> --from production")
 
 
 def main() -> None:  # pragma: no cover

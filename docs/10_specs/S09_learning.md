@@ -1,0 +1,67 @@
+# S09 — Learning loop (prototype)
+
+| | |
+|---|---|
+| **Input** | Finished runs: `manifest.json` (gate decisions and edit diffs), `06_qa_report.json`, `05_posts/*/copy.json`, `caption.txt` |
+| **Does** | Collects signals in code → one AI call proposes rule and prompt changes → code validates each one → a human applies the chosen ones → the next session measures the effect |
+| **Output** | `learning/<session>/signals.json`, `proposals.json`, `proposals.md`, `prompts/`, `llm_responses/`; `learning/ledger.yaml` |
+| **AI** | `learn.propose`: one text call per session (Opus, medium effort) |
+| **Covers** | R-32 (proposal, plus a working prototype), E-4 |
+
+---
+
+## 1. Signals (code)
+
+| Type | Source | Why it matters |
+|---|---|---|
+| `human_edit` | `04_plan.edits.diff` (Gate A), `05_posts/<P>/caption.edits.diff` (Gate B), parsed into removed/added words | Strongest signal: a mistake that reached a human. `already_flagged_by_qa: false` means the checks missed it |
+| `qa_failure` | every failed check: id, severity, message, up to four details | Recurring causes |
+| `reviewer_note` | the vision reviewer's top improvement and rubric notes | Judgments that code cannot make |
+| `retry` | retries and which version was kept | Shows where generation is unstable |
+
+Stub runs replay fixtures, so they are not used as signal sources unless `--include-stub` is set.
+
+## 2. Proposal kinds
+
+| Kind | Target | Applied by the tool |
+|---|---|---|
+| `denylist_pattern` | `rules/claims_denylist.yaml`: new `DN-xx` with `learned_from` | yes |
+| `language_rule` | `rules/croatian_language.yaml` vocabulary (`deny` or `prefer`) | yes |
+| `prompt_rule` | a "Learned rules" section in the prompt that **creates** the content | yes |
+| `manual` | template, layout or code (described for a developer) | no |
+
+Without AI (`--no-ai`), code makes only baseline proposals: a phrase a human removed at Gate B that QA did not flag becomes an exact-phrase denylist candidate (or a `prefer` language rule for a one-word replacement).
+
+## 3. Validation (code, before a human sees the proposal)
+
+- Every cited signal must exist.
+- Patterns compile and catch every `should_match` example (taken verbatim from the evidence).
+- Patterns match no `should_not_match` example.
+- Patterns match nothing in the approved corpus: all slide texts and caption lines of non-blocked posts in every run, minus texts that a failed check quoted.
+- A proposal is rejected as redundant when existing rules already catch all of its examples.
+- Prompt rules must target a known prompt, be 10–400 characters long, contain no template syntax and not already be in the prompt.
+
+## 4. Apply
+
+`recipe learn apply <ID>` accepts only `validated` proposals and applies each one once.
+
+1. **Write.** The change is written to its target file. The rules version (minor) or the prompt version (minor, S00 §7) is bumped.
+2. **Verify.** The change is checked through the real engine:
+   - a denylist rule: `check_truth` must report the new `DN-xx` on each example;
+   - a language rule: `check_language` must suggest the new form;
+   - a prompt rule: the front matter must still parse and the template must still compile.
+3. **Restore on failure.** If verification fails, the file is restored and nothing is recorded.
+4. **Record.** The ledger entry stores the evidence checks, so later sessions can measure the effect.
+
+## 5. Measuring the effect
+
+For every ledger entry, the report shows the share of posts that failed its evidence checks in QA reports created before and after the change. Human edits per run are the second measure. They are visible in the "Human edits" table of each session.
+
+Next step (not built, needs the brand's account): add reach, saves and comments per post from the Instagram Graph API as signals, and compare versions on a frozen set of briefs before live use (PDF, "Next version").
+
+## 6. Acceptance criteria
+
+- [x] Signals and proposals are reproducible from the run folders alone.
+- [x] No proposal reaches the rules without passing validation and a human decision.
+- [x] An applied change is verified through the same code QA uses, and restored if that verification fails.
+- [x] Self-tests: edit parsing, every validation rule, apply round trip for all three kinds, restore on failure, before/after counting.

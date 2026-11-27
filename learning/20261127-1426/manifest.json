@@ -1,0 +1,28 @@
+{
+  "created_at": "2026-11-27T14:26:40+01:00",
+  "phases": {
+    "learn": {
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.102764,
+          "duration_api_ms": 21101,
+          "duration_ms": 21293,
+          "effort": "medium",
+          "images": 0,
+          "input_tokens": 7794,
+          "key": "default",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2021,
+          "prompt": "learn.propose@1.0.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-27T14:26:40+01:00",
+          "task": "learn.propose"
+        }
+      ]
+    }
+  },
+  "schema": "learning_session",
+  "session": "20261127-1426"
+}

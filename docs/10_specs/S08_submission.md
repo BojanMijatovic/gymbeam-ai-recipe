@@ -33,7 +33,7 @@ How the deliverables reviewers see first are produced and checked. Covers R-24â€
 | Item | Rule |
 |---|---|
 | Repo | git, small commits; `README.md` with Quick start (â‰¤ 10 lines), phases, human actions, config, reproducibility notes |
-| Included | code, `prompts/`, `templates/`, `rules/`, `recipe.yaml`, `.env.example`, `README.md`, `RUN_IN_CLAUDE_CODE.md`, `inputs/gymbeam-hr/` (brief, logo, **normalised JPG screenshots**, `posts.yaml`), one complete example run `runs/<demo-id>/`, `delivery/`, `submission/`, and from `docs/`: `00_task/`, 01, 03, 04, 05, 06, 08, `10_specs/`, `11_rules/`, 13 + `evolution/` |
+| Included | code, `prompts/`, `templates/`, `rules/`, `recipe.yaml`, `.env.example`, `README.md`, `RUN_IN_CLAUDE_CODE.md`, `inputs/gymbeam-hr/` (brief, logo, **normalised JPG screenshots**, `posts.yaml`), one complete example run `runs/<demo-id>/`, `delivery/`, `submission/`, `learning/` (sessions + ledger), and from `docs/`: `00_task/`, 01, 03, 04, 05, 06, 08, `10_specs/`, `11_rules/`, 13 + `evolution/` |
 | Excluded | `.env`, `.venv/`, caches, `__pycache__/`, other runs, OS files, original PNG screenshots, reel frame folders, internal planning docs (`docs/02`, `07`, `09`, `12`) |
 | ZIP | `gymbeam-ai-recipe.zip` built by a script from a clean `git archive` + the example run; the script **fails above 20 MB** and prints the largest files |
 | Download link | Ready by Saturday as a fallback if the ZIP is too large for e-mail: a public GitHub repo (after the secret scan) or a cloud-storage link |

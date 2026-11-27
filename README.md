@@ -59,6 +59,16 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 | Gate A | Approve or edit the plan | Strategic choice |
 | Gate B | Approve or edit captions | Final brand/legal sign-off; edits are stored as diffs and re-checked |
 
+## Learning loop (prototype)
+
+```bash
+uv run recipe learn propose                 # signals from all real runs → learning/<session>/proposals.md
+uv run recipe learn apply <ID>              # apply one validated proposal (rules/ or prompts/), verified through QA
+uv run recipe learn apply <ID> --done "…"   # record a manual (template/code) change so its effect is measured
+```
+
+Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. Details: [S09](docs/10_specs/S09_learning.md).
+
 ## Configuration
 
 | File | Holds |
@@ -103,6 +113,7 @@ templates/     HTML/CSS templates (feed, reel) + Inter font (OFL)
 rules/         machine-readable rules (claims, Croatian, fact vocabulary)
 inputs/        brief and human-provided evidence per brand
 runs/          one folder per run = full audit trail (manifest, sources, prompts, responses, posts)
+learning/      learning sessions (signals, proposals) and the ledger of applied changes
 docs/          task, requirements, analysis, architecture, decisions, specs (10_specs/), rules (11_rules/)
 spike/         provider spike used to verify `claude -p` behaviour
 ```
