@@ -128,3 +128,36 @@ def test_text_image_collision_detected():
     assert checks.text_image_collisions(texts, card, "slide_01.png")
     texts[0]["w"] = 440  # the fixed cover sub-line width
     assert not checks.text_image_collisions(texts, card, "slide_01.png")
+
+
+def test_typeset_keeps_numbers_units_and_hyphenated_words_together():
+    from recipe.phases.production import typeset
+
+    out = typeset({"headline": "≥ 22 g u 30 g", "body": "„Anti-Doping“, 70 %",
+                   "items": ["1. čokoladni milkshake", "bijela čokolada - kokos"]})
+    assert out["headline"] == "≥ 22 g u 30 g"
+    assert "Anti‑Doping" in out["body"] and "70 %" in out["body"]
+    assert out["items"] == ["čokoladni milkshake", "bijela čokolada - kokos"]
+
+
+def _review(mean_score: int):
+    from recipe.schemas.qa import ReviewOutput
+
+    r = {k: mean_score for k in ("goal_fit", "brand_fit", "hook", "clarity", "readability", "coherence")}
+    return ReviewOutput.model_validate({"claims": [], "language": [], "top_improvement": "none",
+                                        "label": {"legible": True, "overlapped_or_cropped": False,
+                                                  "wrong_variant_or_label": False, "note": ""},
+                                        "rubric": {**r, "notes": ""}})
+
+
+def test_retry_policy_and_best_of_score():
+    from recipe.phases.qa import score, worth_retry
+
+    rubric_only = [checks.CheckResult("QA-CRE-01", "major", False)]
+    claim_major = [checks.CheckResult("QA-TRU-05", "major", False)]
+    blocker = [checks.CheckResult("QA-TRU-03", "blocker", False)]
+    assert not worth_retry(rubric_only)           # score below threshold alone → human decides at Gate B
+    assert worth_retry(claim_major) and worth_retry(blocker)
+    # a retry with a blocker never beats an original without one, even with a better rubric
+    assert score([], _review(3)) < score(blocker, _review(5))
+    assert score([], _review(4)) < score([], _review(3))

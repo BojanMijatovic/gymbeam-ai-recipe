@@ -103,6 +103,23 @@ def status_of(results: list[checks.CheckResult]) -> str:
     return "passed"
 
 
+RETRY_CHECKS = ("QA-TRU", "QA-LNG", "QA-FMT", "QA-AST", "QA-BRD")
+
+
+def worth_retry(results: list[checks.CheckResult]) -> bool:
+    """D29: retry for blockers and concrete claim/language/format issues — not for a rubric score alone
+    (a slightly-below-threshold score goes to the human at Gate B instead of another model round)."""
+    return any(not r.passed and (r.severity == "blocker" or (r.severity == "major" and r.check.startswith(RETRY_CHECKS)))
+               for r in results)
+
+
+def score(results: list[checks.CheckResult], review: ReviewOutput) -> tuple:
+    """Lower is better: fewer blockers, then higher rubric mean, then fewer majors."""
+    rub = {k: v for k, v in review.rubric.model_dump().items() if k != "notes"}
+    return (sum(1 for r in results if not r.passed and r.severity == "blocker"), -mean(rub.values()),
+            sum(1 for r in results if not r.passed and r.severity == "major"))
+
+
 def feedback_from(results: list[checks.CheckResult], review: ReviewOutput) -> list[str]:
     fb = []
     for r in results:
@@ -228,18 +245,29 @@ def run(ctx: RunContext) -> None:
             try:
                 for post in shared["plan"]["posts"]:
                     results, review = check_post(ctx, shared, post, key=post["id"])
-                    retries = 0
+                    retries, kept = 0, "original"
                     max_retries = int(ctx.settings.get("qa", "fix_retries_per_post", default=1))
-                    while status_of(results) != "passed" and retries < max_retries:
+                    post_dir = ctx.path("05_posts", post["id"])
+                    while worth_retry(results) and retries < max_retries:
                         retries += 1
                         renderer = renderer or Renderer()
+                        backup = post_dir.with_name(f"{post['id']}.attempt{retries - 1}")
+                        shutil.rmtree(backup, ignore_errors=True)
+                        shutil.copytree(post_dir, backup)
                         produce_post(ctx, shared, post, renderer, feedback=feedback_from(results, review),
                                      key_suffix=f"_qa{retries}")
-                        results, review = check_post(ctx, shared, post, key=f"{post['id']}_retry{retries}")
+                        new_results, new_review = check_post(ctx, shared, post, key=f"{post['id']}_retry{retries}")
+                        if score(new_results, new_review) <= score(results, review):
+                            results, review, kept = new_results, new_review, f"retry{retries}"
+                        else:  # D29: never deliver a worse version — restore the previous attempt
+                            shutil.rmtree(post_dir)
+                            shutil.copytree(backup, post_dir)
+                            ctx.manifest.warn(f"{post['id']}: retry {retries} scored worse — kept the previous version")
+                        shutil.rmtree(backup, ignore_errors=True)
                     scores = review.rubric.model_dump()
                     scores.pop("notes")
                     posts_report.append({"id": post["id"], "concept": post["concept_title_hr"],
-                                         "status": status_of(results), "retries": retries,
+                                         "status": status_of(results), "retries": retries, "kept": kept,
                                          "rubric": review.rubric.model_dump(), "rubric_mean": mean(scores.values()),
                                          "top_improvement": review.top_improvement,
                                          "results": [r.to_dict() for r in results]})

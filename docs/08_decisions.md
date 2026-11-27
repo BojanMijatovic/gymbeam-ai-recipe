@@ -159,3 +159,34 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Decision:** Added to the provider's fixed flags (never `--bare`, which needs an API key).
 - **Consequences:** A reviewer's personal Claude Code settings cannot change recipe behaviour; 22,820 → 577 tokens overhead in total (−97 %).
 
+### D24 — Colour tokens with unambiguous roles
+- **Status:** Accepted (2026-11-27, first real run)
+- **Context:** The real synthesis named the orange `primary` and a light grey `accent`; templates used `accent` for big colour blocks, so covers and numbers turned grey. The reviewer scored the result "won't stop the scroll".
+- **Decision:** Roles are `brand` (signature colour for large blocks), `ink` (text, dark surfaces), `paper` (light surface), `neutral` (quiet surface), `on_brand`, `on_ink`; the renderer maps them to template variables.
+
+### D25 — No dosing content
+- **Status:** Accepted (2026-11-27, first real run)
+- **Context:** A "how to use creatine" carousel ran into the label's own conflict ("1 scoop = 5 g" vs "3 g daily as the baseline, 5 g according to newer studies"). The QA reviewer asked to show the full statement; the retry then hit the dosage denylist (DN-08) and was blocked.
+- **Decision:** Plans contain no dosing guides; usage facts may describe how to mix, never how much to take; the only allowed amount is an authorised claim's condition.
+
+### D26 — Reel timing and lists in code
+- **Status:** Accepted (2026-11-27, first real run)
+- **Context:** The model's scene durations broke the reading-time rule twice (one repair call took ~3 min); the flavour reel used fact scenes for lists and scored 2.8/5.
+- **Decision:** Scene durations are computed from the reading-time rule and scaled to 15–18 s; enumerations use `T-scene_list` (≤ 3 equal-weight numbered items per scene, numbering continues across scenes).
+
+### D27 — Text/image overlap is a code check
+- **Status:** Accepted (2026-11-27, first real run)
+- **Context:** The vision reviewer found a cover sub-line running into the product card. Collisions are geometry, so code can catch them deterministically.
+- **Decision:** QA-FMT-05 also fails when a text box overlaps a product card or the logo (bounding boxes from `render.json`).
+- **Evidence:** In the second real run it caught 5 collisions on a carousel where a retry had added product cards to fact slides; the fact-card template now switches to a two-column layout when an image is present.
+
+### D28 — Typesetting in code
+- **Status:** Accepted (2026-11-27, second real run)
+- **Context:** "30" and "g" ended on different lines; "Anti-Doping" broke at the hyphen; the model wrote "1." into items that the template already numbers.
+- **Decision:** Before rendering, code inserts non-breaking spaces between numbers and units (and after ≥/≤), non-breaking hyphens inside words, and strips hand-written enumeration from list items.
+
+### D29 — Retry only when it can help; never deliver a worse version
+- **Status:** Accepted (2026-11-27, second real run)
+- **Context:** The reviewer is strict (rubric means 3.2–4.2 against a 4.0 threshold). A retry triggered by the rubric alone made a carousel worse (3.7 → 3.2, plus new blockers).
+- **Decision:** Retry for blockers and concrete claim/language/format/asset issues, not for a rubric score alone (that goes to the human at Gate B). The previous attempt is kept on disk and restored if the retry scores worse (fewer blockers first, then higher rubric mean).
+

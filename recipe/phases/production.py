@@ -7,6 +7,7 @@ fixed templates, tokens, slot limits), which removes one LLM call per post.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 from recipe.context import RunContext
@@ -23,6 +24,28 @@ def scene_words(s) -> int:
     """Words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read)."""
     text = " ".join([x for x in (s.headline, s.sub, s.cta) if x] + list(s.items or []))
     return sum(1 for w in text.split() if any(ch.isalpha() for ch in w))
+
+
+_UNIT = re.compile(r"(\d)\s+(g|kg|mg|µg|ml|l|%|mesh|kom\.?|doza)(?=\b|\s|$)", re.IGNORECASE)
+_REL = re.compile(r"([≥≤<>~±])\s+(\d)")
+_INTRA_HYPHEN = re.compile(r"(?<=\w)-(?=\w)")
+_ENUM = re.compile(r"^\s*\d{1,2}\s*[.)]\s+")
+
+
+def typeset(sd: dict) -> dict:
+    """Croatian/print typography for on-image text (D28): number + unit never split, intra-word hyphens
+    never break, list items carry no hand-written numbers (templates number them)."""
+    def fix(s: str) -> str:
+        s = _UNIT.sub("\\1\u00a0\\2", s)
+        s = _REL.sub("\\1\u00a0\\2", s)
+        return _INTRA_HYPHEN.sub("\u2011", s)
+
+    out = dict(sd)
+    for k in ("label", "headline", "sub", "body", "cta"):
+        if out.get(k):
+            out[k] = fix(out[k])
+    out["items"] = [fix(_ENUM.sub("", x)) for x in out.get("items") or []]
+    return out
 
 
 def set_scene_durations(copy: CopyOutput) -> None:
@@ -134,7 +157,7 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         scenes, t, item_no = [], 0.0, 1
         for s in copy.slides:
             dur = float(s.duration_s or 3)
-            sd = s.model_dump()
+            sd = typeset(s.model_dump())
             if s.template == "T-scene_list":  # numbering continues across list scenes: 1–3, 4–6, 7–9
                 sd["start_index"] = item_no
                 item_no += len(s.items)
@@ -155,7 +178,7 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         files = []
         for i, s in enumerate(copy.slides, 1):
             name = "image.png" if post["format"] == "image" else f"slide_{i:02d}.png"
-            variables = {**bv, "s": s.model_dump(), "counter": f"{i}/{n}" if n > 1 else None,
+            variables = {**bv, "s": typeset(s.model_dump()), "counter": f"{i}/{n}" if n > 1 else None,
                          "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None}
             m = renderer.render_still(s.template, variables, out_dir / "html" / f"slide_{i:02d}.html", out_dir / name)
             report["slides"].append({"slide": i, "template": s.template, "file": name, **m})
