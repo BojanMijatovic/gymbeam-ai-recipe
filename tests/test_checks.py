@@ -166,3 +166,10 @@ def test_retry_policy_and_best_of_score():
 def test_brand_mask_is_whole_word():
     assert checks.mask("Just Whey u 30 g", ["Just Whey"]).strip() == "u 30 g"
     assert "Wheyja" in checks.mask("okus Just Wheyja", ["Just Whey"])
+
+
+def test_product_card_must_not_cover_logo():
+    logo = {"x": 64, "y": 1246, "box_w": 200, "box_h": 40, "is_logo": True}
+    card = {"x": 64, "y": 686, "box_w": 600, "box_h": 600, "is_logo": False}
+    assert checks.text_image_collisions([], [logo, card], "slide_02.png") == ["slide_02.png: a product card covers the logo"]
+    assert checks.text_image_collisions([], [logo, {**card, "x": 416}], "slide_03.png") == []

@@ -69,3 +69,29 @@ applied:
   baseline:
     failing: 3
     posts: 3
+- id: L-20261127-1500-02
+  applied_at: '2026-11-27T15:06:29+01:00'
+  kind: manual
+  target: templates/ (carousel and reel scene layouts)
+  title: same packshot in the same position on every slide or scene
+  change: Stage alternates sides on neighbouring fact slides (logo moves opposite)
+    and reel fact scenes; QA-FMT-05 now also fails when a product card covers the
+    logo
+  pattern: null
+  text: Give the content-slide and scene templates at least two or three layout variants
+    (packshot left or right, close-up crop of the label, no packshot on a big-number
+    slide), and rotate them so no two neighbouring slides or scenes use the same packshot
+    position. Let the hook or cover frame use a layout with a big number or a close-up
+    instead of the standard packshot.
+  version: —
+  evidence:
+  - SG-04
+  - SG-05
+  - SG-08
+  - SG-09
+  evidence_checks:
+  - QA-CRE-01
+  session: 20261127-1500
+  baseline:
+    failing: 2
+    posts: 3

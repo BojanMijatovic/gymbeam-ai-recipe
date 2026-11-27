@@ -56,7 +56,7 @@
       {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       {% endif %}
     </div>
-    {% if img %}{{ stage(img, box, 250, 1010, 700, t0, sc.duration) }}{% endif %}
+    {% if img %}{{ stage(img, box, 60 if sc.flip else 280, 1010, 680, t0, sc.duration) }}{% endif %}{# sides alternate between fact scenes #}
   {% elif sc.template == "T-scene_product" %}
     <div class="logo on-dark" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
     <div class="safe">

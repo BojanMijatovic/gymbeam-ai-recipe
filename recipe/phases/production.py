@@ -179,14 +179,15 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
                                               "height": a["height"]}
     if post["format"] == "reel":
         bv = base_vars(tokens, logo, *REEL)
-        scenes, t, item_no = [], 0.0, 1
+        scenes, t, item_no, fact_no = [], 0.0, 1, 0
         for s in copy.slides:
             dur = float(s.duration_s or 3)
             sd = typeset(s.model_dump())
+            fact_no += s.template == "T-scene_fact"  # fact scenes alternate the stage side (L-20261127-1500-02)
             if s.template == "T-scene_list":  # numbering continues across list scenes: 1–3, 4–6, 7–9
                 sd["start_index"] = item_no
                 item_no += len(s.items)
-            scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": sd,
+            scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": sd, "flip": fact_no % 2 == 0,
                            "start": round(t, 3), "duration": dur,
                            "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None,
                            "asset_box": packshot_box(str(ctx.run_dir / assets[s.asset]["path"])) if s.asset else None})
@@ -207,7 +208,7 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         files = []
         for i, s in enumerate(copy.slides, 1):
             name = "image.png" if post["format"] == "image" else f"slide_{i:02d}.png"
-            variables = {**bv, "s": typeset(s.model_dump()), "counter": f"{i}/{n}" if n > 1 else None,
+            variables = {**bv, "s": typeset(s.model_dump()), "counter": f"{i}/{n}" if n > 1 else None, "index": i,
                          "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None,
                          "asset_box": packshot_box(str(ctx.run_dir / assets[s.asset]["path"])) if s.asset else None}
             m = renderer.render_still(s.template, variables, out_dir / "html" / f"slide_{i:02d}.html", out_dir / name)

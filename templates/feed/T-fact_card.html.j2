@@ -13,11 +13,14 @@
 .body-t { font-size: 46px; color: #2B2B2B; max-width: 900px; max-height: 300px; }
 .with-asset .body-t { font-size: 40px; max-height: 160px; }
 .asset { left: 416px; top: 686px; width: 600px; height: 600px; }   /* product stage below the text (D33) */
+.flip .asset { left: var(--m); }                                    /* even slides: stage left, logo right (L-20261127-1500-02) */
+.logo { left: var(--m); }
+.flip .logo { left: auto; right: var(--m); }
 {% endblock %}
 {% block content %}
-<div class="{{ 'with-asset' if asset_url else '' }}" style="position:absolute; inset:0;">
+<div class="{{ 'with-asset' if asset_url else '' }}{{ ' flip' if asset_url and index is even else '' }}" style="position:absolute; inset:0;">
 <div class="bar"></div>
-<div class="logo" style="left: var(--m); bottom: var(--m);"><img src="{{ logo_url }}"></div>
+<div class="logo" style="bottom: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--text)">{{ counter }}</div>{% endif %}
 <div class="content">
   {% if s.label %}<div class="num txt">{{ s.label }}</div>{% endif %}

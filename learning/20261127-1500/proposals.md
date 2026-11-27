@@ -35,7 +35,7 @@ Both P2 (caption hook) and P3 (the concept title) declined the product name as '
 - Earlier (2026-11-27T15:01): rejected — does not catch its own example: „Što se krije u 30 g Just Wheyja?“
 - Applied 2026-11-27T15:03:26+01:00: rules/croatian_language.yaml \bwheyj\w*, version 1.0.0 → 1.1.0
 
-### L-20261127-1500-02 · manual · 🛠 manual (developer)
+### L-20261127-1500-02 · manual · ✔ applied
 
 **same packshot in the same position on every slide or scene** — target `templates/ (carousel and reel scene layouts)` · evidence SG-04, SG-05, SG-08, SG-09 (QA-CRE-01) · source: AI
 
@@ -45,6 +45,7 @@ In P1 (slides 2–5) and in P2 (every reel scene), the identical pack image sat 
 - Validation: needs a developer (template, layout or code); the tool does not apply it
 - Expected effect: QA-CRE-01 coherence and hook scores should drop below the threshold less often, because the visuals change from slide to slide. This is separate from the packshot-size fix applied earlier (L-20261127-1426-01).
 - Risk: Variant layouts take developer work. A crop that is too tight could cut off label text that has to stay readable.
+- Applied 2026-11-27T15:06:29+01:00: templates/ (carousel and reel scene layouts) Stage alternates sides on neighbouring fact slides (logo moves opposite) and reel fact scenes; QA-FMT-05 now also fails when a product card covers the logo, version —
 
 ## Not actionable
 

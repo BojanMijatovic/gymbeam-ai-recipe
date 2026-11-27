@@ -120,12 +120,17 @@ def _overlap(t: dict, i: dict) -> float:
 
 
 def text_image_collisions(texts: list[dict], images: list[dict], where: str) -> list[str]:
-    """Text boxes must not overlap product cards or the logo (seen in the first real run: sub-line into the card)."""
+    """Text boxes must not overlap product cards or the logo (seen in the first real run: sub-line into the card),
+    and a product card must not cover the logo (seen when the fact-card stage alternated sides)."""
     out = []
     for t in texts:
         for i in images:
             if _overlap(t, i) > 16:  # more than a 4×4 px corner
                 out.append(f"{where}: '{t['text'][:30]}' overlaps {'the logo' if i.get('is_logo') else 'a product card'}")
+    for logo in (i for i in images if i.get("is_logo")):
+        for card in (i for i in images if not i.get("is_logo")):
+            if _overlap({"x": logo["x"], "y": logo["y"], "w": logo["box_w"], "h": logo["box_h"]}, card) > 16:
+                out.append(f"{where}: a product card covers the logo")
     return out
 
 
