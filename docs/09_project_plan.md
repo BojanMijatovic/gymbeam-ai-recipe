@@ -141,4 +141,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 14:26–14:45 | First learning session (real AI); product stage in all templates (D33), framing by product box | 0:19 |
 | 2026-11-27 | 14:45–14:56 | Run 6 (real AI, D33 only) and its measurement; learning-loop fixes (baseline at apply time, same-kind coverage); reel fact spacing | 0:11 |
 | 2026-11-27 | 14:56–15:02 | L-02 applied (author's decision); second learning session (real AI) → brand-mask blind spot fixed, `learn revalidate`; learning section in the viewer | 0:06 |
-| | | **Total wall time so far** | **5:48** |
+| 2026-11-27 | 15:02–15:06 | Session-2 proposals applied (author's decision): Wheya language rule; stage alternates sides; logo-vs-card check | 0:04 |
+| | | **Total wall time so far** | **5:52** |
