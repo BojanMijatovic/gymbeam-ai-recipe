@@ -51,6 +51,7 @@ def test_edit_pairs_finds_changed_words():
     ({"pattern": r"\bkreatin\w*", "should_match": ["Svaka serija kreatina."]}, "rejected", "must stay allowed"),
     ({"pattern": r"\bnajbolj\w*", "should_match": ["Najbolji kreatin."], "should_not_match": []}, "rejected",
      "already enforced by DN-06"),
+    ({"should_match": ["Da li svaka serija prolazi test?"]}, "validated", "0 matches"),  # language hit ≠ covered
     ({"kind": "prompt_rule", "target": "prompts/production/copy.md", "pattern": None,
       "text": "Never say {{ x }} in a caption."}, "rejected", "template syntax"),
     ({"kind": "prompt_rule", "target": "prompts/production/copy.md", "pattern": None,
@@ -142,7 +143,9 @@ def test_signals_and_baseline_from_a_gate_b_edit(tmp_path: Path):
     assert status == "validated", notes
 
     ledger = [{"id": "L-x", "title": "t", "applied_at": "2026-11-27T15:00:00+01:00", "evidence_checks": ["QA-CRE-01"]}]
-    assert learn.effects(ledger, runs)[0]["after"] == "1/1 posts"
+    ledger[0]["baseline"] = {"failing": 2, "posts": 3}
+    eff = learn.effects(ledger, runs)[0]
+    assert (eff["before"], eff["after"]) == ("2/3 posts", "1/1 posts")
 
 
 def test_manual_proposal_needs_a_done_note(repo: Path, tmp_path: Path):

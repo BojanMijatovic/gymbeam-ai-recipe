@@ -55,7 +55,7 @@ Without AI (`--no-ai`), code makes only baseline proposals: a phrase a human rem
 
 ## 5. Measuring the effect
 
-For every ledger entry, the report shows the share of posts that failed its evidence checks in QA reports created before and after the change. Human edits per run are the second measure. They are visible in the "Human edits" table of each session.
+For every ledger entry, the report compares two shares of posts that failed its evidence checks. The first is the baseline recorded at apply time (stored in the ledger, because a resumed run overwrites its own QA report). The second comes from QA reports created after the change. Human edits per run are the second measure. They are visible in the "Human edits" table of each session.
 
 Next step (not built, needs the brand's account): add reach, saves and comments per post from the Instagram Graph API as signals, and compare versions on a frozen set of briefs before live use (PDF, "Next version").
 

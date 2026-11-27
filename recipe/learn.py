@@ -197,13 +197,13 @@ def _rules(repo: Path) -> tuple[dict, dict]:
     return read_yaml(repo / DENYLIST), read_yaml(repo / LANGUAGE)
 
 
-def _existing_hits(text: str, deny: dict, lang: dict) -> list[str]:
-    hits = []
-    t = checks.mask(text, deny["product_name_allowlist"])
-    hits += [r["id"] for r in deny["rules"] if any(re.search(p, t, re.I) for p in r["patterns"])]
+def _existing_hits(text: str, kind: str, deny: dict, lang: dict) -> list[str]:
+    """Rules of the same kind that already catch the text (a denylist example may contain any word form)."""
+    if kind == "denylist_pattern":
+        t = checks.mask(text, deny["product_name_allowlist"])
+        return [r["id"] for r in deny["rules"] if any(re.search(p, t, re.I) for p in r["patterns"])]
     t = checks.mask(text, lang["brand_terms"])
-    hits += [f"language rule '{r['use']}'" for r in lang["vocabulary"] if re.search(r["pattern"], t, re.I)]
-    return hits
+    return [f"language rule '{r['use']}'" for r in lang["vocabulary"] if re.search(r["pattern"], t, re.I)]
 
 
 def validate(p: dict[str, Any], signal_ids: set[str], corpus: list[str], deny: dict, lang: dict,
@@ -245,7 +245,7 @@ def validate(p: dict[str, Any], signal_ids: set[str], corpus: list[str], deny: d
         return "rejected", [f"matches an example that must stay allowed: „{wrong[0][:90]}“"]
     if fp := [s for s in corpus if hit(s)]:
         return "rejected", [f"would block {len(fp)} approved text(s), e.g. „{fp[0][:90]}“"]
-    covered = [_existing_hits(s, deny, lang) for s in p["should_match"]]
+    covered = [_existing_hits(s, kind, deny, lang) for s in p["should_match"]]
     if all(covered):
         return "rejected", [f"already enforced by {', '.join(sorted({h for c in covered for h in c}))}"]
     return "validated", [f"catches its {len(p['should_match'])} example(s); 0 matches in {len(corpus)} approved texts"]
@@ -285,21 +285,31 @@ def load_ledger(learning_dir: Path = LEARNING_DIR) -> list[dict[str, Any]]:
     return (read_yaml(path) or {}).get("applied", []) if path.exists() else []
 
 
+def failing_share(runs: list[Path], targets: list[str], since: str | None = None) -> dict[str, int]:
+    """Posts (in QA reports created after `since`) that failed any of the target checks."""
+    share = {"failing": 0, "posts": 0}
+    for run in runs:
+        rep = read_json(run / "06_qa_report.json")
+        if since and rep["created_at"] <= since:
+            continue
+        for p in rep["posts"]:
+            share["posts"] += 1
+            share["failing"] += any(not r["passed"] and r["check"] in targets for r in p["results"])
+    return share
+
+
 def effects(ledger: list[dict[str, Any]], runs: list[Path]) -> list[dict[str, Any]]:
-    """For each applied change: share of posts failing its target checks before vs after it was applied."""
-    reports = [read_json(r / "06_qa_report.json") for r in runs]
+    """For each applied change: posts failing its target checks at apply time (baseline stored in the ledger,
+    because a resumed run overwrites its QA report) vs. QA reports created after it was applied."""
     out = []
     for e in ledger:
         targets = e.get("evidence_checks") or []
-        before, after = [0, 0], [0, 0]
-        for rep in reports:
-            bucket = after if rep["created_at"] > e["applied_at"] else before
-            for p in rep["posts"]:
-                bucket[1] += 1
-                bucket[0] += any(not r["passed"] and r["check"] in targets for r in p["results"])
+        base = e.get("baseline") or {}
+        after = failing_share(runs, targets, since=e["applied_at"])
         out.append({"id": e["id"], "title": e["title"], "checks": targets,
-                    "before": f"{before[0]}/{before[1]} posts" if targets else "—",
-                    "after": (f"{after[0]}/{after[1]} posts" if after[1] else "no run yet") if targets else "—"})
+                    "before": f"{base['failing']}/{base['posts']} posts" if targets and base else "—",
+                    "after": (f"{after['failing']}/{after['posts']} posts" if after["posts"] else "no run yet")
+                    if targets else "—"})
     return out
 
 
@@ -523,7 +533,8 @@ def apply(proposal_id: str, learning_dir: Path = LEARNING_DIR, repo: Path = REPO
             raise
     entry = {"id": proposal_id, "applied_at": now_iso(), "kind": p["kind"], "target": p["target"], "title": p["title"],
              "change": change, "pattern": p.get("pattern"), "text": p.get("text"), "version": version,
-             "evidence": p["evidence"], "evidence_checks": p["evidence_checks"], "session": data["session"]}
+             "evidence": p["evidence"], "evidence_checks": p["evidence_checks"], "session": data["session"],
+             "baseline": failing_share(find_runs(runs_dir=repo / "runs"), p["evidence_checks"])}
     ledger.append(entry)
     write_text_atomic(learning_dir / "ledger.yaml", "# Changes applied by `recipe learn apply` (each approved by a "
                       "human).\n" + yaml.safe_dump({"applied": ledger}, allow_unicode=True, sort_keys=False))

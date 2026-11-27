@@ -25,3 +25,6 @@ applied:
   evidence_checks:
   - QA-CRE-01
   session: 20261127-1426
+  baseline:
+    failing: 2
+    posts: 3
