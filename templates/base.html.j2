@@ -53,6 +53,7 @@ function fitAll() {
     }
     el.dataset.finalSize = size;
     el.dataset.overflow = overflows(el, size) ? '1' : '0';
+    el.style.overflow = 'visible';   // clipping is only for measuring: never cut carons or descenders (D30)
   });
 }
 window.__ready = document.fonts.ready.then(() => { fitAll(); return true; });
