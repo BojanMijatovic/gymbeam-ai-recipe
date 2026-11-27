@@ -33,8 +33,14 @@
     <div class="deco" style="background: var(--accent);"></div>
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
+      {% if sc.asset_url %}
+      <div class="hl h-l txt fit" data-min="50" style="top: 260px; height: 330px; font-size: 96px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit" data-min="28" style="top: 620px; width: 470px; height: 300px; font-size: 44px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      <div class="card" style="left: 535px; top: 640px; width: 340px; height: 340px; padding: 18px; animation: pop .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.3 }}s both;"><img src="{{ sc.asset_url }}"></div>
+      {% else %}
       <div class="hl h-l txt fit" data-min="56" style="top: 300px; height: 470px; font-size: 104px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
       {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      {% endif %}
     </div>
   {% elif sc.template == "T-scene_product" %}
     <div class="safe">

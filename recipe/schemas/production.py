@@ -18,7 +18,7 @@ CATALOG: dict[str, dict] = {
                         "max_items": 9},
     "T-cta_end":       {"formats": ["carousel"], "slots": {"headline": 44, "cta": 32}, "asset": "optional"},
     "T-scene_hook":    {"formats": ["reel"], "slots": {"headline": 34, "sub": 46}, "asset": "optional", "bg": "accent"},
-    "T-scene_fact":    {"formats": ["reel"], "slots": {"label": 3, "headline": 46, "sub": 60}, "asset": "none", "bg": "light"},
+    "T-scene_fact":    {"formats": ["reel"], "slots": {"label": 3, "headline": 46, "sub": 60}, "asset": "optional", "bg": "light"},
     "T-scene_list":    {"formats": ["reel"], "slots": {"headline": 30, "items": 28}, "asset": "none", "bg": "light",
                         "max_items": 3},
     "T-scene_product": {"formats": ["reel"], "slots": {"headline": 34}, "asset": "required", "bg": "dark"},

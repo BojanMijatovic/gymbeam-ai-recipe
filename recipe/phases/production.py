@@ -114,6 +114,11 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
             v.append("carousel slide 1 must be T-cover_hook")
     elif len(copy.slides) != 1:
         v.append("image post must have exactly 1 slide")
+    # plan → production traceability: every on-screen key message of the approved plan appears on a slide/scene
+    slide_refs = {r for s in copy.slides for r in s.refs}
+    for m in post.get("key_messages", []):
+        if m["placement"] in ("on_screen", "both") and not slide_refs.intersection(m["refs"]):
+            v.append(f"plan message missing on the slides/scenes: '{m['text_en'][:70]}' (refs {m['refs']})")
     for b in copy.caption.body:
         if b.kind in ("fact", "claim") and not b.refs:
             v.append(f"caption block without refs: '{b.text}'")

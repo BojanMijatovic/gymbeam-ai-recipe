@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.2.0
+version: 1.3.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -59,9 +59,11 @@ Return the caption, the slides in order, and alt text (Croatian, ≤ 200 chars, 
 Format rules for this post ({{ format }}):
 {% if format == "reel" -%}
 - About {{ scenes }} scenes. Order: T-scene_hook → T-scene_fact (one fact each, `label` "01", "02"…) and/or T-scene_list (any enumeration: ≤ 3 items per scene, each item gets its own large number automatically and numbering continues across list scenes) → T-scene_product → T-scene_cta.
+- Every key message the plan places `on_screen`/`both` gets its own scene (code checks this). Give fact scenes the product asset (a small card) so the product stays visible through the reel.
 - Scene durations are computed by code from the amount of text (≈ 1.5 s + 0.3 s per word, scaled to 15–18 s), so keep on-screen text short: the whole reel should need no more than ~18 s of reading.
 - Health claims (HC-…) go in the caption only, never on a scene.
 {%- elif format == "carousel" -%}
+- Every key message the plan places `on_screen`/`both` appears on a slide (code checks this).
 - Exactly {{ slides }} slides: slide 1 T-cover_hook (with a "spremite"-style sub line), middle slides T-fact_card (label "1", "2"…), last slide T-cta_end with the product.
 {%- else -%}
 - Exactly 1 slide (single image).
