@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.0.0
+version: 1.1.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -41,7 +41,7 @@ Dominant format on the profile: {{ dominant_format or "unknown (no Instagram evi
 
 <authorised_claims>
 {% for c in claims -%}
-- {{ c.id }} ({{ c.nutrient }}): "{{ c.text_en }}" — condition: {{ c.condition_en }}{% if c.get('excluded_reason') %} — EXCLUDED: {{ c.excluded_reason }}{% endif %}{% if not c.verified %} — wording not yet verified on EUR-Lex{% endif %}
+- {{ c.id }} ({{ c.nutrient }}): "{{ c.text_en }}" — condition: {{ c.condition_en }}{% if c.get('restriction_en') %} — restriction: {{ c.restriction_en }}{% endif %}{% if c.get('excluded_reason') %} — EXCLUDED: {{ c.excluded_reason }}{% endif %}{% if not c.verified %} — wording not yet verified on EUR-Lex{% endif %}
 {% endfor -%}
 </authorised_claims>
 

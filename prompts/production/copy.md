@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.0.0
+version: 1.1.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -30,7 +30,7 @@ Verified facts you may use (cite by ID):
 
 <claims>
 {% for c in claims -%}
-- {{ c.id }}: {% if c.usable %}USE VERBATIM → "{{ c.text_hr }}" + condition "{{ c.condition_hr }}"{% else %}NOT AVAILABLE ({{ c.reason }}) — do not use, do not paraphrase{% endif %}
+- {{ c.id }}: {% if c.usable %}USE VERBATIM → "{{ c.text_hr }}" + condition "{{ c.condition_hr }}"{% if c.get('restriction_hr') or c.get('restriction_en') %}; the post must address only the audience allowed by the restriction: "{{ c.get('restriction_hr') or c.restriction_en }}"{% endif %}{% else %}NOT AVAILABLE ({{ c.reason }}) — do not use, do not paraphrase{% endif %}
 {% endfor -%}
 {% if required_statement %}If you use any claim, add this exact sentence as a `required_statement` block in the caption: "{{ required_statement }}"{% endif %}
 </claims>

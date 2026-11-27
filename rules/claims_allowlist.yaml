@@ -7,13 +7,18 @@ claims:
   - id: HC-01
     nutrient: creatine
     applies_to: [creatine]
-    text_en: "Creatine increases physical performance in successive bursts of short-term, high intensity exercise."
+    text_en: "Creatine increases physical performance in successive bursts of short-term, high intensity exercise"
     text_hr: null
     condition_en: "The claim may be used only for food which provides a daily intake of 3 g of creatine. In order to bear the claim information shall be given to the consumer that the beneficial effect is obtained with a daily intake of 3 g of creatine."
     condition_hr: null
+    # "Conditions and/or restrictions of use" column — the post must address adults doing high-intensity exercise
+    restriction_en: "The claim may be used only for foods targeting adults performing high intensity exercise"
+    restriction_hr: null
     legal_ref: "Regulation (EU) No 432/2012, Annex"
-    source_url: null
-    verified: false
+    en_source_url: https://www.legislation.gov.uk/eur/2012/432/annex
+    en_verified_at: 2026-11-27     # claim + restriction verbatim; condition 2nd sentence checked by content
+    source_url: null               # EUR-Lex HR — bot-protected; to be filled by a human (D22)
+    verified: false                # stays false until the HR text is entered verbatim
     verified_at: null
 
   - id: HC-02

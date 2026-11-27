@@ -20,7 +20,7 @@ GymBeam sells food supplements. In the EU, what may be said about their health e
 
 | ID | Nutrient | Claim (EN, `TO VERIFY` verbatim) | Conditions of use (`TO VERIFY`) | HR wording |
 |---|---|---|---|---|
-| HC-01 | Creatine | "Creatine increases physical performance in successive bursts of short-term, high intensity exercise." | Daily intake of 3 g creatine; consumer informed of that | `TO VERIFY` — take verbatim from the HR version of 432/2012 |
+| HC-01 | Creatine | "Creatine increases physical performance in successive bursts of short-term, high intensity exercise" — **EN verified** on [legislation.gov.uk](https://www.legislation.gov.uk/eur/2012/432/annex) (2026-11-27) | Daily intake of 3 g creatine; consumer informed of that. **Restriction:** "The claim may be used only for foods targeting adults performing high intensity exercise" | `TO VERIFY` — take verbatim from the HR version of 432/2012 (EUR-Lex is bot-protected → human step, D22) |
 | HC-02 | Creatine | "Daily creatine consumption can enhance the effect of resistance training on muscle strength in adults above the age of 55." | 3 g/day combined with resistance training (the conditions also specify training frequency and intensity — `TO VERIFY`); target population adults > 55 | **Excluded for this brief** — audience is 18–40 |
 | HC-03 | Protein | "Protein contributes to a growth in muscle mass." | Food is at least a "source of protein" | `TO VERIFY` |
 | HC-04 | Protein | "Protein contributes to the maintenance of muscle mass." | same | `TO VERIFY` |
