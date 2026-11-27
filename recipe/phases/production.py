@@ -6,9 +6,13 @@ fixed templates, tokens, slot limits), which removes one LLM call per post.
 
 from __future__ import annotations
 
+import functools
 import json
+import math
 import re
 from pathlib import Path
+
+from PIL import Image
 
 from recipe.context import RunContext
 from recipe.llm import call_llm
@@ -147,6 +151,22 @@ def write_post(ctx: RunContext, post: dict, variables: dict, feedback: list[str]
     return call_llm(ctx, "production", "production.copy", v, CopyOutput, key=key)
 
 
+@functools.lru_cache(maxsize=64)
+def packshot_box(path: str) -> dict | None:
+    """Framing data for a packshot on white (D33): natural size and the product's bounding box, so templates can
+    centre and enlarge the product inside a round stage (never beyond natural size). The file is never changed.
+    None for a photo with its own background: it fills the stage instead."""
+    with Image.open(path) as im:
+        rgb = im.convert("RGB")
+    px = rgb.resize((64, 64)).load()
+    border = [px[x, y] for x in range(64) for y in (0, 63)] + [px[x, y] for y in range(64) for x in (0, 63)]
+    if sum(1 for r, g, b in border if min(r, g, b) >= 235) / len(border) < 0.9:
+        return None
+    x0, y0, x1, y1 = rgb.convert("L").point(lambda v: 255 if v < 235 else 0).getbbox() or (0, 0, *rgb.size)
+    return {"w": rgb.width, "h": rgb.height, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2,
+            "diag": math.hypot(x1 - x0, y1 - y0)}
+
+
 def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutput, tokens: dict,
                 assets: dict, logo: Path | None) -> dict:
     out_dir = ctx.path("05_posts", post["id"])
@@ -168,10 +188,14 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
                 item_no += len(s.items)
             scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": sd,
                            "start": round(t, 3), "duration": dur,
-                           "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None})
+                           "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None,
+                           "asset_box": packshot_box(str(ctx.run_dir / assets[s.asset]["path"])) if s.asset else None})
             t += dur
+        # the product anchors every scene (D33): scenes without their own image (CTA) reuse the post's first one
+        hero = next((sc for sc in scenes if sc["asset_url"]), None)
+        hero_url, hero_box = (hero["asset_url"], hero["asset_box"]) if hero else (None, None)
         measure_at = [sc["start"] + min(1.0, sc["duration"] - 0.4) for sc in scenes]
-        m = renderer.render_reel({**bv, "scenes": scenes}, out_dir / "html" / "reel.html", out_dir / "reel.mp4",
+        m = renderer.render_reel({**bv, "scenes": scenes, "hero_url": hero_url, "hero_box": hero_box}, out_dir / "html" / "reel.html", out_dir / "reel.mp4",
                                  out_dir / "cover.png", t, measure_at)
         report["duration_s"] = t
         report["slides"] = [{"scene": i + 1, "template": sc["template"], "start": sc["start"], "duration": sc["duration"],
@@ -184,7 +208,8 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         for i, s in enumerate(copy.slides, 1):
             name = "image.png" if post["format"] == "image" else f"slide_{i:02d}.png"
             variables = {**bv, "s": typeset(s.model_dump()), "counter": f"{i}/{n}" if n > 1 else None,
-                         "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None}
+                         "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None,
+                         "asset_box": packshot_box(str(ctx.run_dir / assets[s.asset]["path"])) if s.asset else None}
             m = renderer.render_still(s.template, variables, out_dir / "html" / f"slide_{i:02d}.html", out_dir / name)
             report["slides"].append({"slide": i, "template": s.template, "file": name, **m})
             files.append(name)

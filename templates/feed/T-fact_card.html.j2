@@ -1,16 +1,18 @@
 {% extends "base.html.j2" %}
+{% from "_stage.html.j2" import stage_img %}
 {% block style %}
 .canvas { background: var(--bg); }
 .bar { left: 0; top: 0; width: 18px; height: var(--h); }
 .content { position: absolute; left: var(--m); top: 150px; width: 952px; height: 1000px;
            display: flex; flex-direction: column; justify-content: center; gap: 34px; }
-.with-asset .content { width: 560px; }           /* text column left, product card right — never overlapping */
+.with-asset .content { top: 110px; height: 560px; justify-content: flex-start; gap: 28px; }  /* text on top, product below (D33) */
 .num { font-size: 300px; font-weight: 900; color: var(--accent); letter-spacing: -0.06em; line-height: 0.82; }
 .headline { font-size: 92px; color: var(--text); max-height: 300px; }
-.with-asset .headline { font-size: 76px; }
+.with-asset .headline { font-size: 84px; max-height: 200px; }
+.with-asset .num { font-size: 240px; }
 .body-t { font-size: 46px; color: #2B2B2B; max-width: 900px; max-height: 300px; }
-.with-asset .body-t { font-size: 40px; }
-.asset { right: var(--m); top: 470px; width: 360px; height: 360px; padding: 22px; box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+.with-asset .body-t { font-size: 40px; max-height: 160px; }
+.asset { left: 416px; top: 686px; width: 600px; height: 600px; }   /* product stage below the text (D33) */
 {% endblock %}
 {% block content %}
 <div class="{{ 'with-asset' if asset_url else '' }}" style="position:absolute; inset:0;">
@@ -22,6 +24,6 @@
   <div class="headline h-l txt fit" data-min="44">{{ s.headline }}</div>
   {% if s.body %}<div class="body-t body txt fit" data-min="28">{{ s.body }}</div>{% endif %}
 </div>
-{% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
+{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 600) }}</div>{% endif %}
 </div>
 {% endblock %}

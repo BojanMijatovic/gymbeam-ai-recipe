@@ -1,10 +1,11 @@
 {% extends "base.html.j2" %}
+{% from "_stage.html.j2" import stage_img %}
 {% block style %}
 .canvas { background: var(--accent); }
 .headline { position: absolute; left: var(--m); top: 170px; width: 952px; height: 580px; font-size: 136px; color: var(--on-accent);
             display: flex; flex-direction: column; justify-content: flex-end; }
 .sub { position: absolute; left: var(--m); top: 790px; width: 440px; height: 150px; font-size: 42px; color: var(--primary); }
-.asset { right: var(--m); bottom: var(--m); width: 470px; height: 470px; padding: 26px; }
+.asset { right: var(--m); bottom: var(--m); width: 500px; height: 500px; }   /* product stage (D33) */
 .swipe { position: absolute; left: var(--m); bottom: var(--m); font-size: 30px; font-weight: 800; color: var(--primary);
          letter-spacing: 0.06em; text-transform: uppercase; }
 {% endblock %}
@@ -13,6 +14,6 @@
 {% if counter %}<div class="counter txt" style="color: var(--primary)">{{ counter }}</div>{% endif %}
 <div class="headline h-xl txt fit" data-min="64"><span>{{ s.headline }}</span></div>
 {% if s.sub %}<div class="sub body txt fit" data-min="28">{{ s.sub }}</div>{% endif %}
-{% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
+{% if asset_url %}<div class="card asset stage">{{ stage_img(asset_url, asset_box, 500) }}</div>{% endif %}
 {% if counter %}<div class="swipe txt">Listajte →</div>{% endif %}
 {% endblock %}

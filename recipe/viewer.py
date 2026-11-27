@@ -24,6 +24,9 @@ EVOLUTION = [
     ("run5_p1_carousel.jpg", "5. pokretanje: boje brenda, prave fotografije, bez preklapanja — prošlo"),
     ("run1_p3_reel.jpg", "1. pokretanje: reel s okusima, brojevi i okusi pomiješani — 2,8/5"),
     ("run5_p3_image.jpg", "5. pokretanje: jedna slika, svih devet okusa vidljivo odjednom — 4,0/5"),
+    ("run5_p2_reel.jpg", "Reel, 5. pokretanje: prazan blok na dnu, mali proizvod — učenje (recipe learn) to je prepoznalo u sve tri objave"),
+    ("learn1_p2_reel.jpg", "Nakon D33: jedna boja po sceni, proizvod je sidro svake scene, i na CTA"),
+    ("learn1_p1_carousel.jpg", "Karusel nakon D33: tekst gore, proizvod dvostruko veći"),
     ("typography_collision.jpg", "Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad"),
     ("typography_fixed.jpg", "Poslije: veći prored, nijedan znak nije odrezan"),
 ]

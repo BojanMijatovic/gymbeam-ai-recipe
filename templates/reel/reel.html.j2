@@ -1,7 +1,10 @@
 {% extends "base.html.j2" %}
-{# Reel 1080×1920. Safe area for text/key elements: x 65–940, y 270–1250 (11_rules/instagram_formats.md §2). #}
+{% from "_stage.html.j2" import stage_img %}
+{# Reel 1080×1920. Text stays in the safe area x 65–940, y 270–1250 (11_rules/instagram_formats.md §2).
+   D33: one background colour per scene (no empty block in the UI zone) and the product as the anchor of every
+   scene: a large white "stage" circle that may extend into the lower UI zone (image only, never text). #}
 {% block style %}
-.scene { position: absolute; inset: 0; opacity: 0; }
+.scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
 .scene.accent { background: var(--accent); }
 .scene.light { background: var(--bg); }
 .scene.dark { background: var(--primary); }
@@ -9,46 +12,56 @@
 .hl { position: absolute; left: 0; width: 875px; }
 .r-label { font-size: 220px; font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: var(--accent); }
 .r-pill { display: inline-block; border-radius: 999px; padding: 24px 40px; font-weight: 800; font-size: 46px; }
-.deco { position: absolute; left: 0; bottom: 0; width: var(--w); height: 560px; }
-@keyframes sceneIn  { from { opacity: 0; } to { opacity: 1; } }
+.card.stage { box-shadow: 0 40px 90px rgba(0,0,0,0.22); }
+.light .card.stage { box-shadow: 0 0 0 16px var(--accent), 0 40px 90px rgba(0,0,0,0.14); }
+.dark .card.stage { box-shadow: 0 0 0 16px var(--accent), 0 40px 90px rgba(0,0,0,0.5); }
+.halo { position: absolute; border-radius: 50%; background: {{ c.neutral }}; opacity: 0.16; z-index: 0; }
+.card.stage { z-index: 1; }
+.safe, .scene .logo { z-index: 2; }
+@keyframes sceneIn  { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: none; } }
 @keyframes sceneOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes up       { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes pop      { from { transform: scale(0.86); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop      { from { transform: scale(0.82) translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes slideL   { from { transform: translateX(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes drift    { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes grow     { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 0.16; } }
 {% endblock %}
+{% macro stage(url, box, left, top, size, t0, dur) -%}
+<div class="halo" style="left: {{ left - size * 0.12 }}px; top: {{ top - size * 0.12 }}px; width: {{ size * 1.24 }}px; height: {{ size * 1.24 }}px; animation: grow .7s ease-out {{ t0 + 0.2 }}s both;"></div>
+<div class="card stage" style="left: {{ left }}px; top: {{ top }}px; width: {{ size }}px; height: {{ size }}px; animation: pop .6s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.25 }}s both;">
+{{ stage_img(url, box, size, 1.05, "animation: drift " ~ dur ~ "s linear " ~ t0 ~ "s both;") }}</div>
+{%- endmacro %}
 {% block content %}
 {% for sc in scenes %}
-{% set t0 = sc.start %}{% set t1 = sc.start + sc.duration %}
+{% set t0 = sc.start %}{% set t1 = sc.start + sc.duration %}{% set img = sc.asset_url or hero_url %}{% set box = sc.asset_box if sc.asset_url else hero_box %}
 <div class="scene {{ sc.bg }}" id="scene{{ loop.index }}"
-     style="animation: sceneIn .28s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .25s ease-in {{ t1 - 0.25 }}s forwards{% endif %};">
+     style="animation: sceneIn .32s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .25s ease-in {{ t1 - 0.25 }}s forwards{% endif %};">
   {% if sc.template == "T-scene_hook" %}
-    <div class="deco" style="background: var(--primary);"></div>
     <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
     <div class="safe">
-      <div class="hl h-xl txt fit" data-min="64" style="top: 90px; height: 370px; font-size: 132px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.15 }}s both;">{{ sc.s.headline }}</div>
-      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 478px; height: 90px; font-size: 50px; color: var(--primary); animation: up .5s ease-out {{ t0 + 0.35 }}s both;">{{ sc.s.sub }}</div>{% endif %}
-      {% if sc.asset_url %}<div class="card" style="left: 455px; top: 590px; width: 390px; height: 390px; padding: 20px; animation: pop .55s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.45 }}s both;"><img src="{{ sc.asset_url }}"></div>{% endif %}
+      <div class="hl h-xl txt fit" data-min="64" style="top: 100px; height: 400px; font-size: 132px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 520px; height: 90px; font-size: 50px; color: var(--on-accent); animation: up .5s ease-out {{ t0 + 0.3 }}s both;">{{ sc.s.sub }}</div>{% endif %}
     </div>
+    {% if img %}{{ stage(img, box, 150, 940, 780, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_fact" %}
-    <div class="deco" style="background: var(--accent);"></div>
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
-      {% if sc.asset_url %}
-      <div class="hl h-l txt fit" data-min="50" style="top: 260px; height: 330px; font-size: 96px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
-      {% if sc.s.sub %}<div class="hl body txt fit" data-min="28" style="top: 620px; width: 470px; height: 300px; font-size: 44px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
-      <div class="card" style="left: 535px; top: 640px; width: 340px; height: 340px; padding: 18px; animation: pop .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.3 }}s both;"><img src="{{ sc.asset_url }}"></div>
+      {% if img %}
+      <div class="hl h-l txt fit" data-min="50" style="top: 250px; height: 290px; font-size: 100px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit" data-min="28" style="top: 560px; height: 110px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.38 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       {% else %}
       <div class="hl h-l txt fit" data-min="56" style="top: 300px; height: 470px; font-size: 104px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
       {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       {% endif %}
     </div>
+    {% if img %}{{ stage(img, box, 250, 1010, 700, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_product" %}
+    <div class="logo on-dark" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
     <div class="safe">
-      {% if sc.asset_url %}<div class="card" style="left: 0; top: 0; width: 800px; height: 800px; padding: 0; animation: pop .6s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.1 }}s both;"><img src="{{ sc.asset_url }}" style="width:100%;height:100%;object-fit:cover;"></div>{% endif %}
-      <div class="hl h-m txt fit" data-min="36" style="top: 830px; height: 140px; font-size: 60px; color: var(--on-primary); animation: up .5s ease-out {{ t0 + 0.35 }}s both;">{{ sc.s.headline }}</div>
+      <div class="hl h-xl txt fit" data-min="56" style="top: 110px; height: 290px; font-size: 112px; color: var(--on-primary); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;">{{ sc.s.headline }}</div>
     </div>
+    {% if img %}{{ stage(img, box, 130, 700, 800, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_list" %}
-    <div class="deco" style="background: var(--accent);"></div>
     <div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>
     <div class="safe">
       {% if sc.s.headline %}<div class="hl h-m txt fit" data-min="40" style="top: 80px; height: 130px; font-size: 64px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.headline }}</div>{% endif %}
@@ -60,12 +73,12 @@
       {% endfor %}
     </div>
   {% elif sc.template == "T-scene_cta" %}
-    <div class="deco" style="background: var(--primary);"></div>
     <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
     <div class="safe">
-      <div class="hl h-xl txt fit" data-min="64" style="top: 140px; height: 520px; font-size: 128px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.15 }}s both;">{{ sc.s.headline }}</div>
-      {% if sc.s.cta %}<div class="hl" style="top: 720px; animation: pop .5s ease-out {{ t0 + 0.4 }}s both;"><span class="r-pill txt" style="background: var(--primary); color: var(--on-primary);">{{ sc.s.cta }}</span></div>{% endif %}
+      <div class="hl h-xl txt fit" data-min="64" style="top: 100px; height: 400px; font-size: 128px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.cta %}<div class="hl" style="top: 540px; animation: pop .5s ease-out {{ t0 + 0.35 }}s both;"><span class="r-pill txt" style="background: var(--primary); color: var(--on-primary);">{{ sc.s.cta }}</span></div>{% endif %}
     </div>
+    {% if img %}{{ stage(img, box, 230, 1000, 640, t0, sc.duration) }}{% endif %}
   {% endif %}
 </div>
 {% endfor %}

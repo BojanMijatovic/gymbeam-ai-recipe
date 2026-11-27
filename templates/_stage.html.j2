@@ -1,0 +1,12 @@
+{# D33 — the product stage: a white circle with the product as the visual anchor.
+   A packshot on white is framed by its product bounding box (computed in code, `packshot_box`): centred, as large
+   as the circle allows with `zoom` headroom, never above its natural size. The file itself is never changed.
+   A photo with its own background (box = none) fills the circle. #}
+{% macro stage_img(url, box, size, zoom=1.0, style="") -%}
+{%- if box -%}
+{%- set k = [1.0, 0.92 * size / (zoom * box.diag)] | min -%}
+<img src="{{ url }}" style="width: {{ (box.w * k) | round | int }}px; height: {{ (box.h * k) | round | int }}px; left: {{ (size / 2 - box.cx * k) | round | int }}px; top: {{ (size / 2 - box.cy * k) | round | int }}px; transform-origin: {{ (box.cx * k) | round | int }}px {{ (box.cy * k) | round | int }}px; {{ style }}">
+{%- else -%}
+<img class="fill" src="{{ url }}" style="{{ style }}">
+{%- endif -%}
+{%- endmacro %}

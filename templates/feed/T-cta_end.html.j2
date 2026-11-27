@@ -1,8 +1,9 @@
 {% extends "base.html.j2" %}
+{% from "_stage.html.j2" import stage_img %}
 {% block style %}
 .canvas { background: var(--primary); }
 .headline { position: absolute; left: var(--m); top: 170px; width: 952px; height: 330px; font-size: 100px; color: var(--on-primary); }
-.asset { left: var(--m); top: 540px; width: 560px; height: 560px; padding: 30px; }
+.asset { left: 260px; top: 530px; width: 560px; height: 560px; }   /* product stage (D33) */
 .cta { position: absolute; left: var(--m); bottom: 110px; max-width: 952px; }
 .cta .pill { background: var(--accent); color: var(--on-accent); font-size: 44px; padding: 26px 44px; }
 {% endblock %}
@@ -10,6 +11,6 @@
 <div class="logo on-dark" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--on-primary)">{{ counter }}</div>{% endif %}
 <div class="headline h-l txt fit" data-min="52">{{ s.headline }}</div>
-{% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
+{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 560) }}</div>{% endif %}
 {% if s.cta %}<div class="cta"><span class="pill txt">{{ s.cta }}</span></div>{% endif %}
 {% endblock %}

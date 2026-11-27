@@ -50,6 +50,22 @@ All runs used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed wit
 
 ---
 
+## After run 5: the first learning session
+
+The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results. It made one AI call (21 s, about $0.10). The model applied the "two posts or more" rule and found two causes: the small packshot and empty space in all three posts (a manual template change), and plain cover hooks (a prompt rule, validated by code). It left the one-off issues alone. The template change became D33 and was recorded with `recipe learn apply … --done`, so the next real run measures its effect on QA-CRE-01.
+
+**Reel, run 5 → after D33:** empty bottom block and a small pack tile → one background colour per scene, the product as the anchor of every scene including the CTA.
+
+![Run 5 reel](evolution/run5_p2_reel.jpg)
+
+![After D33](evolution/learn1_p2_reel.jpg)
+
+**Carousel, after D33** (compare with run 5 above): text on top, the product about twice as large on every slide.
+
+![Carousel after D33](evolution/learn1_p1_carousel.jpg)
+
+---
+
 ## What this showed
 
 1. **The guardrails held.** No invented fact, price or unauthorised health claim reached a deliverable post in any run. Posts with dosing advice, text over the product or an over-long reel were blocked before delivery.

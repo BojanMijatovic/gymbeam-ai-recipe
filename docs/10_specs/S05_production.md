@@ -69,11 +69,11 @@ Fonts are loaded locally (no network at render time). Rendering is deterministic
 | Template | Use | Slots (max chars) |
 |---|---|---|
 | `T-cover_hook` | Carousel/image cover | headline (44), sub (60), asset optional |
-| `T-fact_card` | One numbered statement per slide; with an asset it switches to text column + product card (D27) | label (3), headline (48), body (150), asset optional |
+| `T-fact_card` | One numbered statement per slide; with an asset, text on top and the product stage below (D27, D33) | label (3), headline (48), body (150), asset optional |
 | `T-product_hero` | Product + message | headline (44), body (110), asset |
 | `T-flavour_grid` | Comments post: hero packshot + numbered **text** tiles (official flavour names) | headline (40), items[≤ 9] (26 each), cta (34), asset optional |
 | `T-cta_end` | Closing slide | headline (44), cta (32), logo, asset optional |
-| `T-scene_hook` / `T-scene_fact` | Reel opener / one fact per scene (optional small product card) | headline (34 / 46), sub (46 / 60), asset optional |
+| `T-scene_hook` / `T-scene_fact` | Reel opener / one fact per scene; every reel scene carries the product stage (the post's first image when the scene has none, D33) | headline (34 / 46), sub (46 / 60), asset optional |
 | `T-scene_list` | Reel enumeration: ≤ 3 equal-weight numbered items per scene, numbering continues across scenes (D26) | headline (30), items[≤ 3] (28 each) |
 | `T-scene_product` / `T-scene_cta` | Product hero / closing scene | headline (34), asset / cta (30) |
 

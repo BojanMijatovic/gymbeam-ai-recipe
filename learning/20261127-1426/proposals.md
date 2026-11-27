@@ -20,7 +20,7 @@ None in these runs. Gate edits are the strongest signal; they come from runs wit
 
 ## Proposals
 
-### L-20261127-1426-01 · manual · 🛠 manual (developer)
+### L-20261127-1426-01 · manual · ✔ applied
 
 **packshot too small, frames leave large empty areas** — target `templates/ (carousel and reel scene layouts)` · evidence SG-04, SG-05, SG-07, SG-08, SG-09 (QA-CRE-01) · source: AI
 
@@ -30,6 +30,7 @@ Reviewers flagged a small, secondary packshot and unused space in all three post
 - Validation: needs a developer (template, layout or code); the tool does not apply it
 - Expected effect: QA-CRE-01 failures should become rarer, and fewer reviewer notes should say 'make the packshot bigger' or 'empty space', because the template itself enforces a large product and full use of the frame.
 - Risk: A larger packshot leaves less room for text, so long headlines may need smaller type or a wrap. Brand templates that deliberately use negative space would need an exception.
+- Applied 2026-11-27T14:41:55+01:00: templates/ (carousel and reel scene layouts) D33: product stage in all templates (_stage.html.j2), no empty UI-zone block, product on the reel CTA; packshots framed by their product box, version —
 
 ### L-20261127-1426-02 · prompt_rule · ✅ validated
 

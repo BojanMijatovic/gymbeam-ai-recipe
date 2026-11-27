@@ -31,6 +31,8 @@
   ],
   "proposals": [
     {
+      "applied_at": "2026-11-27T14:41:55+01:00",
+      "applied_change": "templates/ (carousel and reel scene layouts) D33: product stage in all templates (_stage.html.j2), no empty UI-zone block, product on the reel CTA; packshots framed by their product box, version —",
       "evidence": [
         "SG-04",
         "SG-05",
@@ -50,7 +52,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "manual",
+      "status": "applied",
       "target": "templates/ (carousel and reel scene layouts)",
       "text": "Change the carousel and reel templates so the product packshot is the main visual anchor, at least about 35–40% of the frame height, and also appears on the CTA/end frame. Remove the fixed empty colour block at the bottom and let the content area expand to fill the 9:16 / 4:5 frame, keeping the vertical spacing between headline, sub and pack tight. Add a layout check that warns when more than about 25% of the frame is a flat, unused area or when the packshot box is below a minimum size.",
       "tier": null,

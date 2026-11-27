@@ -212,3 +212,12 @@ Architecture Decision Records in short form. Each decision states context, the c
 
   `recipe learn apply <ID>` applies one validated proposal after a human chooses it. It re-checks the change through the real QA engine and restores the file if that check fails. It bumps the rules or prompt version and records the change in `learning/ledger.yaml`. The next `propose` reports how often the targeted checks failed before and after the change. Instagram performance data (Graph API) remains a proposal: it needs the brand's account.
 - **Spec:** [S09](10_specs/S09_learning.md).
+
+### D33 — The product is the visual anchor of every frame (product stage)
+- **Status:** Accepted (2026-11-27, first learning session, proposal L-20261127-1426-01)
+- **Context:** The first `recipe learn` session found one cause in all three posts: the packshot was a small tile, and frames left large empty areas. In the reel, the bottom ~30% of every frame was an empty colour block. The CTA frame showed no product.
+- **Decision:** One "product stage" for all templates (`templates/_stage.html.j2`): a white circle with the product, plus an accent ring on light and dark frames.
+  - **Reel:** every scene keeps one background colour. The stage may extend into the lower UI zone (image only, never text). Scenes without their own image use the post's first image. The product slowly zooms during a scene (×1.05).
+  - **Feed:** the fact card puts text on top and the stage below. The cover and the end slide use the same stage.
+  - **Framing in code:** `packshot_box` measures the product's bounding box on white. The template centres it and scales it as large as the circle allows (with the zoom headroom), never above its natural size. The file is never changed. A photo with its own background fills the circle instead.
+- **Evidence:** Re-rendered posts of the development run: the product is about 2× larger. Safe zones, overlap and no-upscaling checks pass. The before/after images are in docs/13_evolution.md. The effect on QA-CRE-01 is measured by the next real run (learning ledger). The proposal also suggested a layout check that warns about a small packshot. It is not built, because the stage sets the product's size by construction.
