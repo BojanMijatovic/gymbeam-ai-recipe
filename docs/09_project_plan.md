@@ -62,10 +62,10 @@ Drop in this order — the core is never cut:
 
 | Milestone | Done when |
 |---|---|
-| M1 Docs | `docs/` complete, reviewed, frozen ✅ (pending author sign-off) |
+| M1 Docs | `docs/` complete, reviewed ✅; kept in sync with the build via the decision log (D19–D31) |
 | M2 Specs | Every phase has an input/output schema, prompt rules and acceptance checks ✅ |
 | M3 Pipeline skeleton | `recipe run` executes all phases end-to-end on stub data ✅ (2026-11-27 12:07, ahead of target) |
-| M4 Real run | 3 posts rendered from live GymBeam data, QA blockers green |
+| M4 Real run | 3 posts rendered from live GymBeam data, QA blockers green — ✅ 2026-11-27 13:53 (fifth real run, without Instagram evidence); final demo run with Instagram evidence + manual gates pending |
 | M5 Reproducible | Clean clone + README → comparable results, no undocumented step — ✅ on stub data (2026-11-27 12:16: fresh clone → 53 s end-to-end, 17 tests); repeat with real AI before submission |
 | M6 Submitted | E-mail sent with ZIP/link + PDF |
 

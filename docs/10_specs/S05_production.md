@@ -3,9 +3,9 @@
 | | |
 |---|---|
 | **Input** | `04_plan.approved.json`, `brand_tokens.json`, `facts.json`, claims snapshot, `assets/`, `templates/` |
-| **Does** | Per post: writes Croatian copy with references → art-directs slides/scenes → renders final PNG/MP4 deterministically |
-| **Output** | `05_posts/P<n>/` with media, `caption.txt`, `copy.json`, `spec.json`, `render.json`, `prompts/` |
-| **AI** | `production.copy`, `production.art_direction` (image provider for backgrounds: deferred) |
+| **Does** | Per post: one AI call writes Croatian copy with references and picks a template per slide/scene (D19) → code checks, typesets and renders final PNG/MP4 deterministically |
+| **Output** | `05_posts/P<n>/` with media, `caption.txt`, `copy.json`, `render.json`, `html/` (rendered sources) |
+| **AI** | `production.copy` only (image provider for backgrounds: deferred) |
 | **Covers** | R-12, R-13, R-14, R-15, R-17, I-03, I-06 |
 
 ---
@@ -13,9 +13,7 @@
 ## 1. Per-post pipeline
 
 ```
-plan post ─▶ (1) copy ─▶ copy.json ─▶ (2) art direction ─▶ spec.json ─▶ (3) render ─▶ media + render.json
-                                              │
-                                              └─▶ (opt) image provider ─▶ assets/generated/
+plan post ─▶ (1) copy + template choice (AI) ─▶ copy.json ─▶ (2) code checks, scene timing, typesetting ─▶ (3) render ─▶ media + render.json
 ```
 
 ### (1) Copy — `production.copy`
@@ -43,24 +41,11 @@ plan post ─▶ (1) copy ─▶ copy.json ─▶ (2) art direction ─▶ spec.
 
 `caption.txt` is assembled by code: hook + blank line + body + blank line + CTA + blank line + hashtags.
 
-### (2) Art direction — `production.art_direction`
+### (2) Code checks, timing and typesetting (no AI — D19, D26, D28)
 
-- Chooses a template per slide/scene from the catalog, maps texts to slots, picks assets, sets emphasis and background.
-- Must respect each template's slot limits (characters, lines); code rejects overflow before rendering.
-
-```jsonc
-// spec.json
-{ "post_id": "P2", "canvas": { "w": 1080, "h": 1350 },
-  "slides": [{
-    "id": "P2-S02", "template": "T-fact_card",
-    "slots": { "label": "1", "headline": "…", "body": "…" },
-    "asset": null,
-    "background": { "type": "token", "token": "primary" },     // token | gradient(tokens); generated(asset id) only with the deferred image plugin
-    "emphasis": ["headline"],
-    "counter": "2/6" }] }
-```
-
-Reel spec adds per scene: `duration_s`, `enter`/`exit` animation (from a fixed list: `fade`, `slide_up`, `scale_in`, `wipe`), and `hold_s`.
+- `check_copy`: template allowed for the format, slot limits, required assets, refs valid, claims caption-only in reels, every on-screen key message of the approved plan present on a slide/scene, hashtags ≤ 5, hook ≤ 125 chars. Violations → one repair call with the violations fed back.
+- Reel timing: each scene gets 1.5 s + 0.3 s per word (labels and numbers excluded), scaled to a 15–18 s reel; more text than ~18 s of reading is a violation (D26, D31).
+- Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28).
 
 ### (3) Render (code)
 
@@ -83,12 +68,16 @@ Fonts are loaded locally (no network at render time). Rendering is deterministic
 
 | Template | Use | Slots (max chars) |
 |---|---|---|
-| `T-cover_hook` | Carousel/image cover | headline (40), sub (60) |
-| `T-fact_card` | One numbered statement per slide (education carousel) | label (4), headline (60), body (160) |
-| `T-product_hero` | Product + message | headline (40), body (120), asset |
-| `T-flavour_grid` | Comments post: hero packshot + numbered **text** tiles (official flavour names); per-flavour images only if an official image exists for every flavour | headline (60), items[≤9] (28 each), cta (50), asset |
-| `T-cta_end` | Closing slide | headline (40), cta (50), logo |
-| `T-scene_hook` / `T-scene_fact` / `T-scene_product` / `T-scene_cta` | Reel scenes (on-screen text only; health claims stay in the caption — D18) | headline (36), sub (60), asset |
+| `T-cover_hook` | Carousel/image cover | headline (44), sub (60), asset optional |
+| `T-fact_card` | One numbered statement per slide; with an asset it switches to text column + product card (D27) | label (3), headline (48), body (150), asset optional |
+| `T-product_hero` | Product + message | headline (44), body (110), asset |
+| `T-flavour_grid` | Comments post: hero packshot + numbered **text** tiles (official flavour names) | headline (40), items[≤ 9] (26 each), cta (34), asset optional |
+| `T-cta_end` | Closing slide | headline (44), cta (32), logo, asset optional |
+| `T-scene_hook` / `T-scene_fact` | Reel opener / one fact per scene (optional small product card) | headline (34 / 46), sub (46 / 60), asset optional |
+| `T-scene_list` | Reel enumeration: ≤ 3 equal-weight numbered items per scene, numbering continues across scenes (D26) | headline (30), items[≤ 3] (28 each) |
+| `T-scene_product` / `T-scene_cta` | Product hero / closing scene | headline (34), asset / cta (30) |
+
+Health claims never appear on reel scenes (D18). Typography: headline line-heights 1.06–1.12 and auto-fit boxes that never clip carons or descenders (D30).
 
 MVP builds only these templates (the ones the three planned posts need). Limits are initial and get tuned during visual polish.
 
@@ -99,9 +88,8 @@ MVP builds only these templates (the ones the three planned posts need). Limits 
 ├── slide_01.png … slide_06.png      # or reel.mp4 + cover.png, or image.png
 ├── caption.txt
 ├── copy.json
-├── spec.json
 ├── render.json
-└── prompts/                         # exact prompts sent (rendered), for R-22
+└── html/                            # rendered HTML sources of each slide/reel (exact prompts: runs/<id>/prompts/)
 ```
 
 ## 4. Acceptance criteria

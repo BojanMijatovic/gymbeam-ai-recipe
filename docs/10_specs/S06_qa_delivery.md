@@ -23,7 +23,7 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 | QA-FMT-02 | Reel: H.264, `yuv420p`, 30 fps, 10–20 s, audio track present | code (ffprobe) | blocker | MVP |
 | QA-FMT-03 | Caption ≤ 2,200 chars (blocker); hook ≤ 125 chars (major) | code | blocker · major | MVP |
 | QA-FMT-04 | Hashtags: total within token range (4–5), **≤ 5 platform limit**, always-tags present | code | blocker (> 5) · major | MVP |
-| QA-FMT-05 | All text boxes inside safe zones ([../11_rules/instagram_formats.md](../11_rules/instagram_formats.md) §2) | code (`render.json` geometry) | blocker | MVP |
+| QA-FMT-05 | All text boxes inside safe zones ([../11_rules/instagram_formats.md](../11_rules/instagram_formats.md) §2); no text box overlaps a product card or the logo (D27); no overflowing text | code (`render.json` geometry) | blocker | MVP |
 | QA-FMT-06 | Carousel: 2–20 slides, same size, slide 1 = cover template | code | blocker | MVP |
 
 ### Truth (`TRU`)
@@ -76,12 +76,13 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 - **Output schema:** `{ claims: [{block, issue, severity}], language: [{span, issue, fix}], label: {legible, overlapped, wrong_variant, note}, rubric: {goal_fit, brand_fit, hook, clarity, readability, coherence, notes} }`.
 - Results map to QA-TRU-05, QA-LNG-03, QA-AST-03 and QA-CRE-01.
 
-## 3. Fix loop
+## 3. Fix loop (D29)
 
 1. Run all code checks (cheap) → then `qa.review`.
-2. For each failing blocker/major: map to the responsible step — copy (`TRU`, `LNG`, caption `FMT`), art direction (slot overflow, safe zones, `BRD`, `AST-03` placement), render (`FMT` encoding).
-3. Re-run that step with **structured feedback** (`check_id`, `message`, `offending_text/element`).
-4. Max **1 retry per post** (D17). Still failing → post is `blocked`; the report explains why; Gate B decides.
+2. Retry **only** when a blocker fails or a concrete claim / language / format / asset / brand issue is found. A rubric score below the threshold alone is not retried — it goes to the human at Gate B.
+3. Before a retry the current post is copied aside; production re-runs with **structured feedback** (`check_id`, `message`, `offending_text/element`) and the reviewer's top improvement.
+4. The retry is kept only if it scores at least as well (fewer blockers first, then a higher rubric mean, then fewer majors); otherwise the previous version is restored. A worse version is never delivered.
+5. Max **1 retry per post** (D17). Still failing → post is `blocked`; the report explains why; Gate B decides.
 
 ## 4. Report — `06_qa_report.md`
 

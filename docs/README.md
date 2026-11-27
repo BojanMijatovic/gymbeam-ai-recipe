@@ -65,5 +65,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Task understanding & requirements | ✅ done |
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
-| Specifications & rules | ✅ v1.1 — self-review + independent review applied ([12_review_log.md](12_review_log.md)); **docs frozen** 2026-11-27 — further changes only via a decision-log entry |
-| **Next: build** | ⏳ starts with a provider spike (S07 §2 "to verify") — awaiting author sign-off |
+| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D31 (changes are always recorded in the decision log first) |
+| Build | ✅ all six phases, gates, delivery, submission tooling; 21 self-tests |
+| Real AI runs | ✅ five runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.8 / 3.5 / 4.0) |
+| **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |

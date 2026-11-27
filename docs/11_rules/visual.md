@@ -32,7 +32,9 @@ Rules for templates, rendering and (optional) generated backgrounds. Brand-speci
 | Line length | ≤ 28 characters headline, ≤ 40 body |
 | Words per slide | ≤ 25 (excluding counter/CTA) |
 | Glyph coverage | Must include č ć š ž đ Č Ć Š Ž Đ „ “ – € — checked against the font file with `fontTools` (QA-BRD-02, MVP) |
-| Hyphenation | Off; no words split across lines |
+| Hyphenation | Off; no words split across lines; number + unit and intra-word hyphens are non-breaking (D28) |
+| Line-height | Headlines ≥ 1.06 so carons/acutes on Š Č Ć Ž never touch the line above; text boxes never clip glyphs (D30) |
+| Lists | Templates number list items; copy never carries hand-written numbers (D28) |
 
 ## 4. Colour & contrast
 
@@ -45,6 +47,7 @@ Rules for templates, rendering and (optional) generated backgrounds. Brand-speci
 - Outer margin 64 px (feed); reel/story safe zones per [instagram_formats.md](instagram_formats.md).
 - Carousel: consistent header/counter position; last slide = product + CTA; slide 1 works as a standalone thumbnail.
 - One message per slide/scene.
+- Text and product cards never overlap (QA-FMT-05, D27); the fact card switches to a two-column layout when it shows a product.
 
 ## 6. People
 

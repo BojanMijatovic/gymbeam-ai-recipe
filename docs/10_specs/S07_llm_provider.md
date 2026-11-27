@@ -97,8 +97,7 @@ Default for **every** task is `claude-opus-5-5`. A cheaper model (e.g. `claude-s
 | `analysis.visual` | 3 | ✅ | medium | Observations per screenshot (incl. post type and visible counts) |
 | `analysis.synthesis` | 3 | — | high | Judgement across many inputs; drives everything downstream |
 | `plan.generate` | 4 | — | high | Strategic choices + grounding constraints |
-| `production.copy` | 5 | — | high | Croatian copy quality + claim discipline |
-| `production.art_direction` | 5 | — | medium | Structured mapping to templates with hard limits |
+| `production.copy` | 5 | — | high | Croatian copy + template choice per slide/scene (D19) |
 | `qa.review` | 6 | ✅ | medium | Claims, language, label legibility and rubric in one call per post (S06 §2) |
 
 Effort values are starting points. Tuning rule: lower effort only if the QA pass rate and rubric scores do not drop on the demo run; raise it where QA keeps failing.

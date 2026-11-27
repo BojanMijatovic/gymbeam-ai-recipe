@@ -78,9 +78,11 @@ Machine-readable output that every template and QA check consumes.
 {
   "schema": "brand_tokens", "schema_version": "1.0.0",
   "colors": {
-    "primary":    { "hex": "#……", "evidence": ["S-…"], "status": "VERIFIED|ASSUMPTION" },
-    "secondary":  { … }, "accent": { … },
-    "background": { … }, "text": { … }, "text_on_primary": { … }
+    "brand":    { "hex": "#FF4100", "evidence": ["stats.css_top_colors"], "status": "VERIFIED" },  // large colour blocks
+    "ink":      { … },   // text and dark surfaces
+    "paper":    { … },   // light surface
+    "neutral":  { … },   // quiet secondary surface
+    "on_brand": { … }, "on_ink": { … }   // text colours readable on brand / ink (D24)
   },
   "typography": {
     "heading": { "family": "…", "source": "css|observed|fallback", "license_ok": true },
