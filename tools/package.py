@@ -99,6 +99,10 @@ def main() -> int:
             (stage / rel).unlink(missing_ok=True)
         shrink_instagram(stage)
         copy_run(run, stage)
+        pdf = ROOT / "submission" / "recipe_overview.pdf"  # git-ignored until final; shipped from the working tree
+        if pdf.exists():
+            (stage / "submission").mkdir(exist_ok=True)
+            shutil.copy2(pdf, stage / "submission" / pdf.name)
         hits = secret_scan(stage)
         if hits:
             print("✗ secret scan failed:\n  " + "\n  ".join(hits))

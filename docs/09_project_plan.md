@@ -66,7 +66,7 @@ Drop in this order — the core is never cut:
 | M2 Specs | Every phase has an input/output schema, prompt rules and acceptance checks ✅ |
 | M3 Pipeline skeleton | `recipe run` executes all phases end-to-end on stub data ✅ (2026-11-27 12:07, ahead of target) |
 | M4 Real run | 3 posts rendered from live GymBeam data, QA blockers green |
-| M5 Reproducible | Clean clone + README → comparable results, no undocumented step |
+| M5 Reproducible | Clean clone + README → comparable results, no undocumented step — ✅ on stub data (2026-11-27 12:16: fresh clone → 53 s end-to-end, 17 tests); repeat with real AI before submission |
 | M6 Submitted | E-mail sent with ZIP/link + PDF |
 
 ## 5. Risk register
@@ -132,4 +132,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 10:06–10:33 | Review: self-review, Instagram robots check, independent review, verification of its claims, fixes (v1.1), review log | 0:27 |
 | 2026-11-27 | 10:33–11:00 | Sign-off questions, `uv` install (author) | 0:27 |
 | 2026-11-27 | 11:00–12:10 | Build: environment, spike script, skeleton, Phases 1–6 on stub data, templates, rendering, QA, delivery, self-tests (M3) | 1:10 |
-| | | **Total wall time so far** | **2:56** |
+| 2026-11-27 | 12:10–12:18 | README, RUN_IN_CLAUDE_CODE, submission tooling (time report, PDF, ZIP), Instagram-path test + fix, clean-room test on stub | 0:08 |
+| | | **Total wall time so far** | **3:04** |
