@@ -135,4 +135,6 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 12:10–12:18 | README, RUN_IN_CLAUDE_CODE, submission tooling (time report, PDF, ZIP), Instagram-path test + fix, clean-room test on stub | 0:08 |
 | 2026-11-27 | 12:18–12:33 | EN claim restriction verified (HC-01), provider spike run via a clean-environment Terminal | 0:15 |
 | 2026-11-27 | 12:33–13:30 | Four real runs (AI) with fixes between them: colour roles, label icons, reel lists, overlap check, typesetting, retry policy + best-of, plan coverage (D24–D29) | 0:57 |
-| | | **Total wall time so far** | **4:16** |
+| 2026-11-27 | 13:30–14:00 | Run 5 + QA re-run, docs sync with the build, evolution doc | 0:30 |
+| 2026-11-27 | 14:00–14:25 | Wow additions: delivery viewer (index.html), development history, profile preview | 0:25 |
+| | | **Total wall time so far** | **5:11** |
