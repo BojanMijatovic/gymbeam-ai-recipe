@@ -133,14 +133,10 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
 {% if profile %}
 <section class="block" id="profil">
   <h2>Pregled profila</h2>
-  <p>Lijevo: postojeći profil (screenshot, {{ profile.captured_at }}). Desno: nove objave (označene) iznad posljednjih objava — kako bi izgledale u mreži.</p>
-  <div class="grid-compare">
-    <img src="{{ profile.grid }}" alt="Postojeći profil" style="max-width:100%; border-radius: 12px; border: 1px solid var(--line);">
-    <div>
-      <div class="ig-grid">{% for t in profile.new_tiles %}<img class="new" src="{{ t }}" alt="Nova objava">{% endfor %}</div>
-      <p class="ids" style="max-width:420px">↑ nove objave (redoslijed objave: 3, 2, 1) · ↓ postojeća mreža</p>
-      <img src="{{ profile.grid }}" alt="Postojeća mreža" style="max-width:420px; width:100%; border-radius: 8px; border: 1px solid var(--line);">
-    </div>
+  <p>Nove objave (označene) iznad postojeće mreže profila — screenshot od {{ profile.captured_at }}. Redoslijed objave: 3, 2, 1, tako da Objava 1 bude prva u mreži.</p>
+  <div style="max-width: 480px;">
+    <div class="ig-grid" style="max-width: 480px;">{% for t in profile.new_tiles %}<img class="new" src="{{ t }}" alt="Nova objava">{% endfor %}</div>
+    <img src="{{ profile.grid }}" alt="Postojeća mreža profila" style="width: 100%; margin-top: 3px; border-radius: 0 0 8px 8px; border: 1px solid var(--line);">
   </div>
 </section>
 {% endif %}
