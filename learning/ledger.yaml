@@ -51,3 +51,21 @@ applied:
   baseline:
     failing: 2
     posts: 3
+- id: L-20261127-1500-01
+  applied_at: '2026-11-27T15:03:26+01:00'
+  kind: language_rule
+  target: rules/croatian_language.yaml
+  title: wrong declension of 'Whey' with an added -j-
+  change: \bwheyj\w*
+  pattern: \bwheyj\w*
+  text: null
+  version: 1.0.0 → 1.1.0
+  evidence:
+  - SG-07
+  - SG-11
+  evidence_checks:
+  - QA-LNG-03
+  session: 20261127-1500
+  baseline:
+    failing: 3
+    posts: 3

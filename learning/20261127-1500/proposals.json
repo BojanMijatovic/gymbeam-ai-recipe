@@ -73,6 +73,8 @@
   ],
   "proposals": [
     {
+      "applied_at": "2026-11-27T15:03:26+01:00",
+      "applied_change": "rules/croatian_language.yaml \\bwheyj\\w*, version 1.0.0 → 1.1.0",
       "evidence": [
         "SG-07",
         "SG-11"
@@ -105,7 +107,7 @@
         "Koji okus proizvoda Just Whey birate?"
       ],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "rules/croatian_language.yaml",
       "text": null,
       "tier": "prefer",

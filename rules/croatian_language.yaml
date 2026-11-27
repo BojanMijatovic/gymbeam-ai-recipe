@@ -2,7 +2,7 @@
 # tier deny   → QA-LNG-01 blocker; tier prefer → minor warning.
 # Patterns are Python regex, case-insensitive, matched on word boundaries after brand terms are masked.
 
-rules_version: 1.0.0
+rules_version: 1.1.0
 
 brand_terms:            # never flagged (masked before matching)
   - "100% Kreatin"
@@ -62,6 +62,7 @@ vocabulary:
   - { tier: prefer, pattern: '\bpraznic\w*\b',                      use: blagdani }
   - { tier: prefer, pattern: '\bsačuva\w*\b',                       use: spremiti }
   - { tier: prefer, pattern: '\bvanil(a|e|i|u|om)\b',               use: vanilija }
+  - { tier: prefer, pattern: '\bwheyj\w*', use: "Wheya / Wheyu / Wheyem (e.g. 'Just Wheya'), or 'proizvoda Just Whey'" }   # L-20261127-1500-01 (recipe learn)
 
 # Address form markers (docs/11_rules/croatian_language.md §4)
 address:

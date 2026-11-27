@@ -20,7 +20,7 @@ None in these runs. Gate edits are the strongest signal; they come from runs wit
 
 ## Proposals
 
-### L-20261127-1500-01 · language_rule · ✅ validated
+### L-20261127-1500-01 · language_rule · ✔ applied
 
 **wrong declension of 'Whey' with an added -j-** — target `rules/croatian_language.yaml` · evidence SG-07, SG-11 (QA-LNG-03) · source: AI
 
@@ -33,7 +33,7 @@ Both P2 (caption hook) and P3 (the concept title) declined the product name as '
 - Expected effect: QA-LNG-03 proofreading should flag 'Wheyja' less often, because QA-LNG-01 now warns on that form in code.
 - Risk: Low. Only words starting with 'wheyj' match. Whether the proper name may be declined at all is a separate question, and this rule doesn't change it.
 - Earlier (2026-11-27T15:01): rejected — does not catch its own example: „Što se krije u 30 g Just Wheyja?“
-- Apply: `uv run recipe learn apply L-20261127-1500-01`
+- Applied 2026-11-27T15:03:26+01:00: rules/croatian_language.yaml \bwheyj\w*, version 1.0.0 → 1.1.0
 
 ### L-20261127-1500-02 · manual · 🛠 manual (developer)
 
