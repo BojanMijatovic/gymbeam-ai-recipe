@@ -1,0 +1,58 @@
+# 13 — How the recipe improved itself: five real runs
+
+The recipe was first built and tested on recorded (stub) responses. Then it was run five times end-to-end with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D31), and the next run resumed from the earliest affected phase.
+
+This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
+
+All runs used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`.
+
+---
+
+## Results by run
+
+| Run | Resumed from | P1 (carousel) | P2 | P3 | AI calls | What the checks found → fix |
+|---|---|---|---|---|---|---|
+| 1 | brief | ⛔ blocked | ⛔ blocked | ⚠️ 2.8 | 21 | Grey covers (colour roles misread), every creatine image excluded (packaging icons read as claim badges), a dosing post contradicting the label, a confusing flavour reel, a cover sub-line running into the product card → **D24, D25, D26, D27** |
+| 2 | analysis | ⛔ 3.2 | ⚠️ 3.3 | ✅ 4.2 | 19 | A retry added product cards over text (code check caught 5 overlaps); the retry scored worse than the original → **D28 typesetting, D29 retry policy + keep the better version**, two-column fact card |
+| 3 | production | ✅ 3.8 | ✅ 3.2 | ✅ 4.3 | **9** | No blockers. The reel promised six "layers" and showed two → plan→production coverage check, product card on reel fact scenes |
+| 4 | production | ✅ 3.7 | ⛔ 21.9 s | ✅ 4.3 | — | The coverage check forced six on-screen messages into a 15–18 s reel; the reviewer read "Sto" instead of "Što" (caron clipped) → **D30 line-heights for Croatian capitals, D31 ≤ 3 on-screen messages per reel** |
+| 5 | plan (+ QA re-run) | ✅ 3.8 | ✅ 3.5 | ✅ 4.0 | — | One block came from a vague label criterion (fine print unreadable at feed size); same image had scored 4.3 before → precise criterion; glyphs never clipped |
+
+✅ no blockers · ⚠️ passed with major findings · ⛔ blocked. Numbers are the vision reviewer's rubric mean (1–5; threshold 4.0).
+
+---
+
+## Before / after
+
+**Carousel P1, run 1:** colour roles misread (grey cover, grey numbers), no product image (all creatine packshots excluded), a dosing topic that contradicted the label.
+
+![Run 1 carousel](evolution/run1_p1_carousel.jpg)
+
+**Run 2:** brand orange, real packshots, a "how every batch is tested" proof concept.
+
+![Run 2 carousel](evolution/run2_p1_carousel.jpg)
+
+**Run 5 (final development run):** two-column fact cards with the product, no overlaps, Croatian typography fixed.
+
+![Run 5 carousel](evolution/run5_p1_carousel.jpg)
+
+**Flavour post.** Run 1 used a reel where numbers and flavours were mixed ("01" labels plus flavour numbers 1–9). The reviewer scored it 2.8 and noted that "comment a number" could not work. The plan rules now give comment goals to a single image where every option is visible at once:
+
+![Run 1 flavour reel](evolution/run1_p3_reel.jpg)
+
+![Run 5 flavour image](evolution/run5_p3_image.jpg)
+
+**Croatian typography.** With a 0.96 line-height, carons on capitals (Š Č Ć Ž) were clipped on the first line and collided with the line above on the next ("Just" looked like "Jųst"). After D30:
+
+![Collision](evolution/typography_collision.jpg)
+
+![Fixed](evolution/typography_fixed.jpg)
+
+---
+
+## What this showed
+
+1. **The guardrails held.** No invented fact, price or unauthorised health claim reached a deliverable post in any run. Posts with dosing advice, text over the product or an over-long reel were blocked before delivery.
+2. **The AI reviewer finds what rules cannot.** Examples: an implied claim ("pure, no fillers" next to the list of flavoured variants), a gender agreement error ("kreatin… pogodno"), a clipped caron, a reel whose numbers did not match its call to action.
+3. **The AI reviewer is not perfectly consistent.** The same image scored 4.3 in one run and was blocked in another, until the criterion was made precise. Hence precise criteria, never keeping a worse retry, and a human decision at Gate B.
+4. **Moving work from the model to code made runs cheaper and more stable.** Scene timing, typesetting and overlap detection are now code. AI calls per production+QA round dropped from 21 to 9, and API-equivalent cost from about $4.8 to $1.8.

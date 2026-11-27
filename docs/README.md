@@ -42,11 +42,12 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | [visual.md](11_rules/visual.md) | Asset integrity, logo, typography, colour, layout, generated backgrounds |
 | [prompting.md](11_rules/prompting.md) | Prompt structure, grounding, untrusted input, retries, versioning |
 
-### Review
+### Review and evolution
 
 | Document | Scope |
 |---|---|
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent review, each with its resolution |
+| [13_evolution.md](13_evolution.md) | Five real runs: what the checks found, what changed, before/after images |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
 
