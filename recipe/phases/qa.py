@@ -176,7 +176,10 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     folders: dict[str, str] = {}
     status = {p["id"]: p for p in report["posts"]}
     readme = [f"# {brief['brand_name']} — tri objave (demo)", "",
-              f"Instagram: https://www.instagram.com/{brief['instagram_handle']}/ · Run: `{ctx.run_dir.name}`", ""]
+              f"Instagram: https://www.instagram.com/{brief['instagram_handle']}/ · Run: `{ctx.run_dir.name}`", "",
+              "**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, "
+              "sources" + (", a profile preview" if brief.get("instagram_grid") else "")
+              + " and how the recipe improved over its development runs.", ""]
     files: list[Path] = []
     for i, post in enumerate(plan["posts"], 1):
         src = ctx.path("05_posts", post["id"])

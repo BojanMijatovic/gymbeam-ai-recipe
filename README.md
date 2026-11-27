@@ -4,6 +4,7 @@ A reproducible AI recipe that turns a brand's public website and Instagram evide
 
 - **Brand (demo):** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
 - **Output:** `runs/<run-id>/delivery/` → `objava_1_reel/`, `objava_2_karusel/`, `objava_3_slika/` (media + caption), README with goal, format and rationale, sources, QA summary
+- **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
 
 ---
@@ -106,7 +107,7 @@ docs/          task, requirements, analysis, architecture, decisions, specs (10_
 spike/         provider spike used to verify `claude -p` behaviour
 ```
 
-Design documentation starts at [docs/README.md](docs/README.md).
+Design documentation starts at [docs/README.md](docs/README.md). How five real runs found weaknesses and what changed: [docs/13_evolution.md](docs/13_evolution.md).
 
 ## Limitations
 

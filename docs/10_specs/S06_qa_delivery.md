@@ -102,6 +102,10 @@ With `--auto-approve` (D16), Gate B approves automatically **only if no blocker 
 
 ```
 delivery/
+├── index.html           # visual overview (open first): posts in a phone frame, captions, rubric, checks, facts with quotes
+├── pages/               # plan.html, analysis.html, qa.html (rendered from the run's Markdown)
+├── profile/             # grid screenshot for the profile preview (only when Instagram evidence exists)
+├── evolution/           # before/after images from docs/evolution/ (only when the repository has them)
 ├── README.md            # per post: label (Objava 1/2/3), format, goal, KPI, concept, short rationale, caption, file list, audio note for the reel
 ├── objava_1_reel/       # reel.mp4, cover.png, caption.txt
 ├── objava_2_karusel/    # slide_01.png … slide_06.png, caption.txt
