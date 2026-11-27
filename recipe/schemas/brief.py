@@ -113,6 +113,12 @@ class InstagramEvidence(BaseModel):
     model_config = ConfigDict(extra="forbid")
     captured_at: str
     profile_url: HttpUrl
+
+    @field_validator("captured_at", mode="before")
+    @classmethod
+    def _date_to_str(cls, v: object) -> object:
+        # YAML parses 2026-11-27 as a date; keep it as ISO text
+        return v.isoformat() if hasattr(v, "isoformat") else v
     grid_file: str | None = "00_grid.png"
     posts: list[InstagramPostInput] = Field(default_factory=list)
 

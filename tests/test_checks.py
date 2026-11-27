@@ -83,3 +83,24 @@ def test_instagram_is_never_fetched():
     with pytest.raises(FetchRefused):
         f.get("https://www.instagram.com/gymbeamhr/")
     f.close()
+
+
+def test_posts_yaml_date_is_accepted():
+    import yaml
+
+    from recipe.schemas.brief import InstagramEvidence
+
+    data = yaml.safe_load("captured_at: 2026-11-27\nprofile_url: https://www.instagram.com/x/\nposts:\n"
+                          "  - file: 01.png\n    url: https://www.instagram.com/x/p/abc/\n    caption: |\n      Tekst #tag\n")
+    ev = InstagramEvidence.model_validate(data)
+    assert ev.captured_at == "2026-11-27"
+
+
+def test_posts_yaml_placeholder_rejected():
+    from pydantic import ValidationError
+
+    from recipe.schemas.brief import InstagramPostInput
+
+    with pytest.raises(ValidationError):
+        InstagramPostInput.model_validate({"file": "01.png", "url": "https://www.instagram.com/x/p/a/",
+                                           "caption": "<paste caption here>"})

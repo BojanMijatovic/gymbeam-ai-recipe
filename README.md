@@ -1,18 +1,116 @@
-# GymBeam HR — AI Instagram content recipe
+# GymBeam HR — AI Instagram recipe
 
-A reproducible AI recipe that takes a brand's Instagram profile and webshop and produces three finished, brand-consistent Instagram posts. It runs as six resumable phases: brief → research → analysis → plan → production → QA & delivery.
+A reproducible AI recipe that turns a brand's public website and Instagram evidence into **three finished, brand-consistent Instagram posts** — with every statement traced to a verified source.
 
-- **Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
-- **Status:** documentation, specifications and rules v1.1 — self-review + independent review applied and **frozen** (2026-11-27); build not started
-- **Deadline:** Sunday 2026-11-29, 23:59 CET
+- **Brand (demo):** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
+- **Output:** `runs/<run-id>/delivery/` → `objava_1_reel/`, `objava_2_karusel/`, `objava_3_slika/` (media + caption), README with goal, format and rationale, sources, QA summary
+- **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
 
-## Start here
+---
 
-→ [docs/README.md](docs/README.md): documentation index, in reading order.
+## Quick start
 
-Quick links:
-- Task: [original PDF](docs/00_task/Zadatak_AI_recept.pdf) · [English translation](docs/00_task/task_translation_en.md)
-- [Requirements & traceability](docs/01_requirements.md)
-- [Architecture overview](docs/06_architecture.md)
-- [Decision log](docs/08_decisions.md)
-- [Project plan & time log](docs/09_project_plan.md)
+```bash
+# requirements: Claude Code (logged in), uv, ffmpeg — see "Requirements"
+uv sync
+uv run playwright install chromium
+uv run recipe run --brief inputs/gymbeam-hr/brief.yaml          # stops at Gate A (plan) and Gate B (posts)
+uv run recipe approve --run runs/<run-id> --gate plan           # or --edit to change the plan first
+uv run recipe run --run runs/<run-id>                           # continues to Gate B
+uv run recipe approve --run runs/<run-id> --gate posts          # or --edit-post P2 to edit a caption
+uv run recipe run --run runs/<run-id>                           # builds delivery/
+```
+
+Unattended (e.g. for reviewers): `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` — gates are recorded as `auto`; QA blockers still stop delivery.
+
+> Run the commands in a **normal terminal**. Claude Code refuses to start a nested session, so the recipe cannot call `claude -p` from inside a Claude Code session — see [RUN_IN_CLAUDE_CODE.md](RUN_IN_CLAUDE_CODE.md).
+
+## Requirements
+
+| Tool | Why | Install |
+|---|---|---|
+| Claude Code, logged in (Pro/Max subscription) | All AI steps (`claude -p`) | <https://claude.com/claude-code> · `claude auth status` |
+| uv | Python 3.12 environment | `brew install uv` |
+| ffmpeg | Reel encoding | `brew install ffmpeg` |
+| Chromium (via Playwright) | Rendering HTML templates to PNG/frames | `uv run playwright install chromium` |
+
+Optional: smaller subscription plans can use a lighter model for the whole run: `--model sonnet`.
+
+## Phases
+
+| # | Phase | Input | Does | Output |
+|---|---|---|---|---|
+| 1 | Brief | `inputs/<brand>/brief.yaml` (+ Instagram evidence, logo) | Validates the brief, checks URLs, normalises screenshots | `01_brief.json` |
+| 2 | Research | brief | Fetches the website (robots.txt respected), extracts facts with **verbatim quotes verified by code**, downloads product images, logo, site fonts/colours | `facts.json`, `assets/`, `02_sources/`, `instagram_posts.json` |
+| 3 | Analysis | sources, facts, screenshots | Code statistics → vision observations → evidence-linked findings → brand tokens | `03_brand_analysis.md`, `brand_tokens.json` |
+| 4 | Plan | analysis, facts, claims | 3 posts: goal, format, concept, grounded messages, rationale; code checks | `04_plan.md` → **Gate A** |
+| 5 | Production | approved plan | Croatian copy + slide layout (refs required) → deterministic rendering with real product photos | `05_posts/P1…P3/` |
+| 6 | QA & delivery | posts | 20 automated checks + one vision review per post, one fix retry → **Gate B** → package | `06_qa_report.md`, `delivery/` |
+
+Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <phase>` · status: `uv run recipe status --run runs/<run-id>`.
+
+## Human actions
+
+| When | Action | Why |
+|---|---|---|
+| Before the run | Instagram evidence: screenshots of the profile and the 12 latest posts + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
+| Before the run (once) | Copy the Croatian wording of the EU health claims from EUR-Lex into `rules/claims_allowlist.yaml` | EUR-Lex blocks automated requests; until verified, QA blocks all health claims |
+| Gate A | Approve or edit the plan | Strategic choice |
+| Gate B | Approve or edit captions | Final brand/legal sign-off; edits are stored as diffs and re-checked |
+
+## Configuration
+
+| File | Holds |
+|---|---|
+| `.env` (from `.env.example`) | `LLM_PROVIDER=claude_cli` (default) · `stub` (replays fixtures, no AI) · `anthropic_api` (experimental, not built) |
+| `recipe.yaml` | Model and effort per task, retries, QA thresholds, fetch limits |
+| `inputs/<brand>/brief.yaml` | Everything brand-specific — a new brand is a new folder; no code changes |
+| `rules/*.yaml` | Claims allow/denylist, Croatian language rules, fact vocabulary |
+
+Precedence for the model: `--model` > `recipe.yaml` > prompt front matter.
+
+## What may vary between runs
+
+Current Claude models do not accept sampling parameters, so wording and concept choices vary. Comparable quality comes from structure: schemas, the verified fact store, the claims rules, fixed templates and brand tokens, automated QA and the human gates.
+
+- **May vary:** copy wording, which valid concept is chosen, which facts are emphasised, layout choices within templates.
+- **Does not vary:** product photos and logo (used unmodified), claim wording, brand colours and font, formats and sizes, address form, the rules every post must pass.
+
+## Development
+
+```bash
+uv run pytest -q                                                       # rule-engine self-tests
+LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI
+```
+
+Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub.
+
+Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submission.md)):
+
+```bash
+uv run python tools/time_report.py                                   # author-active vs AI-generation time from session logs
+uv run python tools/build_pdf.py --run runs/<id> --author "…" --refinement "…" --clean-room "…"   # ≤ 2 pages, no TODOs
+uv run python tools/package.py --run runs/<id>                       # ZIP from git HEAD + example run, secret scan, ≤ 20 MB
+```
+
+## Repository
+
+```
+recipe/        Python package: phases/, providers/ (claude_cli, stub), render/, qa/, schemas/
+prompts/       versioned prompt per task (front matter: id, version, model, effort)
+templates/     HTML/CSS templates (feed, reel) + Inter font (OFL)
+rules/         machine-readable rules (claims, Croatian, fact vocabulary)
+inputs/        brief and human-provided evidence per brand
+runs/          one folder per run = full audit trail (manifest, sources, prompts, responses, posts)
+docs/          task, requirements, analysis, architecture, decisions, specs (10_specs/), rules (11_rules/)
+spike/         provider spike used to verify `claude -p` behaviour
+```
+
+Design documentation starts at [docs/README.md](docs/README.md).
+
+## Limitations
+
+- Instagram data comes from human-provided screenshots and caption copies (no API access to the brand's account).
+- Health claims are used only after their Croatian wording is verified by a human on EUR-Lex.
+- The `anthropic_api` provider and generative-image backgrounds are not built (no key to test them).
+- Croatian copy is checked by rules and an AI proofreader; no native Croatian proofreader was available.

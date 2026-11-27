@@ -1,0 +1,123 @@
+"""Build the submission ZIP (S08 §2–3): clean `git archive` + one example run, secret scan, size limit.
+
+Usage:  uv run python tools/package.py --run runs/<run-id> [--out dist/gymbeam-ai-recipe.zip] [--max-mb 20]
+
+- Internal planning docs (docs/02, 07, 09, 12) are left out.
+- Instagram screenshots are shipped as JPG (≤ 1080 px, q85); posts.yaml in the package is rewritten to match.
+- The run folder ships without reel frame folders and review frames.
+- Fails if a secret pattern is found or the ZIP exceeds --max-mb.
+"""
+
+from __future__ import annotations
+
+import argparse
+import io
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+from pathlib import Path
+
+import yaml
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+EXCLUDE_DOCS = {"docs/02_task_analysis.md", "docs/07_content_plan_draft.md", "docs/09_project_plan.md",
+                "docs/12_review_log.md"}
+RUN_EXCLUDE = re.compile(r"(/frames/|/review_frames/)")
+SECRET_PATTERNS = [re.compile(p) for p in (r"sk-ant-[A-Za-z0-9_-]{10,}", r"AIza[0-9A-Za-z_-]{30,}",
+                                           r"\bsk-[A-Za-z0-9]{32,}", r"(?m)^\s*[A-Z_]*API_KEY=\S+",
+                                           r"Authorization:\s*Bearer\s+\S{20,}")]
+
+
+def git_archive(dest: Path) -> None:
+    data = subprocess.run(["git", "archive", "--format=tar", "HEAD"], cwd=ROOT, capture_output=True, check=True).stdout
+    with tarfile.open(fileobj=io.BytesIO(data)) as tar:
+        tar.extractall(dest, filter="data")
+
+
+def shrink_instagram(stage: Path) -> None:
+    for posts_yaml in stage.glob("inputs/*/instagram/posts.yaml"):
+        folder = posts_yaml.parent
+        data = yaml.safe_load(posts_yaml.read_text(encoding="utf-8"))
+        for entry in data.get("posts", []) + ([{"file": data["grid_file"]}] if data.get("grid_file") else []):
+            src = folder / entry["file"]
+            if src.suffix.lower() == ".png" and src.exists():
+                dst = src.with_suffix(".jpg")
+                with Image.open(src) as im:
+                    im = im.convert("RGB")
+                    if im.width > 1080:
+                        im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
+                    im.save(dst, "JPEG", quality=85, optimize=True)
+                src.unlink()
+        text = posts_yaml.read_text(encoding="utf-8")
+        posts_yaml.write_text(re.sub(r"(\b(?:file|grid_file):\s*\S+)\.png\b", r"\1.jpg", text), encoding="utf-8")
+
+
+def copy_run(run: Path, stage: Path) -> None:
+    dst_root = stage / "runs" / run.name
+    for f in run.rglob("*"):
+        rel = f.relative_to(run)
+        if f.is_dir() or RUN_EXCLUDE.search("/" + str(rel)):
+            continue
+        dst = dst_root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(f, dst)
+
+
+def secret_scan(stage: Path) -> list[str]:
+    hits = []
+    for f in stage.rglob("*"):
+        if f.is_file() and f.suffix.lower() in {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".env", ".j2",
+                                                 ".html", ".example", ""}:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+            for p in SECRET_PATTERNS:
+                for m in p.finditer(text):
+                    if "(`" in text[max(0, m.start() - 60):m.start()]:  # pattern quoted in documentation
+                        continue
+                    hits.append(f"{f.relative_to(stage)}: {m.group(0)[:24]}…")
+    if (stage / ".env").exists():
+        hits.append(".env present")
+    return hits
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--run", type=Path, required=True)
+    ap.add_argument("--out", type=Path, default=ROOT / "dist" / "gymbeam-ai-recipe.zip")
+    ap.add_argument("--max-mb", type=float, default=20)
+    a = ap.parse_args()
+    run = a.run.resolve()
+    with tempfile.TemporaryDirectory() as tmp:
+        stage = Path(tmp) / "gymbeam-ai-recipe"
+        stage.mkdir()
+        git_archive(stage)
+        for rel in EXCLUDE_DOCS:
+            (stage / rel).unlink(missing_ok=True)
+        shrink_instagram(stage)
+        copy_run(run, stage)
+        hits = secret_scan(stage)
+        if hits:
+            print("✗ secret scan failed:\n  " + "\n  ".join(hits))
+            return 1
+        a.out.parent.mkdir(parents=True, exist_ok=True)
+        with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for f in sorted(stage.rglob("*")):
+                if f.is_file():
+                    z.write(f, f.relative_to(stage.parent))
+        size_mb = a.out.stat().st_size / 1e6
+        files = sorted((f for f in stage.rglob("*") if f.is_file()), key=lambda f: -f.stat().st_size)
+        print(f"{a.out.relative_to(ROOT)}: {size_mb:.1f} MB, {len(files)} files; secret scan clean")
+        if size_mb > a.max_mb:
+            print(f"✗ larger than {a.max_mb} MB — largest files:")
+            for f in files[:10]:
+                print(f"  {f.stat().st_size / 1e6:6.2f} MB  {f.relative_to(stage)}")
+            return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
