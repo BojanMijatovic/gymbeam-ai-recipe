@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.3.0
+version: 1.4.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -80,6 +80,12 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 4. Standard Croatian: okus (not ukus), tjedan, tisuća, pakiranje, žličica, mjerica, vježba, bjelančevine, sportaš, kupnja, dostava, točno, sigurnost; "je li / jeste li" (never "da li"); infinitive (never "da + present"); decimal comma; space before units (3 g); Croatian quotes „…“.
 5. Slot limits are hard limits (characters including spaces). Slides carry no emoji and no hashtags.
 6. Assets: only listed IDs; templates with a required asset must have one.
+
+## Learned rules
+
+Each rule was proposed by `recipe learn` and approved by a human (learning/ledger.yaml). Follow them like the rules above.
+
+- **L-20261127-1426-02:** Write the cover hook so that, read on its own, it names the product (or the product category) and tells the reader what they will find out or get from the post, for example 'X stvari koje trebate znati o…'. Never put an effect or health promise in the hook. Any number in the hook must say what it measures (e.g. '30 g porcija').
 
 ## Self-check
 

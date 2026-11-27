@@ -32,7 +32,7 @@ Reviewers flagged a small, secondary packshot and unused space in all three post
 - Risk: A larger packshot leaves less room for text, so long headlines may need smaller type or a wrap. Brand templates that deliberately use negative space would need an exception.
 - Applied 2026-11-27T14:41:55+01:00: templates/ (carousel and reel scene layouts) D33: product stage in all templates (_stage.html.j2), no empty UI-zone block, product on the reel CTA; packshots framed by their product box, version —
 
-### L-20261127-1426-02 · prompt_rule · ✅ validated
+### L-20261127-1426-02 · prompt_rule · ✔ applied
 
 **cover hook is plain and doesn't name the product or the reader's payoff** — target `prompts/production/copy.md` · evidence SG-04, SG-07, SG-08 (QA-CRE-01) · source: AI
 
@@ -42,7 +42,7 @@ In P1 ('Kako se testira svaka serija') and P2 ('Što krije 30 g?') the hook scor
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: Hook scores in QA-CRE-01 should improve, and there should be fewer 'hook is clear but plain' or 'doesn't name the product' notes.
 - Risk: The generator might try to add a 'benefit' by drifting into effect claims. The denylist (DN-02/03/09) still blocks those, and the rule explicitly limits the payoff to information.
-- Apply: `uv run recipe learn apply L-20261127-1426-02`
+- Applied 2026-11-27T14:54:18+01:00: prompts/production/copy.md rule added, version 1.3.0 → 1.4.0
 
 ## Not actionable
 

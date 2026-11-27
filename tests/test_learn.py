@@ -101,9 +101,13 @@ def test_apply_round_trip(repo: Path, tmp_path: Path):
     learn.apply("L-20261127-1500-02", ldir, repo)
     assert any(v["use"] == "koristiti" for v in read_yaml(repo / learn.LANGUAGE)["vocabulary"])
 
+    version = lambda: yaml.safe_load((repo / "prompts/production/copy.md").read_text(encoding="utf-8")  # noqa: E731
+                                     .split("---", 2)[1])["version"].split(".")
+    major, minor, _ = version()
     learn.apply("L-20261127-1500-03", ldir, repo)
     text = (repo / "prompts/production/copy.md").read_text(encoding="utf-8")
-    assert yaml.safe_load(text.split("---", 2)[1])["version"] == "1.4.0"
+    assert version() == [major, str(int(minor) + 1), "0"]
+    assert text.count("## Learned rules") == 1
     assert text.index("## Learned rules") < text.index("## Self-check")
 
     ledger = learn.load_ledger(ldir)

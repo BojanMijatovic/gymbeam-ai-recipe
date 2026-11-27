@@ -63,6 +63,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-27T14:54:18+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.3.0 → 1.4.0",
       "evidence": [
         "SG-04",
         "SG-07",
@@ -80,7 +82,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "Write the cover hook so that, read on its own, it names the product (or the product category) and tells the reader what they will find out or get from the post, for example 'X stvari koje trebate znati o…'. Never put an effect or health promise in the hook. Any number in the hook must say what it measures (e.g. '30 g porcija').",
       "tier": null,
