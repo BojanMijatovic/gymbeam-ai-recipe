@@ -137,4 +137,7 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 12:33–13:30 | Four real runs (AI) with fixes between them: colour roles, label icons, reel lists, overlap check, typesetting, retry policy + best-of, plan coverage (D24–D29) | 0:57 |
 | 2026-11-27 | 13:30–14:00 | Run 5 + QA re-run, docs sync with the build, evolution doc | 0:30 |
 | 2026-11-27 | 14:00–14:12 | Wow additions: delivery viewer (index.html), development history, profile preview | 0:12 |
-| | | **Total wall time so far** | **4:58** |
+| 2026-11-27 | 14:12–14:26 | Docs point to the viewer; learning-loop prototype (`recipe learn`: signals, prompt, validation in code, apply, ledger, 14 self-tests) | 0:14 |
+| 2026-11-27 | 14:26–14:45 | First learning session (real AI); product stage in all templates (D33), framing by product box | 0:19 |
+| 2026-11-27 | 14:45–14:56 | Run 6 (real AI, D33 only) and its measurement; learning-loop fixes (baseline at apply time, same-kind coverage); reel fact spacing | 0:11 |
+| | | **Total wall time so far** | **5:42** |

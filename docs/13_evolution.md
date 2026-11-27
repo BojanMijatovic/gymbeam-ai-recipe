@@ -1,10 +1,10 @@
-# 13 — How the recipe improved itself: five real runs
+# 13 — How the recipe improved itself: six real runs
 
 The recipe was first built and tested on recorded (stub) responses. Then it was run five times end-to-end with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D31), and the next run resumed from the earliest affected phase.
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
-All runs used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`.
+Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`.
 
 ---
 
@@ -17,6 +17,7 @@ All runs used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed wit
 | 3 | production | ✅ 3.8 | ✅ 3.2 | ✅ 4.3 | **9** | No blockers. The reel promised six "layers" and showed two → plan→production coverage check, product card on reel fact scenes |
 | 4 | production | ✅ 3.7 | ⛔ 21.9 s | ✅ 4.3 | — | The coverage check forced six on-screen messages into a 15–18 s reel; the reviewer read "Sto" instead of "Što" (caron clipped) → **D30 line-heights for Croatian capitals, D31 ≤ 3 on-screen messages per reel** |
 | 5 | plan (+ QA re-run) | ✅ 3.8 | ✅ 3.5 | ✅ 4.0 | — | One block came from a vague label criterion (fine print unreadable at feed size); same image had scored 4.3 before → precise criterion; glyphs never clipped |
+| 6 | production (only D33 changed) | ✅ 3.7 | ✅ **3.8** | ✅ 4.0 | 12 | First change from the learning loop. The "small pack, empty space" note disappeared from every review, and the reel rose 3.5 → 3.8. QA-CRE-01 still fails in 2/3 posts: the hook scores 3/5 in all three. That is the validated hook rule L-02, which waits for a human decision. The reviewer also saw a fixed gap between headline and sub on reel fact scenes; they are now stacked |
 
 ✅ no blockers · ⚠️ passed with major findings · ⛔ blocked. Numbers are the vision reviewer's rubric mean (1–5; threshold 4.0).
 
@@ -52,7 +53,7 @@ All runs used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed wit
 
 ## After run 5: the first learning session
 
-The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results. It made one AI call (21 s, about $0.10). The model applied the "two posts or more" rule and found two causes: the small packshot and empty space in all three posts (a manual template change), and plain cover hooks (a prompt rule, validated by code). It left the one-off issues alone. The template change became D33 and was recorded with `recipe learn apply … --done`, so the next real run measures its effect on QA-CRE-01.
+The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results. It made one AI call (21 s, about $0.10). The model applied the "two posts or more" rule and found two causes: the small packshot and empty space in all three posts (a manual template change), and plain cover hooks (a prompt rule, validated by code). It left the one-off issues alone. The template change became D33 and was recorded with `recipe learn apply … --done`; the ledger stores the baseline (QA-CRE-01 failing in 2/3 posts). Run 6 changed nothing else. The targeted note disappeared and the reel improved, but QA-CRE-01 still fails in 2/3 posts because every hook scores 3/5. This is the loop working as designed: one measured change, and the next limiter is already a validated proposal.
 
 **Reel, run 5 → after D33:** empty bottom block and a small pack tile → one background colour per scene, the product as the anchor of every scene including the CTA.
 

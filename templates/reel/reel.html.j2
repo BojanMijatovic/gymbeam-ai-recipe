@@ -47,8 +47,10 @@
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
       {% if img %}
-      <div class="hl h-l txt fit" data-min="50" style="top: 250px; height: 290px; font-size: 100px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
-      {% if sc.s.sub %}<div class="hl body txt fit" data-min="28" style="top: 560px; height: 110px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.38 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      <div class="hl" style="top: 250px; height: 440px; display: flex; flex-direction: column; gap: 26px;">{# sub follows the headline, no fixed gap #}
+        <div class="h-l txt fit" data-min="50" style="max-height: 290px; font-size: 100px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
+        {% if sc.s.sub %}<div class="body txt fit" data-min="28" style="max-height: 120px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.38 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      </div>
       {% else %}
       <div class="hl h-l txt fit" data-min="56" style="top: 300px; height: 470px; font-size: 104px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
       {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}

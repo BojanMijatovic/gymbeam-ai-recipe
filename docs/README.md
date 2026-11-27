@@ -48,7 +48,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Document | Scope |
 |---|---|
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent review, each with its resolution |
-| [13_evolution.md](13_evolution.md) | Five real runs: what the checks found, what changed, before/after images |
+| [13_evolution.md](13_evolution.md) | Six real runs and the first learning session: what the checks found, what changed, before/after images |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
 
@@ -69,5 +69,5 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Tech stack & architecture (overview) | ✅ done |
 | Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D31 (changes are always recorded in the decision log first) |
 | Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 36 self-tests |
-| Real AI runs | ✅ five runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.8 / 3.5 / 4.0) |
+| Real AI runs | ✅ six runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.7 / 3.8 / 4.0); first learning session applied (D33) and measured |
 | **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |
