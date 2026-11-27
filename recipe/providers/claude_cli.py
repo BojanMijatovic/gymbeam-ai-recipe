@@ -20,7 +20,9 @@ from pydantic import BaseModel, ValidationError
 
 from recipe.providers.base import LLMResult, ProviderError, TaskSpec
 
-SLIM_FLAGS = ["--strict-mcp-config", "--no-session-persistence"]
+# --restricted: ignores user/project/local settings (hooks etc.) so a reviewer's setup does not change the calls,
+# and cut overhead from 834 to 577 tokens (spike 2026-11-27). Read stays available for vision tasks.
+SLIM_FLAGS = ["--restricted", "--strict-mcp-config", "--no-session-persistence"]
 FENCE_RE = re.compile(r"^```(?:json)?\s*(.*?)\s*```$", re.DOTALL)
 
 
@@ -73,6 +75,9 @@ class ClaudeCliProvider:
         while True:
             attempt += 1
             envelope, raw_stdout, elapsed_ms = self._invoke(cmd, current_prompt, cwd)
+            if envelope is not None and envelope.get("stop_reason") == "refusal":
+                raise ProviderError(f"{task.task_id}: the model declined the request (refusal) — "
+                                    f"{envelope.get('safety_stops') or envelope.get('result')}")
             if envelope is None or envelope.get("is_error"):
                 last_error = (envelope or {}).get("result") or raw_stdout[-500:]
                 if attempt <= self.retries:
