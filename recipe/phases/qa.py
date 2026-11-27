@@ -173,6 +173,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     out = ctx.path("delivery")
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir()
+    folders: dict[str, str] = {}
     status = {p["id"]: p for p in report["posts"]}
     readme = [f"# {brief['brand_name']} — tri objave (demo)", "",
               f"Instagram: https://www.instagram.com/{brief['instagram_handle']}/ · Run: `{ctx.run_dir.name}`", ""]
@@ -181,6 +182,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         src = ctx.path("05_posts", post["id"])
         folder = out / f"objava_{i}_{FORMAT_WORD[post['format']]}"
         folder.mkdir()
+        folders[post["id"]] = folder.name
         render = read_json(src / "render.json")
         for f in render["files"] + ["caption.txt"]:
             shutil.copy2(src / f, folder / f)
@@ -215,7 +217,10 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         {"run": run, "gates": ctx.manifest.data["gates"], "human_actions": ctx.manifest.data["human_actions"],
          "providers": ctx.manifest.data["providers"], "environment": ctx.manifest.data["environment"]},
         ensure_ascii=False, indent=2) + "\n```\n")
-    return files + [out / n for n in ("README.md", "sources.md", "inputs.md", "qa_summary.md", "run_summary.md")]
+    from recipe.viewer import build_viewer
+
+    viewer = build_viewer(ctx.run_dir, out, folders)
+    return files + [viewer] + [out / n for n in ("README.md", "sources.md", "inputs.md", "qa_summary.md", "run_summary.md")]
 
 
 def _recheck_edited_captions(ctx: RunContext) -> None:

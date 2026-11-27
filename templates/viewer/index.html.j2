@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ brand.brand_name }} — tri objave (AI recept, demo)</title>
+<style>
+:root { --accent: {{ accent }}; --ink: #111; --muted: #6b6b6b; --line: #e6e6e6; --bg: #f6f6f4; --card: #fff;
+        --ok: #1f8a4c; --warn: #b26a00; --bad: #c0392b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+       color: var(--ink); background: var(--bg); }
+a { color: inherit; }
+header.top { background: var(--ink); color: #fff; padding: 36px 48px 28px; }
+header.top h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+header.top p { margin: 0; color: #cfcfcf; }
+.strip { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13px;
+        background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+nav.toc { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+nav.toc a { text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+nav.toc a:hover { border-color: var(--accent); }
+section.post { display: grid; grid-template-columns: 380px 1fr; gap: 36px; background: var(--card); border: 1px solid var(--line);
+               border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+@media (max-width: 960px) { section.post { grid-template-columns: 1fr; } }
+.phone { width: 360px; border-radius: 38px; background: #0d0d0d; padding: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.18); position: relative; }
+.phone .screen { border-radius: 26px; overflow: hidden; background: #000; }
+.phone .handle { color: #fff; font-size: 13px; font-weight: 600; padding: 10px 12px 8px; display: flex; align-items: center; gap: 8px; background: #0d0d0d; }
+.phone .handle .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+.media-feed { aspect-ratio: 4 / 5; width: 100%; display: block; object-fit: cover; }
+.media-reel { aspect-ratio: 9 / 16; width: 100%; display: block; background: #000; }
+.carousel { position: relative; }
+.carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel .track::-webkit-scrollbar { display: none; }
+.carousel .track img { flex: 0 0 100%; scroll-snap-align: start; }
+.carousel button { position: absolute; bottom: 12px; border: 0; width: 34px; height: 34px; border-radius: 50%; opacity: .85;
+                   background: rgba(255,255,255,.9); cursor: pointer; font-size: 18px; line-height: 34px; padding: 0; }
+.carousel .prev { right: 50px; } .carousel .next { right: 10px; }
+.dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 4px; background: #0d0d0d; }
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: #555; } .dots span.on { background: #fff; }
+.meta h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+.meta .sub { color: var(--muted); margin: 0 0 14px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: 6px; background: #f0f0ee; }
+.tag.goal { background: var(--accent); color: #000; }
+.status { font-weight: 700; } .status.passed { color: var(--ok); } .status.passed_with_majors { color: var(--warn); } .status.blocked { color: var(--bad); }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+.caption { white-space: pre-wrap; background: #fafaf8; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; position: relative; }
+.copy { position: absolute; top: 10px; right: 10px; font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+ul.rationale { margin: 0; padding-left: 18px; } ul.rationale li { margin-bottom: 4px; }
+.ids { color: var(--muted); font-size: 12px; }
+.rubric { display: grid; grid-template-columns: 110px 1fr 28px; gap: 6px 10px; align-items: center; font-size: 13px; max-width: 460px; }
+.bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: #fff; }
+details summary { cursor: pointer; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pass { color: var(--ok); } .fail { color: var(--bad); }
+.facts li { margin-bottom: 6px; } .facts q { color: var(--muted); }
+section.block { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+section.block h2 { margin-top: 0; letter-spacing: -0.02em; }
+.grid-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 960px) { .grid-compare { grid-template-columns: 1fr; } }
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 420px; }
+.ig-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.ig-grid .new { outline: 3px solid var(--accent); outline-offset: -3px; }
+.evo img { max-width: 100%; max-height: 520px; border-radius: 10px; border: 1px solid var(--line); margin: 6px 0 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>{{ brand.brand_name }} — tri objave</h1>
+  <p>Demo AI recepta · Instagram <a href="https://www.instagram.com/{{ brand.instagram_handle }}/">@{{ brand.instagram_handle }}</a> · run <code>{{ run_id }}</code> · {{ created }}</p>
+  <div class="strip">
+    {% for p in posts %}<span class="chip">Objava {{ loop.index }} · {{ p.format_word }} · <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span>{% endfor %}
+    <span class="chip">{{ run.llm_calls }} AI poziva · {{ "%.0f"|format(run.api_seconds / 60) }} min AI vremena</span>
+    <span class="chip">Gate A: {{ gates.A_plan.decision }} · Gate B: {{ gates.B_posts.decision }}</span>
+  </div>
+</header>
+<main>
+<nav class="toc">
+  {% for p in posts %}<a href="#objava{{ loop.index }}">Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</a>{% endfor %}
+  {% if profile %}<a href="#profil">Pregled profila</a>{% endif %}
+  <a href="#postupak">Postupak</a>
+  {% if evolution %}<a href="#razvoj">Razvoj recepta</a>{% endif %}
+</nav>
+
+{% for p in posts %}
+<section class="post" id="objava{{ loop.index }}">
+  <div>
+    <div class="phone">
+      <div class="handle"><span class="dot"></span>{{ brand.instagram_handle }}</div>
+      <div class="screen">
+      {% if p.format == "reel" %}
+        <video class="media-reel" src="{{ p.folder }}/reel.mp4" poster="{{ p.folder }}/cover.png" controls autoplay muted loop playsinline></video>
+      {% elif p.format == "carousel" %}
+        <div class="carousel" data-n="{{ p.files|length }}">
+          <div class="track">{% for f in p.files %}<img class="media-feed" src="{{ p.folder }}/{{ f }}" alt="{{ p.copy.alt_text }}">{% endfor %}</div>
+          <button class="prev" aria-label="Prethodni">‹</button><button class="next" aria-label="Sljedeći">›</button>
+        </div>
+      {% else %}
+        <img class="media-feed" src="{{ p.folder }}/{{ p.files[0] }}" alt="{{ p.copy.alt_text }}">
+      {% endif %}
+      </div>
+      {% if p.format == "carousel" %}<div class="dots">{% for f in p.files %}<span class="{{ 'on' if loop.first }}"></span>{% endfor %}</div>{% endif %}
+    </div>
+  </div>
+  <div class="meta">
+    <h2>Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</h2>
+    <p class="sub">{{ p.plan.concept_title_en }} · {{ p.plan.concept_summary }}</p>
+    <div class="tags"><span class="tag goal">Cilj: {{ p.plan.goal }}</span><span class="tag">{{ p.format_word }}</span><span class="tag">KPI: {{ p.plan.primary_kpi }}</span>
+      <span class="tag">QA: <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span></div>
+    <h3>Zašto odgovara brendu</h3>
+    <ul class="rationale">{% for r in p.plan.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>
+    <h3>Caption</h3>
+    <div class="caption" id="cap{{ loop.index }}">{{ p.caption }}<button class="copy" data-target="cap{{ loop.index }}">Kopiraj</button></div>
+    <h3>Provjera (QA)</h3>
+    <div class="rubric">{% for k, v in p.rubric.items() %}<span>{{ rubric_label.get(k, k) }}</span><span class="bar"><i style="width: {{ v * 20 }}%"></i></span><span>{{ v }}</span>{% endfor %}</div>
+    <details><summary>Prošlo je {{ p.checks_passed }} od {{ p.checks_total }} provjera · zadržana verzija: {{ p.qa.kept or "original" }}</summary>
+      <table><tr><th>Provjera</th><th>Težina</th><th>Rezultat</th><th>Detalj</th></tr>
+      {% for r in p.qa.results %}<tr><td>{{ r.check }}</td><td>{{ r.severity }}</td><td class="{{ 'pass' if r.passed else 'fail' }}">{{ '✓' if r.passed else '✗' }}</td><td>{{ r.message }}{% if r.details and not r.passed %}: {{ r.details[:3]|join("; ") }}{% endif %}</td></tr>{% endfor %}</table>
+      <p><b>Prijedlog recenzenta:</b> {{ p.qa.top_improvement }}</p>
+    </details>
+    <details><summary>Činjenice i izvori ({{ p.facts|length }})</summary>
+      <ul class="facts">{% for f in p.facts %}<li><b>{{ f.id }}</b> {{ f.value }} — <q>{{ f.quote }}</q> <a href="{{ f.url }}">izvor</a></li>{% endfor %}</ul>
+    </details>
+  </div>
+</section>
+{% endfor %}
+
+{% if profile %}
+<section class="block" id="profil">
+  <h2>Pregled profila</h2>
+  <p>Lijevo: postojeći profil (screenshot, {{ profile.captured_at }}). Desno: nove objave (označene) iznad posljednjih objava — kako bi izgledale u mreži.</p>
+  <div class="grid-compare">
+    <img src="{{ profile.grid }}" alt="Postojeći profil" style="max-width:100%; border-radius: 12px; border: 1px solid var(--line);">
+    <div>
+      <div class="ig-grid">{% for t in profile.new_tiles %}<img class="new" src="{{ t }}" alt="Nova objava">{% endfor %}</div>
+      <p class="ids" style="max-width:420px">↑ nove objave (redoslijed objave: 3, 2, 1) · ↓ postojeća mreža</p>
+      <img src="{{ profile.grid }}" alt="Postojeća mreža" style="max-width:420px; width:100%; border-radius: 8px; border: 1px solid var(--line);">
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="block" id="postupak">
+  <h2>Postupak</h2>
+  <table><tr><th>Faza</th><th>Status</th><th>AI poziva</th><th>Trajanje</th></tr>
+  {% for ph in phases %}<tr><td>{{ ph.name }}</td><td>{{ ph.status }}</td><td>{{ ph.calls }}</td><td>{{ ph.duration }}</td></tr>{% endfor %}</table>
+  <p>Detalji: <a href="pages/plan.html">plan (Gate A)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
+</section>
+
+{% if evolution %}
+<section class="block evo" id="razvoj">
+  <h2>Razvoj recepta: pet stvarnih pokretanja</h2>
+  <p>Svako pokretanje otkrilo je slabost (provjere i AI recenzent), ispravak je ušao u kod, predloške ili pravila, a sljedeće pokretanje pokazalo je je li pomogao. Cijela priča: <code>docs/13_evolution.md</code>.</p>
+  {% for e in evolution %}<p><b>{{ e.caption }}</b></p><img src="{{ e.src }}" alt="{{ e.caption }}">{% endfor %}
+</section>
+{% endif %}
+</main>
+<footer>Generirano receptom · sve tvrdnje imaju izvor · proizvodne fotografije i logotip korišteni su nepromijenjeni, samo za ovu demonstraciju.</footer>
+<script>
+document.querySelectorAll('.carousel').forEach(c => {
+  const track = c.querySelector('.track'), dots = c.parentElement.parentElement.querySelectorAll('.dots span');
+  const go = d => track.scrollBy({left: d * track.clientWidth, behavior: 'smooth'});
+  c.querySelector('.prev').onclick = () => go(-1); c.querySelector('.next').onclick = () => go(1);
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', i === j)); });
+});
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const el = document.getElementById(b.dataset.target); const text = el.childNodes[0].textContent;
+  navigator.clipboard.writeText(text).then(() => { b.textContent = 'Kopirano'; setTimeout(() => b.textContent = 'Kopiraj', 1500); });
+});
+</script>
+</body>
+</html>

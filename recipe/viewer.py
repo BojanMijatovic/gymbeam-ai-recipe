@@ -1,0 +1,120 @@
+"""Delivery viewer: one local HTML page that shows the three posts, their captions, QA and sources (wow #1),
+the profile preview when Instagram screenshots exist (wow #2) and the recipe's development history (wow #3).
+
+The page is a local file in delivery/ — it contains the brand's logo and products, so it is not published anywhere.
+"""
+
+from __future__ import annotations
+
+import shutil
+from pathlib import Path
+
+import markdown
+from jinja2 import Environment, FileSystemLoader
+
+from recipe.settings import REPO_ROOT, TEMPLATES_DIR
+from recipe.util import now_iso, read_json, read_yaml
+
+FORMAT_WORD = {"reel": "reel", "carousel": "karusel", "image": "slika"}
+STATUS_LABEL = {"passed": "prošla", "passed_with_majors": "prošla uz napomene", "blocked": "blokirana"}
+RUBRIC_LABEL = {"goal_fit": "Cilj", "brand_fit": "Brend", "hook": "Prvi dojam", "clarity": "Jasnoća",
+                "readability": "Čitljivost", "coherence": "Povezanost"}
+EVOLUTION = [
+    ("run1_p1_carousel.jpg", "1. pokretanje: sive naslovnice, bez fotografije proizvoda, tema doziranja — blokirano"),
+    ("run5_p1_carousel.jpg", "5. pokretanje: boje brenda, prave fotografije, bez preklapanja — prošlo"),
+    ("run1_p3_reel.jpg", "1. pokretanje: reel s okusima, brojevi i okusi pomiješani — 2,8/5"),
+    ("run5_p3_image.jpg", "5. pokretanje: jedna slika, svih devet okusa vidljivo odjednom — 4,0/5"),
+    ("typography_collision.jpg", "Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad"),
+    ("typography_fixed.jpg", "Poslije: veći prored, nijedan znak nije odrezan"),
+]
+PAGE_CSS = ("body{font:15px/1.55 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;max-width:980px;"
+            "margin:32px auto;padding:0 20px;color:#111}table{border-collapse:collapse;width:100%;font-size:13px}"
+            "th,td{border-bottom:1px solid #e6e6e6;padding:6px 8px;text-align:left;vertical-align:top}"
+            "code,pre{background:#f4f4f2;border-radius:6px}pre{padding:12px;overflow:auto}a{color:#111}")
+
+
+def _md_page(src: Path, dst: Path, title: str) -> None:
+    html = markdown.markdown(src.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+    dst.write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{title}</title>"
+                   f"<style>{PAGE_CSS}</style></head><body><p><a href='../index.html'>← natrag</a></p>{html}</body></html>",
+                   encoding="utf-8")
+
+
+def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) -> Path:
+    brief = read_json(run_dir / "01_brief.json")
+    plan = read_json(run_dir / "04_plan.approved.json")
+    qa = read_json(run_dir / "06_qa_report.json")
+    manifest = read_json(run_dir / "manifest.json")
+    tokens = read_json(run_dir / "brand_tokens.json")
+    facts = {f["id"]: f for f in read_json(run_dir / "facts.json")["facts"]}
+    sources = {s["id"]: s for s in read_json(run_dir / "02_sources" / "index.json")["sources"]}
+    qa_by_id = {p["id"]: p for p in qa["posts"]}
+
+    posts = []
+    for post in plan["posts"]:
+        folder = post_folders[post["id"]]
+        copy = read_json(run_dir / "05_posts" / post["id"] / "copy.json")
+        render = read_json(run_dir / "05_posts" / post["id"] / "render.json")
+        q = qa_by_id[post["id"]]
+        refs = sorted({r for b in copy["caption"]["body"] for r in b["refs"]} | {r for s in copy["slides"] for r in s.get("refs", [])})
+        used = [{**facts[r], "url": sources.get(facts[r]["source_id"], {}).get("url")} for r in refs if r in facts]
+        rubric = {k: v for k, v in q["rubric"].items() if k != "notes"}
+        posts.append({
+            "plan": post, "format": post["format"], "format_word": FORMAT_WORD[post["format"]], "folder": folder,
+            "files": [f for f in render["files"] if f != "cover.png"] if post["format"] != "reel" else render["files"],
+            "copy": copy, "caption": (delivery / folder / "caption.txt").read_text(encoding="utf-8").strip(),
+            "qa": q, "rubric": rubric, "facts": used,
+            "checks_total": len(q["results"]), "checks_passed": sum(1 for r in q["results"] if r["passed"]),
+        })
+
+    # wow #2 — profile preview, only when the author provided Instagram screenshots
+    profile = None
+    grid = run_dir / (brief.get("instagram_grid") or "__none__")
+    if brief.get("instagram_grid") and grid.exists():
+        pdir = delivery / "profile"
+        pdir.mkdir(exist_ok=True)
+        shutil.copy2(grid, pdir / grid.name)
+        new_tiles = []
+        for p in posts:
+            first = "cover.png" if p["format"] == "reel" else p["files"][0]
+            new_tiles.append(f"{p['folder']}/{first}")
+        posts_yaml = run_dir / (brief.get("instagram_posts_file") or "")
+        captured = read_yaml(posts_yaml).get("captured_at") if posts_yaml.is_file() else ""
+        profile = {"grid": f"profile/{grid.name}", "new_tiles": list(reversed(new_tiles)), "old_tiles": [],
+                   "captured_at": captured}
+
+    # wow #3 — development history (author's real runs), if the repository has it
+    evolution = []
+    evo_src = REPO_ROOT / "docs" / "evolution"
+    if evo_src.exists():
+        (delivery / "evolution").mkdir(exist_ok=True)
+        for name, caption in EVOLUTION:
+            if (evo_src / name).exists():
+                shutil.copy2(evo_src / name, delivery / "evolution" / name)
+                evolution.append({"src": f"evolution/{name}", "caption": caption})
+
+    pages = delivery / "pages"
+    pages.mkdir(exist_ok=True)
+    for src, name, title in ((run_dir / "04_plan.md", "plan.html", "Plan"),
+                             (run_dir / "03_brand_analysis.md", "analysis.html", "Analiza brenda"),
+                             (run_dir / "06_qa_report.md", "qa.html", "QA izvještaj")):
+        if src.exists():
+            _md_page(src, pages / name, title)
+
+    phases = []
+    for name, ph in manifest["phases"].items():
+        dur = ""
+        if ph.get("started_at") and ph.get("ended_at"):
+            from datetime import datetime
+            d = datetime.fromisoformat(ph["ended_at"]) - datetime.fromisoformat(ph["started_at"])
+            dur = f"{int(d.total_seconds() // 60)} min {int(d.total_seconds() % 60)} s"
+        phases.append({"name": name, "status": ph.get("status"), "calls": len(ph.get("llm_calls", [])), "duration": dur})
+
+    env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR / "viewer")), autoescape=True)
+    html = env.get_template("index.html.j2").render(
+        brand=brief, run_id=run_dir.name, created=now_iso()[:16].replace("T", " "), posts=posts, profile=profile,
+        evolution=evolution, phases=phases, run=qa["run"], gates=manifest["gates"], accent=tokens["colors"]["brand"]["hex"],
+        status_label=STATUS_LABEL, rubric_label=RUBRIC_LABEL)
+    out = delivery / "index.html"
+    out.write_text(html, encoding="utf-8")
+    return out
