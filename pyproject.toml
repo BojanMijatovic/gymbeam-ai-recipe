@@ -1,0 +1,35 @@
+[project]
+name = "gymbeam-ai-recipe"
+version = "0.1.0"
+description = "Reproducible AI recipe: from an Instagram brand to three finished, brand-consistent posts"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "typer>=0.12",
+  "pydantic>=2.7",
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "lxml>=5.2",
+  "jinja2>=3.1",
+  "pyyaml>=6.0",
+  "pillow>=10.3",
+  "playwright>=1.45",
+  "fonttools>=4.53",
+  "python-dotenv>=1.0",
+  "markdown>=3.6",
+]
+
+[project.scripts]
+recipe = "recipe.cli:app"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["recipe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

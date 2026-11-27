@@ -1,0 +1,72 @@
+# Authorised EU health claims (docs/05_health_claims_compliance.md, docs/11_rules/claims.md).
+# verified: false  ⇒  QA blocks the claim. Fill text_hr / condition_hr VERBATIM from the HR version on
+# EUR-Lex, add source_url + verified_at, then set verified: true.
+
+rules_version: 1.0.0
+claims:
+  - id: HC-01
+    nutrient: creatine
+    applies_to: [creatine]
+    text_en: "Creatine increases physical performance in successive bursts of short-term, high intensity exercise."
+    text_hr: null
+    condition_en: "The claim may be used only for food which provides a daily intake of 3 g of creatine. In order to bear the claim information shall be given to the consumer that the beneficial effect is obtained with a daily intake of 3 g of creatine."
+    condition_hr: null
+    legal_ref: "Regulation (EU) No 432/2012, Annex"
+    source_url: null
+    verified: false
+    verified_at: null
+
+  - id: HC-02
+    nutrient: creatine
+    applies_to: [creatine]
+    text_en: "Daily creatine consumption can enhance the effect of resistance training on muscle strength in adults above the age of 55."
+    text_hr: null
+    condition_en: "TO VERIFY — 3 g daily with resistance training; frequency/intensity conditions apply."
+    condition_hr: null
+    legal_ref: "Commission Implementing Regulation (EU) 2017/672"
+    source_url: https://eur-lex.europa.eu/eli/reg_impl/2017/672/oj/eng
+    verified: false
+    verified_at: null
+    excluded_reason: "Target population adults > 55; demo audience is 18–40 (D18)."
+
+  - id: HC-03
+    nutrient: protein
+    applies_to: [protein]
+    text_en: "Protein contributes to a growth in muscle mass."
+    text_hr: null
+    condition_en: "The claim may be used only for food which is at least a source of protein as referred to in the claim SOURCE OF PROTEIN as listed in the Annex to Regulation (EC) No 1924/2006."
+    condition_hr: null
+    legal_ref: "Regulation (EU) No 432/2012, Annex"
+    source_url: null
+    verified: false
+    verified_at: null
+
+  - id: HC-04
+    nutrient: protein
+    applies_to: [protein]
+    text_en: "Protein contributes to the maintenance of muscle mass."
+    text_hr: null
+    condition_en: "As HC-03."
+    condition_hr: null
+    legal_ref: "Regulation (EU) No 432/2012, Annex"
+    source_url: null
+    verified: false
+    verified_at: null
+
+  - id: HC-05
+    nutrient: protein
+    applies_to: [protein]
+    text_en: "Protein contributes to the maintenance of normal bones."
+    text_hr: null
+    condition_en: "As HC-03."
+    condition_hr: null
+    legal_ref: "Regulation (EU) No 432/2012, Annex"
+    source_url: null
+    verified: false
+    verified_at: null
+
+# Statement required next to any health claim (Art. 10(2) Reg. 1924/2006, conservative reading).
+required_statements:
+  balanced_diet:
+    text_hr: null        # written once, reviewed at Gate B
+    verified: false

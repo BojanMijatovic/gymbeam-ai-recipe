@@ -1,0 +1,83 @@
+{
+ "observations": [
+  {
+   "image": "km750g.jpg",
+   "image_type": "product_asset",
+   "asset_kind": "packshot",
+   "transparent_or_plain_background": true,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": true,
+   "claim_badges": false,
+   "product_presence": "white pouch with gift T-shirts",
+   "photo_or_graphic": "photo",
+   "colors": []
+  },
+  {
+   "image": "km1000g.jpg",
+   "image_type": "product_asset",
+   "asset_kind": "packshot",
+   "transparent_or_plain_background": true,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": true,
+   "claim_badges": false,
+   "product_presence": "white pouch with gift T-shirts",
+   "photo_or_graphic": "photo",
+   "colors": []
+  },
+  {
+   "image": "just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+   "image_type": "product_asset",
+   "asset_kind": "packshot",
+   "transparent_or_plain_background": true,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": false,
+   "claim_badges": false,
+   "product_presence": "Just Whey tub, chocolate milkshake",
+   "photo_or_graphic": "photo",
+   "colors": []
+  },
+  {
+   "image": "bzet.jpg",
+   "image_type": "product_asset",
+   "asset_kind": "other",
+   "transparent_or_plain_background": false,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": true,
+   "claim_badges": false,
+   "product_presence": "tub on orange promo background with gift socks",
+   "photo_or_graphic": "photo",
+   "colors": []
+  },
+  {
+   "image": "evg.jpg",
+   "image_type": "product_asset",
+   "asset_kind": "other",
+   "transparent_or_plain_background": false,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": true,
+   "claim_badges": false,
+   "product_presence": "tub on orange promo background with gift T-shirts",
+   "photo_or_graphic": "photo",
+   "colors": []
+  },
+  {
+   "image": "ghbe.jpg",
+   "image_type": "product_asset",
+   "asset_kind": "other",
+   "transparent_or_plain_background": false,
+   "label_legible": true,
+   "people_in_asset": false,
+   "promo_or_gift_items": true,
+   "claim_badges": false,
+   "product_presence": "tub on orange promo background with gift T-shirts",
+   "photo_or_graphic": "photo",
+   "colors": []
+  }
+ ],
+ "profile": null
+}

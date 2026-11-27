@@ -1,0 +1,34 @@
+# Non-secret run settings (docs/10_specs/S00_conventions.md §10).
+# Precedence: CLI --model  >  this file  >  prompt front matter.
+
+defaults:
+  model: claude-opus-5-5
+
+# Per-task model/effort (docs/10_specs/S07_llm_provider.md §4)
+tasks:
+  research.extract_facts:     { effort: low }
+  analysis.visual:            { effort: medium }
+  analysis.synthesis:         { effort: high }
+  plan.generate:              { effort: high }
+  production.copy:            { effort: high }
+  production.art_direction:   { effort: medium }
+  qa.review:                  { effort: medium }
+
+llm:
+  timeout_s: 600
+  retries: 2            # transient failures (non-zero exit / is_error)
+  schema_repairs: 1     # resend once with the validation error
+
+qa:
+  fix_retries_per_post: 1
+  rubric_min_each: 3
+  rubric_min_mean: 4.0
+
+fetch:
+  user_agent: "content-recipe/1.0 (+demo research)"
+  min_interval_s: 1.0
+  timeout_s: 20
+  retries: 2
+
+instagram:
+  max_hashtags: 5

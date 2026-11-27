@@ -1,0 +1,10 @@
+{
+  "facts": [
+    {"attribute": "form", "value": "mikroniziran, savršeno se otapa", "unit": null, "quote": "Zahvaljujući mikronizaciji samljeven je u fine čestice, koje se savršeno otapaju"},
+    {"attribute": "origin", "value": "vlastita proizvodnja u Njemačkoj", "unit": null, "quote": "Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj"},
+    {"attribute": "testing", "value": "laboratorijski testirano metodom HPLC", "unit": null, "quote": "Laboratorijski testirano metodom HPLC"},
+    {"attribute": "diet", "value": "pogodno za vegane", "unit": null, "quote": "Pogodno za vegane"},
+    {"attribute": "origin", "value": "izmišljena tvrdnja za test verifikacije", "unit": null, "quote": "Ovaj citat ne postoji na stranici."}
+  ],
+  "gaps": ["stub fixture — replace with a recorded real response"]
+}

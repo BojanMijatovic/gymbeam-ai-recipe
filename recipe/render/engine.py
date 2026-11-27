@@ -1,0 +1,127 @@
+"""Deterministic rendering: Jinja2 HTML/CSS templates → PNG (Playwright) and frames → MP4 (ffmpeg).
+
+Product photos and the logo are placed as-is (only scaled down / positioned, never edited — R-15).
+All on-image text is rendered from the copy with the brand font, so Croatian diacritics are exact.
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from playwright.sync_api import Page, sync_playwright
+
+from recipe.settings import REPO_ROOT, TEMPLATES_DIR
+
+FEED = (1080, 1350)
+REEL = (1080, 1920)
+FPS = 30
+
+_env = Environment(loader=FileSystemLoader([str(TEMPLATES_DIR), str(TEMPLATES_DIR / "feed"),
+                                            str(TEMPLATES_DIR / "reel")]),
+                   undefined=StrictUndefined, autoescape=True)
+
+
+def file_url(p: Path) -> str:
+    return p.resolve().as_uri()
+
+
+def base_vars(tokens: dict, logo: Path | None, w: int, h: int) -> dict:
+    c = {k: v["hex"] for k, v in tokens["colors"].items()}
+    font_file = REPO_ROOT / tokens["typography"]["files"][tokens["typography"]["heading_family"]]
+    return {"c": c, "w": w, "h": h, "font_url": file_url(font_file),
+            "heading_weight": tokens["typography"]["heading_weight"],
+            "body_weight": tokens["typography"]["body_weight"],
+            "logo_url": file_url(logo) if logo else ""}
+
+
+_MEASURE_JS = """
+() => {
+  const out = {texts: [], images: []};
+  document.querySelectorAll('.txt').forEach(el => {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    if (r.width === 0 || r.height === 0 || cs.visibility === 'hidden') return;
+    const sc = el.closest('.scene');
+    out.texts.push({text: el.innerText, x: r.x, y: r.y, w: r.width, h: r.height,
+                    font_size: parseFloat(cs.fontSize), overflow: el.dataset.overflow === '1',
+                    font_family: cs.fontFamily, scene: sc ? sc.id : null});
+  });
+  document.querySelectorAll('.card img, .logo img').forEach(img => {
+    const r = img.getBoundingClientRect();
+    out.images.push({src: img.getAttribute('src'), w: r.width, h: r.height,
+                     natural_w: img.naturalWidth, natural_h: img.naturalHeight});
+  });
+  return out;
+}
+"""
+
+
+class Renderer:
+    def __init__(self):
+        self._pw = sync_playwright().start()
+        self.browser = self._pw.chromium.launch()
+
+    def close(self) -> None:
+        self.browser.close()
+        self._pw.stop()
+
+    def _page(self, w: int, h: int) -> Page:
+        return self.browser.new_page(viewport={"width": w, "height": h}, device_scale_factor=1)
+
+    def render_still(self, template: str, variables: dict, html_path: Path, png_path: Path) -> dict:
+        html = _env.get_template(f"{template}.html.j2").render(**variables)
+        html_path.parent.mkdir(parents=True, exist_ok=True)
+        html_path.write_text(html, encoding="utf-8")
+        page = self._page(variables["w"], variables["h"])
+        try:
+            page.goto(file_url(html_path))
+            page.evaluate("() => window.__ready")
+            page.wait_for_timeout(50)
+            measure = page.evaluate(_MEASURE_JS)
+            png_path.parent.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=str(png_path), full_page=False)
+        finally:
+            page.close()
+        return measure
+
+    def render_reel(self, variables: dict, html_path: Path, out_mp4: Path, cover_png: Path,
+                    duration_s: float, measure_at: list[float]) -> dict:
+        html = _env.get_template("reel.html.j2").render(**variables)
+        html_path.parent.mkdir(parents=True, exist_ok=True)
+        html_path.write_text(html, encoding="utf-8")
+        frames_dir = out_mp4.parent / "frames"
+        shutil.rmtree(frames_dir, ignore_errors=True)
+        frames_dir.mkdir(parents=True)
+        page = self._page(*REEL)
+        measures = []
+        try:
+            page.goto(file_url(html_path))
+            page.evaluate("() => window.__ready")
+            n = int(round(duration_s * FPS))
+            measure_frames = {int(t * FPS) for t in measure_at}
+            for i in range(n):
+                page.evaluate(f"() => window.__seek({i * 1000 / FPS:.3f})")
+                page.screenshot(path=str(frames_dir / f"{i:04d}.png"))
+                if i in measure_frames:
+                    m = page.evaluate(_MEASURE_JS)
+                    m["t"] = round(i / FPS, 2)
+                    measures.append(m)
+            shutil.copy2(frames_dir / f"{int(min(1.2, duration_s / 2) * FPS):04d}.png", cover_png)
+        finally:
+            page.close()
+        encode_mp4(frames_dir, out_mp4)
+        shutil.rmtree(frames_dir, ignore_errors=True)  # frames are not kept (package size, S05)
+        return {"scenes": measures}
+
+
+def encode_mp4(frames_dir: Path, out_mp4: Path) -> None:
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("ffmpeg not found — install it (brew install ffmpeg)")
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", str(frames_dir / "%04d.png"),
+           "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100",
+           "-shortest", "-c:v", "libx264", "-profile:v", "high", "-pix_fmt", "yuv420p", "-crf", "18",
+           "-preset", "medium", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(out_mp4)]
+    subprocess.run(cmd, check=True)

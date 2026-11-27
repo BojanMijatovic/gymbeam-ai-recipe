@@ -1,0 +1,62 @@
+# Instagram evidence for the demo (docs/10_specs/S01_brief.md §5).
+# The recipe never accesses Instagram automatically (instagram.com/robots.txt disallows all agents).
+#
+# 1. Open https://www.instagram.com/gymbeamhr/ in a normal browser.
+# 2. Screenshot the profile header + grid  → 00_grid.png (in this folder)
+# 3. Open each of the 12 most recent posts, expand "više", screenshot image/first frame + caption → 01.png … 12.png (newest = 01)
+# 4. Copy this file to posts.yaml, put each post's URL and paste its caption EXACTLY (emoji and hashtags included).
+#
+# The URLs below are the 12 latest posts as of 2026-11-27 09:20 — replace them if newer posts exist.
+
+captured_at: 2026-11-27
+profile_url: https://www.instagram.com/gymbeamhr/
+grid_file: 00_grid.png
+posts:
+  - file: 01.png
+    url: https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/
+    caption: |
+      <paste caption here>
+  - file: 02.png
+    url: https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/
+    caption: |
+      <paste caption here>
+  - file: 03.png
+    url: https://www.instagram.com/gymbeamhr/reel/DgLBSBVv_sl/
+    caption: |
+      <paste caption here>
+  - file: 04.png
+    url: https://www.instagram.com/gymbeamhr/reel/DgIca_GmRTG/
+    caption: |
+      <paste caption here>
+  - file: 05.png
+    url: https://www.instagram.com/gymbeamhr/p/DgFHg-toTLK/
+    caption: |
+      <paste caption here>
+  - file: 06.png
+    url: https://www.instagram.com/zanamari/p/DgFAtt2DDc2/
+    caption: |
+      <paste caption here>
+  - file: 07.png
+    url: https://www.instagram.com/gymbeamhr/reel/DgE5xBrHI5Z/
+    caption: |
+      <paste caption here>
+  - file: 08.png
+    url: https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/
+    caption: |
+      <paste caption here>
+  - file: 09.png
+    url: https://www.instagram.com/gymbeamhr/reel/Df9LXUSkZR7/
+    caption: |
+      <paste caption here>
+  - file: 10.png
+    url: https://www.instagram.com/gymbeamhr/p/Df7kb_8Cg5L/
+    caption: |
+      <paste caption here>
+  - file: 11.png
+    url: https://www.instagram.com/gymbeamhr/reel/Df67H0Sn600/
+    caption: |
+      <paste caption here>
+  - file: 12.png
+    url: https://www.instagram.com/gymbeamhr/reel/Df4CBYcFQRt/
+    caption: |
+      <paste caption here>

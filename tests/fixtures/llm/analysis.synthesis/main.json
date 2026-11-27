@@ -1,0 +1,152 @@
+{
+ "summary": [
+  "Black wordmark logo with orange #FF4100 as the site accent and packaging colour (CSS + packshots).",
+  "Website typography is Inter.",
+  "Instagram evidence not provided yet — tone and engagement findings are UNAVAILABLE.",
+  "Product pages give rich verified facts: origin, HPLC testing, vegan, independent lab reports.",
+  "Many official product images are promo bundles and must not be used in posts."
+ ],
+ "findings": [
+  {
+   "dimension": "DIM-05",
+   "statement": "The website accent colour is #FF4100 and the font is Inter.",
+   "evidence": [
+    "stats.css_top_colors",
+    "stats.css_font_families",
+    "S-002"
+   ],
+   "confidence_note": "measured from site CSS"
+  },
+  {
+   "dimension": "DIM-06",
+   "statement": "Products appear as packshots on white and in promo bundles with gifts.",
+   "evidence": [
+    "VIS-01",
+    "VIS-05",
+    "VIS-10"
+   ],
+   "confidence_note": "machine-read product images"
+  },
+  {
+   "dimension": "DIM-03",
+   "statement": "Product facts emphasise German production, lab testing and purity.",
+   "evidence": [
+    "F-023",
+    "F-024",
+    "F-014",
+    "F-054",
+    "F-047"
+   ],
+   "confidence_note": "5 verified facts"
+  },
+  {
+   "dimension": "DIM-01",
+   "statement": "Audience per brief: recreational and advanced gym-goers 18–40; not yet checked against Instagram.",
+   "evidence": [
+    "S-001"
+   ],
+   "confidence_note": "brief only"
+  }
+ ],
+ "colors": {
+  "primary": {
+   "hex": "#000000",
+   "evidence": [
+    "S-004"
+   ],
+   "rationale": "logo wordmark colour"
+  },
+  "accent": {
+   "hex": "#FF4100",
+   "evidence": [
+    "stats.css_top_colors"
+   ],
+   "rationale": "most frequent CSS colour, packaging orange"
+  },
+  "background": {
+   "hex": "#FFFFFF",
+   "evidence": [
+    "S-004"
+   ],
+   "rationale": "white backgrounds of packshots and site"
+  },
+  "text": {
+   "hex": "#000000",
+   "evidence": [
+    "S-004"
+   ],
+   "rationale": "black wordmark"
+  },
+  "text_on_primary": {
+   "hex": "#FFFFFF",
+   "evidence": [
+    "S-004"
+   ],
+   "rationale": "white on black"
+  },
+  "text_on_accent": {
+   "hex": "#FFFFFF",
+   "evidence": [
+    "VIS-01"
+   ],
+   "rationale": "white text on orange packaging"
+  }
+ },
+ "typography": {
+  "heading_family": "Inter",
+  "body_family": "Inter",
+  "heading_weight": 800,
+  "body_weight": 500,
+  "evidence": [
+   "stats.css_font_families"
+  ]
+ },
+ "voice": {
+  "address_form": "vi",
+  "emoji_min": 2,
+  "emoji_max": 5,
+  "caption_chars_min": 60,
+  "caption_chars_max": 600,
+  "cta_patterns": [
+   "Kliknite na link u opisu profila!"
+  ],
+  "hashtags": {
+   "always": [
+    "#gymbeamhr",
+    "#gbfit"
+   ],
+   "audience": [
+    "#gbmen",
+    "#gbwomen",
+    "#gbig"
+   ],
+   "topical_max": 1,
+   "total_min": 4,
+   "total_max": 5
+  },
+  "evidence": [
+   "S-001"
+  ]
+ },
+ "visual": {
+  "logo_placement": "top-left",
+  "layout_patterns": [
+   "bold headline over orange block",
+   "packshot on white"
+  ],
+  "photo_style": "clean studio packshots",
+  "do": [
+   "orange + black + white",
+   "large bold Inter headlines"
+  ],
+  "dont": [
+   "gift bundles",
+   "price tags",
+   "claim badges"
+  ]
+ },
+ "implications_for_plan": [
+  "Use only clean packshots (AS-002, AS-003, AS-010) and the lifestyle image AS-004.",
+  "Lean on verified quality facts (Germany, HPLC, vegan, lab tests)."
+ ]
+}

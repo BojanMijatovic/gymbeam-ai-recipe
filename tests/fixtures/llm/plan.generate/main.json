@@ -1,0 +1,209 @@
+{
+ "posts": [
+  {
+   "goal": "purchase_interest",
+   "primary_kpi": "profile link clicks",
+   "format": "reel",
+   "format_spec": {
+    "aspect": "9:16",
+    "scenes": 6,
+    "duration_s": 16,
+    "slides": null
+   },
+   "product": "kreatin1-monohidrat-gymbeam",
+   "concept_title_hr": "100% Kreatin u 15 sekundi",
+   "concept_title_en": "100% Creatine in 15 seconds",
+   "concept_summary": "Three verified quality facts as bold kinetic type over the real packshot, then the brand CTA. The authorised claim with its condition is in the caption.",
+   "key_messages": [
+    {
+     "text_en": "Made in own production in Germany",
+     "refs": [
+      "F-023"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Lab-tested with the HPLC method",
+     "refs": [
+      "F-024"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Suitable for vegans",
+     "refs": [
+      "F-025"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Authorised creatine claim with the 3 g daily condition",
+     "refs": [
+      "HC-01"
+     ],
+     "placement": "caption"
+    }
+   ],
+   "rationale": [
+    {
+     "reason": "Website accent and packaging share the brand orange, so a bold orange reel is on-brand",
+     "evidence": [
+      "A-001"
+     ]
+    },
+    {
+     "reason": "Verified quality facts are the brand's strongest content pillar",
+     "evidence": [
+      "A-003"
+     ]
+    }
+   ],
+   "visual_direction": "Orange #FF4100 and white blocks, Inter 800 headlines, packshot AS-002 hero.",
+   "assets": [
+    "AS-002",
+    "AS-004"
+   ],
+   "cta_hr": "Kliknite na link u opisu profila!",
+   "risks": [
+    "HC-01 wording must be verified on EUR-Lex before use"
+   ],
+   "alternative": {
+    "concept_title_hr": "Just Whey u 15 sekundi",
+    "concept_summary": "Same structure for Just Whey.",
+    "why_not_primary": "Creatine facts are stronger on-screen"
+   }
+  },
+  {
+   "goal": "saves",
+   "primary_kpi": "saves",
+   "format": "carousel",
+   "format_spec": {
+    "aspect": "4:5",
+    "slides": 6,
+    "scenes": null,
+    "duration_s": null
+   },
+   "product": "kreatin1-monohidrat-gymbeam",
+   "concept_title_hr": "Kreatin: 4 stvari koje trebate znati",
+   "concept_title_en": "Creatine: 4 things to know",
+   "concept_summary": "An educational carousel with a closed list of supportable statements, ending on the product.",
+   "key_messages": [
+    {
+     "text_en": "What the authorised claim says",
+     "refs": [
+      "HC-01"
+     ],
+     "placement": "both"
+    },
+    {
+     "text_en": "Micronised, dissolves well",
+     "refs": [
+      "F-022"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Independent anti-doping lab test (Cologne List)",
+     "refs": [
+      "F-014"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Suitable for vegans",
+     "refs": [
+      "F-025"
+     ],
+     "placement": "on_screen"
+    }
+   ],
+   "rationale": [
+    {
+     "reason": "Quality facts are well documented",
+     "evidence": [
+      "A-003"
+     ]
+    },
+    {
+     "reason": "Carousel suits saving educational content",
+     "evidence": [
+      "A-001"
+     ]
+    }
+   ],
+   "visual_direction": "White slides with black type, orange numbers, last slide packshot AS-003.",
+   "assets": [
+    "AS-003"
+   ],
+   "cta_hr": "Spremite objavu za kasnije 📌",
+   "risks": [
+    "Do not drift into myths or safety claims"
+   ],
+   "alternative": {
+    "concept_title_hr": "Kako prepoznati kvalitetan kreatin",
+    "concept_summary": "Quality markers only.",
+    "why_not_primary": "Less broad"
+   }
+  },
+  {
+   "goal": "comments",
+   "primary_kpi": "comments",
+   "format": "image",
+   "format_spec": {
+    "aspect": "4:5",
+    "slides": 1,
+    "scenes": null,
+    "duration_s": null
+   },
+   "product": "protein-just-whey-gymbeam",
+   "concept_title_hr": "Koji je vaš omiljeni okus?",
+   "concept_title_en": "Which is your favourite flavour?",
+   "concept_summary": "Nine numbered text tiles with the official flavour names and one hero packshot; answer with a number.",
+   "key_messages": [
+    {
+     "text_en": "Nine flavours available",
+     "refs": [
+      "F-029",
+      "F-030",
+      "F-031"
+     ],
+     "placement": "on_screen"
+    },
+    {
+     "text_en": "Grass-fed whey, at least 22 g protein per 30 g",
+     "refs": [
+      "F-052"
+     ],
+     "placement": "caption"
+    }
+   ],
+   "rationale": [
+    {
+     "reason": "Low-effort question invites comments",
+     "evidence": [
+      "A-004"
+     ]
+    },
+    {
+     "reason": "Flavours are verified facts",
+     "evidence": [
+      "A-003"
+     ]
+    }
+   ],
+   "visual_direction": "Orange background, white tiles with black numbers, packshot AS-010 on a white card.",
+   "assets": [
+    "AS-010"
+   ],
+   "cta_hr": "Napišite broj u komentaru 👇",
+   "risks": [
+    "Flavour names must be exact"
+   ],
+   "alternative": {
+    "concept_title_hr": "Okus za blagdane",
+    "concept_summary": "Holiday framing.",
+    "why_not_primary": "Seasonal fit unverified"
+   }
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "BrandSans"; src: url("{{ font_url }}") format("truetype"); font-weight: 100 900; font-style: normal; }
+:root {
+  --primary: {{ c.primary }}; --accent: {{ c.accent }}; --bg: {{ c.background }}; --text: {{ c.text }};
+  --on-primary: {{ c.text_on_primary }}; --on-accent: {{ c.text_on_accent }};
+  --w: {{ w }}px; --h: {{ h }}px; --m: 64px; --radius: 28px;
+  --hw: {{ heading_weight }}; --bw: {{ body_weight }};
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: var(--w); height: var(--h); overflow: hidden; background: var(--bg); }
+body { font-family: "BrandSans", sans-serif; color: var(--text); -webkit-font-smoothing: antialiased;
+       font-feature-settings: "ss01" 0, "cv11" 1; text-rendering: geometricPrecision; }
+.canvas { position: relative; width: var(--w); height: var(--h); overflow: hidden; }
+.txt { hyphens: none; overflow-wrap: normal; word-break: normal; }
+.h-xl { font-weight: 900; letter-spacing: -0.035em; line-height: 0.96; }
+.h-l  { font-weight: var(--hw); letter-spacing: -0.03em; line-height: 1.02; }
+.h-m  { font-weight: var(--hw); letter-spacing: -0.02em; line-height: 1.08; }
+.body { font-weight: var(--bw); line-height: 1.32; letter-spacing: -0.005em; }
+.label { font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.logo { position: absolute; height: 40px; }
+.logo img { height: 100%; display: block; }
+.logo.on-dark img { filter: invert(1); }   /* white variant (used on the official packaging) */
+.counter { position: absolute; top: var(--m); right: var(--m); font-weight: 700; font-size: 30px; letter-spacing: 0.04em; }
+.pill { display: inline-block; border-radius: 999px; padding: 22px 38px; font-weight: 800; font-size: 36px; letter-spacing: -0.01em; }
+.card { position: absolute; background: #FFFFFF; border-radius: var(--radius); overflow: hidden;
+        display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0,0,0,0.18); }
+.card img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+.bar { position: absolute; background: var(--accent); }
+.fit { overflow: hidden; }
+{% block style %}{% endblock %}
+</style>
+</head>
+<body>
+<div class="canvas" id="canvas">
+{% block content %}{% endblock %}
+</div>
+<script>
+// Shrink text that overflows its box (deterministic: same text + font ⇒ same size).
+// Tight line-heights make glyph ascenders/descenders count towards scrollHeight, so allow ~0.3em of ink overflow.
+function overflows(el, size) {
+  return el.scrollHeight > el.clientHeight + 0.3 * size || el.scrollWidth > el.clientWidth + 2;
+}
+function fitAll() {
+  document.querySelectorAll('.fit').forEach(el => {
+    let size = parseFloat(getComputedStyle(el).fontSize);
+    const min = parseFloat(el.dataset.min || 24);
+    while (overflows(el, size) && size > min) {
+      size -= 2; el.style.fontSize = size + 'px';
+    }
+    el.dataset.finalSize = size;
+    el.dataset.overflow = overflows(el, size) ? '1' : '0';
+  });
+}
+window.__ready = document.fonts.ready.then(() => { fitAll(); return true; });
+</script>
+</body>
+</html>

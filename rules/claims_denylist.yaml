@@ -1,0 +1,59 @@
+# Denylist for post copy (docs/05_health_claims_compliance.md §3, docs/11_rules/claims.md §3).
+# Patterns: Python regex, matched case-insensitively against copy text after the product-name allowlist
+# is removed. Stems (e.g. "oporav\w*") cover Croatian inflections.
+
+rules_version: 1.0.0
+
+product_name_allowlist:
+  - "100% Kreatin"
+  - "100 % Kreatin"
+  - "Kreatin Creapure®"
+  - "Just Whey"
+  - "Grass-Fed"
+  - "Pre-workout"
+
+rules:
+  - id: DN-01
+    name: cognitive claims for creatine
+    patterns: ['\b(mozak|mozg\w*|pamćenj\w*|koncentracij\w*|fokus\w*|kognitiv\w*)\b']
+    requires_context: creatine
+  - id: DN-02
+    name: promised timeframe
+    patterns:
+      - '\bza (\d+|jedan|dva|tri|četiri|pet) (dan\w*|tjed\w*|mjesec\w*)\b'
+      - '\bveć (nakon|tijekom|za)\b[^.]{0,40}\b(dan\w*|tjed\w*|mjesec\w*)'
+      - '\brazlik\w* ćete osjetiti\b'
+  - id: DN-03
+    name: quantified or promised performance gain
+    patterns:
+      - '\bviše ponavljanja\b'
+      - '\+\s?\d+\s?%'
+      - '\b(brž\w*|brz\w*) (oporav\w*|rezultat\w*)\b'
+      - '\b(garantiran\w*|zajamčen\w*|sigurno ćete)\b'
+  - id: DN-04
+    name: disease / medical
+    patterns: ['\b(liječ\w*|izlječ\w*|terapij\w*|lijek\w*|detoks\w*|sprječava\w* bolest\w*|bolest\w*)\b']
+  - id: DN-05
+    name: prices and promotions
+    patterns:
+      - '\d+[.,]?\d*\s?(€|eur\b|kn\b)'
+      - '\b(popust\w*|akcij\w*|sniž\w*|rasprodaj\w*|black friday)\b'
+      - '-\s?\d+\s?%'
+      - '\b(samo do|do isteka zaliha|zadnji dan)\b'
+  - id: DN-06
+    name: ratings and superlatives
+    patterns: ['\b(zvjezdic\w*|ocjen\w*|recenzij\w*|najbolj\w*|broj 1|br\. 1)\b', '#1\b']
+  - id: DN-07
+    name: testimonials / attributed statements
+    patterns: ['\b(kaže|kažu|izjavi\w*|preporučuje)\b']
+  - id: DN-08
+    name: dosage beyond the label or claim condition
+    patterns: ['\b(\d+([,.]\d+)?)\s?g (dnevno|na dan)\b']
+    allowed_values: ["3"]
+  - id: DN-09
+    name: general non-specific benefit without an authorised claim
+    patterns: ['\b(oporav\w*|regeneracij\w*|energij\w*|performans\w*|za zdravlje|više snage)\b']
+    allowed_if_post_has_hc: true
+  - id: DN-10
+    name: nutrition-claim wording (not used in v1)
+    patterns: ['\b(izvor proteina|bogat\w* proteinima|visok\w* udio|bez šećera|light)\b']

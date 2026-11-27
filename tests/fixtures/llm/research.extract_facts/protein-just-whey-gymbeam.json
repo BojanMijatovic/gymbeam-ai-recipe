@@ -1,0 +1,8 @@
+{
+  "facts": [
+    {"attribute": "protein_per_serving", "value": "najmanje 22 g bjelančevina u 30 g", "unit": "g", "quote": "Najmanje 22 g bjelančevina"},
+    {"attribute": "composition", "value": "enzimi DigeZyme®", "unit": null, "quote": "enzimi DigeZyme®"},
+    {"attribute": "origin", "value": "proizveden u Njemačkoj", "unit": null, "quote": "proizveden u Njemačkoj"}
+  ],
+  "gaps": ["stub fixture — replace with a recorded real response"]
+}

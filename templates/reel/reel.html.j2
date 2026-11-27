@@ -1,0 +1,58 @@
+{% extends "base.html.j2" %}
+{# Reel 1080×1920. Safe area for text/key elements: x 65–940, y 270–1250 (11_rules/instagram_formats.md §2). #}
+{% block style %}
+.scene { position: absolute; inset: 0; opacity: 0; }
+.scene.accent { background: var(--accent); }
+.scene.light { background: var(--bg); }
+.scene.dark { background: var(--primary); }
+.safe { position: absolute; left: 65px; top: 270px; width: 875px; height: 980px; }
+.hl { position: absolute; left: 0; width: 875px; }
+.r-label { font-size: 220px; font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: var(--accent); }
+.r-pill { display: inline-block; border-radius: 999px; padding: 24px 40px; font-weight: 800; font-size: 46px; }
+.deco { position: absolute; left: 0; bottom: 0; width: var(--w); height: 560px; }
+@keyframes sceneIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sceneOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes up       { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes pop      { from { transform: scale(0.86); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes slideL   { from { transform: translateX(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
+{% endblock %}
+{% block content %}
+{% for sc in scenes %}
+{% set t0 = sc.start %}{% set t1 = sc.start + sc.duration %}
+<div class="scene {{ sc.bg }}" id="scene{{ loop.index }}"
+     style="animation: sceneIn .28s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .25s ease-in {{ t1 - 0.25 }}s forwards{% endif %};">
+  {% if sc.template == "T-scene_hook" %}
+    <div class="deco" style="background: var(--primary);"></div>
+    <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
+    <div class="safe">
+      <div class="hl h-xl txt fit" data-min="64" style="top: 90px; height: 370px; font-size: 132px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.15 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 478px; height: 90px; font-size: 50px; color: var(--primary); animation: up .5s ease-out {{ t0 + 0.35 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      {% if sc.asset_url %}<div class="card" style="left: 455px; top: 590px; width: 390px; height: 390px; padding: 20px; animation: pop .55s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.45 }}s both;"><img src="{{ sc.asset_url }}"></div>{% endif %}
+    </div>
+  {% elif sc.template == "T-scene_fact" %}
+    <div class="deco" style="background: var(--accent);"></div>
+    <div class="safe">
+      {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
+      <div class="hl h-l txt fit" data-min="56" style="top: 300px; height: 470px; font-size: 104px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+    </div>
+  {% elif sc.template == "T-scene_product" %}
+    <div class="safe">
+      {% if sc.asset_url %}<div class="card" style="left: 0; top: 0; width: 800px; height: 800px; padding: 0; animation: pop .6s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.1 }}s both;"><img src="{{ sc.asset_url }}" style="width:100%;height:100%;object-fit:cover;"></div>{% endif %}
+      <div class="hl h-m txt fit" data-min="36" style="top: 830px; height: 140px; font-size: 60px; color: var(--on-primary); animation: up .5s ease-out {{ t0 + 0.35 }}s both;">{{ sc.s.headline }}</div>
+    </div>
+  {% elif sc.template == "T-scene_cta" %}
+    <div class="deco" style="background: var(--primary);"></div>
+    <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
+    <div class="safe">
+      <div class="hl h-xl txt fit" data-min="64" style="top: 140px; height: 520px; font-size: 128px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.15 }}s both;">{{ sc.s.headline }}</div>
+      {% if sc.s.cta %}<div class="hl" style="top: 720px; animation: pop .5s ease-out {{ t0 + 0.4 }}s both;"><span class="r-pill txt" style="background: var(--primary); color: var(--on-primary);">{{ sc.s.cta }}</span></div>{% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endfor %}
+<script>
+window.__seek = (ms) => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }); };
+window.__seek(0);
+</script>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html.j2" %}
+{% block style %}
+.canvas { background: var(--accent); }
+.headline { position: absolute; left: var(--m); top: 150px; width: 600px; height: 300px; font-size: 80px; color: var(--on-accent); }
+.asset { right: var(--m); top: 120px; width: 330px; height: 330px; padding: 20px; }
+.grid { position: absolute; left: var(--m); top: 490px; width: 952px; display: grid; grid-template-columns: repeat(3, 1fr);
+        gap: 20px; }
+.tile { background: #FFFFFF; border-radius: 22px; height: 192px; padding: 20px 20px 18px; display: flex; flex-direction: column;
+        justify-content: space-between; }
+.tile .n { width: 58px; height: 58px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
+           font-weight: 900; font-size: 32px; display: flex; align-items: center; justify-content: center; }
+.tile .name { font-weight: 800; font-size: 30px; line-height: 1.08; letter-spacing: -0.015em; color: var(--text); height: 66px; }
+.cta { position: absolute; left: var(--m); bottom: 64px; }
+.cta .pill { background: var(--primary); color: var(--on-primary); font-size: 42px; }
+{% endblock %}
+{% block content %}
+<div class="logo" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
+<div class="headline h-l txt fit" data-min="48">{{ s.headline }}</div>
+{% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
+<div class="grid">
+{% for item in s['items'] %}<div class="tile"><div class="n txt">{{ loop.index }}</div><div class="name txt fit" data-min="20">{{ item }}</div></div>
+{% endfor %}
+</div>
+{% if s.cta %}<div class="cta"><span class="pill txt">{{ s.cta }}</span></div>{% endif %}
+{% endblock %}

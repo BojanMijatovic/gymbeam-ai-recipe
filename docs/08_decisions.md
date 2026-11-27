@@ -1,0 +1,155 @@
+# 08 — Decision log
+
+Architecture Decision Records in short form. Each decision states context, the choice, rejected alternatives and consequences. Status: `Accepted` · `Proposed` (awaiting confirmation) · `Superseded`.
+
+---
+
+### D1 — Brand: GymBeam Hrvatska (@gymbeamhr)
+- **Status:** Accepted (2026-11-27)
+- **Context:** Task recommends GymBeam HR; any real brand with an IG profile is allowed.
+- **Decision:** Use GymBeam HR.
+- **Why:** Richest public data (large webshop with server-rendered product pages and clean packshots); a well-known brand makes consistency easy to judge against a clear reference; supplements make the fact-vs-claim guardrail meaningful.
+- **Rejected:** A smaller/less known brand — fewer public assets and facts to ground the posts in.
+- **Consequences:** The result rests on the quality of the recipe, not on brand novelty. A second-brand run is a nice-to-have proof of generality.
+
+### D2 — Text/vision AI via Claude Code headless (`claude -p`), Anthropic API as fallback
+- **Status:** Accepted (2026-11-27) — `claude -p … --output-format json` returned `OK` in a plain terminal; auth via claude.ai Max subscription
+- **Context:** No API keys, zero budget. Task names Claude Code as an acceptable environment.
+- **Decision:** `LLM_PROVIDER=claude_cli` by default; `anthropic_api` behind the same interface, labelled **experimental, untested** (no key available to test it — D17).
+- **Rejected:** API-only (no key available); prompt-package-only without code (user chose code; weaker on resumability and QA).
+- **Consequences:**
+  - Reviewers need Claude Code *or* an Anthropic key.
+  - The CLI's default model changes with its version (test returned `claude-opus-4-6` on v2.1.63) → model is always pinned with `--model` and the actually used model is read from `modelUsage` into the manifest.
+  - Each call carries ~23K tokens of Claude Code default context → the provider replaces the system prompt and disables tools/MCP for text steps, and phases batch their work.
+  - `total_cost_usd` is logged as an API-equivalent estimate (not billed on a subscription).
+  - Cannot be run from inside a Claude Code session (nested-session guard) → the pipeline is started from a normal terminal.
+
+### D3 — Hybrid visuals: AI art direction + deterministic rendering + real product assets
+- **Status:** Accepted
+- **Context:** R-15 requires accurate logo/product/label; image models distort labels and Croatian text; no image-API budget.
+- **Decision:** Claude produces slide specs and copy; HTML/CSS templates render PNG/MP4; packshots and logo come unmodified from the webshop. Generative images are an optional plugin for backgrounds only.
+- **Rejected:** Fully generated images (label/text errors); local diffusion models (setup cost, poor reproducibility).
+- **Consequences:** Guaranteed product accuracy and diacritics, high reproducibility, zero cost. Trade-off: no photorealistic AI scenes by default — mitigated by webshop lifestyle photos and the optional plugin. Brand assets (logo, packshots) are used only inside this unpublished demonstration, as the task requires.
+
+### D4 — Fact store with provenance + EU health-claims allowlist
+- **Status:** Accepted
+- **Context:** R-07, R-08, R-17; EU Reg. 1924/2006 for supplements; webshop marketing copy contains statements that are not authorised claims.
+- **Decision:** `facts.json` (source URL, date, status, conflict flag) for product facts; `claims_allowlist.yaml` / `claims_denylist.yaml` for health claims; every statement in copy references an ID; QA enforces.
+- **Rejected:** Free-form copywriting with a "be accurate" instruction.
+- **Consequences:** More upfront work; produces the strongest "own refinement" example for the PDF.
+
+### D5 — Phases communicate only through files; resumable with `--from`
+- **Status:** Accepted
+- **Context:** R-20–R-23, R-27.
+- **Decision:** Six phases; each validates input/output schemas; manifest tracks hashes; downstream marked stale on upstream change.
+- **Rejected:** Single mega-prompt; in-memory orchestration.
+- **Consequences:** Intermediate results double as deliverables and audit trail.
+
+### D6 — Form of address: formal/plural "Vi"
+- **Status:** Accepted (re-confirm after full 12-post analysis)
+- **Context:** 3/3 sampled captions and webshop copy use "Vi".
+- **Decision:** "Vi" is a brand token; QA checks consistency.
+- **Rejected:** Informal "ti" (common in fitness, but not this brand's voice).
+
+### D7 — No people on visuals
+- **Status:** Accepted
+- **Context:** People are optional (task §4); identity consistency across frames is hard; likeness rights; alt-text of recent posts mentions no people.
+- **Decision:** Product- and typography-led visuals only.
+- **Rejected:** AI-generated people / influencers.
+- **Consequences:** R-16 not triggered. If full analysis shows people are central to the brand's feed, document the deviation in the PDF.
+
+### D8 — Languages: captions in Croatian; documentation and PDF in English
+- **Status:** Accepted
+- **Context:** Brand is Croatian; submission may be HR or EN; LLM-written Croatian tends to drift into Serbian/Bosnian forms, and no native Croatian proofreader is available.
+- **Decision:** All post copy in standard Croatian with language QA; long-form documentation in English.
+- **Consequences:** Croatian is confined to short, heavily checked texts (copy), which get a dedicated QA step and a human read-through.
+
+### D9 — No prices, discounts, promo dates or ratings in posts
+- **Status:** Accepted
+- **Context:** Prices and promos change daily (Black Friday ongoing); ratings conflict between pages.
+- **Decision:** Exclude them from posts (denylist DN-05, DN-06). Keep snapshots in research for reference only.
+- **Consequences:** Posts stay evergreen and verifiable.
+
+### D10 — Python-only stack (Playwright + ffmpeg for video)
+- **Status:** Accepted
+- **Context:** Deadline; reviewers must install it easily.
+- **Decision:** One language; reels rendered from HTML/CSS frames via Playwright and encoded with ffmpeg.
+- **Rejected:** Remotion (adds Node toolchain + licence considerations).
+
+### D11 — Delivery as GitHub repository and ZIP
+- **Status:** Accepted (2026-11-27)
+- **Context:** Task accepts GitHub or ZIP.
+- **Decision:** ZIP attached to the e-mail is the guaranteed path (a private repo is unreadable to reviewers without an invite); GitHub repo as an optional extra; example run included in both. Details: [10_specs/S08_submission.md](10_specs/S08_submission.md).
+
+### D12 — Model: `claude-opus-5-5` for every task; effort tuned per task
+- **Status:** Accepted (2026-11-27)
+- **Context:** Aliases verified: `opus` → `claude-opus-5-5`, `sonnet` → `claude-sonnet-5-5`, `fable` → `claude-fable-5-2`. Subscription path → no per-call billing; quality of Croatian copy and judgement drives the result.
+- **Decision:** One model (`claude-opus-5-5`) pinned for all tasks; reasoning depth set per task with `--effort` (low → high); cheaper models only as an explicit per-task config override.
+- **Rejected:** Sonnet for cheaper steps by default (cost is not the constraint here; one model = simpler, consistent behaviour); Fable 5.2 (higher price, not needed for these tasks).
+- **Consequences:** Effort is the tuning lever; initial values in S07 §4, adjusted only on measured QA results.
+
+### D13 — Reproducibility through structure, not fixed randomness
+- **Status:** Accepted
+- **Context:** Current Claude models reject `temperature`/`top_p`; outputs will vary between runs. The task expects comparable quality, not identical output (R-31).
+- **Decision:** Constrain variation with schemas, the fact store, claim lists, templates/tokens, QA checks and human gates; document what may and may not vary (S07 §6).
+
+### D14 — Facts must carry a verbatim quote that code verifies
+- **Status:** Accepted
+- **Context:** LLM extraction can paraphrase or hallucinate.
+- **Decision:** `research.extract_facts` returns a quote per fact; code accepts the fact only if the quote is found in the cached source text.
+- **Consequences:** Hallucinated facts are dropped mechanically; provenance becomes checkable by reviewers.
+
+### D15 — No automated Instagram access; human-provided screenshots + URLs
+- **Status:** Accepted (2026-11-27)
+- **Context:** `instagram.com/robots.txt` disallows every automated agent (`User-agent: *` → `Disallow: /`) and states that automated collection requires Meta's express written permission. The first spec draft planned to fetch profile and post pages — contradicting both that file and our own "respect robots.txt" policy.
+- **Decision:** The recipe never requests `instagram.com`. A human saves screenshots of the profile and the 12 latest posts, their URLs, and a **verbatim copy of each caption** in `posts.yaml` (~25 min). Captions are therefore exact human-provided inputs (`VERIFIED`, with URL); counts and visual observations read from screenshots by Claude vision are `ASSUMPTION` (machine-transcribed).
+- **Rejected:** Scraping (terms + robots); third-party Instagram viewers (same data, worse provenance, 403s observed); Instagram Graph API (needs the brand's own business account and app review — not available for a demo).
+- **Consequences:** One more human action, documented in S01 §5. Analysis evidence stays traceable (screenshot + URL). For a real client, the Graph API on the brand's own account is the proper source — part of the improvement proposal.
+
+### D16 — Unattended mode for reviewers (`--auto-approve`)
+- **Status:** Accepted (2026-11-27)
+- **Context:** Reviewers must be able to run the procedure (R-19); interactive gates would block an unattended run.
+- **Decision:** `--auto-approve` passes both gates automatically and records `decision: "auto"` in the manifest; QA blockers still stop delivery.
+- **Consequences:** Same pipeline for humans and reviewers; the difference is visible in the manifest.
+
+### D17 — Scope and simplifications after review
+- **Status:** Accepted (2026-11-27)
+- **Context:** Self-review and an independent review ([12_review_log.md](12_review_log.md)) found the MVP too large for the deadline and some paths untestable.
+- **Decision:**
+  - Docs frozen; further changes only via a decision-log entry.
+  - `anthropic_api` and all image providers are experimental or deferred; nothing untested is advertised as working.
+  - The LLM QA checks run as **one `qa.review` vision call per post** (claims, language, label legibility, rubric) instead of three.
+  - Instagram transcription merges into `analysis.visual`; captions come verbatim from `posts.yaml`.
+  - Fix loop: **1 retry** per post.
+  - Reel: if no valid MP4 by Saturday 13:00, fall back to an ffmpeg crossfade of still scenes.
+  - At least 3 hours on Saturday reserved for visual polish with the real assets.
+- **Consequences:** Fewer LLM calls (≈ 15–20 per run), less code, and more time for what reviewers see first: the posts.
+
+### D18 — Post concepts constrained by the claims rules
+- **Status:** Accepted (2026-11-27)
+- **Context:** Review showed that (a) a reel cannot show an authorised claim with its condition legibly; (b) "myth vs fact" about creatine invites unauthorised safety claims; (c) only one Just Whey packshot is known, so per-flavour images could show the wrong label.
+- **Decision:** In reels, health claims appear in the caption only; the education carousel uses a closed list of supportable statements; the flavour tiles are text-only unless an official image exists for each flavour.
+- **Consequences:** Encoded in [11_rules/claims.md](11_rules/claims.md), [11_rules/visual.md](11_rules/visual.md) and [07](07_content_plan_draft.md).
+
+### D19 — Copy and slide layout in one call (`production.copy`); art direction is code
+- **Status:** Accepted (2026-11-27, build)
+- **Context:** S05 planned two LLM calls per post (copy, then art direction). With fixed templates, slot limits and tokens, the second call only maps texts to template slots.
+- **Decision:** One `production.copy` call returns caption + slides with the chosen template, texts, refs, asset and scene durations; code validates slot limits, refs, reading time and formats, with one repair round.
+- **Consequences:** ≈ 3 fewer LLM calls per run; `production.art_direction` is not used.
+
+### D20 — Official product images filtered by vision before use
+- **Status:** Accepted (2026-11-27, build)
+- **Context:** Of 14 official product images, 8 are promo bundles (gift T-shirts/socks, orange promo backgrounds) and one carries claim badges ("rapid effect"). Using them would imply a promotion or an unauthorised claim.
+- **Decision:** `analysis.visual` flags `promo_or_gift_items` and `claim_badges`; only clean packshots/lifestyle images with legible labels and no people are `usable_in_posts`.
+- **Consequences:** Demo uses AS-002, AS-003, AS-004 (creatine) and AS-010 (Just Whey).
+
+### D21 — Brand font and accent colour measured from the site CSS (font discovery moved into MVP)
+- **Status:** Accepted (2026-11-27, build)
+- **Context:** Deferred in the MVP plan, but cheap: the site's stylesheets declare `Inter` (OFL licence) and `#FF4100` is the most frequent colour, matching the packaging.
+- **Decision:** Phase 2 reads linked stylesheets (robots-checked) into `font_candidates.json` and CSS colour frequencies; Inter is bundled locally (`templates/fonts/`, OFL).
+
+### D22 — EUR-Lex wording entered by a human
+- **Status:** Accepted (2026-11-27, build)
+- **Context:** EUR-Lex answers automated requests with an empty `202` (bot protection); the recipe does not get around it.
+- **Decision:** The Croatian claim wording is copied by a human from the EUR-Lex page into `rules/claims_allowlist.yaml` (`text_hr`, `condition_hr`, `source_url`, `verified_at`, `verified: true`). Until then QA blocks all health claims and posts use product facts only.
+

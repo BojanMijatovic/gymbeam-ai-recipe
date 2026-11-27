@@ -1,0 +1,76 @@
+# Machine-readable Croatian language rules (docs/11_rules/croatian_language.md).
+# tier deny   → QA-LNG-01 blocker; tier prefer → minor warning.
+# Patterns are Python regex, case-insensitive, matched on word boundaries after brand terms are masked.
+
+rules_version: 1.0.0
+
+brand_terms:            # never flagged (masked before matching)
+  - "100% Kreatin"
+  - "100 % Kreatin"
+  - "Just Whey"
+  - "Grass-Fed"
+  - "Pre-workout"
+  - "Creapure®"
+  - "DigeZyme®"
+  - "BCAA"
+  - "HPLC"
+  - "Made in Germany"
+  - "BOX NOW"
+  - "cookies & cream"
+  - "gourmet vanilla"
+
+vocabulary:
+  - { tier: deny,   pattern: '\bukus(a|u|om|i|e|ima)?\b',          use: okus }
+  - { tier: deny,   pattern: '\bnedelj\w*\b',                       use: tjedan }
+  - { tier: deny,   pattern: '\bhiljad\w*\b',                       use: tisuća }
+  - { tier: deny,   pattern: '\bhleb\w*\b',                         use: kruh }
+  - { tier: deny,   pattern: '\bkaf(a|e|i|u|om)\b',                 use: kava }
+  - { tier: deny,   pattern: '\bkaši(k|č)\w*\b',                    use: žlica / žličica }
+  - { tier: deny,   pattern: '\bmeric\w*\b',                        use: mjerica }
+  - { tier: deny,   pattern: '\bpakovanj\w*\b',                     use: pakiranje }
+  - { tier: deny,   pattern: '\bkes(a|e|i|u|om|ic\w*)\b',           use: vrećica }
+  - { tier: deny,   pattern: '\bflaš\w*\b',                         use: boca }
+  - { tier: deny,   pattern: '\bšolj\w*\b',                         use: šalica }
+  - { tier: deny,   pattern: '\bkorp(a|e|i|u|om)\b',                use: košarica }
+  - { tier: deny,   pattern: '\bprocen(at|t\w*)\b',                 use: postotak }
+  - { tier: deny,   pattern: '\bvežb\w*\b',                         use: vježba / vježbati }
+  - { tier: deny,   pattern: '\bbelančevin\w*\b',                   use: bjelančevine }
+  - { tier: deny,   pattern: '\bsportist\w*\b',                     use: sportaš }
+  - { tier: deny,   pattern: '\btakmič\w*\b',                       use: natjecanje / natjecatelj }
+  - { tier: deny,   pattern: '\bhemij\w*\b|\bhemijsk\w*\b',          use: kemija / kemijski }
+  - { tier: deny,   pattern: '\btačn\w*\b|\btačk\w*\b',              use: točno / točka }
+  - { tier: deny,   pattern: '\bbezbed\w*\b',                       use: siguran / sigurnost }
+  - { tier: deny,   pattern: '\bobezbed\w*\b',                      use: osigurati }
+  - { tier: deny,   pattern: '\bučestvova\w*\b|\bučestvuj\w*\b',     use: sudjelovati }
+  - { tier: deny,   pattern: '\burad(i|it\w*|io|ila|ili)\b',         use: napraviti / učiniti }
+  - { tier: deny,   pattern: '\bpomorandž\w*\b',                    use: naranča }
+  - { tier: deny,   pattern: '\bparadajz\w*\b',                     use: rajčica }
+  - { tier: deny,   pattern: '\bpirinač\w*\b',                      use: riža }
+  - { tier: deny,   pattern: '\bsup(a|e|i|u|om)\b',                 use: juha }
+  - { tier: deny,   pattern: '\bsos(a|u|om|ovi)?\b',                use: umak }
+  - { tier: deny,   pattern: '\brern\w*\b',                         use: pećnica }
+  - { tier: deny,   pattern: '\bsmes(a|e|i|u|om)\b',                use: smjesa }
+  # ekavian forms — explicit word list only (e.g. "vremena" is valid Croatian genitive, so "vrem\w*" would be wrong)
+  - { tier: deny,   pattern: '\b(lepo|lepa|lepi|lepu|mleko|mlekom|telo|telu|telom|vreme|dete|deteta|mesec\w*|uvek|posle|celo|celog|celu)\b', use: ijekavian form }
+  - { tier: deny,   pattern: '\b(decembar|januar|februar|novembar|oktobar|septembar|avgust)\w*\b', use: Croatian month names }
+  - { tier: deny,   pattern: '\b(komentarisa\w*|organizova\w*|motivisa\w*|definisa\w*|kontrolisa\w*|fokusira\w*isa\w*)\b', use: -irati verb form }
+  - { tier: deny,   pattern: '\bda li\b',                           use: je li / glagol + li }
+  - { tier: prefer, pattern: '\bsedmic\w*\b',                       use: tjedan }
+  - { tier: prefer, pattern: '\bkupovin\w*\b',                      use: kupnja }
+  - { tier: prefer, pattern: '\bisporuk\w*\b',                      use: dostava }
+  - { tier: prefer, pattern: '\bporodic\w*\b',                      use: obitelj }
+  - { tier: prefer, pattern: '\bpraznic\w*\b',                      use: blagdani }
+  - { tier: prefer, pattern: '\bsačuva\w*\b',                       use: spremiti }
+  - { tier: prefer, pattern: '\bvanil(a|e|i|u|om)\b',               use: vanilija }
+
+# Address form markers (docs/11_rules/croatian_language.md §4)
+address:
+  vi_markers: ['\b(vi|vas|vama|vam|vaš\w*)\b']
+  vi_imperatives: [spremite, napišite, kliknite, probajte, isprobajte, pogledajte, javite, naručite, iskoristite,
+                   pridružite, podijelite, ostavite, označite, recite, pratite, otkrijte, ne propustite]
+  ti_markers: ['\b(tebi|tebe|tvoj\w*)\b',
+               '\b(znaš|želiš|trebaš|možeš|voliš|imaš|probaš|vježbaš|treniraš|tražiš|biraš|misliš|kupuješ|uzimaš|piješ)\b']
+  ti_imperatives: [spremi, napiši, klikni, probaj, isprobaj, pogledaj, javi, naruči, iskoristi,
+                   pridruži, podijeli, ostavi, označi, reci, prati, otkrij]
+
+cta_markers: ['link u opisu', 'komentar', 'spremi', 'klikn', 'napiš', 'podijel', 'označ', 'pratite', 'link in bio']

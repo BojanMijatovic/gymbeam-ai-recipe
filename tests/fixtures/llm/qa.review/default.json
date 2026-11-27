@@ -1,0 +1,20 @@
+{
+ "claims": [],
+ "language": [],
+ "label": {
+  "legible": true,
+  "overlapped_or_cropped": false,
+  "wrong_variant_or_label": false,
+  "note": "stub review"
+ },
+ "rubric": {
+  "goal_fit": 4,
+  "brand_fit": 4,
+  "hook": 4,
+  "clarity": 4,
+  "readability": 4,
+  "coherence": 4,
+  "notes": "stub review — replace with a recorded real response"
+ },
+ "top_improvement": "none"
+}

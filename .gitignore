@@ -1,0 +1,27 @@
+# secrets
+.env
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# runs: only the committed example run is kept (see docs/10_specs/S08_submission.md)
+runs/*
+!runs/.gitkeep
+
+# render scratch
+**/frames/
+
+# packaging output
+dist/
+*.zip
+
+# spike results stay local
+spike/results/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

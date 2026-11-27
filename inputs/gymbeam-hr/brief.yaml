@@ -1,0 +1,35 @@
+# Demo brief — GymBeam Hrvatska (docs/10_specs/S01_brief.md §4)
+# The only place for brand-specific inputs. Answers below are the author's brief for the demo.
+
+brand_name: GymBeam Hrvatska
+instagram_handle: gymbeamhr
+website_url: https://gymbeam.hr/
+locale: hr-HR
+
+products:
+  - https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html
+  - https://gymbeam.hr/protein-just-whey-gymbeam.html
+
+audience: >
+  Rekreativni i napredni vježbači u Hrvatskoj (približno 18–40 godina) koji kupuju
+  dodatke prehrani online; žele jasne, provjerene informacije i dobar omjer cijene i kvalitete.
+
+goals: [purchase_interest, saves, comments]
+formats_allowed: [reel, carousel, image]
+post_count: 3
+
+# TODO(author, Q6): add 1–2 real accounts or posts that inspire the demo
+inspirations: []
+
+must_include: []
+must_avoid:
+  - cijene, popusti i rokovi akcija
+  - zdravstvene tvrdnje izvan EU popisa odobrenih tvrdnji
+  - osobe na vizualima
+
+assets:
+  logo: inputs/gymbeam-hr/logo.png            # saved by the author from gymbeam.hr (upload input); auto-detect is the fallback
+  product_images: []                          # auto-downloaded from the product pages in Phase 2
+  instagram_screenshots_dir: inputs/gymbeam-hr/instagram/
+
+tone_override: null

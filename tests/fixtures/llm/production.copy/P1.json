@@ -1,0 +1,90 @@
+{
+ "caption": {
+  "hook": "100% Kreatin u 15 sekundi ⚡",
+  "body": [
+   {
+    "text": "🇩🇪 Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj.",
+    "refs": [
+     "F-023"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "🔬 Laboratorijski testirano metodom HPLC.",
+    "refs": [
+     "F-024"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "🌱 Pogodno za vegane.",
+    "refs": [
+     "F-025"
+    ],
+    "kind": "fact"
+   }
+  ],
+  "cta": "Kliknite na link u opisu profila! 🛒",
+  "hashtags": [
+   "#gymbeamhr",
+   "#gbfit",
+   "#gbmen",
+   "#kreatin"
+  ]
+ },
+ "slides": [
+  {
+   "template": "T-scene_hook",
+   "headline": "100% Kreatin",
+   "sub": "Tri provjerene činjenice",
+   "refs": [],
+   "asset": "AS-002",
+   "duration_s": 3.0
+  },
+  {
+   "template": "T-scene_fact",
+   "label": "01",
+   "headline": "Vlastita proizvodnja u Njemačkoj",
+   "refs": [
+    "F-023"
+   ],
+   "duration_s": 3.0
+  },
+  {
+   "template": "T-scene_fact",
+   "label": "02",
+   "headline": "Laboratorijski testirano metodom HPLC",
+   "refs": [
+    "F-024"
+   ],
+   "duration_s": 3.0
+  },
+  {
+   "template": "T-scene_fact",
+   "label": "03",
+   "headline": "Pogodno za vegane",
+   "refs": [
+    "F-025"
+   ],
+   "duration_s": 2.5
+  },
+  {
+   "template": "T-scene_product",
+   "headline": "100% Kreatin – GymBeam",
+   "refs": [],
+   "asset": "AS-004",
+   "duration_s": 2.5
+  },
+  {
+   "template": "T-scene_cta",
+   "headline": "Link je u opisu profila",
+   "cta": "Saznajte više",
+   "refs": [],
+   "duration_s": 3.7
+  }
+ ],
+ "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam i tri činjenice: proizvodnja u Njemačkoj, HPLC test, pogodno za vegane.",
+ "gaps": [
+  "HC-01 nije korišten: hrvatski tekst još nije provjeren na EUR-Lexu."
+ ]
+}

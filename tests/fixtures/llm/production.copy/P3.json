@@ -1,0 +1,67 @@
+{
+ "caption": {
+  "hook": "Koji vam je omiljeni okus proteina Just Whey? 🥤",
+  "body": [
+   {
+    "text": "Devet okusa, a u svakoj dozi od 30 g najmanje 22 g bjelančevina 💪",
+    "refs": [
+     "F-052",
+     "F-029",
+     "F-032",
+     "F-033",
+     "F-034",
+     "F-035",
+     "F-036",
+     "F-037",
+     "F-038",
+     "F-039"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "Odgovor je samo jedan broj.",
+    "refs": [],
+    "kind": "mood"
+   }
+  ],
+  "cta": "Napišite broj u komentaru 👇",
+  "hashtags": [
+   "#gymbeamhr",
+   "#gbfit",
+   "#gbwomen",
+   "#protein"
+  ]
+ },
+ "slides": [
+  {
+   "template": "T-flavour_grid",
+   "headline": "Koji vam je omiljeni okus?",
+   "items": [
+    "Bez okusa",
+    "Bijela čokolada - kokos",
+    "Cookies & cream",
+    "Vanilija - sladoled",
+    "Banana",
+    "Čokoladni milkshake",
+    "Slani karamel",
+    "Borovnica jogurt",
+    "Gourmet vanilla"
+   ],
+   "cta": "Napišite broj u komentaru",
+   "refs": [
+    "F-029",
+    "F-032",
+    "F-033",
+    "F-034",
+    "F-035",
+    "F-036",
+    "F-037",
+    "F-038",
+    "F-039"
+   ],
+   "asset": "AS-010"
+  }
+ ],
+ "alt_text": "Narančasta podloga s devet numeriranih okusa proteina Just Whey i pakiranjem čokoladni milkshake.",
+ "gaps": []
+}

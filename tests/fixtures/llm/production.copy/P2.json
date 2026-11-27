@@ -1,0 +1,100 @@
+{
+ "caption": {
+  "hook": "Kreatin: 4 stvari koje trebate znati 💪",
+  "body": [
+   {
+    "text": "1️⃣ Mikroniziran je – samljeven u fine čestice koje se savršeno otapaju.",
+    "refs": [
+     "F-022"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "2️⃣ Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj.",
+    "refs": [
+     "F-023"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "3️⃣ Laboratorijski je testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List).",
+    "refs": [
+     "F-024",
+     "F-014"
+    ],
+    "kind": "fact"
+   },
+   {
+    "text": "4️⃣ Pogodan je za vegane.",
+    "refs": [
+     "F-025"
+    ],
+    "kind": "fact"
+   }
+  ],
+  "cta": "Spremite objavu za kasnije 📌",
+  "hashtags": [
+   "#gymbeamhr",
+   "#gbfit",
+   "#gbig",
+   "#kreatin"
+  ]
+ },
+ "slides": [
+  {
+   "template": "T-cover_hook",
+   "headline": "Kreatin: 4 stvari koje trebate znati",
+   "sub": "Spremite za kasnije",
+   "refs": [],
+   "asset": "AS-003"
+  },
+  {
+   "template": "T-fact_card",
+   "label": "1",
+   "headline": "Mikroniziran je",
+   "body": "Samljeven je u fine čestice koje se savršeno otapaju – bez grudica i taloga.",
+   "refs": [
+    "F-022"
+   ]
+  },
+  {
+   "template": "T-fact_card",
+   "label": "2",
+   "headline": "Proizveden u Njemačkoj",
+   "body": "U vlastitoj proizvodnji, prema standardima IFS, ISO i HACCP.",
+   "refs": [
+    "F-023"
+   ]
+  },
+  {
+   "template": "T-fact_card",
+   "label": "3",
+   "headline": "Laboratorijski provjeren",
+   "body": "Testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List).",
+   "refs": [
+    "F-024",
+    "F-014"
+   ]
+  },
+  {
+   "template": "T-fact_card",
+   "label": "4",
+   "headline": "Pogodan za vegane",
+   "body": "Kreatin u ovom proizvodu nije životinjskog podrijetla.",
+   "refs": [
+    "F-025"
+   ]
+  },
+  {
+   "template": "T-cta_end",
+   "headline": "100% Kreatin – GymBeam",
+   "cta": "Spremite objavu za kasnije",
+   "refs": [],
+   "asset": "AS-003"
+  }
+ ],
+ "alt_text": "Karusel od šest slajdova o kreatinu: mikronizacija, proizvodnja u Njemačkoj, laboratorijski testovi i pogodnost za vegane.",
+ "gaps": [
+  "Slajd o odobrenoj tvrdnji izostavljen dok se HR tekst ne provjeri."
+ ]
+}

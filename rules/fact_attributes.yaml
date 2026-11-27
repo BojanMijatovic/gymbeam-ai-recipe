@@ -1,0 +1,31 @@
+# Controlled vocabulary for facts (docs/10_specs/S02_research.md §3).
+# usable_in_copy: false  → may be recorded and analysed, never used in post copy (D9, claims rules).
+# multi: true            → several values are normal (no conflict when values differ).
+
+attributes:
+  name:                 { usable_in_copy: true,  multi: false }
+  category:             { usable_in_copy: true,  multi: true }
+  size:                 { usable_in_copy: true,  multi: true }
+  servings:             { usable_in_copy: true,  multi: true }
+  flavour:              { usable_in_copy: true,  multi: true }
+  composition:          { usable_in_copy: true,  multi: true }
+  protein_per_serving:  { usable_in_copy: true,  multi: false }
+  bcaa_per_serving:     { usable_in_copy: true,  multi: false }
+  origin:               { usable_in_copy: true,  multi: true }
+  testing:              { usable_in_copy: true,  multi: true }
+  certification:        { usable_in_copy: true,  multi: true }
+  diet:                 { usable_in_copy: true,  multi: true }
+  form:                 { usable_in_copy: true,  multi: true }
+  usage_on_label:       { usable_in_copy: true,  multi: true }
+  manufacturer:         { usable_in_copy: true,  multi: false }
+  distributor:          { usable_in_copy: false, multi: false }
+  brand_positioning:    { usable_in_copy: false, multi: true }
+  price:                { usable_in_copy: false, multi: true }
+  discount:             { usable_in_copy: false, multi: true }
+  promo:                { usable_in_copy: false, multi: true }
+  rating:               { usable_in_copy: false, multi: false }
+  review_count:         { usable_in_copy: false, multi: false }
+  stock:                { usable_in_copy: false, multi: true }
+  marketing_statement:  { usable_in_copy: false, multi: true }
+  brand_claim:          { usable_in_copy: false, multi: true }
+  social_stat:          { usable_in_copy: false, multi: true }

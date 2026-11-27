@@ -1,0 +1,218 @@
+"""Phase 5 — Production (S05): Croatian copy + layout (one LLM call per post) → deterministic render.
+
+D19: copywriting and template selection are one `production.copy` call (art direction is then pure code:
+fixed templates, tokens, slot limits), which removes one LLM call per post.
+"""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from recipe.context import RunContext
+from recipe.llm import call_llm
+from recipe.render.engine import FEED, REEL, Renderer, base_vars
+from recipe.schemas.production import CATALOG, CopyOutput
+from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
+
+READ_S_BASE, READ_S_PER_WORD = 1.5, 0.3
+
+
+def claims_for_copy(claims_doc: dict) -> tuple[list[dict], str | None]:
+    out = []
+    for c in claims_doc["claims"]:
+        usable = bool(c.get("verified") and c.get("text_hr") and not c.get("excluded_reason"))
+        reason = ("excluded: " + c["excluded_reason"]) if c.get("excluded_reason") else \
+                 "Croatian wording not yet verified on EUR-Lex" if not usable else ""
+        out.append({**c, "usable": usable, "reason": reason})
+    stmt = (claims_doc.get("required_statements") or {}).get("balanced_diet") or {}
+    return out, (stmt.get("text_hr") if stmt.get("verified") else None)
+
+
+def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: dict, max_hashtags: int) -> list[str]:
+    v: list[str] = []
+    fmt = post["format"]
+    spec = post["format_spec"]
+    for i, s in enumerate(copy.slides, 1):
+        t = CATALOG[s.template]
+        if fmt not in t["formats"]:
+            v.append(f"slide {i}: template {s.template} not allowed for {fmt}")
+        for slot, limit in t["slots"].items():
+            if slot == "items":
+                if len(s.items) > t.get("max_items", 9):
+                    v.append(f"slide {i}: too many items ({len(s.items)})")
+                v += [f"slide {i}: item '{x}' > {limit} chars" for x in s.items if len(x) > limit]
+                continue
+            val = getattr(s, slot)
+            if val and len(val) > limit:
+                v.append(f"slide {i}: {slot} has {len(val)} chars (limit {limit}): '{val}'")
+        if t["asset"] == "required" and not s.asset:
+            v.append(f"slide {i}: {s.template} needs an asset")
+        if s.asset and s.asset not in assets:
+            v.append(f"slide {i}: asset {s.asset} is not usable for this product")
+        for r in s.refs:
+            if r.startswith("HC-") and fmt == "reel":
+                v.append(f"slide {i}: health claims are caption-only in reels (D18)")
+            if r.startswith("F-") and r not in facts:
+                v.append(f"slide {i}: unknown or unusable fact {r}")
+            if r.startswith("HC-") and not claims.get(r, {}).get("usable"):
+                v.append(f"slide {i}: claim {r} is not available")
+    if fmt == "reel":
+        total = sum(s.duration_s or 0 for s in copy.slides)
+        if not 15 <= total <= 18.5:
+            v.append(f"reel duration {total:.1f}s outside 15–18 s")
+        for i, s in enumerate(copy.slides, 1):
+            # words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read)
+            words = sum(1 for w in " ".join(x for x in (s.headline, s.sub, s.cta) if x).split()
+                        if any(ch.isalpha() for ch in w))
+            need = READ_S_BASE + READ_S_PER_WORD * words
+            if (s.duration_s or 0) < need:
+                v.append(f"scene {i}: {words} words need ≥ {need:.1f}s, has {s.duration_s}")
+        if copy.slides[0].template != "T-scene_hook" or copy.slides[-1].template != "T-scene_cta":
+            v.append("reel must start with T-scene_hook and end with T-scene_cta")
+    elif fmt == "carousel":
+        if len(copy.slides) != (spec.get("slides") or len(copy.slides)):
+            v.append(f"carousel needs {spec.get('slides')} slides, got {len(copy.slides)}")
+        if copy.slides[0].template != "T-cover_hook":
+            v.append("carousel slide 1 must be T-cover_hook")
+    elif len(copy.slides) != 1:
+        v.append("image post must have exactly 1 slide")
+    for b in copy.caption.body:
+        if b.kind in ("fact", "claim") and not b.refs:
+            v.append(f"caption block without refs: '{b.text}'")
+        for r in b.refs:
+            if r.startswith("F-") and r not in facts:
+                v.append(f"caption: unknown or unusable fact {r}")
+            if r.startswith("HC-") and not claims.get(r, {}).get("usable"):
+                v.append(f"caption: claim {r} is not available")
+    if len(copy.caption.hashtags) > max_hashtags:
+        v.append(f"{len(copy.caption.hashtags)} hashtags (max {max_hashtags})")
+    if len(copy.caption.hook) > 125:
+        v.append(f"hook has {len(copy.caption.hook)} chars (≤ 125)")
+    return v
+
+
+def assemble_caption(copy: CopyOutput) -> str:
+    body = "\n".join(b.text for b in copy.caption.body)
+    return f"{copy.caption.hook}\n\n{body}\n\n{copy.caption.cta}\n\n{' '.join(copy.caption.hashtags)}\n"
+
+
+def write_post(ctx: RunContext, post: dict, variables: dict, feedback: list[str] | None, key: str) -> CopyOutput:
+    v = dict(variables)
+    if feedback:
+        v["post_json"] = variables["post_json"] + "\n\n<qa_feedback>\n" + "\n".join(f"- {x}" for x in feedback) + \
+            "\n</qa_feedback>\nFix only these issues; keep everything else unchanged."
+    return call_llm(ctx, "production", "production.copy", v, CopyOutput, key=key)
+
+
+def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutput, tokens: dict,
+                assets: dict, logo: Path | None) -> dict:
+    out_dir = ctx.path("05_posts", post["id"])
+    out_dir.mkdir(parents=True, exist_ok=True)
+    report: dict = {"post_id": post["id"], "format": post["format"], "slides": [], "assets_used": {}}
+    for s in copy.slides:
+        if s.asset:
+            a = assets[s.asset]
+            report["assets_used"][s.asset] = {"path": a["path"], "sha256": a["sha256"], "width": a["width"],
+                                              "height": a["height"]}
+    if post["format"] == "reel":
+        bv = base_vars(tokens, logo, *REEL)
+        scenes, t = [], 0.0
+        for s in copy.slides:
+            dur = float(s.duration_s or 3)
+            scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": s.model_dump(),
+                           "start": round(t, 3), "duration": dur,
+                           "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None})
+            t += dur
+        measure_at = [sc["start"] + min(1.0, sc["duration"] - 0.4) for sc in scenes]
+        m = renderer.render_reel({**bv, "scenes": scenes}, out_dir / "html" / "reel.html", out_dir / "reel.mp4",
+                                 out_dir / "cover.png", t, measure_at)
+        report["duration_s"] = t
+        report["slides"] = [{"scene": i + 1, "template": sc["template"], "start": sc["start"], "duration": sc["duration"],
+                             **(m["scenes"][i] if i < len(m["scenes"]) else {})} for i, sc in enumerate(scenes)]
+        report["files"] = ["reel.mp4", "cover.png"]
+    else:
+        bv = base_vars(tokens, logo, *FEED)
+        n = len(copy.slides)
+        files = []
+        for i, s in enumerate(copy.slides, 1):
+            name = "image.png" if post["format"] == "image" else f"slide_{i:02d}.png"
+            variables = {**bv, "s": s.model_dump(), "counter": f"{i}/{n}" if n > 1 else None,
+                         "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None}
+            m = renderer.render_still(s.template, variables, out_dir / "html" / f"slide_{i:02d}.html", out_dir / name)
+            report["slides"].append({"slide": i, "template": s.template, "file": name, **m})
+            files.append(name)
+        report["files"] = files
+    return report
+
+
+def load_shared(ctx: RunContext) -> dict:
+    """Everything production (and the QA fix loop) needs, read from files only."""
+    assets_all = read_json(ctx.path("assets", "index.json"))["assets"]
+    claims_list, required_statement = claims_for_copy(read_yaml(ctx.path("rules_snapshot", "claims_allowlist.yaml")))
+    logo_asset = next((a for a in assets_all if a["kind"] == "logo"), None)
+    return {
+        "plan": read_json(ctx.path("04_plan.approved.json")),
+        "tokens": read_json(ctx.path("brand_tokens.json")),
+        "facts_all": read_json(ctx.path("facts.json"))["facts"],
+        "assets_all": assets_all,
+        "review": read_json(ctx.path("03_analysis.json")).get("asset_review", {}),
+        "claims_list": claims_list,
+        "claims": {c["id"]: c for c in claims_list},
+        "required_statement": required_statement,
+        "logo": ctx.run_dir / logo_asset["path"] if logo_asset else None,
+        "max_tags": int(ctx.settings.get("instagram", "max_hashtags", default=5)),
+    }
+
+
+def post_scope(shared: dict, post: dict) -> tuple[dict, dict]:
+    facts = {f["id"]: f for f in shared["facts_all"] if f["subject"] == post["product"]
+             and f["usable_in_copy"] and f["status"] == "VERIFIED"}
+    assets = {a["id"]: a for a in shared["assets_all"] if a["product"] == post["product"]
+              and shared["review"].get(a["id"], {}).get("usable_in_posts")}
+    return facts, assets
+
+
+def produce_post(ctx: RunContext, shared: dict, post: dict, renderer: Renderer,
+                 feedback: list[str] | None = None, key_suffix: str = "") -> list[Path]:
+    """Copy (+ one repair round) → render. `feedback` comes from QA (structured issues)."""
+    facts, assets = post_scope(shared, post)
+    variables = {
+        "post_json": json.dumps(post, ensure_ascii=False, indent=1), "facts": list(facts.values()),
+        "claims": shared["claims_list"], "required_statement": shared["required_statement"],
+        "assets": list(assets.values()), "voice": shared["tokens"]["voice"], "catalog": CATALOG,
+        "format": post["format"], "scenes": post["format_spec"].get("scenes"),
+        "duration": post["format_spec"].get("duration_s"), "slides": post["format_spec"].get("slides"),
+    }
+    copy = write_post(ctx, post, variables, feedback, key=f"{post['id']}{key_suffix}")
+    violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
+    if violations:
+        ctx.manifest.warn(f"{post['id']}: {len(violations)} copy check issue(s) → one repair round")
+        copy = write_post(ctx, post, variables, (feedback or []) + violations,
+                          key=f"{post['id']}{key_suffix}_repair")
+        violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
+    out_dir = ctx.path("05_posts", post["id"])
+    write_json_atomic(out_dir / "copy.json", {**copy.model_dump(), "post_id": post["id"],
+                                              "check_violations": violations})
+    write_text_atomic(out_dir / "caption.txt", assemble_caption(copy))
+    render = render_post(ctx, renderer, post, copy, shared["tokens"], assets, shared["logo"])
+    write_json_atomic(out_dir / "render.json", {**render, "rendered_at": now_iso()})
+    for x in violations:
+        ctx.manifest.warn(f"{post['id']} copy check: {x}")
+    return [out_dir / "copy.json", out_dir / "caption.txt", out_dir / "render.json"] + \
+        [out_dir / f for f in render["files"]]
+
+
+def run(ctx: RunContext) -> None:
+    inputs = [ctx.path(p) for p in ("04_plan.approved.json", "brand_tokens.json", "facts.json", "assets/index.json",
+                                    "03_analysis.json")]
+    with ctx.manifest.running("production", inputs=inputs):
+        shared = load_shared(ctx)
+        outputs: list[Path] = []
+        renderer = Renderer()
+        try:
+            for post in shared["plan"]["posts"]:
+                outputs += produce_post(ctx, shared, post, renderer)
+        finally:
+            renderer.close()
+    ctx.manifest.finish("production", outputs)
