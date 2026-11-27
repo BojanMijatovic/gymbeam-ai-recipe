@@ -25,3 +25,6 @@ spike/results/
 .DS_Store
 .idea/
 .vscode/
+
+# built PDF is committed only in its final form (tools/build_pdf.py)
+submission/*.pdf
