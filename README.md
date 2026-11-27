@@ -65,9 +65,10 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 uv run recipe learn propose                 # signals from all real runs → learning/<session>/proposals.md
 uv run recipe learn apply <ID>              # apply one validated proposal (rules/ or prompts/), verified through QA
 uv run recipe learn apply <ID> --done "…"   # record a manual (template/code) change so its effect is measured
+uv run recipe learn revalidate <SESSION>    # re-check open proposals after a rule/code fix (no AI call)
 ```
 
-Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. Details: [S09](docs/10_specs/S09_learning.md).
+Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. The delivery viewer shows the ledger and the latest session (section "Učenje"). Details: [S09](docs/10_specs/S09_learning.md).
 
 ## Configuration
 

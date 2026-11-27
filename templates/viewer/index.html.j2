@@ -85,6 +85,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
   {% if profile %}<a href="#profil">Pregled profila</a>{% endif %}
   <a href="#postupak">Postupak</a>
   {% if evolution %}<a href="#razvoj">Razvoj recepta</a>{% endif %}
+  {% if learning %}<a href="#ucenje">Učenje</a>{% endif %}
 </nav>
 
 {% for p in posts %}
@@ -150,9 +151,27 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
 
 {% if evolution %}
 <section class="block evo" id="razvoj">
-  <h2>Razvoj recepta: pet stvarnih pokretanja</h2>
+  <h2>Razvoj recepta: stvarna pokretanja</h2>
   <p>Svako pokretanje otkrilo je slabost (provjere i AI recenzent), ispravak je ušao u kod, predloške ili pravila, a sljedeće pokretanje pokazalo je je li pomogao. Cijela priča: <code>docs/13_evolution.md</code>.</p>
   {% for e in evolution %}<p><b>{{ e.caption }}</b></p><img src="{{ e.src }}" alt="{{ e.caption }}">{% endfor %}
+</section>
+{% endif %}
+{% if learning %}
+<section class="block" id="ucenje">
+  <h2>Učenje iz rezultata</h2>
+  <p><code>recipe learn</code>: kod skuplja signale iz pokretanja (izmjene na Gate A/B, neuspjele provjere, bilješke recenzenta), jedan AI poziv predlaže promjene pravila i promptova, kod svaki prijedlog provjerava (uzorak mora uhvatiti svoj primjer i ne smije blokirati odobren tekst), a čovjek odlučuje što se primjenjuje. Svaka primjena se bilježi s početnim stanjem, a sljedeća pokretanja mjere učinak. </p>
+  <p><b>Sesije učenja:</b> {{ learning.sessions }} · <b>primijenjene promjene:</b> {{ learning.applied|length }}</p>
+  {% if learning.applied %}
+  <table><tr><th>Promjena</th><th>Vrsta</th><th>Gdje</th><th>Verzija</th><th>Mjeri se na</th><th>Prije</th><th>Poslije</th></tr>
+  {% for e in learning.applied %}<tr><td><b>{{ e.id }}</b><br>{{ e.title }}</td><td>{{ learn_kind.get(e.kind, e.kind) }}</td><td><code>{{ e.target }}</code></td><td style="white-space:nowrap">{{ e.version }}</td><td style="white-space:nowrap">{{ e.checks|join(", ") or "—" }}</td><td style="white-space:nowrap">{{ e.before }}</td><td>{{ e.after }}</td></tr>{% endfor %}</table>
+  <p class="ids">Prije = objave koje su pale na toj provjeri u trenutku primjene · Poslije = QA izvještaji nastali nakon primjene.</p>
+  {% endif %}
+  {% if learning.last %}
+  <h3>Zadnja sesija · {{ learning.last.session }}</h3>
+  {% if learning.last.summary %}<p>{{ learning.last.summary }}</p>{% endif %}
+  <ul class="rationale">{% for p in learning.last.proposals %}<li>{{ learn_status.get(p.status, p.status) }} · <b>{{ p.title }}</b> <span class="ids">{{ p.id }} · {{ learn_kind.get(p.kind, p.kind) }} · {{ (p.validation or [])|join("; ") }}</span></li>{% endfor %}</ul>
+  <p><a href="pages/learning.html">Cijeli izvještaj sesije</a> · <code>learning/ledger.yaml</code></p>
+  {% endif %}
 </section>
 {% endif %}
 </main>

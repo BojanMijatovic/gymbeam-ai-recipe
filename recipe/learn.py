@@ -363,6 +363,28 @@ def propose(settings: Settings, runs: list[Path], use_ai: bool = True,
     return sdir
 
 
+def revalidate(session: str, learning_dir: Path = LEARNING_DIR, repo: Path = REPO_ROOT) -> dict[str, Any]:
+    """Re-check a session's open proposals against the current rules and corpus without a new AI call
+    (e.g. after a code fix). Earlier verdicts are kept in each proposal's `history`."""
+    sdir = learning_dir / session
+    if not (sdir / "proposals.json").exists():
+        raise LearnError(f"no session {session} under {learning_dir}")
+    data, sig = read_json(sdir / "proposals.json"), read_json(sdir / "signals.json")
+    deny, lang = _rules(repo)
+    corpus = approved_corpus(find_runs(include_stub=True, runs_dir=repo / "runs"))
+    ids = {s["id"] for s in sig["signals"]}
+    for p in data["proposals"]:
+        if p["status"] == "applied":
+            continue
+        status, notes = validate(p, ids, corpus, deny, lang, repo)
+        if (status, notes) != (p["status"], p.get("validation")):
+            p.setdefault("history", []).append({"at": now_iso(), "status": p["status"], "validation": p.get("validation")})
+            p["status"], p["validation"] = status, notes
+    write_json_atomic(sdir / "proposals.json", data)
+    write_text_atomic(sdir / "proposals.md", render_md(data, sig))
+    return data
+
+
 def render_md(result: dict[str, Any], sig: dict[str, Any]) -> str:
     c = sig["counts"]
     lines = [f"# Learning session {result['session']}", "",
@@ -400,6 +422,8 @@ def render_md(result: dict[str, Any], sig: dict[str, Any]) -> str:
             lines.append("- Must stay allowed: " + " · ".join(f"„{s}“" for s in p["should_not_match"]))
         lines += [f"- Validation: {'; '.join(p.get('validation') or ['—'])}", f"- Expected effect: {p['expected_effect']}",
                   f"- Risk: {p['risk']}"]
+        for h in p.get("history", []):
+            lines.append(f"- Earlier ({h['at'][:16]}): {h['status']} — {'; '.join(h.get('validation') or [])}")
         if p["status"] == "validated":
             lines.append(f"- Apply: `uv run recipe learn apply {p['id']}`")
         if p["status"] == "applied":

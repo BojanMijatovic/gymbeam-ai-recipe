@@ -1,0 +1,99 @@
+{
+  "summary": "One run with three posts. Two causes come back in more than one post. The first is the wrong genitive 'Just Wheyja', which appears in P2 and in P3. The second is the same packshot sitting in the same spot on every slide or scene (P1 and P2). The other language and claim issues each show up in only one post. The plain-hook complaints are already covered by an earlier rule.",
+  "proposals": [
+    {
+      "kind": "language_rule",
+      "target": "rules/croatian_language.yaml",
+      "title": "wrong declension of 'Whey' with an added -j-",
+      "rationale": "Both P2 (caption hook) and P3 (the concept title) declined the product name as 'Wheyja'. The y in 'Whey' is pronounced as j, so the standard case endings are added straight on: Wheya, Wheyu, Wheyem.",
+      "pattern": "\\bwheyj\\w*",
+      "use": "Wheya / Wheyu / Wheyem (e.g. 'Just Wheya'), or 'proizvoda Just Whey'",
+      "tier": "prefer",
+      "text": null,
+      "should_match": [
+        "Što se krije u 30 g Just Wheyja?",
+        "Koji okus Just Wheyja birate?"
+      ],
+      "should_not_match": [
+        "Što se krije u 30 g Just Wheya?",
+        "Just Whey dolazi u više okusa.",
+        "Koji okus proizvoda Just Whey birate?"
+      ],
+      "evidence": [
+        "SG-07",
+        "SG-11"
+      ],
+      "expected_effect": "QA-LNG-03 proofreading should flag 'Wheyja' less often, because QA-LNG-01 now warns on that form in code.",
+      "risk": "Low. Only words starting with 'wheyj' match. Whether the proper name may be declined at all is a separate question, and this rule doesn't change it."
+    },
+    {
+      "kind": "manual",
+      "target": "templates/ (carousel and reel scene layouts)",
+      "title": "same packshot in the same position on every slide or scene",
+      "rationale": "In P1 (slides 2–5) and in P2 (every reel scene), the identical pack image sat in the same place. Reviewers said the middle of the carousel feels repetitive and that nothing new happens visually in the first second.",
+      "pattern": null,
+      "use": null,
+      "tier": null,
+      "text": "Give the content-slide and scene templates at least two or three layout variants (packshot left or right, close-up crop of the label, no packshot on a big-number slide), and rotate them so no two neighbouring slides or scenes use the same packshot position. Let the hook or cover frame use a layout with a big number or a close-up instead of the standard packshot.",
+      "should_match": [],
+      "should_not_match": [],
+      "evidence": [
+        "SG-04",
+        "SG-05",
+        "SG-08",
+        "SG-09"
+      ],
+      "expected_effect": "QA-CRE-01 coherence and hook scores should drop below the threshold less often, because the visuals change from slide to slide. This is separate from the packshot-size fix applied earlier (L-20261127-1426-01).",
+      "risk": "Variant layouts take developer work. A crop that is too tight could cut off label text that has to stay readable."
+    }
+  ],
+  "not_actionable": [
+    {
+      "signals": [
+        "SG-01",
+        "SG-05"
+      ],
+      "reason": "Seen in only one post (P1): the HPLC test and the separate creatinine test were blended into one sentence. QA-TRU-05 caught it and the retry fixed it. Propose a prompt rule if it happens again."
+    },
+    {
+      "signals": [
+        "SG-02",
+        "SG-03"
+      ],
+      "reason": "One-off grammar slips in P1 (case mixing after 'testira se', clitic placement, 'anti-doping', the calque around IFS/ISO/HACCP). Each appeared in a single post. Proofreading caught them."
+    },
+    {
+      "signals": [
+        "SG-11"
+      ],
+      "reason": "Spaced hyphen instead of an en dash as a separator: seen in only one post (P3)."
+    },
+    {
+      "signals": [
+        "SG-04",
+        "SG-09",
+        "SG-12"
+      ],
+      "reason": "The plain or generic cover hook is already covered by L-20261127-1426-02. The empty gaps between text and image are already covered by L-20261127-1426-01."
+    },
+    {
+      "signals": [
+        "SG-08"
+      ],
+      "reason": "One-off issues in P2: bare WPC/WPI/WPH abbreviations, alt text that names the wrong background colour, and the CoA reference not saying it is on the product page."
+    },
+    {
+      "signals": [
+        "SG-12"
+      ],
+      "reason": "One-off: the on-image button in P3 stated a product fact instead of asking people to comment."
+    },
+    {
+      "signals": [
+        "SG-06",
+        "SG-10"
+      ],
+      "reason": "Retry records. The retries were kept, and the causes behind them are covered above."
+    }
+  ]
+}

@@ -53,8 +53,10 @@ def all_texts(copy: dict) -> list[tuple[str, str]]:
 
 
 def mask(text: str, terms: list[str]) -> str:
+    """Hide brand/product terms before rule matching. Whole words only: an inflected form such as „Just Wheyja“
+    stays visible, so its declension can still be checked (found by the second learning session)."""
     for t in sorted(terms, key=len, reverse=True):
-        text = re.sub(re.escape(t), " ", text, flags=re.I)
+        text = re.sub(rf"(?<!\w){re.escape(t)}(?!\w)", " ", text, flags=re.I)
     return text
 
 

@@ -170,6 +170,20 @@ def learn_apply(
                "Re-run from the affected phase to measure the effect, e.g. recipe run --run <id> --from production")
 
 
+@learn_app.command("revalidate")
+def learn_revalidate(session: str = typer.Argument(..., help="Session folder name, e.g. 20261127-1500")) -> None:
+    """Re-check a session's open proposals against the current rules (no AI call), e.g. after a code fix."""
+    from recipe import learn
+
+    try:
+        data = learn.revalidate(session)
+    except learn.LearnError as exc:
+        typer.echo(f"✗ {exc}", err=True)
+        raise typer.Exit(1) from exc
+    for p in data["proposals"]:
+        typer.echo(f"  {p['id']}  {p['status']:9}  {'; '.join(p.get('validation') or [])}")
+
+
 def main() -> None:  # pragma: no cover
     sys.exit(app())
 

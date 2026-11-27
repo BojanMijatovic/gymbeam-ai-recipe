@@ -160,3 +160,15 @@ def test_manual_proposal_needs_a_done_note(repo: Path, tmp_path: Path):
         learn.apply("L-20261127-1500-01", ldir, repo)
     entry = learn.apply("L-20261127-1500-01", ldir, repo, manual_done="reel: pack 40 % of the frame")
     assert entry["change"] == "reel: pack 40 % of the frame" and entry["evidence_checks"] == ["QA-TRU-05"]
+
+
+def test_revalidate_rechecks_open_proposals_and_keeps_history(repo: Path, tmp_path: Path):
+    ldir = tmp_path / "learning"
+    write_session(ldir, [{**proposal(), "status": "rejected", "validation": ["old verdict"]}])
+    sdir = ldir / "20261127-1500"
+    sig = json.loads((sdir / "signals.json").read_text())
+    sig["signals"] = [{"id": "SG-01", "type": "qa_failure"}]
+    (sdir / "signals.json").write_text(json.dumps(sig))
+    data = learn.revalidate("20261127-1500", ldir, repo)
+    p = data["proposals"][0]
+    assert p["status"] == "validated" and p["history"][0]["validation"] == ["old verdict"]

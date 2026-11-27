@@ -161,3 +161,8 @@ def test_retry_policy_and_best_of_score():
     # a retry with a blocker never beats an original without one, even with a better rubric
     assert score([], _review(3)) < score(blocker, _review(5))
     assert score([], _review(4)) < score([], _review(3))
+
+
+def test_brand_mask_is_whole_word():
+    assert checks.mask("Just Whey u 30 g", ["Just Whey"]).strip() == "u 30 g"
+    assert "Wheyja" in checks.mask("okus Just Wheyja", ["Just Whey"])

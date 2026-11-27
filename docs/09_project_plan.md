@@ -140,4 +140,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 14:12–14:26 | Docs point to the viewer; learning-loop prototype (`recipe learn`: signals, prompt, validation in code, apply, ledger, 14 self-tests) | 0:14 |
 | 2026-11-27 | 14:26–14:45 | First learning session (real AI); product stage in all templates (D33), framing by product box | 0:19 |
 | 2026-11-27 | 14:45–14:56 | Run 6 (real AI, D33 only) and its measurement; learning-loop fixes (baseline at apply time, same-kind coverage); reel fact spacing | 0:11 |
-| | | **Total wall time so far** | **5:42** |
+| 2026-11-27 | 14:56–15:02 | L-02 applied (author's decision); second learning session (real AI) → brand-mask blind spot fixed, `learn revalidate`; learning section in the viewer | 0:06 |
+| | | **Total wall time so far** | **5:48** |

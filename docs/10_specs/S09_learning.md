@@ -53,6 +53,8 @@ Without AI (`--no-ai`), code makes only baseline proposals: a phrase a human rem
 3. **Restore on failure.** If verification fails, the file is restored and nothing is recorded.
 4. **Record.** The ledger entry stores the evidence checks, so later sessions can measure the effect.
 
+`recipe learn revalidate <SESSION>` re-runs §3 on a session's open proposals against the current rules and corpus, without an AI call. Use it after a code or rule fix. Earlier verdicts are kept in each proposal's `history`.
+
 ## 5. Measuring the effect
 
 For every ledger entry, the report compares two shares of posts that failed its evidence checks. The first is the baseline recorded at apply time (stored in the ledger, because a resumed run overwrites its own QA report). The second comes from QA reports created after the change. Human edits per run are the second measure. They are visible in the "Human edits" table of each session.
@@ -64,4 +66,5 @@ Next step (not built, needs the brand's account): add reach, saves and comments 
 - [x] Signals and proposals are reproducible from the run folders alone.
 - [x] No proposal reaches the rules without passing validation and a human decision.
 - [x] An applied change is verified through the same code QA uses, and restored if that verification fails.
-- [x] Self-tests: edit parsing, every validation rule, apply round trip for all three kinds, restore on failure, before/after counting.
+- [x] Self-tests: edit parsing, every validation rule, apply round trip for all three kinds, restore on failure, before/after counting, revalidate with history.
+- [x] The delivery viewer (`index.html`, section "Učenje") shows applied changes with before/after and the latest session.

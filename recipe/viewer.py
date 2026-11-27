@@ -1,5 +1,6 @@
 """Delivery viewer: one local HTML page that shows the three posts, their captions, QA and sources (wow #1),
-the profile preview when Instagram screenshots exist (wow #2) and the recipe's development history (wow #3).
+the profile preview when Instagram screenshots exist (wow #2), the recipe's development history (wow #3) and
+the learning loop: applied changes with their before/after effect and the latest session (D32).
 
 The page is a local file in delivery/ — it contains the brand's logo and products, so it is not published anywhere.
 """
@@ -12,6 +13,7 @@ from pathlib import Path
 import markdown
 from jinja2 import Environment, FileSystemLoader
 
+from recipe import learn
 from recipe.settings import REPO_ROOT, TEMPLATES_DIR
 from recipe.util import now_iso, read_json, read_yaml
 
@@ -30,6 +32,31 @@ EVOLUTION = [
     ("typography_collision.jpg", "Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad"),
     ("typography_fixed.jpg", "Poslije: veći prored, nijedan znak nije odrezan"),
 ]
+LEARN_STATUS = {"validated": "✅ provjereno u kodu", "rejected": "⛔ odbijeno u kodu", "manual": "🛠 ručna promjena",
+                "applied": "✔ primijenjeno"}
+LEARN_KIND = {"denylist_pattern": "zabranjeni izraz", "language_rule": "jezično pravilo", "prompt_rule": "pravilo u promptu",
+              "manual": "predložak / kod"}
+
+
+def _hr_share(text: str) -> str:
+    return text.replace(" posts", " objave").replace("no run yet", "još nema pokretanja")
+
+
+def learning_summary(pages: Path, learning_dir: Path = learn.LEARNING_DIR) -> dict | None:
+    """Applied changes (ledger) with their measured effect, and the latest session; None before the first session."""
+    sessions = sorted(learning_dir.glob("*/proposals.json"))
+    ledger = learn.load_ledger(learning_dir)
+    if not sessions and not ledger:
+        return None
+    eff = {e["id"]: e for e in learn.effects(ledger, learn.find_runs())}
+    applied = [{**e, "checks": eff[e["id"]]["checks"], "before": _hr_share(eff[e["id"]]["before"]),
+                "after": _hr_share(eff[e["id"]]["after"])} for e in ledger]
+    last = read_json(sessions[-1]) if sessions else None
+    if last:
+        _md_page(sessions[-1].with_name("proposals.md"), pages / "learning.html", "Učenje")
+    return {"applied": applied, "sessions": len(sessions), "last": last}
+
+
 PAGE_CSS = ("body{font:15px/1.55 -apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;max-width:980px;"
             "margin:32px auto;padding:0 20px;color:#111}table{border-collapse:collapse;width:100%;font-size:13px}"
             "th,td{border-bottom:1px solid #e6e6e6;padding:6px 8px;text-align:left;vertical-align:top}"
@@ -104,6 +131,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
         if src.exists():
             _md_page(src, pages / name, title)
 
+    learning = learning_summary(pages)
+
     phases = []
     for name, ph in manifest["phases"].items():
         dur = ""
@@ -116,7 +145,7 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR / "viewer")), autoescape=True)
     html = env.get_template("index.html.j2").render(
         brand=brief, run_id=run_dir.name, created=now_iso()[:16].replace("T", " "), posts=posts, profile=profile,
-        evolution=evolution, phases=phases, run=qa["run"], gates=manifest["gates"], accent=tokens["colors"]["brand"]["hex"],
+        evolution=evolution, learning=learning, learn_status=LEARN_STATUS, learn_kind=LEARN_KIND, phases=phases, run=qa["run"], gates=manifest["gates"], accent=tokens["colors"]["brand"]["hex"],
         status_label=STATUS_LABEL, rubric_label=RUBRIC_LABEL)
     out = delivery / "index.html"
     out.write_text(html, encoding="utf-8")
