@@ -104,3 +104,27 @@ def test_posts_yaml_placeholder_rejected():
     with pytest.raises(ValidationError):
         InstagramPostInput.model_validate({"file": "01.png", "url": "https://www.instagram.com/x/p/a/",
                                            "caption": "<paste caption here>"})
+
+
+def test_scene_durations_follow_reading_time():
+    from recipe.phases.production import READ_S_BASE, READ_S_PER_WORD, scene_words, set_scene_durations
+    from recipe.schemas.production import CopyOutput
+
+    copy = CopyOutput.model_validate({
+        "caption": {"hook": "h", "body": [], "cta": "c", "hashtags": []}, "alt_text": "a",
+        "slides": [{"template": "T-scene_hook", "headline": "Koji okus?"},
+                   {"template": "T-scene_list", "headline": "Okusi", "items": ["Banana", "Slani karamel", "Bez okusa"]},
+                   {"template": "T-scene_cta", "headline": "Napišite broj u komentaru", "cta": "Komentirajte"}]})
+    set_scene_durations(copy)
+    total = sum(s.duration_s for s in copy.slides)
+    assert 15 <= total <= 18.05
+    for s in copy.slides:  # every scene gets at least its reading time
+        assert s.duration_s + 1e-6 >= READ_S_BASE + READ_S_PER_WORD * scene_words(s)
+
+
+def test_text_image_collision_detected():
+    texts = [{"text": "Spremite objavu i provjerite", "x": 64, "y": 790, "w": 520, "h": 120}]
+    card = [{"src": "x.png", "x": 546, "y": 816, "box_w": 470, "box_h": 470, "is_logo": False}]
+    assert checks.text_image_collisions(texts, card, "slide_01.png")
+    texts[0]["w"] = 440  # the fixed cover sub-line width
+    assert not checks.text_image_collisions(texts, card, "slide_01.png")

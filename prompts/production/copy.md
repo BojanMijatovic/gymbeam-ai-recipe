@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.1.0
+version: 1.2.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -58,8 +58,8 @@ Return the caption, the slides in order, and alt text (Croatian, ≤ 200 chars, 
 
 Format rules for this post ({{ format }}):
 {% if format == "reel" -%}
-- {{ scenes }} scenes, total {{ duration }} s (sum of `duration_s`, each 2–4 s). Order: T-scene_hook → T-scene_fact (one fact each, `label` "01", "02"…) → T-scene_product → T-scene_cta.
-- On-screen text is short: each scene's text must be readable in its duration (≈ 1.5 s + 0.3 s per word).
+- About {{ scenes }} scenes. Order: T-scene_hook → T-scene_fact (one fact each, `label` "01", "02"…) and/or T-scene_list (any enumeration: ≤ 3 items per scene, each item gets its own large number automatically and numbering continues across list scenes) → T-scene_product → T-scene_cta.
+- Scene durations are computed by code from the amount of text (≈ 1.5 s + 0.3 s per word, scaled to 15–18 s), so keep on-screen text short: the whole reel should need no more than ~18 s of reading.
 - Health claims (HC-…) go in the caption only, never on a scene.
 {%- elif format == "carousel" -%}
 - Exactly {{ slides }} slides: slide 1 T-cover_hook (with a "spremite"-style sub line), middle slides T-fact_card (label "1", "2"…), last slide T-cta_end with the product.
@@ -73,7 +73,8 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 
 1. Facts: only from <facts>; keep the meaning of the source wording; product names exactly as in the facts ("100% Kreatin – GymBeam", "Just Whey").
 2. Claims: only those marked USE VERBATIM, word for word, with their condition. Never describe effects on the body, performance, recovery, energy or health in your own words.
-3. Never: prices, discounts, "akcija", dates of promotions, ratings, "najbolji", "#1", testimonials, people, medical words, promises of results or timeframes.
+3. Never: prices, discounts, "akcija", dates of promotions, ratings, "najbolji", "#1", testimonials, people, medical words, promises of results or timeframes, dosage amounts (except an authorised claim's condition).
+3a. `mood` lines carry no facts and no promises (not "sve je dokumentirano", "uvijek provjereno") — anything factual is a `fact` block with refs.
 4. Standard Croatian: okus (not ukus), tjedan, tisuća, pakiranje, žličica, mjerica, vježba, bjelančevine, sportaš, kupnja, dostava, točno, sigurnost; "je li / jeste li" (never "da li"); infinitive (never "da + present"); decimal comma; space before units (3 g); Croatian quotes „…“.
 5. Slot limits are hard limits (characters including spaces). Slides carry no emoji and no hashtags.
 6. Assets: only listed IDs; templates with a required asset must have one.

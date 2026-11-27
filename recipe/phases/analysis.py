@@ -117,9 +117,10 @@ def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], log
         colors[role] = {**tok, "hex": hexv,
                         "status": "VERIFIED" if any(e.startswith("stats.") for e in tok["evidence"]) else "ASSUMPTION"}
     checks = {
-        "text_on_background": contrast(colors["text"]["hex"], colors["background"]["hex"]),
-        "text_on_primary": contrast(colors["text_on_primary"]["hex"], colors["primary"]["hex"]),
-        "text_on_accent": contrast(colors["text_on_accent"]["hex"], colors["accent"]["hex"]),
+        "ink_on_paper": contrast(colors["ink"]["hex"], colors["paper"]["hex"]),
+        "ink_on_neutral": contrast(colors["ink"]["hex"], colors["neutral"]["hex"]),
+        "on_brand": contrast(colors["on_brand"]["hex"], colors["brand"]["hex"]),
+        "on_ink": contrast(colors["on_ink"]["hex"], colors["ink"]["hex"]),
     }
     contrast_ok = {k: v >= 4.5 for k, v in checks.items()}
     for k, ok in contrast_ok.items():

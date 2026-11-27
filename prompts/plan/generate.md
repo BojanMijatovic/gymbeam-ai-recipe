@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.1.0
+version: 1.3.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -52,7 +52,7 @@ Dominant format on the profile: {{ dominant_format or "unknown (no Instagram evi
 </usable_assets>
 
 <brand_tokens>
-Address form: {{ tokens.voice.address_form }}; CTA patterns: {{ tokens.voice.cta_patterns | join(" / ") }}; accent {{ tokens.colors.accent.hex }}, primary {{ tokens.colors.primary.hex }}.
+Address form: {{ tokens.voice.address_form }}; CTA patterns: {{ tokens.voice.cta_patterns | join(" / ") }}; brand colour {{ tokens.colors.brand.hex }}, ink {{ tokens.colors.ink.hex }}, paper {{ tokens.colors.paper.hex }}.
 </brand_tokens>
 
 ## Task
@@ -69,6 +69,9 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 6. No prices, discounts, promo dates, ratings, review counts or superlatives. No people on visuals.
 7. Assets: only IDs from the usable list, matching the post's product.
 8. CTA in Croatian, plural/formal address ("vi"), matching the goal (e.g. comments → a concrete low-effort question).
+9. No dosing guides or dosage instructions: the label's own dose statements conflict and dosage advice is regulated. Usage facts may say how to mix (liquid), never how much to take — the only allowed amount is an authorised claim's condition.
+10. Format fit: a comments post works best as a single image where the question and every option are visible at once; a reel suits product presentation or purchase interest; a carousel suits education and saves. If the profile has a dominant format, give it to the post it fits best.
+11. Show the payoff: if a concept promises proof or an answer (e.g. "who tests it?"), that answer must appear on the slides/scenes, not only in the caption.
 
 ## Self-check
 

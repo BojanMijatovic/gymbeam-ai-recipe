@@ -1,6 +1,6 @@
 ---
 id: analysis.synthesis
-version: 1.0.0
+version: 1.1.0
 phase: analysis
 model: claude-opus-5-5
 effort: high
@@ -73,7 +73,7 @@ Preliminary desk-research seeds — confirm or contradict them with evidence, ne
 
 1. Findings for every dimension DIM-01 … DIM-11 ({{ dimensions }}). At least one finding per dimension; if the evidence is missing, write a finding that says so (DIM-11 lists all unavailable sources and conflicts).
 2. Brand tokens:
-   - colours: pick each role from the palette candidates; `text_on_primary` and `text_on_accent` must be readable on those backgrounds.
+   - colours: pick each role from the palette candidates. Roles are fixed: `brand` = the signature brand colour used for large colour blocks and highlights (the colour people recognise the brand by — not a grey); `ink` = the darkest colour for text and dark backgrounds; `paper` = the light background; `neutral` = a quiet secondary surface; `on_brand` / `on_ink` = text colours readable on `brand` / `ink`.
    - typography: families must be available locally; prefer the font the website declares.
    - voice: address form, emoji range, caption length range, CTA patterns and hashtag rules as observed (max 5 hashtags per post — Instagram limit).
    - visual: logo placement, layout patterns, photo style, do / don't.

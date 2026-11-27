@@ -16,6 +16,22 @@ from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 READ_S_BASE, READ_S_PER_WORD = 1.5, 0.3
+REEL_MIN_S, REEL_MAX_S = 15.0, 18.0
+
+
+def scene_words(s) -> int:
+    """Words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read)."""
+    text = " ".join([x for x in (s.headline, s.sub, s.cta) if x] + list(s.items or []))
+    return sum(1 for w in text.split() if any(ch.isalpha() for ch in w))
+
+
+def set_scene_durations(copy: CopyOutput) -> None:
+    """D26: scene lengths come from the reading-time rule, scaled to a 15–18 s reel (no LLM arithmetic)."""
+    need = [READ_S_BASE + READ_S_PER_WORD * scene_words(s) for s in copy.slides]
+    total = sum(need)
+    target = min(max(total, REEL_MIN_S), REEL_MAX_S) if total <= REEL_MAX_S else total
+    for s, n in zip(copy.slides, need):
+        s.duration_s = round(n * target / total, 2)
 
 
 def claims_for_copy(claims_doc: dict) -> tuple[list[dict], str | None]:
@@ -62,9 +78,7 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
         if not 15 <= total <= 18.5:
             v.append(f"reel duration {total:.1f}s outside 15–18 s")
         for i, s in enumerate(copy.slides, 1):
-            # words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read)
-            words = sum(1 for w in " ".join(x for x in (s.headline, s.sub, s.cta) if x).split()
-                        if any(ch.isalpha() for ch in w))
+            words = scene_words(s)
             need = READ_S_BASE + READ_S_PER_WORD * words
             if (s.duration_s or 0) < need:
                 v.append(f"scene {i}: {words} words need ≥ {need:.1f}s, has {s.duration_s}")
@@ -117,10 +131,14 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
                                               "height": a["height"]}
     if post["format"] == "reel":
         bv = base_vars(tokens, logo, *REEL)
-        scenes, t = [], 0.0
+        scenes, t, item_no = [], 0.0, 1
         for s in copy.slides:
             dur = float(s.duration_s or 3)
-            scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": s.model_dump(),
+            sd = s.model_dump()
+            if s.template == "T-scene_list":  # numbering continues across list scenes: 1–3, 4–6, 7–9
+                sd["start_index"] = item_no
+                item_no += len(s.items)
+            scenes.append({"template": s.template, "bg": CATALOG[s.template]["bg"], "s": sd,
                            "start": round(t, 3), "duration": dur,
                            "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None})
             t += dur
@@ -185,11 +203,15 @@ def produce_post(ctx: RunContext, shared: dict, post: dict, renderer: Renderer,
         "duration": post["format_spec"].get("duration_s"), "slides": post["format_spec"].get("slides"),
     }
     copy = write_post(ctx, post, variables, feedback, key=f"{post['id']}{key_suffix}")
+    if post["format"] == "reel":
+        set_scene_durations(copy)
     violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
     if violations:
         ctx.manifest.warn(f"{post['id']}: {len(violations)} copy check issue(s) → one repair round")
         copy = write_post(ctx, post, variables, (feedback or []) + violations,
                           key=f"{post['id']}{key_suffix}_repair")
+        if post["format"] == "reel":
+            set_scene_durations(copy)
         violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
     out_dir = ctx.path("05_posts", post["id"])
     write_json_atomic(out_dir / "copy.json", {**copy.model_dump(), "post_id": post["id"],

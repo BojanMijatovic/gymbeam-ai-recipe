@@ -109,6 +109,24 @@ def check_format(post: dict, post_dir: Path, copy: dict, render: dict, tokens: d
     return res
 
 
+def _overlap(t: dict, i: dict) -> float:
+    if i.get("x") is None:
+        return 0.0
+    w = min(t["x"] + t["w"], i["x"] + i["box_w"]) - max(t["x"], i["x"])
+    h = min(t["y"] + t["h"], i["y"] + i["box_h"]) - max(t["y"], i["y"])
+    return max(w, 0) * max(h, 0)
+
+
+def text_image_collisions(texts: list[dict], images: list[dict], where: str) -> list[str]:
+    """Text boxes must not overlap product cards or the logo (seen in the first real run: sub-line into the card)."""
+    out = []
+    for t in texts:
+        for i in images:
+            if _overlap(t, i) > 16:  # more than a 4×4 px corner
+                out.append(f"{where}: '{t['text'][:30]}' overlaps {'the logo' if i.get('is_logo') else 'a product card'}")
+    return out
+
+
 def check_safe_zones(post: dict, render: dict) -> CheckResult:
     out = []
     if post["format"] == "reel":
@@ -123,6 +141,9 @@ def check_safe_zones(post: dict, render: dict) -> CheckResult:
                     out.append(f"scene{sc['scene']}: '{t['text'][:30]}' at ({t['x']:.0f},{t['y']:.0f},{t['w']:.0f}×{t['h']:.0f})")
                 if t.get("overflow"):
                     out.append(f"scene{sc['scene']}: '{t['text'][:30]}' overflows its box")
+            own = f"scene{sc['scene']}"
+            out += text_image_collisions([t for t in sc.get("texts", []) if t.get("scene") == own],
+                                         [i for i in sc.get("images", []) if i.get("scene") == own], own)
         out = sorted(set(out))
     else:
         for s in render["slides"]:
@@ -132,6 +153,7 @@ def check_safe_zones(post: dict, render: dict) -> CheckResult:
                     out.append(f"{s['file']}: '{t['text'][:30]}' outside the 64 px margin")
                 if t.get("overflow"):
                     out.append(f"{s['file']}: '{t['text'][:30]}' overflows its box")
+            out += text_image_collisions(s.get("texts", []), s.get("images", []), s["file"])
     return _r("QA-FMT-05", "blocker", not out, f"{len(out)} issue(s)", "layout", out)
 
 

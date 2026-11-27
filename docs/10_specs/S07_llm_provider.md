@@ -60,7 +60,9 @@ Vision tasks (images on disk) additionally:
 | Timeout 600 s; 2 retries on non-zero exit / `is_error` | Transient failures |
 | One schema-repair attempt | If the result does not validate, resend once with the validation error |
 
-**To verify at build start** (spike, ≤ 45 min):
+**Spike results (2026-11-27 12:32, `spike/spike_claude_cli.py`, claude-opus-5-5):** (a) ✅ `--json-schema` output arrives in the envelope's `structured_output` field (also as JSON text in `result`), works with `--tools ""` + `--system-prompt`; (b) ✅ vision via `Read` under `--permission-mode dontAsk` read "KREATIN 3 g / čćšžđ ČĆŠŽĐ" exactly; stream-json image blocks also work (fallback); (c) ✅ stdin prompt + `--system-prompt`; (d) ✅ `--restricted` works with the subscription login and cuts overhead 834 → **577 tokens** → adopted (D23); `--setting-sources ""` changes nothing; (e) not tested by design. Note: a Terminal window opened *from* a Claude Code session inherits `CLAUDECODE`; the recipe must run in a clean environment (a normal terminal, or `env -i …`).
+
+**To verify at build start** (spike, ≤ 45 min) — original list:
 - (a) where `--json-schema` output appears in the JSON envelope, and that it works together with `--tools ""` and `--system-prompt`;
 - (b) vision via `Read` on image files under `--permission-mode dontAsk`; fallback: `--input-format stream-json` with image content blocks;
 - (c) prompt on stdin together with `--system-prompt`;

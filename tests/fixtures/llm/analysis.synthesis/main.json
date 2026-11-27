@@ -49,47 +49,47 @@
   }
  ],
  "colors": {
-  "primary": {
-   "hex": "#000000",
-   "evidence": [
-    "S-004"
-   ],
-   "rationale": "logo wordmark colour"
-  },
-  "accent": {
+  "brand": {
    "hex": "#FF4100",
    "evidence": [
     "stats.css_top_colors"
    ],
    "rationale": "most frequent CSS colour, packaging orange"
   },
-  "background": {
+  "ink": {
+   "hex": "#000000",
+   "evidence": [
+    "S-004"
+   ],
+   "rationale": "logo wordmark colour"
+  },
+  "paper": {
    "hex": "#FFFFFF",
    "evidence": [
     "S-004"
    ],
    "rationale": "white backgrounds of packshots and site"
   },
-  "text": {
+  "neutral": {
+   "hex": "#E9E9E9",
+   "evidence": [
+    "stats.css_top_colors"
+   ],
+   "rationale": "light grey surfaces in the site CSS"
+  },
+  "on_brand": {
    "hex": "#000000",
    "evidence": [
     "S-004"
    ],
-   "rationale": "black wordmark"
+   "rationale": "black on orange passes WCAG AA (6.0:1)"
   },
-  "text_on_primary": {
+  "on_ink": {
    "hex": "#FFFFFF",
    "evidence": [
     "S-004"
    ],
    "rationale": "white on black"
-  },
-  "text_on_accent": {
-   "hex": "#FFFFFF",
-   "evidence": [
-    "VIS-01"
-   ],
-   "rationale": "white text on orange packaging"
   }
  },
  "typography": {

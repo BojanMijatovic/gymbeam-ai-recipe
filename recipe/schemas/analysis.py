@@ -76,13 +76,16 @@ class TokenColor(BaseModel):
 
 
 class TokenColors(BaseModel):
+    """Unambiguous roles (D24): templates use `brand` for large colour blocks, `ink` for text and dark
+    surfaces, `paper` for light surfaces, `neutral` for quiet secondary surfaces."""
+
     model_config = ConfigDict(extra="forbid")
-    primary: TokenColor
-    accent: TokenColor
-    background: TokenColor
-    text: TokenColor
-    text_on_primary: TokenColor
-    text_on_accent: TokenColor
+    brand: TokenColor = Field(description="Signature brand colour used for large colour blocks and highlights")
+    ink: TokenColor = Field(description="Darkest colour: body text and dark backgrounds")
+    paper: TokenColor = Field(description="Light background colour")
+    neutral: TokenColor = Field(description="Quiet secondary surface colour (e.g. light grey)")
+    on_brand: TokenColor = Field(description="Text colour on `brand` blocks (must be readable)")
+    on_ink: TokenColor = Field(description="Text colour on `ink` backgrounds")
 
 
 class TokenTypography(BaseModel):

@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 TemplateT = Literal["T-cover_hook", "T-fact_card", "T-product_hero", "T-flavour_grid", "T-cta_end",
-                    "T-scene_hook", "T-scene_fact", "T-scene_product", "T-scene_cta"]
+                    "T-scene_hook", "T-scene_fact", "T-scene_list", "T-scene_product", "T-scene_cta"]
 
 # Slot limits (characters) per template (S05 §2) — tuned during visual polish.
 CATALOG: dict[str, dict] = {
@@ -19,6 +19,8 @@ CATALOG: dict[str, dict] = {
     "T-cta_end":       {"formats": ["carousel"], "slots": {"headline": 44, "cta": 32}, "asset": "optional"},
     "T-scene_hook":    {"formats": ["reel"], "slots": {"headline": 34, "sub": 46}, "asset": "optional", "bg": "accent"},
     "T-scene_fact":    {"formats": ["reel"], "slots": {"label": 3, "headline": 46, "sub": 60}, "asset": "none", "bg": "light"},
+    "T-scene_list":    {"formats": ["reel"], "slots": {"headline": 30, "items": 28}, "asset": "none", "bg": "light",
+                        "max_items": 3},
     "T-scene_product": {"formats": ["reel"], "slots": {"headline": 34}, "asset": "required", "bg": "dark"},
     "T-scene_cta":     {"formats": ["reel"], "slots": {"headline": 34, "cta": 30}, "asset": "none", "bg": "accent"},
 }
@@ -50,7 +52,8 @@ class SlideOut(BaseModel):
     cta: str | None = None
     refs: list[str] = Field(default_factory=list)
     asset: str | None = Field(default=None, description="AS-… id from the usable assets")
-    duration_s: float | None = Field(default=None, description="Reels only: scene length in seconds")
+    duration_s: float | None = Field(default=None, description="Reels only: ignored — code computes scene length "
+                                                               "from the amount of text (D26)")
 
 
 class CopyOutput(BaseModel):

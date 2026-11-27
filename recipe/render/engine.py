@@ -29,7 +29,10 @@ def file_url(p: Path) -> str:
 
 
 def base_vars(tokens: dict, logo: Path | None, w: int, h: int) -> dict:
-    c = {k: v["hex"] for k, v in tokens["colors"].items()}
+    t = {k: v["hex"] for k, v in tokens["colors"].items()}
+    # D24 roles → template CSS variables (accent = brand blocks, primary = ink/dark, background = paper)
+    c = {"accent": t["brand"], "primary": t["ink"], "background": t["paper"], "text": t["ink"],
+         "text_on_accent": t["on_brand"], "text_on_primary": t["on_ink"], "neutral": t["neutral"]}
     font_file = REPO_ROOT / tokens["typography"]["files"][tokens["typography"]["heading_family"]]
     return {"c": c, "w": w, "h": h, "font_url": file_url(font_file),
             "heading_weight": tokens["typography"]["heading_weight"],
@@ -51,8 +54,12 @@ _MEASURE_JS = """
   });
   document.querySelectorAll('.card img, .logo img').forEach(img => {
     const r = img.getBoundingClientRect();
+    const sc = img.closest('.scene');
+    const box = (img.closest('.card') || img).getBoundingClientRect();   // the visible card, not just the img
     out.images.push({src: img.getAttribute('src'), w: r.width, h: r.height,
-                     natural_w: img.naturalWidth, natural_h: img.naturalHeight});
+                     natural_w: img.naturalWidth, natural_h: img.naturalHeight,
+                     x: box.x, y: box.y, box_w: box.width, box_h: box.height,
+                     is_logo: !!img.closest('.logo'), scene: sc ? sc.id : null});
   });
   return out;
 }

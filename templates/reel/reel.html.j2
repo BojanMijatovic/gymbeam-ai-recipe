@@ -41,6 +41,18 @@
       {% if sc.asset_url %}<div class="card" style="left: 0; top: 0; width: 800px; height: 800px; padding: 0; animation: pop .6s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.1 }}s both;"><img src="{{ sc.asset_url }}" style="width:100%;height:100%;object-fit:cover;"></div>{% endif %}
       <div class="hl h-m txt fit" data-min="36" style="top: 830px; height: 140px; font-size: 60px; color: var(--on-primary); animation: up .5s ease-out {{ t0 + 0.35 }}s both;">{{ sc.s.headline }}</div>
     </div>
+  {% elif sc.template == "T-scene_list" %}
+    <div class="deco" style="background: var(--accent);"></div>
+    <div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>
+    <div class="safe">
+      {% if sc.s.headline %}<div class="hl h-m txt fit" data-min="40" style="top: 80px; height: 130px; font-size: 64px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.headline }}</div>{% endif %}
+      {% for item in sc.s['items'] %}
+      <div class="hl" style="top: {{ 250 + loop.index0 * 240 }}px; height: 210px; display: flex; align-items: center; gap: 36px; animation: slideL .45s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 + loop.index0 * 0.18 }}s both;">
+        <div class="txt" style="flex: 0 0 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--text-on-accent, var(--on-accent)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 104px; letter-spacing: -0.04em;">{{ sc.s.get('start_index', 1) + loop.index0 }}</div>
+        <div class="h-m txt fit" data-min="34" style="flex: 1; height: 190px; font-size: 64px; color: var(--text); display: flex; flex-direction: column; justify-content: center;">{{ item }}</div>
+      </div>
+      {% endfor %}
+    </div>
   {% elif sc.template == "T-scene_cta" %}
     <div class="deco" style="background: var(--primary);"></div>
     <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>

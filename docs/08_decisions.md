@@ -153,3 +153,9 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Context:** EUR-Lex answers automated requests with an empty `202` (bot protection); the recipe does not get around it.
 - **Decision:** The Croatian claim wording is copied by a human from the EUR-Lex page into `rules/claims_allowlist.yaml` (`text_hr`, `condition_hr`, `source_url`, `verified_at`, `verified: true`). Until then QA blocks all health claims and posts use product facts only.
 
+### D23 — `--restricted` on every provider call
+- **Status:** Accepted (2026-11-27, spike)
+- **Context:** Spike item (d): `--restricted` works with the claude.ai login, ignores user/project/local settings (hooks) and reduces per-call overhead from 834 to 577 tokens; Read remains available for vision.
+- **Decision:** Added to the provider's fixed flags (never `--bare`, which needs an API key).
+- **Consequences:** A reviewer's personal Claude Code settings cannot change recipe behaviour; 22,820 → 577 tokens overhead in total (−97 %).
+
