@@ -160,6 +160,13 @@ def render_report(report: dict) -> str:
             detail = r["message"] + (": " + "; ".join(r["details"][:4]) if r["details"] and not r["passed"] else "")
             lines.append(f"| {r['check']} | {r['severity']} | {'✅' if r['passed'] else '❌'} | {detail.replace('|', '/')} |")
         lines += ["", f"**Reviewer's top improvement:** {p['top_improvement']}"]
+    if report.get("gate_b_edits"):
+        lines += ["", "## Gate B edits (human)", ""]
+        for e in report["gate_b_edits"]:
+            what = ("text on the images — re-rendered; code checks and the AI review above were repeated"
+                    if e.get("kind") == "slides" else
+                    "caption — the code rules were re-checked; AI findings above about the caption predate this edit")
+            lines.append(f"- {e['post']}: {what} (`{e['diff']}`)")
     lines += ["", "Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, "
                   "QA-BRD-01, QA-BRD-03, QA-AST-04."]
     run = report["run"]
@@ -406,6 +413,18 @@ def run(ctx: RunContext) -> None:
     blocked = any(p["status"] == "blocked" for p in report["posts"])
     if not gates.ensure_gate_b(ctx, blocked):
         raise WaitingAtGate("B_posts", f"review {ctx.run_dir.name}/06_qa_report.md and the posts in 05_posts/")
-    _recheck_edited_captions(ctx)
-    outputs = build_delivery(ctx, shared, report)
+    outputs = deliver(ctx, shared)
     ctx.manifest.finish("qa", [report_path, ctx.path("06_qa_report.md")] + outputs)
+
+
+def deliver(ctx: RunContext, shared: dict | None = None) -> list[Path]:
+    """After Gate B: re-check edited captions, add the human's edits to the QA report, (re)build delivery/.
+    No AI call, so `recipe deliver` can rebuild a delivered run after a later Gate B edit."""
+    shared = shared or load_shared(ctx)
+    _recheck_edited_captions(ctx)
+    report_path = ctx.path("06_qa_report.json")
+    report = read_json(report_path)
+    report["gate_b_edits"] = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+    write_json_atomic(report_path, report)
+    write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))
+    return build_delivery(ctx, shared, report)

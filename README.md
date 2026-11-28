@@ -96,7 +96,7 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ```bash
 uv run pytest -q                                                       # rule-engine self-tests
 LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI
-uv run recipe viewer --run runs/<id>                                   # rebuild delivery/index.html (no AI)
+uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
 ```
 
 Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub. The fixtures come from the delivered run, so the stub run reproduces its QA results exactly.

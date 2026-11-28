@@ -130,22 +130,17 @@ def status(run_dir: Path = typer.Option(..., "--run")) -> None:
 
 
 @app.command()
-def viewer(run_dir: Path = typer.Option(..., "--run")) -> None:
-    """Rebuild delivery/index.html of a delivered run (no AI), e.g. after a learning session or new history images."""
-    from recipe.viewer import build_viewer
+def deliver(run_dir: Path = typer.Option(..., "--run")) -> None:
+    """Rebuild delivery/ of a run that passed Gate B (no AI), e.g. after a later Gate B edit or a learning session."""
+    from recipe.phases.qa import deliver as _deliver
 
-    run_path = run_dir.resolve()
-    delivery = run_path / "delivery"
-    plan = json.loads((run_path / "04_plan.approved.json").read_text(encoding="utf-8"))
-    folders = {}
-    for i, post in enumerate(plan["posts"], 1):
-        match = sorted(delivery.glob(f"objava_{i}_*"))
-        if not match:
-            typer.echo(f"✗ {delivery.relative_to(REPO_ROOT)} has no folder for post {i}; run the pipeline to Gate B first.")
-            raise typer.Exit(1)
-        folders[post["id"]] = match[0].name
-    out = build_viewer(run_path, delivery, folders)
-    typer.echo(f"Rebuilt {out.relative_to(REPO_ROOT)}")
+    settings = load_settings()
+    ctx = pipeline.open_run(run_dir.resolve(), settings, auto_approve=False)
+    if ctx.manifest.data["gates"]["B_posts"].get("decision") not in ("approved", "edited", "auto"):
+        typer.echo("✗ Gate B is not passed yet: approve the posts first.")
+        raise typer.Exit(1)
+    outputs = _deliver(ctx)
+    typer.echo(f"Rebuilt {ctx.run_dir.relative_to(REPO_ROOT)}/delivery/ ({len(outputs)} files)")
 
 
 learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")

@@ -203,7 +203,7 @@ def test_typeset_keeps_numbers_units_and_hyphenated_words_together():
 
     out = typeset({"headline": "≥ 22 g u 30 g", "body": "„Anti-Doping“, 70 %",
                    "items": ["1. čokoladni milkshake", "bijela čokolada - kokos"]})
-    assert out["headline"] == "≥ 22 g u 30 g"
+    assert out["headline"] == "≥\u00a022\u00a0g u\u00a030\u00a0g"   # "u" (one letter) never ends a line
     assert "Anti‑Doping" in out["body"] and "70 %" in out["body"]
     assert out["items"] == ["čokoladni milkshake", "bijela čokolada – kokos"]  # spaced hyphen → en dash
 

@@ -45,7 +45,7 @@ plan post ─▶ (1) copy + template choice (AI) ─▶ copy.json ─▶ (2) cod
 
 - `check_copy`: template allowed for the format, slot limits, required assets, refs valid, claims caption-only in reels, every on-screen key message of the approved plan present on a slide/scene, hashtags ≤ 5, hook ≤ 125 chars. Violations → one repair call with the violations fed back.
 - Reel timing: each scene gets 1.5 s + 0.3 s per word (labels and numbers excluded), scaled to a 15–18 s reel; more text than ~18 s of reading is a violation (D26, D31).
-- Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28); a separator (·, –, |) never starts a line, a short number stays with the word it counts, a spaced hyphen becomes an en dash (D37).
+- Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28); a separator (·, –, |) never starts a line, a short number stays with the word it counts, a spaced hyphen becomes an en dash (D37), and a one-letter word (s, u, i, a, o, k, z, v) never ends a line (D40).
 - Numbering and counts (D37): when a reel numbers its fact scenes, every content scene (fact or list) gets the next number and list items show bullets. If the hook promises a count ("3 činjenice"), it must equal the numbered scenes or fact slides; otherwise the copy gets its repair round.
 
 ### (3) Render (code)

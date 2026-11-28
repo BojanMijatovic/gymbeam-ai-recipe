@@ -292,4 +292,8 @@ Architecture Decision Records in short form. Each decision states context, the c
   - The post is re-rendered, its code checks and the AI review run again, the QA report is updated, and the diff is stored, so `recipe learn` reads it like any gate edit.
   - Any failure restores the post.
 - **Evidence:** `test_gate_b_slide_edits_change_text_only`; an end-to-end run on a copy of the run (stub review) and a rollback test (the AI review blocked inside a Claude Code session).
+- **Follow-ups from the first use:**
+  - The QA report lists every Gate B edit. AI findings about a caption that predate its edit are marked as such.
+  - `recipe deliver --run` rebuilds `delivery/` after a later edit, with no AI.
+  - A one-letter word never ends a line ("Bijela čokolada s / kokosom").
 
