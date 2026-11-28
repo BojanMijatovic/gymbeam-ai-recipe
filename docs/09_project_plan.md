@@ -151,5 +151,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-28 | 18:15–18:47 | Independent cold review (6/10), its claims verified; review fixes (statuses, D6, lint) | 0:32 |
 | 2026-11-28 | 18:47–19:12 | Pre-submission fixes (D38, D39), final run 2 to Gate A, author's Gate A edits | 0:25 |
 | 2026-11-28 | 19:12–19:28 | On-image edits at Gate B (D40) and their follow-ups; Gate B edits; competitor benchmark built (D41) | 0:16 |
-| 2026-11-28 | 19:28–19:58 | Competitor evidence (author's screenshots, Polleo Sport) and benchmark run; fifth learning session; docs for the delivered run | 0:30 |
-| | | **Total wall time so far** | **9:43** |
+| 2026-11-28 | 19:28–19:51 | Competitor evidence (author's screenshots, Polleo Sport) and benchmark run; fifth learning session; docs for the delivered run | 0:23 |
+| | | **Total wall time so far** | **9:36** |

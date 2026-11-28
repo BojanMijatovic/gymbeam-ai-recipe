@@ -40,7 +40,7 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 {% for p in posts -%}
 | Objava {{ loop.index }} — {{ p.concept }} | {{ p.format }} · {{ p.goal }} | {{ p.blockers }} / {{ p.majors }} / {{ p.minors }} | {{ p.retries }} | {{ "%.1f"|format(p.rubric_mean) }} |
 {% endfor %}
-Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. Review also caught an off-brand palette before Gate A (screenshots outvoted the brand colours; fixed in code, D36). {{ self_tests }} self-tests. A clean-room re-run from the ZIP {{ clean_room }}.
+Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. {{ self_tests }} self-tests. A clean-room re-run from the ZIP {{ clean_room }}.
 
 ## Limitations — what may vary
 
@@ -54,7 +54,7 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 
 ## Next version: learning from results
 
-- **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; comment text; competitors' public posts (Instagram Business Discovery) and EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn propose` turns gate edits, failed checks and reviewer notes into at most six rule or prompt changes; code rejects any that misses its evidence or matches approved copy; `recipe learn apply` applies one after my approval, and the next session measures its effect. {{ sessions }} sessions, {{ applied }} applied changes; e.g. a test-scope rule took a creatinine error from 2 of 6 posts to 0 of 3.
-- **What changes next:** approved posts become few-shot examples; format and topic weights follow reach; plans state how a post differs from competitors; Higgsfield (researched) adds backgrounds, never the product.
+- **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; comment text; competitors' EU ads (Meta Ad Library).
+- **Built as a prototype:** `recipe learn propose` turns gate edits, failed checks and reviewer notes into at most six rule or prompt changes; code rejects any that misses its evidence or matches approved copy; `recipe learn apply` applies one after my approval, and the next session measures its effect. {{ sessions }} sessions, {{ applied }} applied changes; e.g. a test-scope rule took a creatinine error from 2 of 6 posts to 0 of 6 over two runs.
+- **What changes next:** approved posts become few-shot examples; format and topic weights follow reach; the competitor benchmark (D41) moves from screenshots to Business Discovery; Higgsfield (researched) adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a rubric judge calibrated on human ratings, with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach. Promote only if better offline and not worse live.
