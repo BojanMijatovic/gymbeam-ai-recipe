@@ -218,6 +218,40 @@ def _review(mean_score: int):
                                         "rubric": {**r, "notes": ""}})
 
 
+def test_competitor_evidence_and_plan_rule():
+    import json
+    from pathlib import Path
+
+    import yaml
+
+    from recipe.phases.analysis import competitor_stats
+    from recipe.phases.plan import check_plan
+    from recipe.schemas.brief import BriefInput
+    from recipe.schemas.plan import PlanOutput
+    from recipe.settings import RULES_DIR
+
+    brief = yaml.safe_load(Path("inputs/gymbeam-hr/brief.yaml").read_text(encoding="utf-8"))
+    brief["competitors"] = [{"handle": "rival", "evidence_dir": "inputs/x/competitors/rival/"}]
+    assert BriefInput.model_validate(brief).competitors[0].handle == "rival"
+    brief["competitors"] = brief["competitors"] * 4
+    with pytest.raises(Exception):
+        BriefInput.model_validate(brief)                       # at most three competitors
+
+    lang = yaml.safe_load((RULES_DIR / "croatian_language.yaml").read_text(encoding="utf-8"))
+    posts = [{"caption": "Isprobajte novi okus! #rival", "hashtags": ["#rival"], "url": "https://www.instagram.com/rival/reel/a/",
+              "is_collab": False},
+             {"caption": "Spremite objavu 📌", "hashtags": [], "url": "https://www.instagram.com/rival/p/b/", "is_collab": True}]
+    st = competitor_stats(posts, lang)
+    assert st["instagram_posts_provided"] == 2 and st["format_from_url"]["reel"] == 1 and "css_top_colors" not in st
+
+    plan = PlanOutput.model_validate(json.loads(Path("tests/fixtures/llm/plan.generate/main.json").read_text(encoding="utf-8")))
+    args = (plan, {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"], "products": []},
+            {}, {}, set(), {}, None)
+    with_comp = [v for v in check_plan(*args, competition={"A-099"}) if "competition finding" in v]
+    assert len(with_comp) == len(plan.posts)                  # every post must say how it differs
+    assert not [v for v in check_plan(*args) if "competition finding" in v]
+
+
 def test_gate_b_slide_edits_change_text_only():
     import json
     from pathlib import Path

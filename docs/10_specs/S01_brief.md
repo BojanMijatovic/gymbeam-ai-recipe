@@ -122,6 +122,15 @@ Captions entered this way are exact inputs with a source URL (`VERIFIED`). Post 
 
 A caption that was not pasted but read from the screenshot (by a person or by Claude) is marked `caption_source: transcribed` and labelled `ASSUMPTION`; the default is `copied`.
 
+**Competitors (optional, D41).** The brief may list up to three competitors, each with `evidence_dir` pointing to a folder that has the same content as the brand's: `posts.yaml` plus screenshots of 6–12 recent posts, captured the same way.
+
+```yaml
+competitors:
+  - handle: <account>
+    evidence_dir: inputs/gymbeam-hr/competitors/<account>/
+    note: "why this competitor"
+```
+
 Lessons from collecting the demo evidence (2026-11-28):
 - **Collaborations count.** A post owned by a partner account (an influencer) appears in the brand's grid. Take the grid as the list of posts; a list of links can miss these posts.
 - **Reels need a `/reel/` link with the account** (`instagram.com/<account>/reel/<id>/`). Instagram's "copy link" may give `/p/<id>/` without the account, while the recipe reads the format and the account from the URL.

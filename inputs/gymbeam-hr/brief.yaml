@@ -28,6 +28,13 @@ inspirations:
   - ref: https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/
     note: "Black Friday reel (207 sviđanja) — posudi: izravno obraćanje i brzi rezovi; bez cijena i popusta"
 
+# Optional competitor benchmark (D41): same evidence format as ours, in inputs/gymbeam-hr/competitors/<account>/
+# competitors:
+#   - handle: <account>
+#     evidence_dir: inputs/gymbeam-hr/competitors/<account>/
+#     note: "why this competitor"
+competitors: []
+
 must_include: []
 must_avoid:
   - cijene, popusti i rokovi akcija

@@ -297,3 +297,15 @@ Architecture Decision Records in short form. Each decision states context, the c
   - `recipe deliver --run` rebuilds `delivery/` after a later edit, with no AI.
   - A one-letter word never ends a line ("Bijela čokolada s / kokosom").
 
+### D41 — Competitor benchmark from human-provided evidence
+- **Status:** Accepted (2026-11-28; built after the pre-submission review)
+- **Context:** The analysis looked only at the brand. The panel values brand understanding, and a plan is stronger when it says how a post differs from what competitors already post. Instagram cannot be read automatically (robots.txt, Meta's terms). The official routes, the Instagram Business Discovery API (other business accounts' public posts) and the Meta Ad Library API (EU ads), need the brand's own Meta app and token.
+- **Decision:** Competitors go through the same lawful route as the brand's own evidence.
+  - The brief lists up to three competitors. Each has `evidence_dir` with `posts.yaml` and screenshots, in the same format and rules as the brand's (S01 §5).
+  - Phase 1 normalises the evidence. Phase 2 writes `competitor_posts.json` with IDs `CP1-01` and up.
+  - Phase 3 computes the brand's statistics the same way for each competitor (`stats.competitors.<handle>`) and adds a "brand vs competitors" table to the report. Vision describes competitor screenshots without taking their colours into the palette (D36). The synthesis writes DIM-12 Competition findings: describe and compare, never copy or disparage.
+  - Phase 4: when DIM-12 findings exist, **code requires** every post's rationale to cite one and say how the post differs (plan rule 13).
+  - With no competitor evidence, nothing changes, and DIM-12 says the evidence is missing.
+- **Next:** with the brand's Meta app, Business Discovery and the Ad Library replace the screenshots as the source; the rest stays.
+- **Evidence:** `test_competitor_evidence_and_plan_rule`; a full stub run without competitors; a demonstration run with real competitor evidence (analysis and plan only) is described in [14_competitor_benchmark.md](14_competitor_benchmark.md).
+

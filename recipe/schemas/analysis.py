@@ -9,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field
 DIMENSIONS = {
     "DIM-01": "Audience", "DIM-02": "Tone of voice", "DIM-03": "Content pillars", "DIM-04": "Formats & cadence",
     "DIM-05": "Visual style", "DIM-06": "Product depiction", "DIM-07": "People depiction", "DIM-08": "Engagement",
-    "DIM-09": "Hashtags & CTA", "DIM-10": "Opportunities", "DIM-11": "Unavailable / conflicts",
+    "DIM-09": "Hashtags & CTA", "DIM-10": "Opportunities", "DIM-11": "Unavailable / conflicts", "DIM-12": "Competition",
 }
 
 
@@ -23,7 +23,7 @@ class ColorRole(BaseModel):
 class ImageObservation(BaseModel):
     model_config = ConfigDict(extra="forbid")
     image: str = Field(description="The image file name exactly as listed")
-    image_type: Literal["instagram_post", "instagram_grid", "product_asset"]
+    image_type: Literal["instagram_post", "instagram_grid", "product_asset", "competitor_post"]
     post_type: Literal["reel", "carousel", "photo", "unknown"] | None = None
     likes_visible: int | None = None
     comments_visible: int | None = None
@@ -62,9 +62,9 @@ class VisualBatch(BaseModel):
 # ---------------- analysis.synthesis (LLM) ----------------
 class FindingDraft(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    dimension: str = Field(description="DIM-01 … DIM-11")
+    dimension: str = Field(description="DIM-01 … DIM-12")
     statement: str
-    evidence: list[str] = Field(description="IDs given in the inputs: S-, F-, IG-, VIS-, stats.<key>")
+    evidence: list[str] = Field(description="IDs given in the inputs: S-, F-, IG-, CP…-, VIS-, stats.<key>")
     confidence_note: str
 
 

@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.6.0
+version: 1.7.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -74,6 +74,7 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 10. Format fit: a comments post works best as a single image where the question and every option are visible at once; a reel suits product presentation or purchase interest; a carousel suits education and saves. If the profile has a dominant format, give it to the post it fits best.
 11. Show the payoff: if a concept promises proof or an answer (e.g. "who tests it?"), that answer must appear on the slides/scenes, not only in the caption.
 12. Inspirations: borrow only what each entry names (an idea, a pacing, a text style) and say in the rationale which post borrows what. Never copy their content, people or claims; the rules above and the brief's must-avoid list still apply.
+13. Competition: if the analysis has DIM-12 findings about competitors, every post's rationale cites one of them and says how the post differs from what competitors post. Differ by content, format or angle; never name, copy or disparage a competitor in the post itself.
 
 ## Learned rules
 

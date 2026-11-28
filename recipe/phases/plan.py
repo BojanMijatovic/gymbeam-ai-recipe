@@ -20,7 +20,7 @@ def _dominant_format(stats: dict) -> str | None:
 
 
 def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, findings: set[str],
-               usable_assets: dict, dominant: str | None) -> list[str]:
+               usable_assets: dict, dominant: str | None, competition: set[str] = frozenset()) -> list[str]:
     """Code checks 1–8 of S04 §1. Returns human-readable violations."""
     v: list[str] = []
     posts = plan.posts
@@ -59,6 +59,10 @@ def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, finding
             bad = [e for e in rs.evidence if e.startswith("A-") and e not in findings]
             if bad or not any(e.startswith("A-") for e in rs.evidence):
                 v.append(f"{tag}: rationale must cite existing A-… findings ({rs.reason!r})")
+        if competition and not any(e in competition for rs in p.rationale for e in rs.evidence):
+            # D41: with competitor evidence, every post says how it differs (cites a DIM-12 finding)
+            v.append(f"{tag}: rationale must cite a competition finding ({', '.join(sorted(competition))}) "
+                     "and say how the post differs from the competitors")
         for a in p.assets:
             ua = usable_assets.get(a)
             if not ua:
@@ -133,15 +137,17 @@ def run(ctx: RunContext) -> None:
             "tokens": tokens,
         }
         finding_ids = {f["id"] for f in analysis["findings"]}
+        competition = {f["id"] for f in analysis["findings"]
+                       if f["dimension"] == "DIM-12" and f["status"] != "UNAVAILABLE"}
         plan = call_llm(ctx, "plan", "plan.generate", variables, PlanOutput, key="main")
-        violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant)
+        violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition)
         if violations:  # one repair round with the violations fed back (S04)
             variables_fix = dict(variables)
             ctx.manifest.warn(f"plan check: {len(violations)} issue(s) → one repair round")
             variables_fix["must_include"] = list(variables["must_include"]) + [
                 "Fix these plan-check findings: " + " | ".join(violations)]
             plan = call_llm(ctx, "plan", "plan.generate", variables_fix, PlanOutput, key="repair")
-            violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant)
+            violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition)
         data = {"schema": "plan", "schema_version": "1.0.0", "created_at": now_iso(),
                 "posts": [{"id": f"P{i}", **p.model_dump()} for i, p in enumerate(plan.posts, 1)],
                 "coverage": {"goals": {p.goal: f"P{i}" for i, p in enumerate(plan.posts, 1)}},

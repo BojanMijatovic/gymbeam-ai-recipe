@@ -50,6 +50,27 @@ def _normalise_screenshot(src: Path, dst: Path) -> None:
         im.save(dst, "JPEG", quality=85, optimize=True)
 
 
+def _load_evidence(ctx: RunContext, src_dir: Path, out_dir: Path) -> tuple[InstagramEvidence, list[str], str | None, str]:
+    """posts.yaml + screenshots (brand or competitor) → normalised JPGs and a copy of posts.yaml inside the run."""
+    evidence = InstagramEvidence.model_validate(read_yaml(src_dir / "posts.yaml"))
+    shots: list[str] = []
+    for post in evidence.posts:
+        src = src_dir / post.file
+        if not src.exists():
+            raise ValueError(f"posts.yaml lists {post.file}, but the file is missing in {src_dir}")
+        dst = out_dir / (Path(post.file).stem + ".jpg")
+        _normalise_screenshot(src, dst)
+        shots.append(str(dst.relative_to(ctx.run_dir)))
+    grid = None
+    if evidence.grid_file and (src_dir / evidence.grid_file).exists():
+        dst = out_dir / (Path(evidence.grid_file).stem + ".jpg")
+        _normalise_screenshot(src_dir / evidence.grid_file, dst)
+        grid = str(dst.relative_to(ctx.run_dir))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(src_dir / "posts.yaml", out_dir / "posts.yaml")
+    return evidence, shots, grid, str((out_dir / "posts.yaml").relative_to(ctx.run_dir))
+
+
 def run(ctx: RunContext, brief_file: Path) -> None:
     with ctx.manifest.running("brief", inputs=[brief_file]):
         brief = BriefInput.model_validate(read_yaml(brief_file))
@@ -100,27 +121,26 @@ def run(ctx: RunContext, brief_file: Path) -> None:
         posts_file: str | None = None
         ig_dir = REPO_ROOT / brief.assets.instagram_screenshots_dir if brief.assets.instagram_screenshots_dir else None
         if ig_dir and (ig_dir / "posts.yaml").exists():
-            evidence = InstagramEvidence.model_validate(read_yaml(ig_dir / "posts.yaml"))
-            out_dir = inputs_dir / "instagram"
-            for post in evidence.posts:
-                src = ig_dir / post.file
-                if not src.exists():
-                    raise ValueError(f"posts.yaml lists {post.file}, but the file is missing in {ig_dir}")
-                dst = out_dir / (Path(post.file).stem + ".jpg")
-                _normalise_screenshot(src, dst)
-                screenshots.append(str(dst.relative_to(ctx.run_dir)))
-            if evidence.grid_file and (ig_dir / evidence.grid_file).exists():
-                dst = out_dir / (Path(evidence.grid_file).stem + ".jpg")
-                _normalise_screenshot(ig_dir / evidence.grid_file, dst)
-                grid = str(dst.relative_to(ctx.run_dir))
-            shutil.copy2(ig_dir / "posts.yaml", out_dir / "posts.yaml")
-            posts_file = str((out_dir / "posts.yaml").relative_to(ctx.run_dir))
+            evidence, screenshots, grid, posts_file = _load_evidence(ctx, ig_dir, inputs_dir / "instagram")
             ctx.manifest.add_human_action("instagram_evidence", posts=len(evidence.posts),
                                           captured_at=evidence.captured_at)
             if len(evidence.posts) < 6:
                 warnings.append(f"Only {len(evidence.posts)} Instagram posts provided (recommended: 12).")
         else:
             warnings.append("No Instagram evidence (screenshots + posts.yaml): Instagram findings will be UNAVAILABLE.")
+
+        # --- competitor evidence (same format, same lawful route; D41) ---
+        competitors: list[dict] = []
+        for comp in brief.competitors:
+            cdir = REPO_ROOT / comp.evidence_dir
+            if not (cdir / "posts.yaml").exists():
+                warnings.append(f"Competitor @{comp.handle}: no posts.yaml in {comp.evidence_dir}; skipped.")
+                continue
+            ev, shots, _, pfile = _load_evidence(ctx, cdir, inputs_dir / "competitors" / comp.handle)
+            competitors.append({"handle": comp.handle.lstrip("@"), "note": comp.note, "posts_file": pfile,
+                                "screenshots": shots})
+            ctx.manifest.add_human_action("competitor_evidence", handle=comp.handle, posts=len(ev.posts),
+                                          captured_at=ev.captured_at)
 
         out = BriefOutput(
             brand_name=brief.brand_name,
@@ -142,6 +162,7 @@ def run(ctx: RunContext, brief_file: Path) -> None:
             instagram_screenshots=screenshots,
             instagram_grid=grid,
             instagram_posts_file=posts_file,
+            competitors=competitors,
             tone_override=brief.tone_override,
             url_checks=url_checks,
             warnings=warnings,

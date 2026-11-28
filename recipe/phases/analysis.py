@@ -57,7 +57,14 @@ def compute_stats(posts: list[dict], lang: dict, facts: list[dict], fonts: dict,
 
 
 # ------------------------------------------------------------------ step B: vision
-def _images(ctx: RunContext, brief: dict, posts: list[dict], assets: list[dict]) -> list[dict]:
+def competitor_stats(posts: list[dict], lang: dict) -> dict:
+    """The brand's Instagram statistics, computed the same way for a competitor (website keys left out; D41)."""
+    s = compute_stats(posts, lang, [], {}, {})
+    return {k: v for k, v in s.items() if k not in ("facts_usable_per_product", "css_font_families", "css_top_colors")}
+
+
+def _images(ctx: RunContext, brief: dict, posts: list[dict], assets: list[dict],
+            competitors: list[dict] | None = None) -> list[dict]:
     imgs = []
     for p in posts:
         if p.get("screenshot"):
@@ -66,6 +73,11 @@ def _images(ctx: RunContext, brief: dict, posts: list[dict], assets: list[dict])
     if brief.get("instagram_grid"):
         imgs.append({"name": Path(brief["instagram_grid"]).name, "path": ctx.run_dir / brief["instagram_grid"],
                      "kind": "instagram_grid", "url": None, "ref": "grid"})
+    for c in competitors or []:
+        for p in c["posts"]:
+            if p.get("screenshot"):
+                imgs.append({"name": f"{c['handle']}_{Path(p['screenshot']).name}", "path": ctx.run_dir / p["screenshot"],
+                             "kind": "competitor_post", "url": p["url"], "ref": p["id"]})
     for a in assets:
         if a["kind"] != "logo":
             imgs.append({"name": Path(a["path"]).name, "path": ctx.run_dir / a["path"],
@@ -171,6 +183,17 @@ def render_report(brief: dict, findings: list[dict], tokens: dict, syn: Synthesi
               f"(always: {' '.join(tokens['voice']['hashtags']['always'])}), CTA: {' / '.join(tokens['voice']['cta_patterns'])}",
               "", "## Implications for the plan", ""]
     lines += [f"- {s}" for s in syn.implications_for_plan]
+    if stats.get("competitors"):
+        lines += ["", "## Brand vs competitors (code statistics, same method)", "",
+                  "| Account | Posts | Reels | Median caption chars | Median emoji | Collab posts | Posts with 'vi' / 'ti' |",
+                  "|---|---|---|---|---|---|---|"]
+        rows = [(f"@{brief['instagram_handle']} (brand)", stats)] + [(f"@{h}", s) for h, s in stats["competitors"].items()]
+        for name, s in rows:
+            if not s.get("instagram_posts_provided"):
+                continue
+            lines.append(f"| {name} | {s['instagram_posts_provided']} | {s.get('format_from_url', {}).get('reel', 0)} | "
+                         f"{s['caption_chars']['median']} | {s['emoji_per_caption']['median']} | {s['collab_posts']} | "
+                         f"{s['posts_with_vi_form']} / {s['posts_with_ti_form']} |")
     lines += ["", "## Statistics (code)", "", "```json", json.dumps(stats, indent=2, ensure_ascii=False), "```", ""]
     return "\n".join(lines)
 
@@ -188,11 +211,15 @@ def run(ctx: RunContext) -> None:
         sources = read_json(ctx.path("02_sources", "index.json"))["sources"]
         lang = read_yaml(RULES_DIR / "croatian_language.yaml")
         css_colors = ctx.manifest.data["phases"]["research"].get("css_colors", {})
+        comp_file = ctx.path("competitor_posts.json")
+        competitors = read_json(comp_file)["competitors"] if comp_file.exists() else []
 
         stats = compute_stats(posts, lang, facts, fonts, css_colors)
+        if competitors:
+            stats["competitors"] = {c["handle"]: competitor_stats(c["posts"], lang) for c in competitors}
         write_json_atomic(ctx.path("03_stats.json"), stats)
 
-        imgs = _images(ctx, brief, posts, assets)
+        imgs = _images(ctx, brief, posts, assets, competitors)
         observations, profile = run_visual(ctx, brief, imgs, palette) if imgs else ([], None)
 
         usable = [f for f in facts if f["usable_in_copy"] and f["status"] == "VERIFIED"]
@@ -206,12 +233,16 @@ def run(ctx: RunContext) -> None:
             "facts": usable, "palette": palette[:20], "fonts": list(fonts.get("font_families", {})),
             "local_fonts": list(LOCAL_FONTS), "sources": sources, "seeds": SEEDS,
             "dimensions": ", ".join(f"{k} {v}" for k, v in DIMENSIONS.items()),
+            "competitors": [{"handle": c["handle"], "note": c.get("note", ""),
+                             "posts": [{k: p[k] for k in ("id", "url", "caption")} for p in c["posts"]]}
+                            for c in competitors],
         }, SynthesisOutput, key="main")
+        comp_ids = {p["id"] for c in competitors for p in c["posts"]}
 
         valid = ({s["id"] for s in sources} | {f["id"] for f in facts} | {p["id"] for p in posts}
-                 | {o["id"] for o in observations})
+                 | {o["id"] for o in observations} | comp_ids)
         verified_ids = ({s["id"] for s in sources if s["status"] == "VERIFIED"}
-                        | {f["id"] for f in facts if f["status"] == "VERIFIED"} | {p["id"] for p in posts})
+                        | {f["id"] for f in facts if f["status"] == "VERIFIED"} | {p["id"] for p in posts} | comp_ids)
         findings = []
         for fd in syn.findings:
             if fd.dimension not in DIMENSIONS:
@@ -225,8 +256,10 @@ def run(ctx: RunContext) -> None:
                                                                       if dropped else "")})
         for dim, title in DIMENSIONS.items():
             if not any(f["dimension"] == dim for f in findings):
+                none = ("No competitor evidence was provided (brief.competitors is empty)."
+                        if dim == "DIM-12" and not competitors else f"No finding produced for {title}.")
                 findings.append({"id": f"A-{len(findings) + 1:03d}", "dimension": dim,
-                                 "statement": f"No finding produced for {title}.", "evidence": [],
+                                 "statement": none, "evidence": [],
                                  "status": "UNAVAILABLE", "confidence_note": "added by code (S03 acceptance)"})
 
         logo = next((a["id"] for a in assets if a["kind"] == "logo"), None)

@@ -1,6 +1,6 @@
 ---
 id: analysis.synthesis
-version: 1.1.0
+version: 1.2.0
 phase: analysis
 model: claude-opus-5-5
 effort: high
@@ -24,7 +24,7 @@ Must avoid: {{ must_avoid | join("; ") or "—" }}
 </brief>
 
 <stats>
-Code-computed statistics (cite as stats.<key>). Captions are verbatim human copies (verified); counts read from screenshots are machine-read.
+Code-computed statistics (cite as stats.<key>; competitors as stats.competitors.<handle>.<key>). Captions are human-provided: pasted ones are exact, transcribed ones may differ in an emoji or line break; counts read from screenshots are machine-read.
 {{ stats_json }}
 </stats>
 
@@ -37,6 +37,20 @@ Code-computed statistics (cite as stats.<key>). Captions are verbatim human copi
 No Instagram evidence was provided (UNAVAILABLE).
 {% endfor -%}
 </instagram_posts>
+
+<competitors>
+{% for c in competitors -%}
+<competitor handle="{{ c.handle }}"{% if c.note %} note="{{ c.note }}"{% endif %}>
+{% for p in c.posts -%}
+<post id="{{ p.id }}" url="{{ p.url }}">
+{{ p.caption }}
+</post>
+{% endfor -%}
+</competitor>
+{% else -%}
+No competitor evidence was provided.
+{% endfor -%}
+</competitors>
 
 <visual_observations>
 {{ observations_json }}
@@ -71,7 +85,7 @@ Preliminary desk-research seeds — confirm or contradict them with evidence, ne
 
 ## Task
 
-1. Findings for every dimension DIM-01 … DIM-11 ({{ dimensions }}). At least one finding per dimension; if the evidence is missing, write a finding that says so (DIM-11 lists all unavailable sources and conflicts).
+1. Findings for every dimension DIM-01 … DIM-12 ({{ dimensions }}). At least one finding per dimension; if the evidence is missing, write a finding that says so (DIM-11 lists all unavailable sources and conflicts). DIM-12 Competition: with competitor evidence, write 2–4 findings comparing how each competitor posts with the brand (formats, hooks, CTAs, people, promotions, visible engagement; cite stats.competitors.<handle>.… and CP…/VIS-… IDs), and name where the brand can stand out. Describe them; never copy their content or claims, and never disparage them.
 2. Brand tokens:
    - colours: pick each role from the palette candidates. Roles are fixed: `brand` = the signature brand colour used for large colour blocks and highlights (the colour people recognise the brand by — not a grey); `ink` = the darkest colour for text and dark backgrounds; `paper` = the light background; `neutral` = a quiet secondary surface; `on_brand` / `on_ink` = text colours readable on `brand` / `ink`.
    - typography: families must be available locally; prefer the font the website declares.
@@ -81,7 +95,7 @@ Preliminary desk-research seeds — confirm or contradict them with evidence, ne
 
 ## Rules
 
-- Evidence IDs only from the inputs (S-, F-, IG-, VIS-, stats.<key>).
+- Evidence IDs only from the inputs (S-, F-, IG-, CP…-, VIS-, stats.<key>).
 - Small samples: say so in `confidence_note` (e.g. "3/3 captions").
 - Do not use prices, discounts, ratings or review counts as content opportunities.
 

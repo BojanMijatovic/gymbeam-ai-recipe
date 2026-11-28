@@ -71,6 +71,8 @@ uv run recipe learn revalidate <SESSION>    # re-check open proposals after a ru
 
 Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. The delivery viewer shows the ledger and the latest session (section "Učenje"). Details: [S09](docs/10_specs/S09_learning.md).
 
+**Competitor benchmark (D41).** The brief may list up to three competitors, with evidence captured the same way as the brand's. The analysis compares them with the brand (DIM-12 findings, a statistics table), and code requires every planned post to say how it differs. See [docs/14_competitor_benchmark.md](docs/14_competitor_benchmark.md).
+
 So far: four sessions, eight changes applied by the author, four proposals rejected by code. Measured example: the rule on test scope (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 3.
 
 ## Configuration

@@ -350,25 +350,38 @@ def caption_status(post: dict) -> str:
 
 
 def _instagram(ctx: RunContext, reg: Registry, brief: dict, handle: str) -> list[InstagramPost]:
-    posts: list[InstagramPost] = []
     if not brief.get("instagram_posts_file"):
-        return posts
-    data = read_yaml(ctx.run_dir / brief["instagram_posts_file"])
-    yaml_src = reg.add_source(type="posts_yaml", url=data.get("profile_url"),
-                              raw_path=brief["instagram_posts_file"], status="VERIFIED",
+        return []
+    posts, source_id = _evidence_posts(ctx, reg, brief["instagram_posts_file"], handle, "IG")
+    ctx.manifest.data["phases"]["research"]["instagram_source"] = source_id
+    return posts
+
+
+def _competitors(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
+    """Each competitor's human-provided posts, IDs CP1-01, CP2-01 … (D41)."""
+    return [{"handle": c["handle"], "note": c.get("note", ""),
+             "posts": [p.model_dump() for p in _evidence_posts(ctx, reg, c["posts_file"], c["handle"], f"CP{n}")[0]]}
+            for n, c in enumerate(brief.get("competitors") or [], start=1)]
+
+
+def _evidence_posts(ctx: RunContext, reg: Registry, posts_file: str, handle: str,
+                    prefix: str) -> tuple[list[InstagramPost], str]:
+    posts: list[InstagramPost] = []
+    data = read_yaml(ctx.run_dir / posts_file)
+    yaml_src = reg.add_source(type="posts_yaml", url=data.get("profile_url"), raw_path=posts_file, status="VERIFIED",
                               note=f"human-provided, captured {data.get('captured_at')}")
+    shots_dir = str(Path(posts_file).parent)
     for i, p in enumerate(data.get("posts", []), start=1):
-        shot = f"inputs/instagram/{Path(p['file']).stem}.jpg"
+        shot = f"{shots_dir}/{Path(p['file']).stem}.jpg"
         shot_src = reg.add_source(type="screenshot", url=p["url"], raw_path=shot, status="VERIFIED",
                                   note=f"screenshot captured {data.get('captured_at')}")
         author = urlparse(p["url"]).path.strip("/").split("/")[0]
         posts.append(InstagramPost(
-            id=f"IG-{i:02d}", url=p["url"], screenshot=shot if (ctx.run_dir / shot).exists() else None,
+            id=f"{prefix}-{i:02d}", url=p["url"], screenshot=shot if (ctx.run_dir / shot).exists() else None,
             source_id=shot_src.id, caption=p["caption"].strip(), caption_status=caption_status(p),
             hashtags=hashtags(p["caption"]), author=author, is_collab=author.lower() != handle.lower(),
         ))
-    ctx.manifest.data["phases"]["research"]["instagram_source"] = yaml_src.id
-    return posts
+    return posts, yaml_src.id
 
 
 def palette_candidates(shares: dict[str, dict[str, float]], css_colors: dict[str, int],
@@ -450,6 +463,7 @@ def run(ctx: RunContext) -> None:
             fetcher.close()
 
         ig_posts = _instagram(ctx, reg, brief, brief["instagram_handle"])
+        competitors = _competitors(ctx, reg, brief)
         if not ig_posts:
             ctx.manifest.warn("Instagram: no human-provided evidence — Instagram findings will be UNAVAILABLE.")
         reg.mark_conflicts()
@@ -466,6 +480,8 @@ def run(ctx: RunContext) -> None:
                                      "posts": [p.model_dump() for p in ig_posts]},
             "palette_candidates.json": {"schema": "palette_candidates", "schema_version": "1.0.0",
                                         "colors": palette},
+            "competitor_posts.json": {"schema": "competitor_posts", "schema_version": "1.0.0",
+                                      "competitors": competitors},
         }
         paths = [ctx.path("font_candidates.json")]
         for rel, data in outputs.items():

@@ -36,6 +36,14 @@ class Inspiration(BaseModel):
     note: str = ""
 
 
+class CompetitorInput(BaseModel):
+    """A competitor's Instagram evidence, captured by a human like the brand's own (D41)."""
+    model_config = ConfigDict(extra="forbid")
+    handle: str
+    evidence_dir: str = Field(description="folder with posts.yaml and screenshots, e.g. inputs/<brand>/competitors/<handle>/")
+    note: str = ""
+
+
 class BriefAssets(BaseModel):
     model_config = ConfigDict(extra="forbid")
     logo: str | None = None
@@ -57,6 +65,7 @@ class BriefInput(BaseModel):
     formats_allowed: list[Format] = Field(default_factory=lambda: list(SUPPORTED_FORMATS))
     post_count: int = Field(default=3, ge=1, le=5)
     inspirations: list[Inspiration] = Field(default_factory=list)
+    competitors: list[CompetitorInput] = Field(default_factory=list, max_length=3)
     must_include: list[str] = Field(default_factory=list)
     must_avoid: list[str] = Field(default_factory=list)
     assets: BriefAssets = Field(default_factory=BriefAssets)
@@ -154,6 +163,7 @@ class BriefOutput(BaseModel):
     instagram_screenshots: list[str]
     instagram_grid: str | None
     instagram_posts_file: str | None
+    competitors: list[dict] = Field(default_factory=list)  # {handle, note, posts_file, screenshots}
     tone_override: str | None
     url_checks: dict[str, int | str]
     warnings: list[str]
