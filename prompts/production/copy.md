@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.13.0
+version: 1.14.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -85,7 +85,7 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 
 ## Rules
 
-1. Facts: only from <facts>; keep the meaning of the source wording; product names exactly as in the facts ("100% Kreatin – GymBeam", "Just Whey"). Flavour and variant names as the shop's variant selector shows them (the facts that name one variant each), so a reader finds the flavour they pick; names from a descriptive list only when those facts are missing.
+1. Facts: only from <facts>; keep the meaning of the source wording; product names exactly as in the facts ("100% Kreatin – GymBeam", "Just Whey"). Flavour and variant names in Croatian, as the shop writes them: when the shop gives a flavour both a Croatian name and an English variant name (e.g. 'gurmanska vanilija' and 'gourmet vanilla'), use the Croatian one, and never mix English and Croatian names in one list.
 2. Claims: only those marked USE VERBATIM, word for word, with their condition. Never describe effects on the body, performance, recovery, energy or health in your own words.
 3. Never: prices, discounts, "akcija", dates of promotions, ratings, "najbolji", "#1", testimonials, people, medical words, promises of results or timeframes, dosage amounts (except an authorised claim's condition).
 3a. `mood` lines carry no facts and no promises (not "sve je dokumentirano", "uvijek provjereno") — anything factual is a `fact` block with refs.
