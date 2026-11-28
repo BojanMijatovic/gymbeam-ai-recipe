@@ -92,6 +92,9 @@ def approve(
     gate: str = typer.Option(..., "--gate", help="plan (Gate A) or posts (Gate B)"),
     edit: bool = typer.Option(False, "--edit", help="Gate A: edit the plan in $EDITOR before approving"),
     edit_post: Optional[str] = typer.Option(None, "--edit-post", help="Gate B: edit one caption, e.g. P2"),
+    edit_slides: Optional[str] = typer.Option(None, "--edit-slides",
+                                              help="Gate B: edit the text on one post's images, e.g. P2 "
+                                                   "(re-rendered, re-checked, AI review repeated)"),
 ) -> None:
     """Record a human gate decision (edits are stored as diffs)."""
     from recipe import gates
@@ -102,7 +105,7 @@ def approve(
         if gate == "plan":
             result = gates.approve_plan(ctx, edit)
         elif gate == "posts":
-            result = gates.approve_posts(ctx, edit_post)
+            result = gates.approve_posts(ctx, edit_post, edit_slides)
         else:
             typer.echo("--gate must be plan or posts")
             raise typer.Exit(1)

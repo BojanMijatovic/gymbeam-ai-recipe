@@ -19,7 +19,7 @@ uv run playwright install chromium
 uv run recipe run --brief inputs/gymbeam-hr/brief.yaml          # stops at Gate A (plan) and Gate B (posts)
 uv run recipe approve --run runs/<run-id> --gate plan           # or --edit (EDITOR="code --wait") to change the plan first
 uv run recipe run --run runs/<run-id>                           # continues to Gate B
-uv run recipe approve --run runs/<run-id> --gate posts          # or --edit-post P2 to edit a caption
+uv run recipe approve --run runs/<run-id> --gate posts          # or --edit-post P2 (caption) / --edit-slides P2 (text on the images)
 uv run recipe run --run runs/<run-id>                           # builds delivery/
 ```
 
@@ -47,7 +47,7 @@ Optional: smaller subscription plans can use a lighter model for the whole run: 
 | 3 | Analysis | sources, facts, screenshots | Code statistics → vision observations → evidence-linked findings → brand tokens | `03_brand_analysis.md`, `brand_tokens.json` |
 | 4 | Plan | analysis, facts, claims | 3 posts: goal, format, concept, grounded messages, rationale; code checks | `04_plan.md` → **Gate A** |
 | 5 | Production | approved plan | Croatian copy + slide layout (refs required) → deterministic rendering with real product photos | `05_posts/P1…P3/` |
-| 6 | QA & delivery | posts | 20 automated checks + one vision review per post, one fix retry → **Gate B** → package | `06_qa_report.md`, `delivery/` |
+| 6 | QA & delivery | posts | 16 code checks + one vision review per post (4 more checks), one fix retry → **Gate B** → package | `06_qa_report.md`, `delivery/` |
 
 Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <phase>` · status: `uv run recipe status --run runs/<run-id>`.
 
@@ -58,7 +58,7 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 | Before the run | Instagram evidence: screenshots of the profile and the 12 latest posts + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
 | Before the run (once) | Copy the Croatian wording of the EU health claims from EUR-Lex into `rules/claims_allowlist.yaml` | EUR-Lex blocks automated requests; until verified, QA blocks all health claims |
 | Gate A | Approve or edit the plan | Strategic choice |
-| Gate B | Approve or edit captions | Final brand/legal sign-off; edits are stored as diffs and re-checked |
+| Gate B | Approve, edit a caption, or edit the text on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (rolled back if anything fails) |
 
 ## Learning loop (prototype)
 

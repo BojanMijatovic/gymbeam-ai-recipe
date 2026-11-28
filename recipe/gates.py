@@ -90,8 +90,12 @@ def ensure_gate_b(ctx: RunContext, blockers_failed: bool) -> bool:
     return False
 
 
-def approve_posts(ctx: RunContext, edit_post: str | None) -> str:
-    """Approve all posts, or edit one caption by hand (diff stored)."""
+def approve_posts(ctx: RunContext, edit_post: str | None, edit_slides: str | None = None) -> str:
+    """Approve all posts, edit one caption by hand, or edit the text on one post's images (diffs stored)."""
+    if edit_slides:
+        from recipe.phases.qa import edit_slides as _edit_slides  # qa imports gates
+
+        return _edit_slides(ctx, edit_slides)
     if not edit_post:
         ctx.manifest.record_gate("B_posts", "approved")
         return "approved"

@@ -283,3 +283,13 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Decision:** Large headlines keep the brand's on-brand colour. Text under about 48 px on the brand colour (sub lines, the closing CTA pill, the reel hook's sub line) gets a colour that passes 4.5:1, chosen in code from ink and paper; black on #FF4100 is 6:1. This builds S03's deferred contrast adjustment into the templates.
 - **Evidence:** `test_small_text_on_brand_colour_passes_contrast`.
 
+### D40 — A human can edit the text on the images at Gate B
+- **Status:** Accepted (2026-11-28, new final run, Gate B)
+- **Context:** The new final run's P2 image said "Osam okusa i verzija bez okusa – bez sladila i aroma". That reads as if the whole range had no sweeteners, but the flavours contain stevia. QA flagged it (QA-TRU-05, major) after its one retry. Gate B could only edit captions, so the only ways out were another production gamble or shipping the error. The independent review had named the same gap.
+- **Decision:** `recipe approve --gate posts --edit-slides P<n>` opens the post's on-image text (every template slot, plus the alt text) in `$EDITOR`.
+  - Templates and slide count stay fixed.
+  - The copy rules are re-checked first, so a rule-breaking edit changes nothing.
+  - The post is re-rendered, its code checks and the AI review run again, the QA report is updated, and the diff is stored, so `recipe learn` reads it like any gate edit.
+  - Any failure restores the post.
+- **Evidence:** `test_gate_b_slide_edits_change_text_only`; an end-to-end run on a copy of the run (stub review) and a rollback test (the AI review blocked inside a Claude Code session).
+

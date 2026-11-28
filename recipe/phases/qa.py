@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import difflib
 import json
 import re
 import shutil
@@ -12,12 +13,14 @@ from statistics import mean
 from recipe import gates
 from recipe.context import RunContext
 from recipe.llm import call_llm
-from recipe.phases.production import load_shared, post_scope, produce_post
+from recipe.phases.production import (check_copy, load_shared, post_scope, produce_post, render_post,
+                                      set_scene_durations)
 from recipe.qa import checks
 from recipe.render.engine import Renderer
+from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.schemas.qa import ReviewOutput
 from recipe.settings import RULES_DIR
-from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
+from recipe.util import dump_json, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 FORMAT_WORD = {"reel": "reel", "carousel": "karusel", "image": "slika"}
 
@@ -248,6 +251,106 @@ def _recheck_edited_captions(ctx: RunContext) -> None:
                  for m in re.finditer(rule["pattern"], t, flags=re.I)]
         if hits:
             raise gates.GateError(f"Edited caption of {e['post']} breaks the rules: {sorted(set(hits))}")
+
+
+# ------------------------------------------------------------------ Gate B: on-image text edits (D40)
+def editable_slides(copy: CopyOutput, post_id: str) -> dict:
+    """The text a human may change on the images: every template slot of every slide, plus the alt text."""
+    return {"post": post_id,
+            "note": "Change only the text values. Templates, the order and the number of slides stay as they are.",
+            "alt_text": copy.alt_text,
+            "slides": [{"slide": i, "template": s.template, **{k: getattr(s, k) for k in CATALOG[s.template]["slots"]}}
+                       for i, s in enumerate(copy.slides, 1)]}
+
+
+def apply_slide_edits(copy: CopyOutput, edited: dict) -> CopyOutput:
+    """Merge a human's text edits into the copy. Raises ValueError if the structure was changed."""
+    slides = edited.get("slides") or []
+    if len(slides) != len(copy.slides):
+        raise ValueError(f"keep the {len(copy.slides)} slides; the edit has {len(slides)}")
+    new = copy.model_copy(deep=True)
+    for i, (s, e) in enumerate(zip(new.slides, slides, strict=True), 1):
+        if e.get("template") != s.template:
+            raise ValueError(f"slide {i}: the template stays {s.template}")
+        for slot in CATALOG[s.template]["slots"]:
+            if slot in e:
+                setattr(s, slot, list(e[slot] or []) if slot == "items" else (e[slot] or None))
+    if edited.get("alt_text"):
+        new.alt_text = edited["alt_text"]
+    return CopyOutput.model_validate(new.model_dump())
+
+
+def edit_slides(ctx: RunContext, post_id: str) -> str:
+    """Gate B: a human edits the text on one post's images. Code checks the copy rules, re-renders the post, re-runs
+    its checks and the AI review, stores the diff and updates the QA report. A rule-breaking edit changes nothing."""
+    shared = load_shared(ctx)
+    post = next((p for p in shared["plan"]["posts"] if p["id"] == post_id), None)
+    if post is None:
+        raise gates.GateError(f"No post {post_id} in the approved plan")
+    post_dir = ctx.path("05_posts", post_id)
+    raw = read_json(post_dir / "copy.json")
+    copy = CopyOutput.model_validate({k: raw[k] for k in ("caption", "slides", "alt_text", "gaps")})
+    if not (post_dir / "copy.ai.json").exists():
+        shutil.copy2(post_dir / "copy.json", post_dir / "copy.ai.json")
+    before = dump_json(editable_slides(copy, post_id))
+    work = post_dir / "slides.edit.json"
+    work.write_text(before, encoding="utf-8")
+    if subprocess.run(gates.editor_command(work), check=False).returncode != 0:
+        work.unlink(missing_ok=True)
+        raise gates.GateError("The editor exited with an error, so nothing was recorded.")
+    try:
+        edited = json.loads(work.read_text(encoding="utf-8"))
+        new = apply_slide_edits(copy, edited)
+    except (json.JSONDecodeError, ValueError) as exc:
+        raise gates.GateError(f"Edit not applied: {exc}") from exc
+    finally:
+        work.unlink(missing_ok=True)
+    after = dump_json(editable_slides(new, post_id))
+    if after == before:
+        return "no changes"
+    if post["format"] == "reel":
+        set_scene_durations(new)
+    facts, assets = post_scope(shared, post)
+    violations = check_copy(new, post, facts, shared["claims"], assets, shared["max_tags"])
+    if violations:
+        raise gates.GateError("The edit breaks the copy rules, nothing was changed: " + "; ".join(violations))
+    backup = post_dir.with_name(f"{post_id}.before_gate_b_edit")
+    shutil.rmtree(backup, ignore_errors=True)
+    shutil.copytree(post_dir, backup)
+    try:
+        write_json_atomic(post_dir / "copy.json", {**new.model_dump(), "post_id": post_id, "check_violations": []})
+        renderer = Renderer()
+        try:
+            render = render_post(ctx, renderer, post, new, shared["tokens"], assets, shared["logo"])
+        finally:
+            renderer.close()
+        write_json_atomic(post_dir / "render.json", {**render, "rendered_at": now_iso()})
+        results, review = check_post(ctx, shared, post, key=f"{post_id}_gateB")   # code checks + one AI review
+    except Exception as exc:  # noqa: BLE001 — restore the post, then report (e.g. the AI review cannot start)
+        shutil.rmtree(post_dir)
+        shutil.copytree(backup, post_dir)
+        raise gates.GateError(f"Edit rolled back, the post is unchanged: {type(exc).__name__}: {exc}") from exc
+    finally:
+        shutil.rmtree(backup, ignore_errors=True)
+    write_text_atomic(post_dir / "slides.edits.diff", "".join(difflib.unified_diff(
+        before.splitlines(keepends=True), after.splitlines(keepends=True),
+        fromfile=f"{post_id} slides (AI)", tofile=f"{post_id} slides (edited at Gate B)")))
+    report_path = ctx.path("06_qa_report.json")
+    report = read_json(report_path)
+    scores = review.rubric.model_dump()
+    scores.pop("notes")
+    for entry in report["posts"]:
+        if entry["id"] == post_id:
+            entry.update({"status": status_of(results), "kept": "edited at Gate B", "rubric": review.rubric.model_dump(),
+                          "rubric_mean": mean(scores.values()), "top_improvement": review.top_improvement,
+                          "results": [r.to_dict() for r in results]})
+    report["run"] = run_summary(ctx)
+    write_json_atomic(report_path, report)
+    write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))
+    edits = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+    edits.append({"post": post_id, "kind": "slides", "diff": f"05_posts/{post_id}/slides.edits.diff"})
+    ctx.manifest.record_gate("B_posts", "edited", edits=edits)
+    return f"edited ({post_id} re-rendered and re-checked: {status_of(results)}, rubric {mean(scores.values()):.1f})"
 
 
 # ------------------------------------------------------------------ run

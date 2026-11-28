@@ -218,6 +218,28 @@ def _review(mean_score: int):
                                         "rubric": {**r, "notes": ""}})
 
 
+def test_gate_b_slide_edits_change_text_only():
+    import json
+    from pathlib import Path
+
+    from recipe.phases.qa import apply_slide_edits, editable_slides
+    from recipe.schemas.production import CopyOutput
+
+    raw = json.loads(Path("tests/fixtures/llm/production.copy/P2.json").read_text(encoding="utf-8"))
+    copy = CopyOutput.model_validate({k: raw[k] for k in ("caption", "slides", "alt_text", "gaps")})
+    edited = editable_slides(copy, "P2")
+    edited["slides"][0]["headline"] = "Koji okus prvo isprobavate?"
+    new = apply_slide_edits(copy, edited)
+    assert new.slides[0].headline == "Koji okus prvo isprobavate?"
+    assert new.slides[0].items == copy.slides[0].items and new.caption == copy.caption
+    broken = editable_slides(copy, "P2")
+    broken["slides"][0]["template"] = "T-cta_end"
+    with pytest.raises(ValueError):
+        apply_slide_edits(copy, broken)
+    with pytest.raises(ValueError):
+        apply_slide_edits(copy, {"slides": []})
+
+
 def test_small_text_on_brand_colour_passes_contrast():
     from recipe.render.engine import contrast, small_text_on
 

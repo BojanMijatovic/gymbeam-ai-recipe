@@ -90,6 +90,8 @@ Per post: table of checks (pass/fail/waived/deferred), rubric scores, retries us
 
 ## 5. Gate B
 
+Three actions (D40): approve; `--edit-post P<n>` edits a caption (diff stored, rules re-checked before delivery); `--edit-slides P<n>` edits the text on a post's images. The image edit keeps templates and slide count, re-runs the copy checks, re-renders the post, runs its code checks and the AI review again, updates the QA report and stores `05_posts/P<n>/slides.edits.diff`. If any step fails, the post is restored and nothing is recorded. The AI review needs a normal terminal (not inside a Claude Code session).
+
 ```bash
 recipe approve --run runs/<id> --gate posts
 ```
