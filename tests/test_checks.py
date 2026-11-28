@@ -589,3 +589,28 @@ def test_gate_b_slide_edit_can_set_a_slides_sources():
     assert "refs" in edited["slides"][1]
     edited["slides"][1]["refs"] = ["F-026", "F-097"]
     assert apply_slide_edits(copy, edited).slides[1].refs == ["F-026", "F-097"]
+
+
+def test_publishing_calendar_has_one_event_per_slot_in_utc():
+    from datetime import date
+
+    from recipe.phases.qa import publishing_calendar
+
+    posts = [{"id": "P1", "format": "carousel", "goal": "saves", "concept_title_hr": "Što znači „provjereno“?"},
+             {"id": "P2", "format": "image", "goal": "comments", "concept_title_hr": "Koji okus, prvi?"}]
+    slots = {"P1": {"day": 2, "time": "18:00", "basis": "glavni termin"}, "P2": {"day": 1, "time": "09:00", "basis": "x"}}
+    ics = publishing_calendar(posts, slots, {"P1": "objava_1_karusel", "P2": "objava_2_slika"}, date(2026, 11, 30))
+    assert ics.count("BEGIN:VEVENT") == 2 and ics.startswith("BEGIN:VCALENDAR") and ics.endswith("END:VCALENDAR\r\n")
+    assert "DTSTART:20261201T170000Z" in ics            # 18:00 in Zagreb on day 2 (CET, UTC+1)
+    assert "DTSTART:20261130T080000Z" in ics and "Koji okus\\, prvi?" in ics and "odgovorite na prve komentare" in ics
+
+
+def test_calendar_lines_are_folded_at_75_octets():
+    from datetime import date
+
+    from recipe.phases.qa import publishing_calendar
+
+    posts = [{"id": "P1", "format": "reel", "goal": "comments", "concept_title_hr": "Č" * 60}]
+    ics = publishing_calendar(posts, {"P1": {"day": 1, "time": "18:00", "basis": "ž" * 80}}, {"P1": "x"}, date(2026, 11, 30))
+    assert all(len(line.encode("utf-8")) <= 75 for line in ics.split("\r\n"))
+    assert ics.replace("\r\n ", "").count("Č" * 60) == 1          # unfolding restores the text

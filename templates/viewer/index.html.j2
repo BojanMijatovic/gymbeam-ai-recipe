@@ -150,7 +150,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
   <h2>Postupak</h2>
   <table><tr><th>Faza</th><th>Status</th><th>AI poziva</th><th>Trajanje</th></tr>
   {% for ph in phases %}<tr><td>{{ phase_label.get(ph.name, ph.name) }}</td><td>{{ phase_status.get(ph.status, ph.status) }}</td><td>{{ ph.calls }}</td><td>{{ ph.duration }}</td></tr>{% endfor %}</table>
-  <p>Detalji: <a href="pages/plan.html">odobreni plan (Gate A)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
+  <p>Detalji: <a href="pages/plan.html">odobreni plan (Gate A)</a> · <a href="raspored_objava.ics">raspored objava (.ics)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
 </section>
 
 {% if evolution %}

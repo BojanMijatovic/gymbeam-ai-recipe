@@ -210,6 +210,47 @@ def run_summary(ctx: RunContext) -> dict:
 
 
 # ------------------------------------------------------------------ delivery
+def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict[str, str], start: "date",
+                        tz: str = "Europe/Zagreb") -> str:
+    """D48: the suggested slots as an iCalendar file a social team can import, day 1 = `start`. Times are converted to
+    UTC (no VTIMEZONE needed); each event says which folder to post from and what to check before publishing."""
+    from datetime import datetime, timedelta, timezone
+    from zoneinfo import ZoneInfo
+
+    def esc(text: str) -> str:   # RFC 5545 text escaping
+        return text.replace("\\", "\\\\").replace(";", r"\;").replace(",", r"\,").replace("\n", r"\n")
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//gymbeam-ai-recipe//publishing slots//HR", "CALSCALE:GREGORIAN"]
+    for i, post in enumerate(posts, 1):
+        sl = slots.get(post["id"])
+        if not sl:
+            continue
+        hh, mm = (int(x) for x in sl["time"].split(":"))
+        day = start + timedelta(days=sl["day"] - 1)
+        begin = datetime(day.year, day.month, day.day, hh, mm, tzinfo=ZoneInfo(tz)).astimezone(timezone.utc)
+        checks = ["Opis: caption.txt", "Alt tekst: Napredne postavke → Pristupačnost"]
+        if post["format"] == "reel":
+            checks.append("Glazba: dodajte je u aplikaciji (licencu daje Instagram)")
+        if post["goal"] == "comments":
+            checks.append("Prvi sat: odgovorite na prve komentare")
+        summary = f"Objava {i} ({FORMAT_WORD[post['format']]}): {post['concept_title_hr']}"
+        description = "\n".join([f"Mapa: {folders[post['id']]}", *checks, f"Termin: {sl['basis']}"])
+        lines += ["BEGIN:VEVENT", f"UID:{post['id']}-{start:%Y%m%d}@gymbeam-ai-recipe", f"DTSTAMP:{stamp}",
+                  f"DTSTART:{begin:%Y%m%dT%H%M%SZ}", f"DTEND:{begin + timedelta(minutes=15):%Y%m%dT%H%M%SZ}",
+                  f"SUMMARY:{esc(summary)}", f"DESCRIPTION:{esc(description)}", "END:VEVENT"]
+    def fold(line: str) -> str:   # RFC 5545: lines over 75 octets continue on the next line after one space
+        out, cur = [], ""
+        for ch in line:
+            if len((cur + ch).encode("utf-8")) > (75 if not out else 74):
+                out.append(cur)
+                cur = ""
+            cur += ch
+        return "\r\n ".join([*out, cur])
+
+    return "\r\n".join(fold(ln) for ln in [*lines, "END:VCALENDAR"]) + "\r\n"
+
+
 def suggested_slots(posts: list[dict], times: dict | None) -> dict[str, dict]:
     """D43: a publishing slot per post that follows the brand's own schedule (decoded from its links), one post a day
     in the order 3, 2, 1, so that post 1 ends up first in the grid. It follows the brand's habit; which slot performs
@@ -250,6 +291,11 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
               + " and how the recipe improved over its development runs.",
               "", "The plan as approved at Gate A (concepts and rationale, written before the posts were made): "
                   "`pages/plan.html`.", ""]
+    if slots:
+        readme += ["**Publishing:** import `raspored_objava.ics` into a calendar (the three suggested slots, post 3 first "
+                   "so post 1 leads the grid). Before each post: paste `caption.txt`, add the alt text (Advanced "
+                   "settings → Accessibility), add in-app music to the reel, and on the comments post reply to the "
+                   "first comments.", ""]
     files: list[Path] = []
     for i, post in enumerate(plan["posts"], 1):
         src = ctx.path("05_posts", post["id"])
@@ -281,6 +327,11 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
                           "music when publishing — music licensing is out of scope.")
         readme += ["", "```", (src / "caption.txt").read_text(encoding="utf-8").strip(), "```", ""]
     write_text_atomic(out / "README.md", "\n".join(readme))
+    if slots:   # D48: the slots as a calendar file, day 1 = tomorrow
+        from datetime import date, timedelta
+        write_text_atomic(out / "raspored_objava.ics",
+                          publishing_calendar(plan["posts"], slots, folders, date.today() + timedelta(days=1)))
+        files.append(out / "raspored_objava.ics")
     src_lines = ["# Sources", "", f"- Instagram profile: https://www.instagram.com/{brief['instagram_handle']}/ "
                  "(evidence = human-provided screenshots and caption copies; Instagram is never fetched automatically)", ""]
     src_lines += [f"- {s['id']} · {s['type']} · {s.get('url') or s.get('raw_path')} · {s['fetched_at']} · {s['status']}"

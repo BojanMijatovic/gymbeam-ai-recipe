@@ -383,3 +383,13 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Flavour board:** each tile gets a colour cue: the number circle and a band along the bottom. The colour comes from a fixed code mapping of words in the shop's flavour name (chocolate, vanilla, caramel, banana, blueberry…). It is illustrative only, never a claim, and a flavour no word matches gets no colour.
   - **Justification:** a post may carry the author's short justification (`05_posts/P<n>/justification.md`), written after Gate B from the finished post and the analysis findings it cites. The delivery README and the viewer show it as "Why this post (the author)" above the plan's rationale, which stays labelled as the approved plan's. Writing it is recorded as a human action in the manifest.
 - **Effect:** after `--rerender P2` the image scored 4.5 with no finding (was 3.8). The other two posts keep their rubric findings.
+
+### D48 — A publishing calendar in the delivery
+- **Status:** Accepted (2026-11-28)
+- **Context:** The delivery suggested publishing slots (D43) only as text, so a social team still had to copy them into its own planning.
+- **Decision:**
+  - The delivery includes `raspored_objava.ics`: one event per post at its suggested slot, day 1 being the day after delivery, so post 1 ends up first in the grid.
+  - Times are converted from Europe/Zagreb to UTC, and lines are folded at 75 octets (RFC 5545).
+  - Each event names the post's folder and what to check before publishing: the caption from `caption.txt`, the alt text, in-app music for a reel, and replies to the first comments on a comments post.
+  - The README carries the same checklist, and the viewer links the file.
+- **Evidence:** `test_publishing_calendar_has_one_event_per_slot_in_utc`, `test_calendar_lines_are_folded_at_75_octets`.
