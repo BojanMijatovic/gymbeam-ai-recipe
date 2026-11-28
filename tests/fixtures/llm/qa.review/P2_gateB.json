@@ -1,0 +1,28 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "alt_text",
+      "span": "Pakiranje Just Wheya u sredini, oko njega devet numeriranih oznaka",
+      "issue": "The alt text doesn't match the image. The tub is in the top-right corner, not the centre, and the nine numbered cards are in a 3×3 grid below it, not around it. Screen-reader users would get the wrong layout.",
+      "fix": "Pakiranje Just Wheya u gornjem desnom kutu, ispod njega devet numeriranih kartica s okusima, od čokoladnog frapea do verzije bez okusa.",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The tub sits whole on a white card in the top right and nothing covers it. \"JUST WHEY\" can be read but is small at feed size. The GymBeam logo on the pack is tiny, though the brand logo top left makes up for it. The pack shows one flavour (brown, probably chocolate), which is fine for a post that covers the whole range."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 4,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 4,
+    "notes": "The numbered 3×3 grid makes commenting with a number easy, which suits the comments goal. The look fits GymBeam: orange background, GymBeam logo, bold white headline, black CTA pill. The plan called for the tub in the centre with orange chips around it. Instead it's a small tub top right with white cards below, so the product feels secondary. There's also empty orange space to the right of the CTA at the bottom. The headline and chip text are easy to read on mobile. The caption lists the flavours without numbers, so people reading only the caption have to go back to the image to find the right number. Croatian copy is clean and uses formal \"vi\" throughout. Every fact matches its source."
+  },
+  "top_improvement": "Make the Just Whey tub much bigger and more central, for example by using the empty space at the bottom right or moving it into the middle of the layout as planned. Right now the product name on the pack is small and the product reads as an add-on rather than the focus of the post."
+}

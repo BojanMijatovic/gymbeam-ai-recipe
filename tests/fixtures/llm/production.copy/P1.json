@@ -1,22 +1,47 @@
 {
   "caption": {
-    "hook": "100% Kreatin – GymBeam: kako znamo što je u vrećici? Odgovor daju testovi i certifikati 🔬",
+    "hook": "Kako znate da je kreatin čist? Evo što provjeriti prije sljedeće kupnje 🔍",
     "body": [
       {
-        "text": "Listajte slajdove redom, jedna tema po slajdu.",
-        "refs": [],
-        "kind": "mood"
-      },
-      {
-        "text": "100% Kreatin – GymBeam uvršten je na Cologne List®.",
+        "text": "Svaka serija 100% Kreatin – GymBeam neovisno se testira u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju. ✅",
         "refs": [
-          "F-029",
-          "F-003"
+          "F-029"
         ],
         "kind": "fact"
       },
       {
-        "text": "Neovisni laboratorijski anti-doping test (Cologne List) iz 2026. odnosi se na varijantu bez okusa.",
+        "text": "Neovisni laboratorijski test aktivnih tvari iz 2026. proveden je na varijanti zelena jabuka.",
+        "refs": [
+          "F-015",
+          "F-013"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Neovisni laboratorijski test mikrobiologije i teških metala iz 2026. proveden je na varijanti mango – marakuja 750 g.",
+        "refs": [
+          "F-016",
+          "F-011",
+          "F-009"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvod je laboratorijski testiran metodom HPLC.",
+        "refs": [
+          "F-028"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvod je uvršten na Cologne List®.",
+        "refs": [
+          "F-030"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Neovisni laboratorijski test „Anti-Doping (Cologne List)“ iz 2026. odnosi se na varijantu bez okusa.",
         "refs": [
           "F-014",
           "F-006"
@@ -24,72 +49,72 @@
         "kind": "fact"
       },
       {
-        "text": "Svaka serija neovisno se testira u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+        "text": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP. 🇩🇪",
         "refs": [
-          "F-028"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Odvojeno od toga postoji neovisni laboratorijski test na kreatinin iz 2026., za varijantu bez okusa.",
-        "refs": [
-          "F-017",
-          "F-006"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Proizvod je laboratorijski testiran metodom HPLC.",
-        "refs": [
+          "F-025",
           "F-027"
         ],
         "kind": "fact"
       },
       {
-        "text": "Proizveden je u Njemačkoj, a navedeni certifikati su IFS, ISO i HACCP.",
+        "text": "U pakiranju je samo čisti kreatin monohidrat, bez punila i nepotrebnih primjesa.",
         "refs": [
-          "F-024",
-          "F-026"
+          "F-024"
         ],
         "kind": "fact"
+      },
+      {
+        "text": "Oblik: mikronizirani prah 200 mesh (min. 70 % prolazi kroz sito 200 mesh).",
+        "refs": [
+          "F-033",
+          "F-034"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Pogodno za vegane jer kreatin nije životinjskog podrijetla. 🌱",
+        "refs": [
+          "F-031",
+          "F-032"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Kratak podsjetnik za vašu sljedeću kupnju kreatina. 📌",
+        "refs": [],
+        "kind": "mood"
       }
     ],
-    "cta": "Spremite objavu da vam bude pri ruci kad sljedeći put birate kreatin 📌",
+    "cta": "Spremite objavu da vam provjera bude pri ruci kod sljedeće kupnje! Saznajte više na linku u opisu profila.",
     "hashtags": [
       "#gymbeamhr",
-      "#gbfit",
-      "#kreatin",
-      "#suplementi"
+      "#gbnutrition",
+      "#kreatin"
     ]
   },
   "slides": [
     {
       "template": "T-cover_hook",
       "label": null,
-      "headline": "100% Kreatin: kako znamo što je u vrećici?",
-      "sub": "Testovi i certifikati na jednom mjestu – spremite objavu",
+      "headline": "Kako znate da je kreatin čist?",
+      "sub": "Spremite objavu – provjere za sljedeću kupnju",
       "body": null,
       "items": [],
       "cta": null,
-      "refs": [
-        "F-003"
-      ],
+      "refs": [],
       "asset": "AS-002",
       "duration_s": null
     },
     {
       "template": "T-fact_card",
       "label": "1",
-      "headline": "Uvršten na Cologne List®",
+      "headline": "Svaka serija neovisno testirana",
       "sub": null,
-      "body": "100% Kreatin – GymBeam uvršten je na Cologne List®. Neovisni laboratorijski anti-doping test: 2026., varijanta bez okusa.",
+      "body": "U akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-029",
-        "F-014",
-        "F-003",
-        "F-006"
+        "F-029"
       ],
       "asset": null,
       "duration_s": null
@@ -97,9 +122,9 @@
     {
       "template": "T-fact_card",
       "label": "2",
-      "headline": "Svaka serija neovisno testirana",
+      "headline": "Laboratorijski testirano metodom HPLC",
       "sub": null,
-      "body": "Svaka serija neovisno se testira u akreditiranim njemačkim laboratorijima.",
+      "body": null,
       "items": [],
       "cta": null,
       "refs": [
@@ -111,14 +136,14 @@
     {
       "template": "T-fact_card",
       "label": "3",
-      "headline": "Na što se testira svaka serija",
+      "headline": "Proizvod je uvršten na Cologne List®",
       "sub": null,
-      "body": "Sadržaj aktivne tvari, teški metali i mikrobiologija. Odvojeno: neovisni test na kreatinin iz 2026., varijanta bez okusa.",
+      "body": "Neovisni laboratorijski test „Anti-Doping (Cologne List)“ iz 2026. odnosi se na varijantu bez okusa.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-028",
-        "F-017",
+        "F-030",
+        "F-014",
         "F-006"
       ],
       "asset": null,
@@ -127,29 +152,14 @@
     {
       "template": "T-fact_card",
       "label": "4",
-      "headline": "Testirano metodom HPLC",
+      "headline": "Proizvedeno u Njemačkoj",
       "sub": null,
-      "body": "100% Kreatin – GymBeam laboratorijski je testiran metodom HPLC.",
+      "body": "S oznakama IFS, ISO i HACCP.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-027",
-        "F-003"
-      ],
-      "asset": null,
-      "duration_s": null
-    },
-    {
-      "template": "T-fact_card",
-      "label": "5",
-      "headline": "IFS · ISO · HACCP · Njemačka",
-      "sub": null,
-      "body": "Proizvedeno u Njemačkoj. Navedeni certifikati: IFS, ISO i HACCP.",
-      "items": [],
-      "cta": null,
-      "refs": [
-        "F-024",
-        "F-026"
+        "F-025",
+        "F-027"
       ],
       "asset": null,
       "duration_s": null
@@ -157,25 +167,38 @@
     {
       "template": "T-cta_end",
       "label": null,
-      "headline": "Cologne List®, HPLC, IFS · ISO · HACCP",
+      "headline": "Čisti kreatin monohidrat, bez punila",
       "sub": null,
       "body": null,
-      "items": [],
-      "cta": "Spremite objavu za sljedeći put",
+      "items": [
+        "Svaka serija neovisno testirana",
+        "Testirano metodom HPLC",
+        "Uvršten na Cologne List®",
+        "IFS · ISO · HACCP",
+        "Proizvedeno u Njemačkoj",
+        "200 mesh · pogodno za vegane"
+      ],
+      "cta": "Spremite za sljedeću kupnju",
       "refs": [
+        "F-024",
         "F-029",
+        "F-028",
+        "F-030",
         "F-027",
-        "F-026"
+        "F-025",
+        "F-033",
+        "F-031"
       ],
       "asset": "AS-003",
       "duration_s": null
     }
   ],
-  "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam na svijetlosivoj pozadini, uz crni i narančasti tekst o testiranju serija, Cologne List® i certifikatima IFS, ISO i HACCP.",
+  "alt_text": "Karusel od 6 slajdova: pakiranje 100% Kreatin – GymBeam, naslov „Kako znate da je kreatin čist?“, četiri numerirane kartice s provjerama i završni popis za spremanje uz pakiranje.",
   "gaps": [
-    "Production must confirm that AS-002 and AS-003 show the current orange pouch, not the older white/orange/grey pack, and carry no claim badges.",
-    "The plan asks for orange check marks on slide 3. T-fact_card has only a body slot, so the parameters are written as text. Creatinine is kept apart as a separate 2026 test on the unflavoured variant (L-20261128-1731-01), so it should not get the same per-batch check mark.",
-    "F-015 (active ingredients, 2026, green apple) and F-016 (microbiology & heavy metals, 2026, mango-maracuja 750 g) were left out on purpose, so their variant-specific scope does not get mixed up with the per-batch statement in F-028.",
-    "T-cta_end has no items slot, so the summary checklist on slide 7 is cut down to the headline 'Cologne List®, HPLC, IFS · ISO · HACCP'."
+    "F-015 and F-016 (2026 independent lab tests on the green apple and mango–marakuja 750 g variants) are kept only in the caption, each with its own year and variant, so they don't look like part of per-batch testing (L-20261128-1731-01). Slide 2 cites only F-029.",
+    "HPLC, IFS, ISO, HACCP and Cologne List® are not explained, because no verified facts describe what they mean. Slide 3 has no body for this reason.",
+    "The 'mikronizirani' wording from F-033 is in the caption only. The checklist item on slide 6 says '200 mesh' to stay within the 34-character limit.",
+    "Before publishing, confirm that AS-002 and AS-003 show the current orange pouch and are not promo bundles (A-012).",
+    "There is no save data in the dataset (A-020), so set the KPI baseline from this post's own insights."
   ]
 }

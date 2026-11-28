@@ -1,178 +1,177 @@
 {
   "summary": [
-    "The feed is mostly promotion right now: 9 of 15 captions are about Black Friday. Content that teaches the product range, such as lab testing, ingredients or how to use a product, is almost missing, even though the product pages have 77 usable verified facts.",
-    "The voice uses the formal or plural 'vi' (9 brand-voice posts vs 1 'ti' post, which is an influencer's). It's playful and full of exclamation marks, with about 4 emojis per caption and the CTA 'link u opisu profila'.",
-    "The signature colour is orange #FF4100. It's the most frequent CSS colour, appears on almost every visual and is the colour of the current creatine pouch. Text overlays are bold sans-serif, white with one orange highlighted word or an orange label box. The website font is Inter.",
-    "13 of the 15 feed visuals show people, but the brief forbids people. The posts can still use the people-free formats already in the feed: CGI and nature reels (VIS-12, VIS-14) and the clean packshot and still-life assets (VIS-17, VIS-18, VIS-19).",
-    "Engagement data is thin and was read from screenshots. Brand-only posts get few visible comments (0–1 where shown), and saves can't be seen at all. Comment and save goals need explicit prompts and content worth saving."
+    "The brand feed is mostly promotion: 9 of 15 captions push Black Friday or limited-time offers. The brief bans prices, discounts and deadlines, so that pillar is off-limits and the 3 posts need a different angle.",
+    "Voice is consistent: formal plural 'vi' in every caption GymBeam wrote itself, a median of 4 emojis and 230 characters, bold uppercase Inter headlines in white with one orange (#FF4100) keyword, and the CTA 'link u opisu profila'.",
+    "People appear in 13 of 15 visuals, and the people-led reels collect the most visible likes (207–222). The brief bans people on visuals, so the posts must use packshots, typography and fact-led design instead.",
+    "Evergreen, checkable product information is almost missing from the feed (only IG-14), but the verified facts are rich: creatine and Just Whey are lab-tested, on the Cologne List and made in Germany, which fits an audience that wants 'jasne, provjerene informacije'.",
+    "Engagement data is thin: likes and comments were machine-read from screenshots, and there is no data on saves, reach or demographics. Two inputs also disagree: the seed's '0 comments' and the collab count."
   ],
   "findings": [
     {
       "dimension": "DIM-01",
-      "statement": "The brief's audience (recreational and advanced lifters in Croatia, 18–40) is only partly supported. The brand tags its posts by segment: #gbwomen 4×, #gbmen 1×, #gbfit 6×. The influencers it works with are a female gym/lifestyle creator (zanamari) and a male fitness creator (dino). Women seem to be targeted more often than men.",
+      "statement": "The feed partly supports the brief's audience (recreational and advanced trainees buying supplements online). Gym and supplement content appears (creatine in a creator review, the claim 'vrhunskih proteina i provjerenog kvalitetnog kreatina', the #gbfit tag). But the feed also speaks to a wider lifestyle and gifting audience: sportswear, festive nut butters, an advent calendar as a gift, beauty supplements and a GTA meme.",
       "evidence": [
-        "stats.hashtag_frequency",
-        "IG-01",
         "IG-04",
-        "IG-09",
-        "IG-02",
-        "IG-11"
+        "VIS-04",
+        "IG-11",
+        "IG-06",
+        "IG-07",
+        "IG-12",
+        "IG-15",
+        "IG-13",
+        "stats.hashtag_frequency"
       ],
-      "confidence_note": "Inferred from hashtags and collaborators only, across 15 posts. No demographic or age data was provided, so the 18–40 range is still an assumption from the brief."
+      "confidence_note": "Based on 15 posts. The 18–40 age range and the 'value for money' motive cannot be checked: no demographic data was provided."
     },
     {
       "dimension": "DIM-01",
-      "statement": "Two products carry facts that suit the brief's 'advanced' and 'verified information' segment: both are on the Cologne List (anti-doping), and each batch is independently tested in accredited German labs. This fits users who want 'jasne, provjerene informacije' (clear, verified information).",
+      "statement": "Women are addressed explicitly more often than men: #gbwomen appears 4 times vs #gbmen once, and there is beauty and fashion content (Glowy Hair, outfits). The plan should target both genders with neutral supplement copy rather than assume a male lifter audience.",
       "evidence": [
-        "F-014",
-        "F-029",
-        "F-061",
-        "F-088",
-        "F-028",
-        "F-086"
+        "stats.hashtag_frequency",
+        "IG-15",
+        "VIS-15",
+        "IG-09",
+        "IG-06"
       ],
-      "confidence_note": "The facts are verified from the product pages S-005 and S-014. Whether the audience actually cares about them is an inference."
+      "confidence_note": "Hashtag counts across 15 posts. This is an editorial signal, not audience data."
     },
     {
       "dimension": "DIM-02",
-      "statement": "The brand addresses readers with the formal or plural 'vi' (13 'vi' hits vs 3 'ti' hits). The only post that uses 'ti' is an influencer's own caption ('navali', 'iskoristi moj kod'), not the brand's.",
+      "statement": "Every caption GymBeam wrote itself uses formal plural 'vi' ('Volite…', 'Napišite nam', 'Kliknite'). The only 'ti' caption is a creator's own post (dinohrenar_fitness: 'navali', 'iskoristi moj kod'). The tone is upbeat and casual, with rhetorical questions ('Pa što čekate?!', 'Spremni za promjenu?') and playful hooks.",
       "evidence": [
-        "stats.address_vi_hits",
-        "stats.address_ti_hits",
         "stats.posts_with_vi_form",
         "stats.posts_with_ti_form",
+        "stats.address_vi_hits",
+        "stats.address_ti_hits",
+        "IG-02",
+        "IG-03",
         "IG-04",
-        "IG-03",
-        "IG-07"
+        "IG-12"
       ],
-      "confidence_note": "9 of 15 posts contain a vi-form. This confirms the seed (3/3 sampled)."
+      "confidence_note": "9 posts use 'vi' vs 1 using 'ti'. This confirms the seed's 3/3 'vi' finding on a larger sample."
     },
     {
       "dimension": "DIM-02",
-      "statement": "The tone is upbeat and casual, with exclamation marks and humour. Many captions open with a question ('Volite božićne okuse?', 'Tražite idealan poklon?', 'Kome trebaju bučice…?'). There are playful seasonal and pop-culture jokes, such as pumpkin spice → Christmas and a GTA reference. Emojis are used as bullet markers.",
+      "statement": "Captions are mid-length (median 230 characters, range 76–639) with a median of 4 emojis (range 1–10). Product lists are often set out line by line, each line starting with an emoji. Small typos slip through ('Klinite', 'stogs'), so copy needs proofreading.",
       "evidence": [
+        "stats.caption_chars",
+        "stats.emoji_per_caption",
         "IG-03",
-        "IG-07",
-        "IG-06",
-        "IG-12",
-        "IG-13",
-        "stats.emoji_per_caption"
+        "IG-08"
       ],
-      "confidence_note": "Seen consistently across the 12 brand-authored captions."
+      "confidence_note": "Code-computed over 15 verbatim captions."
     },
     {
       "dimension": "DIM-02",
-      "statement": "The brand's captions sometimes contain health and effect wording that goes beyond plain product facts. IG-14 claims manuka honey has 'prirodnim antibakterijskim djelovanjem' (natural antibacterial action), and IG-10 says 'Podržite svoj imunološki sustav' (support your immune system). One product asset has a 'rapid effect' badge. The planned posts must not copy this pattern.",
+      "statement": "Some brand captions make health or efficacy claims that may not be on the EU list of authorised claims: manuka 'prirodnim antibakterijskim djelovanjem', 'Podržite svoj imunološki sustav', massage guns 'za brži oporavak'. The creatine claim badge also reads 'rapid effect'. The brief forbids claims outside the EU list, so these must not be copied.",
       "evidence": [
         "IG-14",
         "IG-10",
+        "IG-11",
         "VIS-20"
       ],
-      "confidence_note": "The wording is verbatim. Whether each claim is on the EU list of authorised claims was not checked against the register, so treat these as a risk pattern."
+      "confidence_note": "The EU claims list was not provided, so compliance cannot be checked here. Treat these as risk examples only."
     },
     {
       "dimension": "DIM-03",
-      "statement": "Price-led promotion dominates the feed: Black Friday appears in 9 of 15 captions, and #blackfriday is the second most used hashtag (7×). Other content types are seasonal or new flavours (3 posts), one ingredient explainer (manuka), one delivery-service post (BOX NOW) and one meme or holiday post.",
+      "statement": "Promotion dominates the feed: Black Friday or discount messaging appears in 9 of 15 captions. Other content: seasonal or festive products (3), a delivery service (1), a lifestyle meme (1) and ingredient education (1, manuka honey). Evergreen product education is the weakest pillar.",
       "evidence": [
+        "IG-01",
         "IG-02",
+        "IG-04",
         "IG-05",
         "IG-06",
+        "IG-09",
         "IG-10",
         "IG-11",
         "IG-15",
         "IG-03",
         "IG-07",
         "IG-12",
-        "IG-14",
         "IG-08",
         "IG-13",
-        "stats.hashtag_frequency"
+        "IG-14"
       ],
-      "confidence_note": "Covers all 15 provided posts, which all come from a Black Friday period. This mix may be seasonal, not typical for the account."
+      "confidence_note": "Manual classification of 15 captions, sampled during the Black Friday period, so the promo share is probably inflated by the season."
     },
     {
       "dimension": "DIM-03",
-      "statement": "Core supplements appear only in passing. Creatine is mentioned once ('provjerenog kvalitetnog kreatina'), and no post explains protein or creatine quality, testing or usage. Meanwhile, 28 verified facts are available for creatine and 49 for Just Whey.",
+      "statement": "Credibility and quality proof is a pillar the brand already uses on its product pages but hardly on Instagram. The website lists independent lab tests, the Cologne List, IFS/ISO/HACCP, HPLC testing and German production for creatine, plus CoA documents and grass-fed milk for Just Whey. The feed mentions 'provjerenog kvalitetnog kreatina' only in passing.",
       "evidence": [
-        "IG-11",
-        "stats.facts_usable_per_product",
+        "F-014",
         "F-027",
-        "F-069"
+        "F-028",
+        "F-029",
+        "F-030",
+        "F-025",
+        "F-087",
+        "F-088",
+        "F-071",
+        "IG-11",
+        "S-005",
+        "S-014"
       ],
-      "confidence_note": "Checked against all 15 captions. On-screen text in reels was only partly observed."
+      "confidence_note": "The facts are verified from the product pages. That the pillar is missing on Instagram is inferred from 15 posts."
     },
     {
       "dimension": "DIM-04",
-      "statement": "Reels make up two thirds of the sample (10 of 15). The other 5 are photo or carousel posts, and at least 3 of them are carousels. The posts span about 18 November to the screenshot date, which suggests roughly daily posting.",
+      "statement": "Reels make up two-thirds of the sample (10 reels vs 5 photo or carousel posts), which matches the seed's estimate. The 15 posts span visible dates from 18 November to a few hours before capture, about 1–1.5 posts per day including creator collabs.",
       "evidence": [
         "stats.format_from_url",
-        "VIS-01",
-        "VIS-05",
-        "VIS-09",
+        "stats.instagram_posts_provided",
         "VIS-15",
         "VIS-01"
       ],
-      "confidence_note": "The format counts come from post URLs. Dates were machine-read from screenshots in Serbian-locale relative form, so the cadence is approximate."
-    },
-    {
-      "dimension": "DIM-04",
-      "statement": "Caption length varies a lot: 76–639 characters, median 230. Short promo posts are about one line (IG-05), while list-style product posts run to around 600 characters (IG-03, IG-11).",
-      "evidence": [
-        "stats.caption_chars",
-        "IG-05",
-        "IG-03",
-        "IG-11"
-      ],
-      "confidence_note": "Computed from the 15 verbatim captions."
+      "confidence_note": "Formats come from the URLs (reliable). Cadence is estimated from machine-read relative dates and includes posts by creator accounts."
     },
     {
       "dimension": "DIM-05",
-      "statement": "Orange #FF4100 is the signature colour. It's the top CSS colour (28 hits), appears as an accent or product colour on almost every feed visual and the grid, and is the colour of the current creatine pouch. Light greys (#E9E9E9, #EEEFEF) and white serve as backgrounds.",
+      "statement": "The signature colour is orange #FF4100. It is the most frequent CSS colour (28 uses) and appears in nearly every visual as product colour, text keyword or highlight box. It is paired with white, black and light greys (#E9E9E9, #EEEFEF) or warm beige backgrounds.",
       "evidence": [
         "stats.css_top_colors",
-        "VIS-16",
         "VIS-02",
-        "VIS-05",
         "VIS-11",
-        "VIS-17",
-        "VIS-06"
+        "VIS-12",
+        "VIS-15",
+        "VIS-16",
+        "S-002"
       ],
-      "confidence_note": "The CSS counts are verified (S-002, S-003). Visual colours were machine-sampled from screenshots."
+      "confidence_note": "CSS counts are code-computed. Colour roles on visuals are machine-read."
     },
     {
       "dimension": "DIM-05",
-      "statement": "Text overlays follow a recurring style: bold, often uppercase sans-serif, in white with one word highlighted in orange, or white text on an orange label box. The website declares only Inter.",
+      "statement": "On-image text follows one consistent system: bold uppercase sans-serif headlines in white with one keyword in orange, or white text on an orange highlight box. Headlines usually sit at the top or top-left. The website declares only Inter.",
       "evidence": [
         "VIS-02",
+        "VIS-03",
         "VIS-11",
-        "VIS-14",
         "VIS-12",
+        "VIS-14",
         "VIS-15",
-        "VIS-05",
+        "VIS-16",
         "stats.css_font_families",
-        "S-002"
+        "S-003"
       ],
-      "confidence_note": "The pattern holds in 6+ visuals. The typeface on the visuals can't be confirmed as Inter."
+      "confidence_note": "Seen consistently across 7+ visuals. It was not checked whether the Instagram font is exactly Inter."
     },
     {
       "dimension": "DIM-06",
-      "statement": "Feed posts show products in someone's hand or lined up on a table in front of a presenter. The product pages also provide clean packshots on white or light grey (VIS-17, VIS-18, VIS-25) and one people-free still life of the orange pouch with a shaker and ice (VIS-19).",
+      "statement": "Product shots in the feed are mostly hand-held or arranged on a tabletop with presenters (shakers, tubs, bottles). On the website, product imagery is clean: centred packshots on white or plain backgrounds, a premium still life on a wet reflective surface, and a packshot with a vertical stack of quality badges. The website style can be used without people.",
       "evidence": [
-        "VIS-10",
-        "VIS-15",
-        "VIS-03",
         "VIS-04",
+        "VIS-10",
         "VIS-11",
         "VIS-17",
         "VIS-18",
         "VIS-19",
+        "VIS-20",
         "VIS-25"
       ],
-      "confidence_note": "The product-asset observations are machine-read but consistent."
+      "confidence_note": "Machine-read visual observations of 15 posts and 13 product assets."
     },
     {
       "dimension": "DIM-06",
-      "statement": "Several product assets aren't suitable for this plan. Some are bundle promo composites with free socks or T-shirts on an orange background (gift and promo content). Some show the older white/orange/grey creatine pack. One has claim badges such as 'rapid effect'.",
+      "statement": "Several creatine and Just Whey assets are promotional bundles with free socks or T-shirts on orange backgrounds. Some show an older white creatine pouch instead of the current orange one. Both types conflict with the no-promotion rule or with current packaging.",
       "evidence": [
         "VIS-21",
         "VIS-22",
@@ -182,166 +181,138 @@
         "VIS-27",
         "VIS-28",
         "VIS-29",
-        "VIS-20"
+        "VIS-17"
       ],
-      "confidence_note": "Flagged as promo or gift items by visual observation. 'Older pack' is inferred from the design difference to VIS-17."
+      "confidence_note": "Machine-read. Which pack design is current is inferred from the newer mockup file names."
     },
     {
       "dimension": "DIM-07",
-      "statement": "People appear in 13 of 15 feed visuals: influencers, presenters, models and an illustrated figure. Only the CGI flavour reel (VIS-12) and the nature reel about manuka (VIS-14) have no people. The brief's 'no people' rule is therefore a clear departure from the feed's usual style.",
+      "statement": "People are the brand's default: 13 of 15 post visuals show people (creators, presenters, models). Only the CGI seasonal reel and the manuka nature reel have none. The brief forbids people on visuals, so the 3 posts will break the feed's main pattern and must make up for it with strong typography and product imagery.",
       "evidence": [
         "VIS-01",
         "VIS-02",
         "VIS-05",
-        "VIS-06",
-        "VIS-09",
+        "VIS-07",
         "VIS-11",
-        "VIS-13",
         "VIS-12",
         "VIS-14",
         "VIS-16"
       ],
-      "confidence_note": "Counted from the people_presence field in 15 machine-read observations."
+      "confidence_note": "Machine-read people_presence across 15 visuals."
     },
     {
       "dimension": "DIM-08",
-      "statement": "Visible likes vary a lot, and posts with people or creators tend to get more. Readings include about 222 (VIS-02) and 207 (VIS-11) for presenter reels, 90–92 for creator or hand-held reels (VIS-07, VIS-15), and 9–29 for most brand-only posts. The GTA illustration (VIS-13) shows 2149, which is an outlier.",
+      "statement": "The highest visible like counts are on people-led reels (222 and 207 likes, then 92 and 90). Reels without people score lowest (15 and 9 likes). The GTA-style illustration is an outlier at 2,149 likes. A product-only, no-people approach starts from a weak engagement baseline.",
       "evidence": [
         "VIS-02",
         "VIS-11",
-        "VIS-07",
         "VIS-15",
-        "VIS-14",
+        "VIS-07",
         "VIS-12",
-        "VIS-03",
+        "VIS-14",
         "VIS-13"
       ],
-      "confidence_note": "Like counts were machine-read and are missing on several screenshots. VIS-13's count may come from a collab and is unverified."
+      "confidence_note": "Likes were machine-read and visible on only 12 of 15 screenshots. There are no saves or reach figures, the posts are of different ages, and this is a correlation only."
     },
     {
       "dimension": "DIM-08",
-      "statement": "Visible comments concentrate on influencer posts (38 on VIS-09, 19 on VIS-01, 10 on VIS-02). Brand posts show 0–1 where visible (VIS-10, VIS-14). The one brand caption with an explicit comment prompt (IG-03) shows no comment count. This partly contradicts the seed's '0 comments on 3 sampled posts'.",
+      "statement": "The seed says '0 comments on 3 sampled posts', but the screenshots contradict this. Visible comments: 38 (IG-09), 19 (IG-01), 12 (IG-13), 10 (IG-02), and 1 each on IG-10 and IG-14. Most visible comments sit on creator or collab posts that include discount codes.",
       "evidence": [
         "VIS-09",
         "VIS-01",
+        "VIS-13",
         "VIS-02",
         "VIS-10",
-        "VIS-14",
-        "IG-03",
-        "VIS-03"
+        "VIS-14"
       ],
-      "confidence_note": "6 comment readings, all machine-read. Comments on influencer posts may be driven by discount codes."
+      "confidence_note": "Machine-read. Comment counts are missing on most brand-only posts."
     },
     {
       "dimension": "DIM-09",
-      "statement": "#gymbeamhr is the most common hashtag (8 of 15). Segment tags (#gbfit, #gbig, #gbwomen, #gbmen) and a topical tag (#gbnutrition, #adventcalendar, #christmas) are added to it. Most posts use 2–5 hashtags, and only IG-13 goes above 5 (6). Influencer posts use 0 or their own tags.",
+      "statement": "#gymbeamhr is the anchor hashtag (8 of 15 posts), followed by #gbfit and #gbig (6 each) and #gbwomen (4). #blackfriday (7) is seasonal and excluded by the brief. Posts carry 0–6 hashtags, and IG-13's 6 tags include off-topic #gta tags, which exceeds the 5-tag limit.",
       "evidence": [
         "stats.hashtag_frequency",
         "stats.hashtags_per_post",
-        "IG-03",
-        "IG-11",
-        "IG-13",
-        "IG-01",
-        "IG-09"
+        "IG-13"
       ],
-      "confidence_note": "Covers all 15 posts. This confirms the seed's hashtag pattern."
+      "confidence_note": "Code-computed across 15 posts. The seed's #gymbeamhr + #gbfit + audience-tag pattern is broadly confirmed."
     },
     {
       "dimension": "DIM-09",
-      "statement": "The main CTA points to the link in the profile ('Kliknite na link u opisu profila', 'poveznica u opisu profila', 'Saznajte više na linku u opisu profila'). Only IG-03 asks for comments ('Koji okus prvi isprobavate? Napišite nam u komentarima! 👇'). Urgency CTAs ('Ne čekajte zadnji trenutak') are tied to sales and stock deadlines. Captions also contain typos ('Klinite', 'stogs').",
+      "statement": "The standard CTA sends people to the profile link ('Kliknite na link u opisu profila', 'poveznica u opisu profila', 'Saznajte više na linku u opisu profila'). Only one post asks for comments ('Koji okus prvi isprobavate? Napišite nam u komentarima! 👇'). Many CTAs rely on urgency ('Ne čekajte zadnji trenutak'), which is not allowed under the brief.",
       "evidence": [
         "stats.cta_lines",
         "IG-03",
         "IG-06",
         "IG-07",
         "IG-11",
-        "IG-08"
+        "IG-15"
       ],
-      "confidence_note": "Taken from verbatim captions."
+      "confidence_note": "Taken from 15 verbatim captions."
     },
     {
       "dimension": "DIM-10",
-      "statement": "One opportunity is a save-worthy explainer on quality and testing, which no current post covers. Content could include the Cologne List, each batch tested in accredited German labs, HPLC testing, IFS/ISO/HACCP certification, being made in Germany and available CoA documents.",
+      "statement": "Opportunity for saves: a carousel proving quality, built from verified facts. Creatine: independent lab tests, Cologne List, HPLC testing, German production, micronised 200 mesh powder, vegan. Just Whey: at least 22 g protein and 6.5 g BCAA per 30 g serving, grass-fed milk, WPC+WPI+WPH blend, DigeZyme® enzymes, CoA documents. This matches the brief's call for 'jasne, provjerene informacije'.",
       "evidence": [
-        "F-029",
+        "F-014",
         "F-028",
-        "F-027",
-        "F-026",
-        "F-024",
-        "F-087",
+        "F-029",
+        "F-025",
+        "F-033",
+        "F-031",
+        "F-074",
+        "F-075",
+        "F-071",
+        "F-072",
+        "F-076",
         "F-088",
-        "F-086",
-        "IG-11"
+        "stats.facts_usable_per_product"
       ],
-      "confidence_note": "The facts are verified. Whether this content gets saved is a hypothesis, because saves can't be observed."
+      "confidence_note": "The facts are verified (27 and 47 usable per product). The effect on saves is a hypothesis."
     },
     {
       "dimension": "DIM-10",
-      "statement": "A flavour-choice prompt for comments could copy the only comment CTA the brand uses (IG-03), applied to Just Whey's eight flavours and the unflavoured version. The unflavoured version is listed as suitable for baking and savoury recipes, which suits a recipe post people will save.",
+      "statement": "Opportunity for comments: reuse the flavour-question format from IG-03 with Just Whey's flavours (e.g. slani karamel, cookies & cream, borovnica jogurt, bez okusa for baking). Opportunity for purchase interest: a creatine how-to built from the label (1 scoop = 5 g in 250–300 ml; 3 g/day as a base, 5 g/day per newer studies), plus a guide to which pack size to pick, without prices.",
       "evidence": [
         "IG-03",
-        "F-046",
-        "F-047",
-        "F-048",
-        "F-049",
-        "F-050",
-        "F-051",
-        "F-052",
-        "F-053",
         "F-090",
-        "F-092"
+        "F-091",
+        "F-093",
+        "F-035",
+        "F-036",
+        "F-005",
+        "F-007",
+        "F-008",
+        "F-012"
       ],
-      "confidence_note": "The format comes from the brand's own feed, but its engagement is unmeasured (comment count not visible on VIS-03)."
-    },
-    {
-      "dimension": "DIM-10",
-      "statement": "Product-only creative can stay on-brand without people. The feed already has people-free reels (CGI and nature, VIS-12, VIS-14), and the product pages provide clean packshots and an ice still life of the current orange pouch that can carry the orange-highlight text style.",
-      "evidence": [
-        "VIS-12",
-        "VIS-14",
-        "VIS-17",
-        "VIS-18",
-        "VIS-19",
-        "VIS-25"
-      ],
-      "confidence_note": "These two people-free posts had low visible likes (15 and 9), so expect some risk to reach."
+      "confidence_note": "The format precedent comes from 1 post, and its comment count was not visible."
     },
     {
       "dimension": "DIM-11",
-      "statement": "Several data sources are missing: no audience demographics or age data, no saves, reach or impressions, and no stable comment counts (counts appear on only some screenshots, all machine-read). Every observation in visual_observations is ASSUMPTION status, and dates are relative, in Serbian locale.",
+      "statement": "Unavailable data: saves, shares, reach, follower count, audience demographics, and like or comment counts for several posts (IG-01, IG-04 and IG-09 show no likes). The EU list of authorised health claims was not provided. All engagement figures were machine-read from screenshots.",
       "evidence": [
-        "VIS-03",
-        "VIS-05",
-        "VIS-13",
-        "S-020"
+        "VIS-01",
+        "VIS-04",
+        "VIS-09",
+        "stats.instagram_posts_provided"
       ],
-      "confidence_note": "These gaps limit DIM-01 and DIM-08 to inference."
+      "confidence_note": "This is a gap statement. Conclusions about engagement and compliance are therefore assumptions."
     },
     {
       "dimension": "DIM-11",
-      "statement": "Collab data conflicts. Stats count 3 collab posts, but the visual observations name a collab author on 6 visuals (VIS-01, 02, 04, 07, 09, 13). VIS-02 and VIS-13 are linked to zanamari, although IG-02 and IG-13 are authored by gymbeamhr.",
+      "statement": "Conflicts between inputs: (1) stats count 3 collab posts, but the visuals show collab authors on 6 (VIS-01, 02, 04, 07, 09, 13). IG-02 and IG-13 are brand URLs tagged with zanamari, and IG-07 with petra_vrankovic. (2) The seed's '0 comments' is contradicted by the visible comment counts. (3) The palette ranking scores #FF4100 low (0.147) because neutral asset backgrounds dominate, yet it is clearly the brand colour. (4) The brand's people-led style conflicts with the brief's no-people rule. (5) Brand captions and the 'rapid effect' badge contain claims that may fall outside EU-approved wording.",
       "evidence": [
         "stats.collab_posts",
         "VIS-02",
         "VIS-07",
         "VIS-13",
-        "IG-02",
-        "IG-13"
+        "VIS-09",
+        "stats.css_top_colors",
+        "VIS-16",
+        "IG-14",
+        "VIS-20"
       ],
-      "confidence_note": "Can't be resolved from the inputs. The 2149 likes on VIS-13 should not be used as a benchmark."
-    },
-    {
-      "dimension": "DIM-11",
-      "statement": "Flavour names conflict within the Just Whey facts: F-089 gives Croatian names ('čokoladni frape', 'gurmanska vanilija', 'keksi & krema'), while F-050, F-053 and F-047 give 'čokoladni milkshake', 'gourmet vanilla' and 'cookies & cream'. The creatine assets also show both the older and the current pack design.",
-      "evidence": [
-        "F-089",
-        "F-050",
-        "F-053",
-        "F-047",
-        "VIS-22",
-        "VIS-17"
-      ],
-      "confidence_note": "Use one naming set consistently, preferably the size and flavour variants F-046 to F-053. Use only the current orange pouch."
+      "confidence_note": "Visual collab detection is machine-read. The URL-based count may miss tagged co-authors."
     }
   ],
   "colors": {
@@ -349,21 +320,23 @@
       "hex": "#FF4100",
       "evidence": [
         "stats.css_top_colors",
+        "VIS-12",
+        "VIS-15",
         "VIS-16",
         "VIS-17",
-        "VIS-02",
-        "VIS-11"
+        "S-002"
       ],
-      "rationale": "This is the top website CSS colour (28 hits), the orange on almost every feed visual and the grid, and the colour of the current creatine pouch. It's the colour people recognise GymBeam by."
+      "rationale": "Most frequent CSS colour (28) and the recognisable GymBeam orange on packaging, highlight boxes and keywords. Its low palette score only reflects how much white asset background there is."
     },
     "ink": {
       "hex": "#000000",
       "evidence": [
-        "VIS-16",
         "VIS-11",
-        "VIS-26"
+        "VIS-12",
+        "VIS-16",
+        "VIS-20"
       ],
-      "rationale": "This is the darkest palette candidate. It's used as the dark background and UI colour (VIS-11, VIS-16) and for text on product assets."
+      "rationale": "Black is used as a dark background in reels and the grid, and as label text on packshots."
     },
     "paper": {
       "hex": "#FFFFFF",
@@ -372,31 +345,33 @@
         "VIS-18",
         "VIS-25"
       ],
-      "rationale": "This is the highest-scoring palette candidate and the packshot background on the product pages."
+      "rationale": "Top palette candidate (score 2.95). It is the plain background of the official packshots."
     },
     "neutral": {
       "hex": "#E9E9E9",
       "evidence": [
         "stats.css_top_colors",
-        "VIS-03"
+        "VIS-06",
+        "VIS-20"
       ],
-      "rationale": "This is the second most frequent CSS colour (24 hits). It's a quiet light grey that fits the light studio backgrounds seen in VIS-06 and VIS-20."
+      "rationale": "Second most frequent CSS colour (24). It matches the light grey studio backgrounds (#EEEEEE / #EEEFEF) used in visuals."
     },
     "on_brand": {
-      "hex": "#000000",
+      "hex": "#FFFFFF",
       "evidence": [
-        "VIS-26",
-        "VIS-29"
+        "VIS-15",
+        "VIS-12"
       ],
-      "rationale": "The brand already puts black text and products on #FF4100 in its assets (VIS-26). Black on #FF4100 has about 6:1 contrast, compared with about 3.5:1 for white, so it's readable at every size. White on orange (VIS-15) is only acceptable for large bold headlines."
+      "rationale": "The brand puts white text on orange highlight boxes. Contrast is about 3.5:1, so use it only for large bold headlines; put small text on paper or ink."
     },
     "on_ink": {
       "hex": "#FFFFFF",
       "evidence": [
         "VIS-11",
+        "VIS-12",
         "VIS-16"
       ],
-      "rationale": "White text on dark or black backgrounds is the feed's standard subtitle and headline treatment."
+      "rationale": "White headlines on dark backgrounds are the standard pairing, at about 21:1 contrast."
     }
   },
   "typography": {
@@ -409,20 +384,20 @@
       "S-002",
       "S-003",
       "VIS-02",
-      "VIS-05"
+      "VIS-16"
     ]
   },
   "voice": {
     "address_form": "vi",
-    "emoji_min": 1,
+    "emoji_min": 2,
     "emoji_max": 6,
-    "caption_chars_min": 120,
+    "caption_chars_min": 150,
     "caption_chars_max": 500,
     "cta_patterns": [
-      "Koji okus prvi isprobavate? Napišite nam u komentarima! 👇",
-      "Saznajte više na linku u opisu profila! 🔗",
+      "Saznajte više na linku u opisu profila!",
       "Kliknite na link u opisu profila! 🛒",
-      "Spremite objavu za sljedeći trening 📌"
+      "Koji … prvi isprobavate? Napišite nam u komentarima! 👇",
+      "Otkrijte što ga čini tako posebnim!"
     ],
     "hashtags": {
       "always": [
@@ -431,15 +406,16 @@
       "audience": [
         "#gbfit",
         "#gbwomen",
-        "#gbmen"
+        "#gbmen",
+        "#gbnutrition"
       ],
-      "topical_max": 2,
-      "total_min": 3,
+      "topical_max": 1,
+      "total_min": 2,
       "total_max": 5
     },
     "evidence": [
-      "stats.address_vi_hits",
       "stats.posts_with_vi_form",
+      "stats.address_vi_hits",
       "stats.emoji_per_caption",
       "stats.caption_chars",
       "stats.cta_lines",
@@ -447,40 +423,41 @@
       "stats.hashtags_per_post",
       "IG-03",
       "IG-07",
-      "IG-11"
+      "IG-11",
+      "IG-14"
     ]
   },
   "visual": {
-    "logo_placement": "none",
+    "logo_placement": "bottom-left",
     "layout_patterns": [
-      "Bold uppercase sans headline at top or lower-left, white text with one word highlighted in orange #FF4100",
-      "White text on an orange label box over the image",
-      "Single product centred on a white or light-grey seamless background (packshot)",
-      "Product still life on a reflective or ice surface, product centred, no people",
-      "Full-bleed people-free scene (CGI or nature) with a short caption overlay"
+      "Bold uppercase Inter headline at top or top-left: white text with one #FF4100 keyword, or white text on an orange highlight box (VIS-12, VIS-15)",
+      "Centred product packshot on a plain white or light-grey background (VIS-17, VIS-18, VIS-25)",
+      "Packshot left-centre with a vertical stack of round fact badges on the right (VIS-20); use verified facts only",
+      "Premium still life of pouch and shaker on a wet reflective surface (VIS-19)",
+      "Product list set out line by line, one emoji-led line per item, for carousel slides (IG-03 style)"
     ],
-    "photo_style": "Clean, bright studio product photography: the current orange creatine pouch and the Just Whey jar on white, light grey or a cool ice surface, with orange accents. No people or hands. The GymBeam wordmark on the packaging serves as the logo.",
+    "photo_style": "Clean studio product photography: official packshots on white or #E9E9E9, or a cool premium still life. Orange accents, no people, no hands, labels legible.",
     "do": [
-      "Use #FF4100 for highlight words, label boxes and colour blocks, with black text on orange blocks",
-      "Use the current orange creatine pouch (VIS-17, VIS-18, VIS-19) and the Just Whey packshot (VIS-25)",
-      "Keep on-image text short, bold and in Inter",
-      "Use only verified label and testing facts (Cologne List, tests in German labs, 22 g protein per 30 g serving)",
-      "Proofread the Croatian copy (the feed has typos such as 'Klinite' and 'stogs')"
+      "Use the current orange creatine pouch and the Just Whey tub packshots (VIS-17, VIS-18, VIS-19, VIS-25)",
+      "Highlight one keyword per headline in #FF4100",
+      "Base every on-image claim on a verified fact (lab tests, Cologne List, made in Germany, 22 g protein per serving)",
+      "Keep the logo small at bottom-left, as on the BOX NOW co-brand post (VIS-08)",
+      "Address the reader with 'vi' and end with a link-in-bio or comment CTA"
     ],
     "dont": [
-      "Don't show people, faces or hands",
-      "Don't show prices, discount percentages, codes, sale deadlines or Black Friday framing",
-      "Don't use the bundle or gift composites (socks or T-shirts) or the older white/grey creatine pack",
-      "Don't use effect or health badges or claims ('rapid effect', antibacterial, immune) unless they're on the EU list of authorised claims",
-      "Don't add more than 5 hashtags or #blackfriday"
+      "Show people, faces, hands or bodies (brief rule, even though the feed is people-led)",
+      "Use the gift and bundle assets (socks or T-shirt add-ons) or the older white pouch (VIS-21–VIS-29)",
+      "Mention prices, discounts, codes, Black Friday or deadlines ('Ne čekajte zadnji trenutak')",
+      "Reuse wording like 'rapid effect', 'antibakterijsko djelovanje' or immunity and recovery claims",
+      "Use more than 5 hashtags or off-topic tags (as IG-13 did with its #gta tags)"
     ]
   },
   "implications_for_plan": [
-    "Post 1 should be a carousel built for saves: '100% Kreatin: kako znamo što je u vrećici' (how we know what's in the pouch). Slides would cover the Cologne List (F-029), testing of every batch in German labs (F-028), HPLC (F-027), IFS/ISO/HACCP (F-026), made in Germany (F-024), 100% micronised monohydrate with no fillers (F-022, F-023) and the label dose (F-034, F-035). Use packshots VIS-17 and VIS-18 with orange highlight text, and end with 'Spremite objavu'.",
-    "Post 2 should be an image or carousel built for comments, modelled on IG-03's prompt. Present Just Whey's flavours (F-046 to F-053) and ask 'Koji okus je vaš izbor? Napišite nam u komentarima! 👇'. Back it with verified facts: at least 22 g protein (F-071), 6.5 g BCAA per serving (F-072, F-070) and six digestive enzymes (F-074). Use the VIS-25 jar on white with an orange colour block.",
-    "Post 3 should be a people-free reel built for purchase interest. Show a still life of the orange creatine pouch or Just Whey with a shaker and ice, as in VIS-19, with motion text overlays in the VIS-02 and VIS-14 style. It could feature the unflavoured Just Whey for baking and savoury recipes (F-090, F-092) or creatine flavour variants (F-011 to F-013). End with 'Saznajte više na linku u opisu profila'.",
-    "All captions should use the 'vi' form, run about 120–500 characters with 1–6 emojis, and end with #gymbeamhr, one or two of #gbfit, #gbwomen or #gbmen, and at most two topical tags such as #gbnutrition or #suplementi (3–5 tags in total). Leave out #blackfriday, prices, discounts and urgency lines.",
-    "Compliance check: the posts may only state label facts and lab certifications. Any wording about performance or health effects (for example for creatine) must match an authorised EU claim exactly, or be cut. Avoid the IG-14, IG-10 and VIS-20 patterns.",
-    "Because people-free brand posts have had low visible reach (VIS-12, VIS-14), rely on strong hooks: an opening question in the brand's own style, high-contrast orange colour blocks, and content worth saving."
+    "Post 1 (carousel, goal: saves): 'Kako znate da je kreatin čist?' Use the packshot-with-badges layout and walk through the independent lab tests, HPLC testing, the Cologne List, IFS/ISO/HACCP, German production and the micronised 200 mesh powder (F-014, F-027, F-028, F-029, F-030, F-025, F-033). End with the link-in-bio CTA.",
+    "Post 2 (carousel or image, goal: comments plus purchase interest): a Just Whey flavour question modelled on IG-03 ('Koji okus prvi isprobavate?'). Show the tub packshot with flavour chips (F-090) and a fact line: at least 22 g protein and 6.5 g BCAA per 30 g serving, grass-fed milk (F-074, F-075, F-071). Add 'bez okusa' for baking as a save-worthy tip (F-091, F-093).",
+    "Post 3 (reel, goal: purchase interest): a no-people product-motion reel of the creatine pouch and shaker still life (VIS-19) with kinetic bold-caps text showing label usage (5 g in 250–300 ml; 3 g/day base, 5 g/day per newer studies; F-035, F-036) and that it is vegan (F-031). Keep claims to label usage only, with no performance promises.",
+    "Don't reuse the feed's Black Friday, urgency and gift-bundle patterns or the 'rapid effect' badge. Every caption needs a check for prices, deadlines and non-EU health claims before approval.",
+    "Because the feed's people-led reels get the most visible likes and this plan bans people, make up for it with strong hooks: a question in the first line, bold orange-keyword headlines, and an explicit comment prompt in each caption. Treat performance expectations as low-confidence.",
+    "Captions: 'vi' form, 150–500 characters, 2–6 emojis, #gymbeamhr plus 1–2 audience tags (#gbfit, #gbnutrition, #gbwomen or #gbmen) and at most 1 topical tag, 5 tags maximum. Proofread for typos like 'Klinite' and 'stogs'."
   ]
 }

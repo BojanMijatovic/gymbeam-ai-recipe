@@ -10,12 +10,16 @@
       "collab_author": null,
       "colors": [
         {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
           "hex": "#D7D1CF",
           "role": "background"
         },
         {
-          "hex": "#FF4100",
-          "role": "product"
+          "hex": "#A8A69F",
+          "role": "background"
         },
         {
           "hex": "#FFFFFF",
@@ -28,12 +32,12 @@
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Product pair centred on wet reflective surface with ice",
+      "layout_pattern": "Pouch and shaker side by side, wet reflective surface",
       "photo_or_graphic": "photo",
-      "product_presence": "Orange creatine pouch beside clear GymBeam shaker, centred",
+      "product_presence": "Creatine pouch beside clear branded shaker, centered",
       "people_presence": false,
-      "logo_presence": "on packaging and shaker only",
-      "mood": "Fresh, cool, clean studio still life",
+      "logo_presence": "GymBeam logo on pouch and shaker",
+      "mood": "Fresh, cool, premium studio still life",
       "asset_kind": "lifestyle",
       "transparent_or_plain_background": false,
       "label_legible": true,
@@ -51,26 +55,30 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#EEEFEF",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "product"
         },
         {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
           "hex": "#FFFFFF",
-          "role": "product"
+          "role": "text"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
         }
       ],
       "text_on_image": true,
-      "text_style": "Large added circular badges: lab tested, IFS, rapid effect, HPLC",
-      "layout_pattern": "Pouch with four added claim circles stacked right",
+      "text_style": "Circular badge text: lab tested, IFS, rapid effect, HPLC",
+      "layout_pattern": "Packshot left-center, vertical stack of badges right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Orange creatine pouch, centred-left, full frame",
+      "product_presence": "Single pouch centered, four large claim circles right",
       "people_presence": false,
-      "logo_presence": "on packaging only",
-      "mood": "Clean, clinical, trust-focused",
+      "logo_presence": "GymBeam logo on pouch",
+      "mood": "Clean, informative, quality-focused",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
       "label_legible": true,
@@ -88,12 +96,12 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#FFFFFF",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
         },
         {
           "hex": "#000000",
@@ -102,12 +110,12 @@
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Bundle composite: pouch plus gift socks on white",
+      "layout_pattern": "Pouch left, gift socks overlapping right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Orange creatine pouch left, three pairs GymBeam socks right",
+      "product_presence": "Pouch left with three pairs of branded white socks",
       "people_presence": false,
-      "logo_presence": "on packaging and socks only",
-      "mood": "Commercial bundle promo",
+      "logo_presence": "GymBeam logo on pouch and socks",
+      "mood": "Clean e-commerce bundle",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
       "label_legible": true,
@@ -129,7 +137,7 @@
           "role": "background"
         },
         {
-          "hex": "#BF4327",
+          "hex": "#FF4100",
           "role": "product"
         },
         {
@@ -143,12 +151,12 @@
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Bundle composite: pouch left, gift T-shirts overlapping right",
+      "layout_pattern": "Pouch left, gift T-shirts overlapping right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Older white/orange/grey 1500 g pouch with four T-shirts",
+      "product_presence": "Older white 1500 g pouch with four branded T-shirts",
       "people_presence": false,
-      "logo_presence": "on packaging and T-shirts only",
-      "mood": "Commercial bundle promo",
+      "logo_presence": "Vertical GymBeam logo on pouch; logos on shirts",
+      "mood": "Clean e-commerce bundle",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
       "label_legible": true,
@@ -170,7 +178,7 @@
           "role": "background"
         },
         {
-          "hex": "#BF4327",
+          "hex": "#FF4100",
           "role": "product"
         },
         {
@@ -184,12 +192,12 @@
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Bundle composite: pouch left, gift T-shirts overlapping right",
+      "layout_pattern": "Pouch left, gift T-shirts overlapping right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Older white/orange/grey 750 g pouch with four T-shirts",
+      "product_presence": "Older white 750 g pouch with four branded T-shirts",
       "people_presence": false,
-      "logo_presence": "on packaging and T-shirts only",
-      "mood": "Commercial bundle promo",
+      "logo_presence": "Vertical GymBeam logo on pouch; logos on shirts",
+      "mood": "Clean e-commerce bundle",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
       "label_legible": true,
@@ -211,7 +219,7 @@
           "role": "background"
         },
         {
-          "hex": "#BF4327",
+          "hex": "#FF4100",
           "role": "product"
         },
         {
@@ -225,12 +233,12 @@
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Bundle composite: pouch left, gift T-shirts overlapping right",
+      "layout_pattern": "Pouch left, gift T-shirts overlapping right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Older white/orange/grey 1000 g pouch with four T-shirts",
+      "product_presence": "Older white 1000 g pouch with four branded T-shirts",
       "people_presence": false,
-      "logo_presence": "on packaging and T-shirts only",
-      "mood": "Commercial bundle promo",
+      "logo_presence": "Vertical GymBeam logo on pouch; logos on shirts",
+      "mood": "Clean e-commerce bundle",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
       "label_legible": true,

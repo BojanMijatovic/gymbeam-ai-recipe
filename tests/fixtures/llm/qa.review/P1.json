@@ -2,31 +2,17 @@
   "claims": [],
   "language": [
     {
-      "where": "slide2.body",
-      "span": "Neovisni laboratorijski anti-doping test: 2026., varijanta bez okusa.",
-      "issue": "Hrvatski pravopis piše prefiks anti- spojeno s riječju. Uz to, rečenica u obliku natuknice s dvotočkom i godinom zvuči nespretno.",
-      "fix": "Neovisni laboratorijski antidopinški test iz 2026. proveden je na varijanti bez okusa.",
+      "where": "caption.cta",
+      "span": "Saznajte više na linku u opisu profila.",
+      "issue": "\"Na linku\" is a common anglicism. Standard Croatian prefers \"poveznica\" with \"putem\" or \"na\" plus locative, used in the right sense.",
+      "fix": "Saznajte više putem poveznice u opisu profila.",
       "severity": "minor"
     },
     {
-      "where": "caption.body[2]",
-      "span": "anti-doping test (Cologne List)",
-      "issue": "Prefiks anti- piše se spojeno.",
-      "fix": "antidopinški test (Cologne List)",
-      "severity": "minor"
-    },
-    {
-      "where": "caption.body[0]",
-      "span": "Listajte slajdove redom, jedna tema po slajdu.",
-      "issue": "Rečenica zvuči kao doslovan prijevod, a kao uvod u opis ne govori ništa.",
-      "fix": "Izbacite rečenicu ili je zamijenite s „U nastavku su sve provjere, jedna po slajdu.”",
-      "severity": "minor"
-    },
-    {
-      "where": "caption.body[6]",
-      "span": "a navedeni certifikati su IFS, ISO i HACCP",
-      "issue": "„Navedeni certifikati” je nespretna kalka jer nije jasno gdje su navedeni.",
-      "fix": "a nosi certifikate IFS, ISO i HACCP",
+      "where": "slide6.items[2]",
+      "span": "Uvršten na Cologne List®",
+      "issue": "The checklist uses mixed grammatical genders. Item 1 is feminine (\"testirana\"), items 2 and 5 are neuter (\"Testirano\", \"Proizvedeno\") and item 3 is masculine (\"Uvršten\"), with no visible subject. This reads unevenly in a parallel list.",
+      "fix": "Uvršteno na Cologne List®",
       "severity": "minor"
     }
   ],
@@ -34,16 +20,16 @@
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "Na slajdovima 1 i 7 natpis „GymBeam Creatine Monohydrate” na vrećici čita se jasno. Vrećica je cijela i nalazi se u bijelom krugu. Tekst je ne prekriva. Na pakiranju piše „Unflavoured”, što odgovara varijanti bez okusa koja se spominje u tekstu."
+    "note": "Slides 1 and 6 show the unflavoured pack (GymBeam, Creatine Monohydrate). The brand and product name are readable at feed size. The pack sits fully inside the circle and nothing covers it. No slide names a different flavour. Slide 4 names \"varijantu bez okusa\" (unflavoured variant), which matches the unflavoured pack shown."
   },
   "rubric": {
-    "goal_fit": 3,
+    "goal_fit": 4,
     "brand_fit": 4,
     "hook": 4,
-    "clarity": 4,
-    "readability": 4,
-    "coherence": 3,
-    "notes": "Sve tvrdnje imaju izvor u priloženim činjenicama. Nema tvrdnji o učinku ni o doziranju. Narančasto-crno-bijela paleta, masivna bezserifna tipografija i logo odgovaraju GymBeamu. Pitanje na naslovnici dobro uvlači čitatelja. Glavni problem je završni slajd 7. Plan je tražio sažetak koji se isplati spremiti, a dobili smo samo niz oznaka s različitim razdjelnicima (zarezi i točke): „Cologne List®, HPLC, IFS · ISO · HACCP”. Ispušteni su i najjači dokaz (testiranje svake serije u akreditiranim njemačkim laboratorijima) i podrijetlo iz Njemačke. Zbog toga je ocjena za cilj spremanja samo 3. Slajd 4 krši pravilo jedna činjenica po slajdu jer test na kreatinin dodaje uz popis onoga na što se testira svaka serija. Slajdovi 2–6 imaju puno praznog prostora i nijedan vizualni dokaz (ikonu ili pečat), pa djeluju jednolično. Alt tekst opisuje „svijetlosivu pozadinu” i „crni i narančasti tekst”, a stvarne pozadine su narančasta, bijela i crna, s bijelim tekstom na slajdu 7."
+    "clarity": 3,
+    "readability": 5,
+    "coherence": 4,
+    "notes": "The save goal is clear. The cover CTA, the numbered cards and the checklist end slide all make a good case for saving, and the GymBeam orange, black and white with heavy grotesk type matches the brand. The cover question works as a hook. Clarity is weaker. Slide 3 (HPLC) has only a headline, so readers aren't told why it matters. Slide 4's body is about the 2026 test variant and reads like a disclaimer, not a check the reader can do. The composition check (monohydrate, no fillers, 200 mesh), which the plan gave its own slide, is folded into the end slide, so slide 6 carries the headline plus six items. Slides 2–5 are plain white text cards with no visual variety, though they look consistent with each other. The caption repeats the slides fact by fact, and the lines about which test applies to which variant (body[1], body[2], body[5]) make it longer without adding value for the reader."
   },
-  "top_improvement": "Slajd 7 pretvorite u pravi popis provjera za spremanje: ✓ Cologne List® ✓ svaka serija testirana u akreditiranim njemačkim laboratorijima ✓ aktivna tvar, teški metali, mikrobiologija ✓ HPLC ✓ IFS · ISO · HACCP ✓ proizvedeno u Njemačkoj. Tako post daje sažetak koji je obećao."
+  "top_improvement": "Turn each numbered card into an actual check the reader can do, with a short \\\"what to look for\\\" body line. For example, slide 3 could say what HPLC testing tells you, using generic method wording only and no new product claims. Slide 4's test-variant disclaimer could become \\\"look for the Cologne List® listing\\\". This would make the carousel the practical checklist the plan describes, which is what gets saves."
 }

@@ -15,25 +15,25 @@
         },
         {
           "hex": "#000000",
-          "role": "product"
+          "role": "accent"
         },
         {
           "hex": "#807164",
           "role": "background"
         },
         {
-          "hex": "#FFFFFF",
-          "role": "text"
+          "hex": "#D7D1CF",
+          "role": "background"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Vertical selfie-style portrait, kitchen setting",
+      "layout_pattern": "Vertical influencer portrait, product held lower-left",
       "photo_or_graphic": "photo",
-      "product_presence": "Orange GymBeam shaker held foreground; bars on table",
+      "product_presence": "Orange GymBeam shaker in foreground, bars on table",
       "people_presence": true,
-      "logo_presence": "GymBeam on shirt and shaker",
-      "mood": "Casual influencer, warm home setting",
+      "logo_presence": "GymBeam wordmark on shaker and T-shirt",
+      "mood": "Casual home influencer, warm, personal",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -52,15 +52,15 @@
       "colors": [
         {
           "hex": "#FF4100",
-          "role": "accent"
+          "role": "product"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "text"
         },
         {
           "hex": "#FFFFFF",
           "role": "text"
-        },
-        {
-          "hex": "#000000",
-          "role": "product"
         },
         {
           "hex": "#807164",
@@ -68,13 +68,13 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold sans caption, white plus orange highlight word",
-      "layout_pattern": "Influencer talking to camera, caption bottom-left",
+      "text_style": "Bold caps caption, white plus orange keyword",
+      "layout_pattern": "Vertical talking-to-camera video, caption bottom-left",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Orange GymBeam shaker held up, jar on table",
+      "product_presence": "Orange GymBeam shaker held up to camera",
       "people_presence": true,
-      "logo_presence": "GymBeam on shirt and shaker",
-      "mood": "Energetic, promotional Black Friday",
+      "logo_presence": "GymBeam wordmark on shaker and T-shirt",
+      "mood": "Playful, energetic Black Friday promo",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -97,25 +97,25 @@
         },
         {
           "hex": "#FF4100",
+          "role": "text"
+        },
+        {
+          "hex": "#EEEFEF",
           "role": "accent"
         },
         {
-          "hex": "#FFFFFF",
-          "role": "product"
-        },
-        {
-          "hex": "#E9E9E9",
-          "role": "product"
+          "hex": "#807265",
+          "role": "background"
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold yellow-orange sans subtitle, bottom center",
-      "layout_pattern": "Presenter behind table of products, subtitles",
+      "text_style": "Bold caps caption, orange-yellow word",
+      "layout_pattern": "Presenter behind product lineup on table",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Christmas granola, nut butters, shots, advent calendar",
+      "product_presence": "Christmas collection: granola, nut butters, shots, advent boxes",
       "people_presence": true,
-      "logo_presence": "GymBeam on product packaging",
-      "mood": "Festive, informative product presentation",
+      "logo_presence": "GymBeam on granola box packaging",
+      "mood": "Festive, cosy holiday product presentation",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -133,6 +133,10 @@
       "collab_author": "dinohrenar_fitness",
       "colors": [
         {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
           "hex": "#FF4100",
           "role": "product"
         },
@@ -141,22 +145,18 @@
           "role": "product"
         },
         {
-          "hex": "#D7D1CF",
-          "role": "background"
-        },
-        {
-          "hex": "#000000",
-          "role": "product"
+          "hex": "#FFFFFF",
+          "role": "text"
         }
       ],
       "text_on_image": true,
-      "text_style": "White sans subtitle on dark translucent box",
-      "layout_pattern": "Man talking behind products lined up foreground",
+      "text_style": "White subtitle on dark translucent box",
+      "layout_pattern": "Talking head behind product cluster foreground",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Creatine bag, jars, supplements front row",
+      "product_presence": "Multiple GymBeam supplements, creatine pouch prominent",
       "people_presence": true,
-      "logo_presence": "GymBeam on creatine bag",
-      "mood": "Calm, informative influencer review",
+      "logo_presence": "GymBeam on creatine pouch and packaging",
+      "mood": "Informative, calm creator review",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -175,7 +175,7 @@
       "colors": [
         {
           "hex": "#FF4100",
-          "role": "accent"
+          "role": "text"
         },
         {
           "hex": "#FFFFFF",
@@ -191,13 +191,13 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Large bold headline, orange BLACK, white FRIDAY",
-      "layout_pattern": "Headline top, gym action scene, products bottom-right",
+      "text_style": "Large bold sans headline, orange and white",
+      "layout_pattern": "Headline top, gym action scene, cart of products",
       "photo_or_graphic": "mixed",
-      "product_presence": "Thor tubs, protein bars, shaker in cart",
+      "product_presence": "Cart with Thor tubs, protein bars, shaker",
       "people_presence": true,
       "logo_presence": "GymBeam on products only",
-      "mood": "Intense, energetic, gym promo",
+      "mood": "Intense, humorous gym energy",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -215,12 +215,12 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#FF4100",
-          "role": "accent"
+          "hex": "#EEEEEE",
+          "role": "background"
         },
         {
-          "hex": "#EEEFEF",
-          "role": "background"
+          "hex": "#FF4100",
+          "role": "text"
         },
         {
           "hex": "#D7D1CF",
@@ -228,13 +228,13 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold uppercase orange headline, centered top",
-      "layout_pattern": "Model centered on plain studio background, headline top",
+      "text_style": "Bold caps orange two-line headline, centered top",
+      "layout_pattern": "Centered model on plain studio background",
       "photo_or_graphic": "video_frame",
-      "product_presence": "GymBeam apparel held on hangers",
+      "product_presence": "Sportswear outfit and hanging clothes held",
       "people_presence": true,
       "logo_presence": "none",
-      "mood": "Playful, clean, fashion promo",
+      "mood": "Light, playful fashion studio",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,

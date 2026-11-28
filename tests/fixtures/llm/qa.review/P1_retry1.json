@@ -1,0 +1,77 @@
+{
+  "claims": [
+    {
+      "where": "slide6.items[2]",
+      "text": "Uvršteno na Cologne List®",
+      "issue": "The checklist item has no variant qualifier. F-014 says the 2026 Anti-Doping (Cologne List) test covers only the unflavoured variant, and slide 4 and the caption say so. On the end slide the claim reads as if it covers every flavour. The pack shown is Unflavoured, so the risk is low.",
+      "severity": "minor"
+    }
+  ],
+  "language": [
+    {
+      "where": "caption.body[0]",
+      "span": "Kod kupnje kreatina",
+      "issue": "Standard Croatian uses 'pri' for a situation or occasion, not 'kod'.",
+      "fix": "Pri kupnji kreatina",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.cta",
+      "span": "da vam provjera bude pri ruci kod sljedeće kupnje",
+      "issue": "This uses a 'da + present' purpose clause and the 'kod' situational usage. It also says 'provjera' (singular), but the post has 5 checks.",
+      "fix": "kako bi vam provjere bile pri ruci pri sljedećoj kupnji",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.cta",
+      "span": "Saznajte više na linku u opisu profila!",
+      "issue": "'na linku' is a calque from English. The CTA also has two exclamation sentences in a row.",
+      "fix": "Više saznajte putem poveznice u opisu profila.",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[2]",
+      "span": "okus zelena jabuka",
+      "issue": "Wrong case: the flavour name should be in the genitive.",
+      "fix": "okus zelene jabuke",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[2]",
+      "span": "mango - marakuja",
+      "issue": "A spaced hyphen is wrong in a compound name. Use an unspaced hyphen.",
+      "fix": "mango-marakuja",
+      "severity": "minor"
+    },
+    {
+      "where": "slide4.body / caption.body[5]",
+      "span": "Neovisni laboratorijski test Anti-Doping (Cologne List) iz 2026.",
+      "issue": "This is an unnatural calque with an English capitalised term placed in the middle of a Croatian noun phrase.",
+      "fix": "Neovisni antidopinški laboratorijski test (Cologne List) iz 2026.",
+      "severity": "minor"
+    },
+    {
+      "where": "slide5.headline",
+      "span": "Provjerite podrijetlo i / oznake",
+      "issue": "Croatian typography should not leave the single-letter conjunction 'i' alone at the end of a line.",
+      "fix": "Break the line before 'i': 'Provjerite podrijetlo / i oznake'",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "On slides 1 and 6 the GymBeam logo and 'Creatine Monohydrate' are readable at feed size. The pack is whole and not covered by text. The Unflavoured pack matches the unflavoured Cologne List variant named on slide 4."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 4,
+    "clarity": 3,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "The orange, black and white palette, bold grotesk type and formal 'vi' address fit GymBeam well, and a checklist format suits saves. The cover promises '5 provjera', but only checks 1–4 are numbered. The fifth check (composition) appears unnumbered as the end-slide headline, so the promised count does not fully land. The variant disclaimer on slide 4 doubles the body length and reads like legal text. Slides 2–5 are very sparse and look identical, with no visual for each check."
+  },
+  "top_improvement": "Deliver the fifth check the cover promises. Add a numbered card '5 – Provjerite sastav: čisti monohidrat, bez punila, mikronizirano 200 mesh' before the end slide, or mark the end-slide headline as 5. That way the 5 provjera are clearly numbered 1–5, which is what makes people save the post as a checklist."
+}

@@ -50,13 +50,7 @@
     },
     {
       "attribute": "composition",
-      "value": "puni spektar esencijalnih aminokiselina",
-      "unit": null,
-      "quote": "puni spektar esencijalnih aminokiselina"
-    },
-    {
-      "attribute": "composition",
-      "value": "šest probavnih enzima: pet u kompleksu DigeZyme® i bromelain",
+      "value": "šest probavnih enzima: pet u kompleksu DigeZyme® te bromelain",
       "unit": null,
       "quote": "šest probavnih enzima – pet u patentiranom kompleksu DigeZyme® te bromelain"
     },
@@ -68,7 +62,7 @@
     },
     {
       "attribute": "composition",
-      "value": "dodani magnezij, cink, vitamini B6 i E; kalcij prirodno iz sirutke",
+      "value": "dodani magnezij, cink, vitamini B6 i E; kalcij iz sirutke",
       "unit": null,
       "quote": "Magnezij, cink i vitamini B6 i E dodani su u smjesu, a kalcij prirodno potječe iz sirutke."
     },
@@ -104,7 +98,7 @@
     },
     {
       "attribute": "composition",
-      "value": "voćni okusi sadrže prah od liofiliziranog voća",
+      "value": "voćni okusi sadrže prah liofiliziranog voća",
       "unit": null,
       "quote": "Voćni okusi sadrže prah od liofiliziranog"
     },
@@ -113,12 +107,6 @@
       "value": "membranska ultrafiltracija pri niskim temperaturama",
       "unit": null,
       "quote": "prolazi membransku ultrafiltraciju pri niskim temperaturama"
-    },
-    {
-      "attribute": "form",
-      "value": "dobro se otapa",
-      "unit": null,
-      "quote": "Sirutka obrađena membranskim postupkom dobro se otapa"
     },
     {
       "attribute": "manufacturer",
@@ -134,7 +122,7 @@
     },
     {
       "attribute": "testing",
-      "value": "dostupni dokumenti CoA",
+      "value": "CoA dokumenti dostupni",
       "unit": null,
       "quote": "Dokumenti CoA dostupni su u odjeljku Laboratorijska ispitivanja."
     },
@@ -152,7 +140,7 @@
     },
     {
       "attribute": "flavour",
-      "value": "verzija bez okusa, bez sladila i aroma",
+      "value": "bez okusa – bez sladila i aroma",
       "unit": null,
       "quote": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo."
     },
@@ -170,7 +158,7 @@
     },
     {
       "attribute": "diet",
-      "value": "prikladan za vegetarijance",
+      "value": "za vegetarijance",
       "unit": null,
       "quote": "Vegetarijanci i osobe s užurbanom svakodnevicom"
     },
@@ -182,39 +170,33 @@
     },
     {
       "attribute": "marketing_statement",
-      "value": "sirutka PDCAAS 1,00",
-      "unit": null,
-      "quote": "sirutka postiže najvišu moguću vrijednost PDCAAS 1,00"
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "cink doprinosi testosteronu i imunitetu",
-      "unit": null,
-      "quote": "doprinosi održavanju normalne razine testosterona u krvi i normalnoj funkciji imunološkog sustava"
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "B6 smanjuje umor",
-      "unit": null,
-      "quote": "doprinosi smanjenju umora i iscrpljenosti i regulaciji hormonske aktivnosti"
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "vitamin E štiti stanice",
-      "unit": null,
-      "quote": "doprinosi zaštiti stanica od oksidativnog stresa"
-    },
-    {
-      "attribute": "marketing_statement",
       "value": "sastav ne opterećuje probavu",
       "unit": null,
       "quote": "Sastav koji ne opterećuje probavu"
     },
     {
       "attribute": "marketing_statement",
-      "value": "okus puniji i manje umjetan",
+      "value": "cink doprinosi testosteronu i imunitetu",
       "unit": null,
-      "quote": "okus je puniji i manje umjetan nego kod okusa koji se temelji isključivo na aromi"
+      "quote": "doprinosi održavanju normalne razine testosterona u krvi i normalnoj funkciji imunološkog sustava."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "B6 smanjuje umor",
+      "unit": null,
+      "quote": "doprinosi smanjenju umora i iscrpljenosti i regulaciji hormonske aktivnosti."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "vitamin E štiti stanice",
+      "unit": null,
+      "quote": "doprinosi zaštiti stanica od oksidativnog stresa."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "dobro se otapa, glatka tekstura",
+      "unit": null,
+      "quote": "Tekstura je glatka, bez pjeskastog osjećaja na jeziku."
     },
     {
       "attribute": "brand_claim",
@@ -224,10 +206,10 @@
     }
   ],
   "gaps": [
-    "pakiranje (masa) nije navedeno",
+    "pakiranje (veličina) nije navedeno",
     "broj doza nije naveden",
-    "cijena, popust, ocjena i broj recenzija nisu navedeni",
-    "nije naveden distributer",
-    "nije navedeno je li proizvod bez glutena ili veganski"
+    "cijena, popusti, ocjene i broj recenzija nisu navedeni",
+    "dostupnost na zalihi nije navedena",
+    "točne količine magnezija nisu navedene"
   ]
 }

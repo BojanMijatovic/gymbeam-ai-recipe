@@ -1,109 +1,90 @@
 {
   "caption": {
-    "hook": "Tražite čisti kreatin? Upoznajte 100% Kreatin – GymBeam. 🧡",
+    "hook": "Kreatin bez punila – a okus i pakiranje birate vi 🧡",
     "body": [
       {
-        "text": "100% Kreatin – GymBeam sadrži 100 % mikronizirani kreatin monohidrat: samo čisti kreatin, bez punila i nepotrebnih primjesa.",
+        "text": "100% Kreatin – GymBeam je čisti kreatin monohidrat, bez punila i nepotrebnih primjesa.",
         "refs": [
-          "F-003",
-          "F-022",
-          "F-023"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Riječ je o mikroniziranom prahu 200 mesh, a najmanje 70 % prolazi kroz sito 200 mesh.",
-        "refs": [
-          "F-032",
-          "F-033"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Birajte verziju bez okusa ili okus limun – limeta, mango – marakuja ili zelena jabuka.",
-        "refs": [
-          "F-006",
-          "F-011",
-          "F-012",
-          "F-013"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Pogodno je za vegane jer kreatin nije životinjskog podrijetla.",
-        "refs": [
-          "F-030",
-          "F-031"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Pomiješajte ga s vodom, sokom ili proteinskim napitkom.",
-        "refs": [
-          "F-034"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Verzija bez okusa dostupna je u pakiranjima od 250 g, 500 g, 750 g, 1000 g i 1500 g.",
-        "refs": [
-          "F-006",
-          "F-007",
-          "F-008",
-          "F-009",
-          "F-005",
-          "F-010"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Proizvedeno u Njemačkoj.",
-        "refs": [
+          "F-004",
           "F-024"
         ],
         "kind": "fact"
       },
       {
-        "text": "Koju biste verziju vi odabrali? 🍋",
+        "text": "Birate između varijante bez okusa i okusa limun-limeta, mango-marakuja i zelena jabuka. 🍋",
+        "refs": [
+          "F-006",
+          "F-010",
+          "F-011",
+          "F-013"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Pomiješajte ga u vodi, soku ili proteinskom napitku.",
+        "refs": [
+          "F-035"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Dostupan je u pakiranjima od 250 g, 500 g, 750 g, 1000 g i 1500 g.",
+        "refs": [
+          "F-007",
+          "F-008",
+          "F-009",
+          "F-005",
+          "F-012"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Pogodno za vegane – kreatin nije životinjskog podrijetla. 🌱",
+        "refs": [
+          "F-031",
+          "F-032"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Izbor je vaš.",
         "refs": [],
         "kind": "mood"
       }
     ],
-    "cta": "Saznajte više na linku u opisu profila! 🔗",
+    "cta": "Odaberite svoj okus i pakiranje – kliknite na link u opisu profila! 🛒",
     "hashtags": [
       "#gymbeamhr",
+      "#gbnutrition",
       "#gbfit",
-      "#kreatin",
-      "#vegan"
+      "#kreatin"
     ]
   },
   "slides": [
     {
       "template": "T-scene_hook",
       "label": null,
-      "headline": "TRAŽITE ČISTI KREATIN?",
-      "sub": "Evo što trebate znati",
+      "headline": "Kreatin bez punila",
+      "sub": "Sastav, okusi i miješanje",
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
-        "F-023"
+        "F-024"
       ],
-      "asset": "AS-004",
+      "asset": "AS-002",
       "duration_s": null
     },
     {
       "template": "T-scene_fact",
       "label": "01",
-      "headline": "100 % MIKRONIZIRANI MONOHIDRAT",
-      "sub": "Bez punila · 200 mesh",
+      "headline": "Čisti kreatin monohidrat",
+      "sub": "Bez punila i nepotrebnih primjesa",
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
-        "F-022",
-        "F-023",
-        "F-032"
+        "F-024"
       ],
       "asset": "AS-002",
       "duration_s": null
@@ -111,15 +92,15 @@
     {
       "template": "T-scene_fact",
       "label": "02",
-      "headline": "4 VERZIJE",
-      "sub": "Bez okusa · limun-limeta · mango-marakuja · zelena jabuka",
+      "headline": "Bez okusa",
+      "sub": "Ili limun-limeta, mango-marakuja ili zelena jabuka",
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
         "F-006",
+        "F-010",
         "F-011",
-        "F-012",
         "F-013"
       ],
       "asset": "AS-003",
@@ -128,14 +109,13 @@
     {
       "template": "T-scene_fact",
       "label": "03",
-      "headline": "POGODNO ZA VEGANE",
-      "sub": "Kreatin nije životinjskog podrijetla",
+      "headline": "U vodu, sok ili proteinski napitak",
+      "sub": null,
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
-        "F-030",
-        "F-031"
+        "F-035"
       ],
       "asset": "AS-004",
       "duration_s": null
@@ -149,15 +129,15 @@
       "items": [],
       "cta": null,
       "refs": [
-        "F-003"
+        "F-004"
       ],
-      "asset": "AS-002",
+      "asset": "AS-003",
       "duration_s": null
     },
     {
       "template": "T-scene_cta",
       "label": null,
-      "headline": "SAZNAJTE VIŠE",
+      "headline": "Odaberite svoj okus",
       "sub": null,
       "body": null,
       "items": [],
@@ -167,13 +147,12 @@
       "duration_s": null
     }
   ],
-  "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam uz shaker i led, zatim fotografije pakiranja s tekstom o sastavu, četiri verzije i prikladnosti za vegane.",
+  "alt_text": "Reel s pakiranjem 100% Kreatin – GymBeam: natpisi „Kreatin bez punila“, četiri okusa, miješanje u vodu, sok ili proteinski napitak i završni poziv na link u opisu profila.",
   "gaps": [
-    "HC-01 nije dostupan (formulacija nije potvrđena na EUR-Lexu), pa je potpuno izostavljen iz opisa, kako plan nalaže. Nema ni uvjeta od 3 g ni ikakve tvrdnje o učinku.",
-    "F-034 korišten je samo za tekućine za miješanje. Količine 5 g i 250–300 ml te F-035 namjerno su izostavljeni.",
-    "Veličine pakiranja navedene su samo za verziju bez okusa jer svi izvori za veličine (F-005, F-007–F-010) govore o toj verziji.",
-    "Predložak T-scene_list nema mjesta za fotografiju, pa su okusi stavljeni u scenu T-scene_fact s AS-003. Ako AS-003 prikazuje samo pakiranje bez okusa, okusi su na sceni samo tekst.",
-    "Procijenjeno vrijeme čitanja je oko 20 s, nešto iznad ~18 s. Kod ga skalira na 15–18 s.",
-    "Produkcija treba potvrditi da AS-004 ne prikazuje ljude ni oznake tvrdnji te da AS-002 i AS-003 prikazuju trenutačnu narančastu vrećicu."
+    "AS-004 (lifestyle) must be checked before render: no people or hands, current pouch, no promo bundle. If it fails, use AS-002 or AS-003 with a graphic shaker for scene 4.",
+    "Confirm that all four flavours and all five pack sizes are currently sold in Croatia. The caption lists sizes and flavours separately and does not say every flavour comes in every size.",
+    "F-024 ('bez punila i nepotrebnih primjesa') comes from the general product page. Confirm it also holds for the flavoured variants. 'Jedan sastojak' was left out on purpose because flavoured variants may contain flavourings.",
+    "On-screen text is about 37 words, which is about 20 s of reading by the formula. Code scaling to 15–18 s may make scenes S2 and S3 tight. If needed, drop the S1 sub first.",
+    "The visual direction's S1 text 'TRAŽITE KREATIN?' was replaced with 'Kreatin bez punila' per learned rule L-20261128-1746-04 (no generic question in the first scene)."
   ]
 }

@@ -2,21 +2,21 @@
   "facts": [
     {
       "attribute": "name",
-      "value": "100% Kreatin - GymBeam",
-      "unit": null,
-      "quote": "Jeste li probali 100% Kreatin - GymBeam ?"
-    },
-    {
-      "attribute": "composition",
-      "value": "100 % mikronizirani kreatin monohidrat",
+      "value": "100% Mikronizirani kreatin monohidrat od GymBeam",
       "unit": null,
       "quote": "100 % Mikronizirani kreatin monohidrat od GymBeam"
     },
     {
-      "attribute": "composition",
-      "value": "samo čisti kreatin, bez punila i nepotrebnih primjesa",
+      "attribute": "category",
+      "value": "Kreatin monohidrat",
       "unit": null,
-      "quote": "samo čisti kreatin, bez punila i"
+      "quote": "najbolje iz kategorije Kreatin Monohidrat"
+    },
+    {
+      "attribute": "composition",
+      "value": "čisti kreatin monohidrat, bez punila i nepotrebnih primjesa",
+      "unit": null,
+      "quote": "samo čisti kreatin, bez punila i\nnepotrebnih primjesa"
     },
     {
       "attribute": "origin",
@@ -26,7 +26,7 @@
     },
     {
       "attribute": "manufacturer",
-      "value": "vlastiti njemački pogon u blizini Düsseldorfa",
+      "value": "vlastita proizvodnja GymBeam u njemačkom pogonu blizu Düsseldorfa",
       "unit": null,
       "quote": "Proizvodimo u vlastitom njemačkom pogonu u blizini\nDüsseldorfa"
     },
@@ -44,7 +44,7 @@
     },
     {
       "attribute": "testing",
-      "value": "svaka serija neovisno testirana u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju",
+      "value": "svaka serija neovisno testirana u akreditiranim njemačkim laboratorijima na aktivnu tvar, teške metale i mikrobiologiju",
       "unit": null,
       "quote": "Svaku seriju neovisno testiramo u akreditiranim\nnjemačkim laboratorijima na sadržaj aktivne tvari, teške metale i\nmikrobiologiju"
     },
@@ -98,15 +98,27 @@
     },
     {
       "attribute": "marketing_statement",
-      "value": "pri 3 g dnevno povećava fizičku izvedbu tijekom ponavljanih kratkih intenzivnih intervala (EFSA)",
+      "value": "povećanje fizičke izvedbe",
       "unit": null,
-      "quote": "pri 3 g dnevno kreatin\npovećava fizičku izvedbu tijekom ponavljanih kratkih\nintenzivnih intervala"
+      "quote": "100% Kreatin monohidrat učinkovit je dodatak za povećanje fizičke izvedbe."
     },
     {
       "attribute": "marketing_statement",
-      "value": "savršena topljivost, bez grudica i taloga",
+      "value": "savršena topljivost bez grudica i taloga",
       "unit": null,
       "quote": "Savršena topljivost"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "EFSA: pri 3 g dnevno povećava fizičku izvedbu",
+      "unit": null,
+      "quote": "pri 3 g dnevno kreatin\npovećava fizičku izvedbu tijekom ponavljanih kratkih\nintenzivnih intervala."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "brža regeneracija",
+      "unit": null,
+      "quote": "Brža regeneracija."
     },
     {
       "attribute": "brand_claim",
@@ -116,12 +128,13 @@
     }
   ],
   "gaps": [
-    "Nije navedena veličina pakiranja",
-    "Nije naveden broj doza",
-    "Nije navedena aroma",
-    "Nema proteina ni BCAA po dozi",
-    "Nema ocjene ni broja recenzija",
-    "Nema podataka o zalihama, popustima ni promocijama",
-    "Distributer nije naveden"
+    "pakiranje/veličina nije navedena",
+    "broj doza nije naveden",
+    "okus nije naveden",
+    "proteini po dozi nisu navedeni",
+    "BCAA po dozi nisu navedeni",
+    "ocjena i broj recenzija nisu navedeni",
+    "zaliha, popust i promocija nisu navedeni",
+    "distributer nije naveden"
   ]
 }

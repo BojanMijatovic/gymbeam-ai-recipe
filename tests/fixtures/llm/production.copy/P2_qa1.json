@@ -1,59 +1,67 @@
 {
   "caption": {
-    "hook": "Just Whey dolazi u 8 okusa i u verziji bez okusa – koji je vaš? 🥤",
+    "hook": "Osam okusa i jedna verzija bez okusa – koji Just Whey prvi isprobavate? 🤔",
     "body": [
       {
-        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.",
-        "refs": [
-          "F-070",
-          "F-071"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Voćni okusi sadrže prah od liofiliziranog voća.",
-        "refs": [
-          "F-082"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo.",
+        "text": "Dostupni su okusi čokoladni frape, gurmanska vanilija, sladoled od vanilije, bijela čokolada s kokosom, slani karamel, keksi & krema, banana i jogurt od borovnice. 🍫",
         "refs": [
           "F-090"
         ],
         "kind": "fact"
       },
       {
-        "text": "Verziju bez okusa možete upotrijebiti i za pečenje ili u slanim receptima.",
+        "text": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo.",
         "refs": [
-          "F-092"
+          "F-091"
         ],
         "kind": "fact"
       },
       {
-        "text": "1. Čokoladni frape\n2. Gurmanska vanilija\n3. Sladoled od vanilije\n4. Bijela čokolada s kokosom\n5. Slani karamel\n6. Keksi & krema\n7. Banana\n8. Jogurt od borovnice\n9. Bez okusa",
+        "text": "Verziju bez okusa možete upotrijebiti i za pečenje ili u slanim receptima. 🍪",
         "refs": [
-          "F-089",
-          "F-043"
+          "F-093",
+          "F-091"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina i 6,5 g BCAA.",
+        "refs": [
+          "F-073",
+          "F-074",
+          "F-075"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Just Whey je protein sirutke iz mlijeka krava koje slobodno pasu travu.",
+        "refs": [
+          "F-069",
+          "F-071"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Sadrži koncentrat (WPC), izolat (WPI) i hidrolizat (WPH) sirutke.",
+        "refs": [
+          "F-072"
         ],
         "kind": "fact"
       }
     ],
-    "cta": "Koji okus je vaš izbor? Napišite nam samo broj u komentarima! 👇",
+    "cta": "Koji okus prvi isprobavate? Napišite broj u komentarima! 👇",
     "hashtags": [
       "#gymbeamhr",
-      "#gbfit",
-      "#proteinsirutke",
-      "#justwhey"
+      "#gbnutrition",
+      "#gbfit"
     ]
   },
   "slides": [
     {
       "template": "T-flavour_grid",
       "label": null,
-      "headline": "Koji je vaš okus? 1–9",
-      "sub": "Najmanje 22 g bjelančevina u mjerici od 30 g",
+      "headline": "Koji okus Just Wheya prvi?",
+      "sub": "Osam okusa i verzija bez okusa – bez sladila i aroma",
       "body": null,
       "items": [
         "Čokoladni frape",
@@ -68,20 +76,18 @@
       ],
       "cta": "Napišite broj u komentarima",
       "refs": [
-        "F-089",
         "F-043",
-        "F-070",
-        "F-071"
+        "F-090",
+        "F-091"
       ],
       "asset": "AS-010",
       "duration_s": null
     }
   ],
-  "alt_text": "Pakiranje Just Whey na narančastoj podlozi uz pitanje „Koji je vaš okus? 1–9” i numerirani popis od osam okusa te verzije bez okusa.",
+  "alt_text": "Pakiranje Just Wheya u sredini, oko njega devet numeriranih oznaka s okusima, od čokoladnog frapea do verzije bez okusa. Naslov „Koji okus Just Wheya prvi?“ i poziv na komentar.",
   "gaps": [
-    "T-flavour_grid lists no 'sub' slot. The protein line (44 chars) is in 'sub' as the reviewer asked. If the template can't render it, drop it from the image: the fact is already in the caption.",
-    "Items are flavour names only, on the assumption that the template draws numbers 1–9 in orange circles. If it doesn't, the items need the prefixes '1. ' to '9. ' (all would still be 26 chars or fewer).",
-    "Flavour names follow F-089. F-046–F-053 give different shop names (e.g. 'čokoladni milkshake', 'borovnica jogurt'). Production must check these against the shop page.",
-    "AS-010 shows one specific flavour, which could bias votes. Check the label and consider a neutral crop."
+    "The chip labels now hold only the flavour names. The template's badge renders the numbers 1–9 in the order of items.",
+    "The flavour names come only from F-090/F-091. The shop variant names in F-049–F-056 differ (e.g. 'cookies & cream', 'čokoladni milkshake'), so production should confirm the current shop names.",
+    "Check that AS-010 shows the current packaging and a neutral flavour, not a promo bundle."
   ]
 }

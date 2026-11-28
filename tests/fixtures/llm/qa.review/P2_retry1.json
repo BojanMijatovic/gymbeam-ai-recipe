@@ -1,20 +1,42 @@
 {
-  "claims": [],
-  "language": [],
+  "claims": [
+    {
+      "where": "slide1.sub",
+      "text": "Osam okusa i verzija bez okusa – bez sladila i aroma",
+      "issue": "As written, 'bez sladila i aroma' reads as if it covers the whole range, including the eight flavours. F-091 only supports this for the unflavoured version. The flavoured packs contain sweeteners: the pack in the image mentions a stevia sweetener. This misstates a product property but makes no health or effect claim. Suggested fix: 'Osam okusa i verzija bez okusa (bez sladila i aroma)' or 'Osam okusa + čista sirutka bez okusa'.",
+      "severity": "major"
+    }
+  ],
+  "language": [
+    {
+      "where": "slide1.headline",
+      "span": "Koji okus Just Wheya prvi?",
+      "issue": "The headline has no verb. 'Koji okus … prvi?' reads as unfinished in Croatian, and the hook loses its meaning without the caption.",
+      "fix": "Koji okus Just Wheya prvi isprobavate?",
+      "severity": "minor"
+    },
+    {
+      "where": "slide1.sub",
+      "span": "– bez\nsladila i aroma",
+      "issue": "Bad line break: 'bez' is left alone at the end of line 1 and separated from 'sladila'. This is a typesetting problem.",
+      "fix": "Move 'bez' to the second line (non-breaking space: 'bez sladila i aroma'), or shorten the line.",
+      "severity": "minor"
+    }
+  ],
   "label": {
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "The Just Whey jar is whole, sits on a clean white card and nothing covers it. 'JUST WHEY' can be read, but the jar takes up only about 20% of the width, so the name is small at feed size. The pack shown is one flavour (it looks like chocolate milkshake). That is fine because the post is about the whole range and doesn't name a different flavour for this pack."
+    "note": "The Just Whey tub (Chocolate Milkshake label) sits in a white card at top right. 'JUST WHEY' is large enough to read at feed size, though the pack is fairly small. The pack is not cropped or covered. Showing one flavour's pack in a range post is fine. The layout differs from the plan (grid with the pack at top right, not the pack in the centre with chips around it), but this is not a label problem."
   },
   "rubric": {
-    "goal_fit": 5,
-    "brand_fit": 5,
-    "hook": 4,
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 3,
     "clarity": 4,
-    "readability": 5,
+    "readability": 4,
     "coherence": 4,
-    "notes": "This works well for comments. The question, all 9 numbered options and a strong black CTA pill are visible together, so answering is easy. It fits the brand: GymBeam orange, the black/white logo and bold black sans type. The tiles are big and easy to read on a phone. Two weak spots: (1) The slide's sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g' is in the copy but missing from the image. The space under the '1–9' headline is empty, and the caption still has the fact. (2) The plan asked for the list placed around the jar. Instead the jar is a small card in the corner, so the product feels secondary. The caption and image agree on the flavour order. The facts match F-070/F-071, F-082, F-090 and F-092 almost word for word. The copy is correct standard Croatian and uses formal 'vi' throughout."
+    "notes": "The numbered grid works well for a comments goal: commenting just a number is easy, and the CTA pill is clear. It is on brand: GymBeam orange, black and white, bold sans-serif type, logo at top left. The hook headline has no verb and the sub suggests the whole range is sugar-free. The pack is small next to the large headline, so the product has little presence. The chip text is legible on mobile. The caption is coherent with the image and supported by the facts."
   },
-  "top_improvement": "Make the Just Whey jar bigger (it could fill the left side under the headline, where there is empty space now) and add the planned sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g'. That makes the product the visual anchor and brings the image in line with the approved slide copy."
+  "top_improvement": "Rewrite the sub so that 'bez sladila i aroma' clearly applies only to the unflavoured version (e.g. 'Osam okusa + verzija bez okusa, bez sladila i aroma' moved into chip 9 or written in brackets). At the same time, complete the headline as 'Koji okus Just Wheya prvi isprobavate?'."
 }

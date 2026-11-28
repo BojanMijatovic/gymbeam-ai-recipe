@@ -1,0 +1,49 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "caption.cta",
+      "span": "Saznajte više na linku u opisu profila.",
+      "issue": "\"na linku\" is a colloquial calque. Standard Croatian uses \"poveznica\" with \"putem\" or \"u\".",
+      "fix": "Saznajte više putem poveznice u opisu profila.",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[1]",
+      "span": "proveden je na varijanti zelena jabuka",
+      "issue": "The flavour name sits next to \"varijanti\" in the nominative, which reads unnaturally. In Croatian it should be declined or phrased as \"s okusom\".",
+      "fix": "proveden je na varijanti s okusom zelene jabuke",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[2]",
+      "span": "proveden je na varijanti mango – marakuja 750 g",
+      "issue": "Same problem: the flavour name is left undeclined after \"varijanti\".",
+      "fix": "proveden je na varijanti s okusom manga i marakuje (750 g)",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[0]",
+      "span": "Svaka serija 100% Kreatin – GymBeam neovisno se testira",
+      "issue": "The product name is placed straight after \"serija\" with no genitive link, so the sentence reads awkwardly.",
+      "fix": "Svaka serija proizvoda 100% Kreatin – GymBeam neovisno se testira",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "Slides 1 and 6 show the unflavoured GymBeam Creatine Monohydrate pouch (\"100% Pure micronised\"). The GymBeam logo and the product name can be read at feed size. The pouch sits fully inside its circle and nothing covers it. The caption mentions the green apple and mango–passion fruit variants only as the samples used in lab tests, not as the product shown, so the image does not conflict with the text."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 4,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "The orange, black and white palette, bold grotesque type, the GymBeam logo on every slide and the formal \"vi\" address all fit the brand. The cover question is a strong hook for saves, and the end slide works well as a checklist to save. Coherence suffers in two places. First, the plan promised one check per slide including composition (pure monohydrate, no fillers, 200 mesh), but there are only 4 numbered checks, and composition only shows up as the headline and last bullet of the end slide. Second, the body on slide 4 (\"…odnosi se na varijantu bez okusa\") reads like a disclaimer rather than a check readers can use, and it weakens the Cologne List point. Slides 2–5 are text-only on white with a lot of empty space above. They read fine but feel a bit sparse. All text is large enough to read on a phone."
+  },
+  "top_improvement": "Add the missing fifth numbered check slide, \\\"5 – Čisti kreatin monohidrat, bez punila · mikronizirani 200 mesh\\\" (F-024, F-033, F-034), so the carousel gives one check per slide as planned. Also replace the body on slide 4, which reads like a disclaimer about the unflavoured variant, with a short neutral line or no body at all."
+}

@@ -1,25 +1,25 @@
 {
-  "claims": [
-    {
-      "where": "caption.body[0]",
-      "text": "8. Jogurt od borovnice 🍫",
-      "issue": "The chocolate emoji follows the blueberry yoghurt flavour, so it pairs that flavour with chocolate. No fact supports this, and it could confuse people choosing a flavour. Remove it or use 🫐.",
-      "severity": "major"
-    }
-  ],
+  "claims": [],
   "language": [
     {
-      "where": "caption.body[3]",
-      "span": "liofiliziranog voća. 🍓",
-      "issue": "The strawberry emoji suggests a strawberry flavour, but none of the 9 options is strawberry. The fruit flavours are banana and blueberry.",
-      "fix": "liofiliziranog voća. 🍌🫐",
+      "where": "slides[0].items (all 9 chips, on image)",
+      "span": "1 Čokoladni frape … 9 Bez okusa",
+      "issue": "Each number appears twice: once in the black badge and again in the chip label (e.g. badge '1' + '1 Čokoladni frape'). This looks like a template error. In chip 1 the number also sits almost against the word ('1Čokoladni').",
+      "fix": "Take the numbers out of the item strings: 'Čokoladni frape', 'Gurmanska vanilija', … 'Bez okusa'.",
+      "severity": "major"
+    },
+    {
+      "where": "caption.body[0]",
+      "span": "Okusi s fotografije:",
+      "issue": "The image is a graphic with a single tub, not a photo of the flavours, so the phrasing is inaccurate and a little unnatural.",
+      "fix": "Okusi sa slike:",
       "severity": "minor"
     },
     {
-      "where": "slide1.headline",
-      "span": "Koji okus? Min. 22 g bjelančevina/30 g",
-      "issue": "The headline joins an unrelated question and a technical spec in one sentence. The line break leaves the abbreviation \"Min.\" stranded at the end of line 1, which reads awkwardly.",
-      "fix": "Koji je vaš okus? (and move \"najmanje 22 g bjelančevina u 30 g\" to the sub-line or the caption)",
+      "where": "slides[0].items[3] vs caption.body[0]",
+      "span": "Bijela čokolada – kokos",
+      "issue": "The image and caption name this flavour differently ('Bijela čokolada – kokos' vs 'bijela čokolada s kokosom'). The dash form is a product-name fragment, not a natural Croatian flavour name.",
+      "fix": "Bijela čokolada s kokosom",
       "severity": "minor"
     }
   ],
@@ -27,7 +27,7 @@
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "The 'JUST WHEY' wordmark is readable at feed size even though the pack is fairly small in its card. The pack is not cut off or covered. It shows one flavour, which is fine because the post is about the whole range and does not name the flavour on the pack."
+    "note": "The tub is whole and uncovered in the top-right white card. 'JUST WHEY' can be read at feed size, though it is small. The flavour line on the pack (chocolate) is fine for a generic post. The plan called for the tub in the centre, but it sits in the corner, which is acceptable."
   },
   "rubric": {
     "goal_fit": 4,
@@ -36,7 +36,7 @@
     "clarity": 3,
     "readability": 4,
     "coherence": 4,
-    "notes": "The numbered 1–9 grid and the black CTA pill make the comment action very easy, and the GymBeam orange, logo and bold sans-serif type fit the brand. The weak point is the headline: the protein spec takes over the main spot, so the question 'koji je vaš okus?' is not the clear message. The caption also has a long run of lab-testing, CoA and Cologne List facts after the list. These pull attention away from the comment ask and push the CTA far down."
+    "notes": "It's a strong comment mechanic: numbered chips plus 'write a number' is low-effort for followers. The brand orange, GymBeam logo and bold sans type fit the brand. Each chip shows its number twice (badge and text), which makes the grid look like an error and hurts the hierarchy. The pack is small, and the hook is clear but plain. The cards have a lot of empty space because the badge and label are stacked."
   },
-  "top_improvement": "Change the image headline to just the question (e.g. 'Koji je vaš okus? 1–9') and move 'najmanje 22 g bjelančevina u 30 g' to a smaller sub-line. In the caption, cut the lab-testing, CoA and Cologne List lines so the CTA comes right after the list."
+  "top_improvement": "Remove the repeated numbers from the chip labels (badge '1' + 'Čokoladni frape' instead of '1 Čokoladni frape'), and use the full flavour name 'Bijela čokolada s kokosom' to match the caption."
 }
