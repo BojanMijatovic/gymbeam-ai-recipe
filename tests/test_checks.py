@@ -549,3 +549,43 @@ def test_ai_caption_finding_settled_when_the_suggested_fix_is_in():
            "details": ["caption.body[1]: 'Objedinjuje tri izvora' → 'Just Whey objedinjuje tri izvora' (no subject)"]}
     assert settle_caption_findings(row, "Just Whey objedinjuje tri izvora bjelančevina.")["passed"] is True
     assert settle_caption_findings(row, "Mjerica. Objedinjuje tri izvora bjelančevina.")["passed"] is False
+
+
+def test_a_human_fact_needs_its_quote_on_the_saved_page(tmp_path):
+    import json
+
+    import yaml
+
+    from recipe.phases.research import add_human_fact
+
+    (tmp_path / "02_sources" / "web").mkdir(parents=True)
+    (tmp_path / "rules_snapshot").mkdir()
+    (tmp_path / "02_sources" / "web" / "p.md").write_text("Pogodno\nza vegane\nKreatin nije životinjskog podrijetla",
+                                                         encoding="utf-8")
+    (tmp_path / "02_sources" / "index.json").write_text(json.dumps({"sources": [
+        {"id": "S-005", "type": "web", "url": "https://gymbeam.hr/kreatin1.html", "text_path": "02_sources/web/p.md"}]}))
+    (tmp_path / "rules_snapshot" / "fact_attributes.yaml").write_text(yaml.safe_dump(
+        {"attributes": {"diet": {"usable_in_copy": True}}}))
+    (tmp_path / "facts.json").write_text(json.dumps({"facts": [{"id": "F-031", "subject": "kreatin1", "attribute": "diet",
+                                                                "value": "x", "quote": "x"}]}))
+    fact = add_human_fact(tmp_path, "kreatin1", "diet", "Pogodno za vegane", "pogodno za vegane")
+    assert fact["id"] == "F-032" and fact["method"] == "human" and fact["status"] == "VERIFIED"
+    with pytest.raises(ValueError):
+        add_human_fact(tmp_path, "kreatin1", "diet", "Pogodno za vegetarijance i vegane")      # not on the page
+    with pytest.raises(ValueError):
+        add_human_fact(tmp_path, "kreatin1", "diet", "Pogodno za vegane", "pogodno za vegane")  # already there
+
+
+def test_gate_b_slide_edit_can_set_a_slides_sources():
+    import json
+    from pathlib import Path
+
+    from recipe.phases.qa import apply_slide_edits, editable_slides
+    from recipe.schemas.production import CopyOutput
+
+    raw = json.loads(Path("tests/fixtures/llm/production.copy/P1.json").read_text(encoding="utf-8"))
+    copy = CopyOutput.model_validate({k: raw[k] for k in ("caption", "slides", "alt_text", "gaps")})
+    edited = editable_slides(copy, "P1")
+    assert "refs" in edited["slides"][1]
+    edited["slides"][1]["refs"] = ["F-026", "F-097"]
+    assert apply_slide_edits(copy, edited).slides[1].refs == ["F-026", "F-097"]

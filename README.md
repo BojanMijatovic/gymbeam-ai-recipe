@@ -6,7 +6,7 @@ A reproducible AI recipe that turns a brand's public website and Instagram evide
 - **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
 - **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
-- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.5, image 4.5 (no findings), reel 3.7 (rubric 1–5), no blocker and no language or claim finding left. The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (two one-off lab tests kept out of P1's per-batch claims, the photo cover) and the posts at Gate B (P1's on-image text and caption, including a 'suitable for vegans' that the product page never says; the reel's hook). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
+- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 4.0, image 4.5 (no finding), reel 3.7 (rubric 1–5), no blocker. The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (three one-off lab tests kept out of P1's per-batch and Cologne List messages, the photo cover) and the posts at Gate B: P1's on-image text and caption (the creatinine test removed again; five page sentences the extraction had missed added as verified facts, so every card explains its check), P2's colours and P3's hook. The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
 
 ---
 
@@ -118,7 +118,7 @@ Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submissi
 ```bash
 uv run python tools/time_report.py                                   # author-active vs AI-generation time from session logs
 uv run python tools/build_pdf.py --run runs/<id> --author "…" --refinement "…" --clean-room "…"   # ≤ 2 pages, no TODOs
-uv run python tools/package.py --run runs/<id>                       # ZIP from git HEAD + example run, secret scan, ≤ 20 MB
+uv run python tools/package.py --run runs/<id> --extra-run runs/20261128-1940_gymbeam-hr   # ZIP from git HEAD + the delivered run + the competitor benchmark run, secret scan, ≤ 20 MB
 ```
 
 ## Repository

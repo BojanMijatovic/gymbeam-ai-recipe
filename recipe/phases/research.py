@@ -44,8 +44,9 @@ def _dedupe_key(value: str) -> str:
 
 
 # ---------------------------------------------------------------------------- registries
-# A suitability claim in a fact's value must be in its quote (final run 3: the extraction wrote „pogodno za vegane“
-# for the quote „Kreatin nije životinjskog podrijetla“; the page never says vegan). Otherwise the value is the quote.
+# A suitability claim in a fact's value must be in that fact's own quote (final run 3: the extraction put „pogodno za
+# vegane“ into the value of a fact quoting „Kreatin nije životinjskog podrijetla“; the page says „Pogodno za vegane“
+# elsewhere, which is a fact of its own). Otherwise the value is the quote.
 SUITABILITY = re.compile(r"vegan\w*|vegetarij\w*|gluten\w*|laktoz\w*|halal|košer|keto\b|bez\s+šećera|bez\s+alergen\w*",
                          re.IGNORECASE)
 
@@ -523,3 +524,35 @@ def run(ctx: RunContext) -> None:
             if not packshots:
                 ctx.manifest.warn(f"{slug}: no packshot identified by filename — Phase 3 vision will classify images")
     ctx.manifest.finish("research", paths)
+
+
+def add_human_fact(run_dir: Path, product: str, attribute: str, quote: str, value: str | None = None,
+                   source_id: str | None = None) -> dict:
+    """D47: a fact the extraction missed, added by a human. The quote must be on the saved page (`quote_found`, the same
+    check as for extracted facts), the value may only say what the quote says, and the attribute must be a known one.
+    The fact is appended with method 'human' and the next free ID; nothing else in facts.json changes."""
+    facts_path = run_dir / "facts.json"
+    doc = read_json(facts_path)
+    sources = {x["id"]: x for x in read_json(run_dir / "02_sources" / "index.json")["sources"]}
+    if source_id is None:   # the product's own page
+        source_id = next((sid for sid, x in sources.items() if x.get("type") == "web" and product in (x.get("url") or "")), None)
+    src = sources.get(source_id or "")
+    if not src or not src.get("text_path"):
+        raise ValueError(f"no saved page text for source {source_id!r}")
+    text = (run_dir / src["text_path"]).read_text(encoding="utf-8")
+    if not quote_found(quote, text):
+        raise ValueError(f"quote not found on {src.get('url')}: {quote[:80]!r}")
+    attributes = read_yaml(run_dir / "rules_snapshot" / "fact_attributes.yaml")["attributes"]
+    if attribute not in attributes:
+        raise ValueError(f"unknown attribute {attribute!r} (rules_snapshot/fact_attributes.yaml)")
+    val = value_within_quote((value or quote).strip(), quote)
+    if any(f["subject"] == product and f["attribute"] == attribute and _dedupe_key(f["value"]) == _dedupe_key(val)
+           for f in doc["facts"]):
+        raise ValueError("this fact is already in facts.json")
+    next_no = max(int(f["id"].split("-")[1]) for f in doc["facts"]) + 1
+    fact = Fact(id=f"F-{next_no:03d}", subject=product, attribute=attribute, value=val, quote=normalise(quote),
+                source_id=source_id, method="human", status="VERIFIED",
+                usable_in_copy=bool(attributes[attribute]["usable_in_copy"]), captured_at=now_iso()).model_dump()
+    doc["facts"].append(fact)
+    write_json_atomic(facts_path, doc)
+    return fact

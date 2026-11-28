@@ -146,6 +146,29 @@ def deliver(run_dir: Path = typer.Option(..., "--run")) -> None:
     typer.echo(f"Rebuilt {ctx.run_dir.relative_to(REPO_ROOT)}/delivery/ ({len(outputs)} files)")
 
 
+@app.command("add-fact")
+def add_fact(
+    run_dir: Path = typer.Option(..., "--run"),
+    product: str = typer.Option(..., "--product", help="product slug, e.g. kreatin1-monohidrat-gymbeam"),
+    attribute: str = typer.Option(..., "--attribute", help="a fact attribute from rules/fact_attributes.yaml"),
+    quote: str = typer.Option(..., "--quote", help="the exact sentence on the product page"),
+    value: Optional[str] = typer.Option(None, "--value", help="short value (may only say what the quote says)"),
+    source: Optional[str] = typer.Option(None, "--source", help="source ID (default: the product's page)"),
+) -> None:
+    """Add a fact the extraction missed (human research correction, D47). Code verifies the quote on the saved page."""
+    from recipe.phases.research import add_human_fact
+
+    settings = load_settings()
+    ctx = pipeline.open_run(run_dir.resolve(), settings, auto_approve=False)
+    try:
+        fact = add_human_fact(ctx.run_dir, product, attribute, quote, value, source)
+    except ValueError as exc:
+        typer.echo(f"✗ {exc}", err=True)
+        raise typer.Exit(1) from exc
+    ctx.manifest.add_human_action("add_fact", fact=fact["id"], attribute=attribute, quote=fact["quote"])
+    typer.echo(f"Added {fact['id']} ({attribute}): {fact['value']}")
+
+
 learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")
 app.add_typer(learn_app, name="learn")
 

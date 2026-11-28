@@ -247,7 +247,9 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
               "**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, "
               "sources" + (", a profile preview" if brief.get("instagram_grid")
                            and (ctx.run_dir / brief["instagram_grid"]).exists() else "")
-              + " and how the recipe improved over its development runs.", ""]
+              + " and how the recipe improved over its development runs.",
+              "", "The plan as approved at Gate A (concepts and rationale, written before the posts were made): "
+                  "`pages/plan.html`.", ""]
     files: list[Path] = []
     for i, post in enumerate(plan["posts"], 1):
         src = ctx.path("05_posts", post["id"])
@@ -261,11 +263,12 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         copy = read_json(src / "copy.json")
         readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
-                   f"- **Concept (approved plan, written before the post was made):** {post['concept_summary']}",
-                   *([f"- **Why this post (the author, after Gate B):** {(src / 'justification.md').read_text(encoding='utf-8').strip()}"]
-                     if (src / "justification.md").exists() else []),
-                   "- **Why it fits the brand (approved plan):** " + " ".join(
-                       f"{r['reason']} ({', '.join(r['evidence'])})." for r in post["rationale"] if informative(r)),
+                   # the author's justification describes the finished post; the plan's concept and rationale were
+                   # written before production and partly no longer match it, so they stay on the plan page (D47)
+                   (f"- **Why this post:** {(src / 'justification.md').read_text(encoding='utf-8').strip()}"
+                    if (src / "justification.md").exists() else
+                    "- **Why it fits the brand (approved plan):** " + " ".join(
+                        f"{r['reason']} ({', '.join(r['evidence'])})." for r in post["rationale"] if informative(r))),
                    f"- **Files:** {', '.join(render['files'])}, caption.txt",
                    f"- **QA:** {status[post['id']]['status']}, rubric mean {status[post['id']]['rubric_mean']:.1f}",
                    f"- **Alt text:** {copy['alt_text']}"]
@@ -319,10 +322,11 @@ def _recheck_edited_captions(ctx: RunContext) -> None:
 def editable_slides(copy: CopyOutput, post_id: str) -> dict:
     """The text a human may change on the images: every template slot of every slide, plus the alt text."""
     return {"post": post_id,
-            "note": "Change only the text values. Templates, the order and the number of slides stay as they are.",
+            "note": "Change only the text values and each slide's refs (fact IDs behind its text). Templates, the "
+                    "order and the number of slides stay as they are.",
             "alt_text": copy.alt_text,
-            "slides": [{"slide": i, "template": s.template, **{k: getattr(s, k) for k in CATALOG[s.template]["slots"]}}
-                       for i, s in enumerate(copy.slides, 1)]}
+            "slides": [{"slide": i, "template": s.template, **{k: getattr(s, k) for k in CATALOG[s.template]["slots"]},
+                        "refs": list(s.refs)} for i, s in enumerate(copy.slides, 1)]}
 
 
 def apply_slide_edits(copy: CopyOutput, edited: dict) -> CopyOutput:
@@ -337,6 +341,8 @@ def apply_slide_edits(copy: CopyOutput, edited: dict) -> CopyOutput:
         for slot in CATALOG[s.template]["slots"]:
             if slot in e:
                 setattr(s, slot, list(e[slot] or []) if slot == "items" else (e[slot] or None))
+        if "refs" in e:    # the sources behind the slide's text (D47); check_copy validates them
+            s.refs = [str(r) for r in e["refs"] or []]
     if edited.get("alt_text"):
         new.alt_text = edited["alt_text"]
     return CopyOutput.model_validate(new.model_dump())

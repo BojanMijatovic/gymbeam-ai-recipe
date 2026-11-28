@@ -110,14 +110,15 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
   </div>
   <div class="meta">
     <h2>Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</h2>
-    <p class="sub">{{ p.plan.concept_title_en }} · {{ p.plan.concept_summary }}</p>
+    <p class="sub">{{ p.plan.concept_title_en }}{% if not p.justification %} · {{ p.plan.concept_summary }}{% endif %}</p>
     <div class="tags"><span class="tag goal">Cilj: {{ goal_label.get(p.plan.goal, p.plan.goal) }}</span><span class="tag">{{ p.format_word }}</span><span class="tag" title="{{ p.plan.primary_kpi }}">KPI iz plana (EN): {{ p.plan.primary_kpi|truncate(60) }}</span>
       <span class="tag">QA: <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span>
       {% if p.slot %}<span class="tag" title="{{ p.slot.basis }}; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan {{ p.slot.day }}, {{ p.slot.time }}</span>{% endif %}</div>
-    {% if p.justification %}<h3>Zašto ova objava (autor)</h3>
-    <p>{{ p.justification }}</p>{% endif %}
-    <h3>Zašto odgovara brendu (odobreni plan)</h3>
-    <ul class="rationale">{% for r in p.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>
+    {% if p.justification %}<h3>Zašto ova objava</h3>
+    <p>{{ p.justification }}</p>
+    <p class="sub">Koncept i obrazloženje iz plana (napisano prije izrade): <a href="pages/plan.html">odobreni plan</a></p>
+    {% else %}<h3>Zašto odgovara brendu (odobreni plan)</h3>
+    <ul class="rationale">{% for r in p.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>{% endif %}
     <h3>Caption</h3>
     <div class="caption" id="cap{{ loop.index }}">{{ p.caption }}<button class="copy" data-target="cap{{ loop.index }}">Kopiraj</button></div>
     <h3>Provjera (QA)</h3>
