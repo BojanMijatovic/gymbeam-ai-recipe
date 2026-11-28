@@ -71,9 +71,19 @@ uv run recipe learn revalidate <SESSION>    # re-check open proposals after a ru
 
 Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. The delivery viewer shows the ledger and the latest session (section "Učenje"). Details: [S09](docs/10_specs/S09_learning.md).
 
+**The brand's own idiom (D42).**
+- Captions stay within the brand's measured length, with some of its own captions as tone examples.
+- Headlines are in capitals with one keyword in the accent colour.
+- A carousel opens with the official product photo.
+- The product is on every slide.
+- The reel has one dark rhythm with words appearing one by one.
+- The AI reviewer scores brand fit against the brand's feed.
+
+**Publishing slots (D43).** The brand's posting times are decoded from its post links. All its own posts went out on the hour, reels mostly at 18:00. The delivery suggests a slot for each post.
+
 **Competitor benchmark (D41).** The brief may list up to three competitors, with evidence captured the same way as the brand's. The analysis compares them with the brand (DIM-12 findings, a statistics table), and code requires every planned post to say how it differs. See [docs/14_competitor_benchmark.md](docs/14_competitor_benchmark.md).
 
-So far: five sessions, eleven changes applied by the author, six proposals rejected by code. Measured example: the rule on test scope (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 6 over the next two runs.
+So far: five sessions, fourteen changes applied by the author, six proposals rejected by code. The measured effects are mixed. One rule clearly helped: the test-scope rule (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 6 over the next two runs. Most changes showed no measurable effect and one got worse. Each was measured on 3–9 posts, so this is a signal, not proof.
 
 ## Configuration
 

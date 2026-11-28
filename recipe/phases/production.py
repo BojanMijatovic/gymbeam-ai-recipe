@@ -328,7 +328,8 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         # the product anchors every scene (D33): scenes without their own image (CTA) reuse the post's first one
         hero = next((sc for sc in scenes if sc["asset_url"]), None)
         hero_url, hero_box = (hero["asset_url"], hero["asset_box"]) if hero else (None, None)
-        measure_at = [sc["start"] + min(1.0, sc["duration"] - 0.4) for sc in scenes]
+        # measured (and shown to the reviewer) once the words have arrived and before the wipe to the next scene (D42)
+        measure_at = [sc["start"] + min(1.3, sc["duration"] - 0.35) for sc in scenes]
         m = renderer.render_reel({**bv, "scenes": scenes, "hero_url": hero_url, "hero_box": hero_box}, out_dir / "html" / "reel.html", out_dir / "reel.mp4",
                                  out_dir / "cover.png", t, measure_at)
         report["duration_s"] = t

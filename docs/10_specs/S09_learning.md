@@ -69,7 +69,7 @@ Next step (not built, needs the brand's account): add reach, saves and comments 
 | 20261127-1500 | run 6 | „Wheya“ language rule (after the brand-mask fix), stage alternating sides (manual) | the same language rule, first version: correctly, it exposed the mask bug | — |
 | 20261128-1731 | final run, version 1 | test scope, no unrequested health claims in plans (from the author's Gate A edit), clitic order, comment prompt on comment-goal images | two patterns that would block approved copy | QA-TRU-05: 2/6 → 0/3 posts; reel 3.0 → 3.7, image 4.3 → 4.5 |
 | 20261128-1746 | final run 1, version 2 | certification wording, alt text without colours, a reel opens on a concrete fact (applied before final run 2) | one pattern | effects of all eight earlier changes |
-| 20261128-1941 | final runs 1 and 2 | — (two validated rules wait: product-name inflection; a fact about one variant must not read as the whole range, learned from the author's P2 edit; two manual: language rules on plan text, reel background jumps) | three patterns | QA-TRU-05 test-scope errors 0/6 posts over two runs |
+| 20261128-1941 | final runs 1 and 2 | applied on 2026-11-28 evening after an unattended D42 run repeated the errors: product-name inflection (-03), a fact about one variant must not read as the whole range (-04, from the author's P2 edit), the language list applied before QA in the copy and plan checks (-05, manual). The reel background rhythm (-06, manual) is covered by D42's reel changes but is not recorded as applied | three patterns | QA-TRU-05 test-scope errors 0/6 posts over two runs |
 
 ## 6. Acceptance criteria
 

@@ -39,7 +39,7 @@ def review_images(post: dict, post_dir: Path, render: dict) -> list[Path]:
     frames.mkdir(exist_ok=True)
     out = [post_dir / "cover.png"]
     for sc in render["slides"]:
-        t = sc.get("t", sc["start"] + min(1.0, sc["duration"] - 0.4))
+        t = sc.get("t", sc["start"] + min(1.3, sc["duration"] - 0.35))
         p = frames / f"scene{sc['scene']:02d}.jpg"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(post_dir / "reel.mp4"),
                         "-frames:v", "1", "-q:v", "3", str(p)], check=True)
