@@ -1,0 +1,28 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "caption.hook",
+      "span": "pogodnost za vegane",
+      "issue": "Wrong word choice. \"Pogodnost\" means a benefit, perk or convenience, not suitability, so the phrase reads as \"a perk for vegans\". It is also an awkward noun-heavy calque in the opening line.",
+      "fix": "prikladnost za vegane (or rephrase: \"…sastav, okusi i je li pogodan za vegane – na jednom mjestu\")",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "Every pack frame (cover, scenes 01, 02, 04, 05, 06) shows the GymBeam Creatine Monohydrate Unflavoured pouch whole and uncovered, and the GymBeam wordmark is clearly readable at feed size. No text explicitly names a different flavour next to a pack image; the flavour list in scene 03 has no product image. Showing the unflavoured pack in a generic product post is fine."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "Brand fit: the GymBeam orange/black/white palette, heavy grotesque headlines and logo lockups are on brand, and every fact is backed by a source. Hook: the opening headline \"KREATIN: SASTAV I OKUSI\" is a plain table-of-contents label with no reason to keep watching. A stronger line was available from the facts, e.g. \"bez punila\" or \"100 % čisti kreatin\". Coherence: the backgrounds jump from orange (scene 01) to white (02–04) to black (05) and back to orange (06), so the reel feels pieced together rather than built as one system. Scene 05 shows the same AS-002 packshot as scene 02 and adds only the product name, which is filler. Readability: scene 03 leaves the bottom ~40% of the frame empty, which looks unfinished. Good: the large headlines are readable on mobile, the numbered 01–03 fact sequence is clear, and the CTA scene is clean with a readable pill button."
+  },
+  "top_improvement": "Replace the cover and scene 01 headline \\\"KREATIN: SASTAV I OKUSI\\\" with a hook built on a supported fact, e.g. \\\"SAMO ČISTI KREATIN. BEZ PUNILA.\\\" At the same time, use scene 05 (currently a repeated packshot that only shows the product name) to show the four versions or the mixing instructions, so each scene adds new information."
+}

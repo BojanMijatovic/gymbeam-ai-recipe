@@ -1,67 +1,179 @@
 {
- "caption": {
-  "hook": "Koji vam je omiljeni okus proteina Just Whey? 🥤",
-  "body": [
-   {
-    "text": "Devet okusa, a u svakoj dozi od 30 g najmanje 22 g bjelančevina 💪",
-    "refs": [
-     "F-052",
-     "F-029",
-     "F-032",
-     "F-033",
-     "F-034",
-     "F-035",
-     "F-036",
-     "F-037",
-     "F-038",
-     "F-039"
+  "caption": {
+    "hook": "Tražite čisti kreatin? Upoznajte 100% Kreatin – GymBeam. 🧡",
+    "body": [
+      {
+        "text": "100% Kreatin – GymBeam sadrži 100 % mikronizirani kreatin monohidrat: samo čisti kreatin, bez punila i nepotrebnih primjesa.",
+        "refs": [
+          "F-003",
+          "F-022",
+          "F-023"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Riječ je o mikroniziranom prahu 200 mesh, a najmanje 70 % prolazi kroz sito 200 mesh.",
+        "refs": [
+          "F-032",
+          "F-033"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Birajte verziju bez okusa ili okus limun – limeta, mango – marakuja ili zelena jabuka.",
+        "refs": [
+          "F-006",
+          "F-011",
+          "F-012",
+          "F-013"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Pogodno je za vegane jer kreatin nije životinjskog podrijetla.",
+        "refs": [
+          "F-030",
+          "F-031"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Pomiješajte ga s vodom, sokom ili proteinskim napitkom.",
+        "refs": [
+          "F-034"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Verzija bez okusa dostupna je u pakiranjima od 250 g, 500 g, 750 g, 1000 g i 1500 g.",
+        "refs": [
+          "F-006",
+          "F-007",
+          "F-008",
+          "F-009",
+          "F-005",
+          "F-010"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvedeno u Njemačkoj.",
+        "refs": [
+          "F-024"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Koju biste verziju vi odabrali? 🍋",
+        "refs": [],
+        "kind": "mood"
+      }
     ],
-    "kind": "fact"
-   },
-   {
-    "text": "Odgovor je samo jedan broj.",
-    "refs": [],
-    "kind": "mood"
-   }
+    "cta": "Saznajte više na linku u opisu profila! 🔗",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#kreatin",
+      "#vegan"
+    ]
+  },
+  "slides": [
+    {
+      "template": "T-scene_hook",
+      "label": null,
+      "headline": "TRAŽITE ČISTI KREATIN?",
+      "sub": "Evo što trebate znati",
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-023"
+      ],
+      "asset": "AS-004",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_fact",
+      "label": "01",
+      "headline": "100 % MIKRONIZIRANI MONOHIDRAT",
+      "sub": "Bez punila · 200 mesh",
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-022",
+        "F-023",
+        "F-032"
+      ],
+      "asset": "AS-002",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_fact",
+      "label": "02",
+      "headline": "4 VERZIJE",
+      "sub": "Bez okusa · limun-limeta · mango-marakuja · zelena jabuka",
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-006",
+        "F-011",
+        "F-012",
+        "F-013"
+      ],
+      "asset": "AS-003",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_fact",
+      "label": "03",
+      "headline": "POGODNO ZA VEGANE",
+      "sub": "Kreatin nije životinjskog podrijetla",
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-030",
+        "F-031"
+      ],
+      "asset": "AS-004",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_product",
+      "label": null,
+      "headline": "100% Kreatin – GymBeam",
+      "sub": null,
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-003"
+      ],
+      "asset": "AS-002",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_cta",
+      "label": null,
+      "headline": "SAZNAJTE VIŠE",
+      "sub": null,
+      "body": null,
+      "items": [],
+      "cta": "Link u opisu profila",
+      "refs": [],
+      "asset": null,
+      "duration_s": null
+    }
   ],
-  "cta": "Napišite broj u komentaru 👇",
-  "hashtags": [
-   "#gymbeamhr",
-   "#gbfit",
-   "#gbwomen",
-   "#protein"
+  "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam uz shaker i led, zatim fotografije pakiranja s tekstom o sastavu, četiri verzije i prikladnosti za vegane.",
+  "gaps": [
+    "HC-01 nije dostupan (formulacija nije potvrđena na EUR-Lexu), pa je potpuno izostavljen iz opisa, kako plan nalaže. Nema ni uvjeta od 3 g ni ikakve tvrdnje o učinku.",
+    "F-034 korišten je samo za tekućine za miješanje. Količine 5 g i 250–300 ml te F-035 namjerno su izostavljeni.",
+    "Veličine pakiranja navedene su samo za verziju bez okusa jer svi izvori za veličine (F-005, F-007–F-010) govore o toj verziji.",
+    "Predložak T-scene_list nema mjesta za fotografiju, pa su okusi stavljeni u scenu T-scene_fact s AS-003. Ako AS-003 prikazuje samo pakiranje bez okusa, okusi su na sceni samo tekst.",
+    "Procijenjeno vrijeme čitanja je oko 20 s, nešto iznad ~18 s. Kod ga skalira na 15–18 s.",
+    "Produkcija treba potvrditi da AS-004 ne prikazuje ljude ni oznake tvrdnji te da AS-002 i AS-003 prikazuju trenutačnu narančastu vrećicu."
   ]
- },
- "slides": [
-  {
-   "template": "T-flavour_grid",
-   "headline": "Koji vam je omiljeni okus?",
-   "items": [
-    "Bez okusa",
-    "Bijela čokolada - kokos",
-    "Cookies & cream",
-    "Vanilija - sladoled",
-    "Banana",
-    "Čokoladni milkshake",
-    "Slani karamel",
-    "Borovnica jogurt",
-    "Gourmet vanilla"
-   ],
-   "cta": "Napišite broj u komentaru",
-   "refs": [
-    "F-029",
-    "F-032",
-    "F-033",
-    "F-034",
-    "F-035",
-    "F-036",
-    "F-037",
-    "F-038",
-    "F-039"
-   ],
-   "asset": "AS-010"
-  }
- ],
- "alt_text": "Narančasta podloga s devet numeriranih okusa proteina Just Whey i pakiranjem čokoladni milkshake.",
- "gaps": []
 }

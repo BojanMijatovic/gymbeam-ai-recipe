@@ -1,0 +1,373 @@
+{
+  "by_check": [
+    {
+      "check": "QA-LNG-03",
+      "posts": 5,
+      "runs": 2,
+      "severity": "major/minor"
+    },
+    {
+      "check": "QA-CRE-01",
+      "posts": 4,
+      "runs": 2,
+      "severity": "major"
+    },
+    {
+      "check": "QA-LNG-01",
+      "posts": 1,
+      "runs": 1,
+      "severity": "minor"
+    },
+    {
+      "check": "QA-TRU-05",
+      "posts": 1,
+      "runs": 1,
+      "severity": "major"
+    }
+  ],
+  "counts": {
+    "human_edit": 7,
+    "qa_failure": 12,
+    "retry": 3,
+    "reviewer_note": 6
+  },
+  "created_at": "2026-11-28T17:46:49+01:00",
+  "runs": [
+    "20261127-1233_gymbeam-hr",
+    "20261128-1701_gymbeam-hr"
+  ],
+  "signals": [
+    {
+      "check": "QA-TRU-05",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "slide3.body: Placed under the HPLC headline, the word 'i' (also) makes it sound as if the HPLC test included the creatinine check. F-027 (HPLC) and F-017 (a separate 2026 creatinine test on the unflavoured variant) are two separate facts, and neither says one test covers the other. The sentence also leaves out which variant was tested. Present it as a separate test, e.g. 'Dodatno: neovisni laborat"
+      ],
+      "id": "SG-01",
+      "message": "other claim issues",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "slide2.body: 'testira se sadržaj aktivne tvari, teške metale i mikrobiologiju' → 'Svaka se serija u akreditiranim njemačkim laboratorijima testira na sadržaj aktivne tvari, teške metale i mikrobiologiju.' (The sentence mixes two grammar patterns. 'testira se' takes 'sadržaj' as its subject (nominative), but 'teške metale' and 'mikrobiologiju' are in the accusative and need 'na'.)"
+      ],
+      "id": "SG-02",
+      "message": "proofreading",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [
+        "caption.body[0]: 'Svaka serija neovisno se testira' → 'Svaka se serija neovisno testira' (Clitic 'se' is out of its natural second position.)",
+        "slide4.body: 'anti-doping laboratorijski test' → 'antidopinški laboratorijski test' (English-style compound; standard Croatian uses an adjective.)",
+        "caption.body[2]: 'anti-doping laboratorijski test' → 'antidopinški laboratorijski test' (English-style compound; standard Croatian uses an adjective.)",
+        "slide5.body: 'uz oznake certifikacije IFS, ISO i HACCP' → 'Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.' (Calque-like, awkward phrasing.)"
+      ],
+      "id": "SG-03",
+      "message": "proofreading (minor)",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "100% Kreatin: kako se testira svaka serija",
+      "details": [],
+      "id": "SG-04",
+      "message": "rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 3} mean 3.7 — The numbered 1–4 structure works well as a card worth saving, and the orange, white and black palette is on-brand. The cover headline is clear but plain: it promises '4 dokaza' without any tension. Slides 2–5 reuse the same pack image in the same position, and slides 4–5 leave a large empty gap between text and image, so the middle of the carousel feels repetitive. On slide 3, the body text doesn't match its HPLC headline, which weakens the 'one proof per slide' logic.",
+      "post": "P1",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-05",
+      "notes": "The numbered 1–4 structure works well as a card worth saving, and the orange, white and black palette is on-brand. The cover headline is clear but plain: it promises '4 dokaza' without any tension. Slides 2–5 reuse the same pack image in the same position, and slides 4–5 leave a large empty gap between text and image, so the middle of the carousel feels repetitive. On slide 3, the body text doesn't match its HPLC headline, which weakens the 'one proof per slide' logic.",
+      "post": "P1",
+      "rubric_mean": 3.6666666666666665,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Rewrite slide 3's body so it no longer suggests the HPLC test included the creatinine check. Either state the HPLC fact alone, or present the creatinine test as a separate 2026 test on the unflavoured variant. In the same pass, fix the case error on slide 2 to '…testira na sadržaj aktivne tvari, teške metale i mikrobiologiju'.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-06",
+      "kept": "retry1",
+      "post": "P1",
+      "retries": 1,
+      "run": "20261127-1233_gymbeam-hr",
+      "type": "retry"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "Just Whey: što se krije u 30 g",
+      "details": [
+        "caption.hook: 'Just Wheyja' → 'Što se krije u 30 g Just Wheya? Alternative that avoids declining the name: \"Što se krije u 30 g proizvoda Just Whey?\"' (Wrong genitive form. In 'Whey', the final -y is pronounced as j after a vowel, so the standard genitive is 'Wheya', with no added -j-. The -yja ending is only used when y is pronounced as i (e.g. Kentuckyja).)"
+      ],
+      "id": "SG-07",
+      "message": "proofreading (minor)",
+      "post": "P2",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "Just Whey: što se krije u 30 g",
+      "details": [],
+      "id": "SG-08",
+      "message": "rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.8 — Every statement traces back to F-068–F-087. There is no health or effect claim (no HC claims are available, and none are used) and no price or promo. The colours (GymBeam orange, white and black), the bold grotesque type, the logo and the formal 'vi' tone fit the brand. The 01/02/03 numbered fact scenes give a clear hierarchy and are easy to read on a phone. Weaknesses: (1) The hook frame is a generic question over the same packshot used in every scene, so nothing new happens visually in the first second. (2) Scene02 shows WPC, WPI and WPH as bare abbreviations, and a feed viewer gets no explanation. The large empty gap between the headline and the subhead also makes the layout feel unbalanced. (3) The alt text says 'narančastoj i bijeloj pozadini', but the final scene has a black background. (4) The caption sentence about CoA documents points to the 'Laboratorijska ispitivanja' section without saying it is on the product page.",
+      "post": "P2",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-09",
+      "notes": "Every statement traces back to F-068–F-087. There is no health or effect claim (no HC claims are available, and none are used) and no price or promo. The colours (GymBeam orange, white and black), the bold grotesque type, the logo and the formal 'vi' tone fit the brand. The 01/02/03 numbered fact scenes give a clear hierarchy and are easy to read on a phone. Weaknesses: (1) The hook frame is a generic question over the same packshot used in every scene, so nothing new happens visually in the first second. (2) Scene02 shows WPC, WPI and WPH as bare abbreviations, and a feed viewer gets no expla",
+      "post": "P2",
+      "rubric_mean": 3.8333333333333335,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Make the hook frame stronger by putting the main number on screen straight away. For example, overlay '22 g bjelančevina?' or a large '30 g → 22 g' teaser on the first scene instead of repeating the plain question over the same packshot.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-10",
+      "kept": "retry1",
+      "post": "P2",
+      "retries": 1,
+      "run": "20261127-1233_gymbeam-hr",
+      "type": "retry"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "Koji okus Just Wheyja birate?",
+      "details": [
+        "slide1.items[2], slide1.items[4], caption.body[0]: 'bijela čokolada - kokos; vanilija - sladoled' → 'bijela čokolada – kokos; vanilija – sladoled (and keep \"bijela čokolada – kokos\" from breaking after the dash on the image)' (A spaced hyphen is used as a separator. Croatian typography calls for a spaced en dash (–). On the image, the hyphen in \"bijela čokolada -\" also hangs at the end of the line"
+      ],
+      "id": "SG-11",
+      "message": "proofreading (minor)",
+      "post": "P3",
+      "run": "20261127-1233_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-12",
+      "notes": "The numbered 3×3 grid makes it very easy to comment, which suits the goal of getting comments. The GymBeam orange, logo and bold type match the brand. The headline is clear but generic. The black button at the bottom looks like a call to action, but it states a product fact, so the image itself never asks people to comment with a number. All on-image text is readable on mobile. The caption and image match, and every fact is supported by its source.",
+      "post": "P3",
+      "rubric_mean": 4,
+      "run": "20261127-1233_gymbeam-hr",
+      "top_improvement": "Replace the bottom button text \\\"Bez okusa: bez sladila i aroma\\\" with a real comment prompt such as \\\"Upišite broj u komentar 👇\\\". Move the unflavoured fact into the caption only, or into a small note on tile 1.",
+      "type": "reviewer_note"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-13",
+      "post": null,
+      "removed": "HC-01",
+      "removed_words": [
+        "HC-01"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-14",
+      "post": null,
+      "removed": "]",
+      "removed_words": [
+        "]"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-15",
+      "post": null,
+      "removed": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine. (For adults doing high-intensity exercise.)",
+      "removed_words": [
+        "Creatine increases physical performance in successive bursts of short-term, high intensity exercise. The beneficial effect is obtained with a daily intake of 3 g of creatine. (For adults doing high-intensity exercise.)"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-16",
+      "post": null,
+      "removed": "}",
+      "removed_words": [
+        "}"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-17",
+      "post": null,
+      "removed": "{",
+      "removed_words": [
+        "{"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": true,
+      "gate": "A_plan",
+      "id": "SG-18",
+      "post": null,
+      "removed": "caption",
+      "removed_words": [
+        "caption"
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "added": "",
+      "added_words": [],
+      "already_flagged_by_qa": false,
+      "gate": "A_plan",
+      "id": "SG-19",
+      "post": null,
+      "removed": "[",
+      "removed_words": [
+        "["
+      ],
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "human_edit"
+    },
+    {
+      "check": "QA-LNG-01",
+      "concept": "100% Kreatin: kako znamo što je u vrećici?",
+      "details": [
+        "caption.body[3]: 'serija neovisno se testira' → Svaka se serija neovisno testira",
+        "render.2: 'serija neovisno se testira' → Svaka se serija neovisno testira",
+        "slide3.body: 'serija neovisno se testira' → Svaka se serija neovisno testira"
+      ],
+      "id": "SG-20",
+      "message": "3 'prefer' form(s)",
+      "post": "P1",
+      "run": "20261128-1701_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: kako znamo što je u vrećici?",
+      "details": [
+        "slide2.body: 'Neovisni laboratorijski anti-doping test: 2026., varijanta bez okusa.' → 'Neovisni laboratorijski antidopinški test iz 2026. proveden je na varijanti bez okusa.' (Hrvatski pravopis piše prefiks anti- spojeno s riječju. Uz to, rečenica u obliku natuknice s dvotočkom i godinom zvuči nespretno.)",
+        "caption.body[2]: 'anti-doping test (Cologne List)' → 'antidopinški test (Cologne List)' (Prefiks anti- piše se spojeno.)",
+        "caption.body[0]: 'Listajte slajdove redom, jedna tema po slajdu.' → 'Izbacite rečenicu ili je zamijenite s „U nastavku su sve provjere, jedna po slajdu.”' (Rečenica zvuči kao doslovan prijevod, a kao uvod u opis ne govori ništa.)",
+        "caption.body[6]: 'a navedeni certifikati su IFS, ISO i HACCP' → 'a nosi certifikate IFS, ISO i HACCP' („Navedeni certifikati” je nespretna kalka jer nije jasno gdje su navedeni.)"
+      ],
+      "id": "SG-21",
+      "message": "proofreading (minor)",
+      "post": "P1",
+      "run": "20261128-1701_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "100% Kreatin: kako znamo što je u vrećici?",
+      "details": [],
+      "id": "SG-22",
+      "message": "rubric {'goal_fit': 3, 'brand_fit': 4, 'hook': 4, 'clarity': 4, 'readability': 4, 'coherence': 3} mean 3.7 — Sve tvrdnje imaju izvor u priloženim činjenicama. Nema tvrdnji o učinku ni o doziranju. Narančasto-crno-bijela paleta, masivna bezserifna tipografija i logo odgovaraju GymBeamu. Pitanje na naslovnici dobro uvlači čitatelja. Glavni problem je završni slajd 7. Plan je tražio sažetak koji se isplati spremiti, a dobili smo samo niz oznaka s različitim razdjelnicima (zarezi i točke): „Cologne List®, HPLC, IFS · ISO · HACCP”. Ispušteni su i najjači dokaz (testiranje svake serije u akreditiranim njemačkim laboratorijima) i podrijetlo iz Njemačke. Zbog toga je ocjena za cilj spremanja samo 3. Slajd 4 krši pravilo jedna činjenica po slajdu jer test na kreatinin dodaje uz popis onoga na što se testira svaka serija. Slajdovi 2–6 imaju puno praznog prostora i nijedan vizualni dokaz (ikonu ili pečat), pa djeluju jednolično. Alt tekst opisuje „svijetlosivu pozadinu” i „crni i narančasti tekst”, a stvarne pozadine su narančasta, bijela i crna, s bijelim tekstom na slajdu 7.",
+      "post": "P1",
+      "run": "20261128-1701_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-23",
+      "notes": "Sve tvrdnje imaju izvor u priloženim činjenicama. Nema tvrdnji o učinku ni o doziranju. Narančasto-crno-bijela paleta, masivna bezserifna tipografija i logo odgovaraju GymBeamu. Pitanje na naslovnici dobro uvlači čitatelja. Glavni problem je završni slajd 7. Plan je tražio sažetak koji se isplati spremiti, a dobili smo samo niz oznaka s različitim razdjelnicima (zarezi i točke): „Cologne List®, HPLC, IFS · ISO · HACCP”. Ispušteni su i najjači dokaz (testiranje svake serije u akreditiranim njemačkim laboratorijima) i podrijetlo iz Njemačke. Zbog toga je ocjena za cilj spremanja samo 3. Slajd 4 ",
+      "post": "P1",
+      "rubric_mean": 3.6666666666666665,
+      "run": "20261128-1701_gymbeam-hr",
+      "top_improvement": "Slajd 7 pretvorite u pravi popis provjera za spremanje: ✓ Cologne List® ✓ svaka serija testirana u akreditiranim njemačkim laboratorijima ✓ aktivna tvar, teški metali, mikrobiologija ✓ HPLC ✓ IFS · ISO · HACCP ✓ proizvedeno u Njemačkoj. Tako post daje sažetak koji je obećao.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-24",
+      "notes": "This works well for comments. The question, all 9 numbered options and a strong black CTA pill are visible together, so answering is easy. It fits the brand: GymBeam orange, the black/white logo and bold black sans type. The tiles are big and easy to read on a phone. Two weak spots: (1) The slide's sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g' is in the copy but missing from the image. The space under the '1–9' headline is empty, and the caption still has the fact. (2) The plan asked for the list placed around the jar. Instead the jar is a small card in the corner, so the product fee",
+      "post": "P2",
+      "rubric_mean": 4.5,
+      "run": "20261128-1701_gymbeam-hr",
+      "top_improvement": "Make the Just Whey jar bigger (it could fill the left side under the headline, where there is empty space now) and add the planned sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g'. That makes the product the visual anchor and brings the image in line with the approved slide copy.",
+      "type": "reviewer_note"
+    },
+    {
+      "id": "SG-25",
+      "kept": "retry1",
+      "post": "P2",
+      "retries": 1,
+      "run": "20261128-1701_gymbeam-hr",
+      "type": "retry"
+    },
+    {
+      "check": "QA-LNG-03",
+      "concept": "100% Kreatin: čisto, mikronizirano, u četiri verzije",
+      "details": [
+        "caption.hook: 'pogodnost za vegane' → 'prikladnost za vegane (or rephrase: \"…sastav, okusi i je li pogodan za vegane – na jednom mjestu\")' (Wrong word choice. \"Pogodnost\" means a benefit, perk or convenience, not suitability, so the phrase reads as \"a perk for vegans\". It is also an awkward noun-heavy calque in the opening line.)"
+      ],
+      "id": "SG-26",
+      "message": "proofreading (minor)",
+      "post": "P3",
+      "run": "20261128-1701_gymbeam-hr",
+      "severity": "minor",
+      "type": "qa_failure"
+    },
+    {
+      "check": "QA-CRE-01",
+      "concept": "100% Kreatin: čisto, mikronizirano, u četiri verzije",
+      "details": [],
+      "id": "SG-27",
+      "message": "rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 3} mean 3.7 — Brand fit: the GymBeam orange/black/white palette, heavy grotesque headlines and logo lockups are on brand, and every fact is backed by a source. Hook: the opening headline \"KREATIN: SASTAV I OKUSI\" is a plain table-of-contents label with no reason to keep watching. A stronger line was available from the facts, e.g. \"bez punila\" or \"100 % čisti kreatin\". Coherence: the backgrounds jump from orange (scene 01) to white (02–04) to black (05) and back to orange (06), so the reel feels pieced together rather than built as one system. Scene 05 shows the same AS-002 packshot as scene 02 and adds only the product name, which is filler. Readability: scene 03 leaves the bottom ~40% of the frame empty, which looks unfinished. Good: the large headlines are readable on mobile, the numbered 01–03 fact sequence is clear, and the CTA scene is clean with a readable pill button.",
+      "post": "P3",
+      "run": "20261128-1701_gymbeam-hr",
+      "severity": "major",
+      "type": "qa_failure"
+    },
+    {
+      "id": "SG-28",
+      "notes": "Brand fit: the GymBeam orange/black/white palette, heavy grotesque headlines and logo lockups are on brand, and every fact is backed by a source. Hook: the opening headline \"KREATIN: SASTAV I OKUSI\" is a plain table-of-contents label with no reason to keep watching. A stronger line was available from the facts, e.g. \"bez punila\" or \"100 % čisti kreatin\". Coherence: the backgrounds jump from orange (scene 01) to white (02–04) to black (05) and back to orange (06), so the reel feels pieced together rather than built as one system. Scene 05 shows the same AS-002 packshot as scene 02 and adds only",
+      "post": "P3",
+      "rubric_mean": 3.6666666666666665,
+      "run": "20261128-1701_gymbeam-hr",
+      "top_improvement": "Replace the cover and scene 01 headline \\\"KREATIN: SASTAV I OKUSI\\\" with a hook built on a supported fact, e.g. \\\"SAMO ČISTI KREATIN. BEZ PUNILA.\\\" At the same time, use scene 05 (currently a repeated packshot that only shows the product name) to show the four versions or the mixing instructions, so each scene adds new information.",
+      "type": "reviewer_note"
+    }
+  ]
+}

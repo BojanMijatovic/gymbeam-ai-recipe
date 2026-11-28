@@ -1,0 +1,20 @@
+{
+  "claims": [],
+  "language": [],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The Just Whey jar is whole, sits on a clean white card and nothing covers it. 'JUST WHEY' can be read, but the jar takes up only about 20% of the width, so the name is small at feed size. The pack shown is one flavour (it looks like chocolate milkshake). That is fine because the post is about the whole range and doesn't name a different flavour for this pack."
+  },
+  "rubric": {
+    "goal_fit": 5,
+    "brand_fit": 5,
+    "hook": 4,
+    "clarity": 4,
+    "readability": 5,
+    "coherence": 4,
+    "notes": "This works well for comments. The question, all 9 numbered options and a strong black CTA pill are visible together, so answering is easy. It fits the brand: GymBeam orange, the black/white logo and bold black sans type. The tiles are big and easy to read on a phone. Two weak spots: (1) The slide's sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g' is in the copy but missing from the image. The space under the '1–9' headline is empty, and the caption still has the fact. (2) The plan asked for the list placed around the jar. Instead the jar is a small card in the corner, so the product feels secondary. The caption and image agree on the flavour order. The facts match F-070/F-071, F-082, F-090 and F-092 almost word for word. The copy is correct standard Croatian and uses formal 'vi' throughout."
+  },
+  "top_improvement": "Make the Just Whey jar bigger (it could fill the left side under the headline, where there is empty space now) and add the planned sub line 'Najmanje 22 g bjelančevina u mjerici od 30 g'. That makes the product the visual anchor and brings the image in line with the approved slide copy."
+}

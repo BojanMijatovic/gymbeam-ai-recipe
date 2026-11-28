@@ -1,0 +1,87 @@
+{
+  "caption": {
+    "hook": "Just Whey dolazi u 8 okusa i u verziji bez okusa – koji je vaš? 🥤",
+    "body": [
+      {
+        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.",
+        "refs": [
+          "F-070",
+          "F-071"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Voćni okusi sadrže prah od liofiliziranog voća.",
+        "refs": [
+          "F-082"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo.",
+        "refs": [
+          "F-090"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Verziju bez okusa možete upotrijebiti i za pečenje ili u slanim receptima.",
+        "refs": [
+          "F-092"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "1. Čokoladni frape\n2. Gurmanska vanilija\n3. Sladoled od vanilije\n4. Bijela čokolada s kokosom\n5. Slani karamel\n6. Keksi & krema\n7. Banana\n8. Jogurt od borovnice\n9. Bez okusa",
+        "refs": [
+          "F-089",
+          "F-043"
+        ],
+        "kind": "fact"
+      }
+    ],
+    "cta": "Koji okus je vaš izbor? Napišite nam samo broj u komentarima! 👇",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#proteinsirutke",
+      "#justwhey"
+    ]
+  },
+  "slides": [
+    {
+      "template": "T-flavour_grid",
+      "label": null,
+      "headline": "Koji je vaš okus? 1–9",
+      "sub": "Najmanje 22 g bjelančevina u mjerici od 30 g",
+      "body": null,
+      "items": [
+        "Čokoladni frape",
+        "Gurmanska vanilija",
+        "Sladoled od vanilije",
+        "Bijela čokolada s kokosom",
+        "Slani karamel",
+        "Keksi & krema",
+        "Banana",
+        "Jogurt od borovnice",
+        "Bez okusa"
+      ],
+      "cta": "Napišite broj u komentarima",
+      "refs": [
+        "F-089",
+        "F-043",
+        "F-070",
+        "F-071"
+      ],
+      "asset": "AS-010",
+      "duration_s": null
+    }
+  ],
+  "alt_text": "Pakiranje Just Whey na narančastoj podlozi uz pitanje „Koji je vaš okus? 1–9” i numerirani popis od osam okusa te verzije bez okusa.",
+  "gaps": [
+    "T-flavour_grid lists no 'sub' slot. The protein line (44 chars) is in 'sub' as the reviewer asked. If the template can't render it, drop it from the image: the fact is already in the caption.",
+    "Items are flavour names only, on the assumption that the template draws numbers 1–9 in orange circles. If it doesn't, the items need the prefixes '1. ' to '9. ' (all would still be 26 chars or fewer).",
+    "Flavour names follow F-089. F-046–F-053 give different shop names (e.g. 'čokoladni milkshake', 'borovnica jogurt'). Production must check these against the shop page.",
+    "AS-010 shows one specific flavour, which could bias votes. Check the label and consider a neutral crop."
+  ]
+}

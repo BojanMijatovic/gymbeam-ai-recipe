@@ -1,8 +1,233 @@
 {
   "facts": [
-    {"attribute": "protein_per_serving", "value": "najmanje 22 g bjelančevina u 30 g", "unit": "g", "quote": "Najmanje 22 g bjelančevina"},
-    {"attribute": "composition", "value": "enzimi DigeZyme®", "unit": null, "quote": "enzimi DigeZyme®"},
-    {"attribute": "origin", "value": "proizveden u Njemačkoj", "unit": null, "quote": "proizveden u Njemačkoj"}
+    {
+      "attribute": "name",
+      "value": "Just Whey Grass-Fed Protein – GymBeam",
+      "unit": null,
+      "quote": "Just Whey Grass-Fed Protein – GymBeam"
+    },
+    {
+      "attribute": "category",
+      "value": "protein sirutke",
+      "unit": null,
+      "quote": "Just Whey je protein sirutke iz mlijeka krava hranjenih travom"
+    },
+    {
+      "attribute": "origin",
+      "value": "proizveden u Njemačkoj",
+      "unit": null,
+      "quote": "proizveden u Njemačkoj"
+    },
+    {
+      "attribute": "origin",
+      "value": "mlijeko krava koje slobodno pasu travu",
+      "unit": null,
+      "quote": "Mlijeko krava koje slobodno pasu travu."
+    },
+    {
+      "attribute": "composition",
+      "value": "koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)",
+      "unit": null,
+      "quote": "koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)"
+    },
+    {
+      "attribute": "size",
+      "value": "mjerica 30 g",
+      "unit": "g",
+      "quote": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina"
+    },
+    {
+      "attribute": "protein_per_serving",
+      "value": "najmanje 22 g",
+      "unit": "g",
+      "quote": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina"
+    },
+    {
+      "attribute": "bcaa_per_serving",
+      "value": "6,5 g",
+      "unit": "g",
+      "quote": "6,5 g BCAA po dozi"
+    },
+    {
+      "attribute": "composition",
+      "value": "puni spektar esencijalnih aminokiselina",
+      "unit": null,
+      "quote": "puni spektar esencijalnih aminokiselina"
+    },
+    {
+      "attribute": "composition",
+      "value": "šest probavnih enzima: pet u kompleksu DigeZyme® i bromelain",
+      "unit": null,
+      "quote": "šest probavnih enzima – pet u patentiranom kompleksu DigeZyme® te bromelain"
+    },
+    {
+      "attribute": "composition",
+      "value": "DigeZyme® tvrtke Sabinsa",
+      "unit": null,
+      "quote": "patentirani kompleks DigeZyme® tvrtke Sabinsa"
+    },
+    {
+      "attribute": "composition",
+      "value": "dodani magnezij, cink, vitamini B6 i E; kalcij prirodno iz sirutke",
+      "unit": null,
+      "quote": "Magnezij, cink i vitamini B6 i E dodani su u smjesu, a kalcij prirodno potječe iz sirutke."
+    },
+    {
+      "attribute": "composition",
+      "value": "cink 50 % NRV po dozi",
+      "unit": null,
+      "quote": "Cink – 50 % NRV po dozi"
+    },
+    {
+      "attribute": "composition",
+      "value": "vitamin B6 133 % NRV po dozi",
+      "unit": null,
+      "quote": "Vitamin B6 – 133 % NRV po dozi"
+    },
+    {
+      "attribute": "composition",
+      "value": "vitamin E 100 % NRV po dozi",
+      "unit": null,
+      "quote": "Vitamin E – 100 % NRV po dozi"
+    },
+    {
+      "attribute": "composition",
+      "value": "kalcij 17 % NRV po dozi",
+      "unit": null,
+      "quote": "Kalcij – 17 % NRV po dozi"
+    },
+    {
+      "attribute": "composition",
+      "value": "bez punila i zgušnjivača",
+      "unit": null,
+      "quote": "bez punila i zgušnjivača"
+    },
+    {
+      "attribute": "composition",
+      "value": "voćni okusi sadrže prah od liofiliziranog voća",
+      "unit": null,
+      "quote": "Voćni okusi sadrže prah od liofiliziranog"
+    },
+    {
+      "attribute": "form",
+      "value": "membranska ultrafiltracija pri niskim temperaturama",
+      "unit": null,
+      "quote": "prolazi membransku ultrafiltraciju pri niskim temperaturama"
+    },
+    {
+      "attribute": "form",
+      "value": "dobro se otapa",
+      "unit": null,
+      "quote": "Sirutka obrađena membranskim postupkom dobro se otapa"
+    },
+    {
+      "attribute": "manufacturer",
+      "value": "proizvodi se u vlastitom pogonu",
+      "unit": null,
+      "quote": "Gotov proteinski proizvod proizvodimo u vlastitom pogonu"
+    },
+    {
+      "attribute": "testing",
+      "value": "neovisni laboratoriji: teški metali, mikrobiologija, aminokiselinski profil, nutritivne vrijednosti",
+      "unit": null,
+      "quote": "Proizvod zatim šaljemo u neovisne laboratorije na ispitivanja teških metala, mikrobioloških parametara, aminokiselinskog profila i nutritivnih vrijednosti."
+    },
+    {
+      "attribute": "testing",
+      "value": "dostupni dokumenti CoA",
+      "unit": null,
+      "quote": "Dokumenti CoA dostupni su u odjeljku Laboratorijska ispitivanja."
+    },
+    {
+      "attribute": "certification",
+      "value": "Cologne List®",
+      "unit": null,
+      "quote": "Proizvod je također uvršten na Cologne List®"
+    },
+    {
+      "attribute": "flavour",
+      "value": "čokoladni frape, gurmanska vanilija, sladoled od vanilije, bijela čokolada s kokosom, slani karamel, keksi & krema, banana, jogurt od borovnice",
+      "unit": null,
+      "quote": "Dostupni su okusi čokoladni frape, gurmanska vanilija, sladoled od vanilije, bijela čokolada s kokosom, slani karamel, keksi & krema, banana i jogurt od borovnice."
+    },
+    {
+      "attribute": "flavour",
+      "value": "verzija bez okusa, bez sladila i aroma",
+      "unit": null,
+      "quote": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo."
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "šejker, 200 do 300 ml tekućine",
+      "unit": null,
+      "quote": "Dovoljni su šejker, 200 do 300 ml tekućine i nekoliko sekundi."
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "verzija bez okusa za pečenje i slane recepte",
+      "unit": null,
+      "quote": "Možete je upotrijebiti i za pečenje ili u slanim receptima."
+    },
+    {
+      "attribute": "diet",
+      "value": "prikladan za vegetarijance",
+      "unit": null,
+      "quote": "Vegetarijanci i osobe s užurbanom svakodnevicom"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "bjelančevine doprinose povećanju i održavanju mišićne mase",
+      "unit": null,
+      "quote": "Just Whey stoga pruža vrlo probavljive i iskoristive bjelančevine koje doprinose povećanju i održavanju mišićne mase."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "sirutka PDCAAS 1,00",
+      "unit": null,
+      "quote": "sirutka postiže najvišu moguću vrijednost PDCAAS 1,00"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "cink doprinosi testosteronu i imunitetu",
+      "unit": null,
+      "quote": "doprinosi održavanju normalne razine testosterona u krvi i normalnoj funkciji imunološkog sustava"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "B6 smanjuje umor",
+      "unit": null,
+      "quote": "doprinosi smanjenju umora i iscrpljenosti i regulaciji hormonske aktivnosti"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "vitamin E štiti stanice",
+      "unit": null,
+      "quote": "doprinosi zaštiti stanica od oksidativnog stresa"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "sastav ne opterećuje probavu",
+      "unit": null,
+      "quote": "Sastav koji ne opterećuje probavu"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "okus puniji i manje umjetan",
+      "unit": null,
+      "quote": "okus je puniji i manje umjetan nego kod okusa koji se temelji isključivo na aromi"
+    },
+    {
+      "attribute": "brand_claim",
+      "value": "mikronutrijenti kojih nema u uobičajenim proteinima",
+      "unit": null,
+      "quote": "mikronutrijenti koji se ne nalaze u uobičajenim proteinskim pripravcima"
+    }
   ],
-  "gaps": ["stub fixture — replace with a recorded real response"]
+  "gaps": [
+    "pakiranje (masa) nije navedeno",
+    "broj doza nije naveden",
+    "cijena, popust, ocjena i broj recenzija nisu navedeni",
+    "nije naveden distributer",
+    "nije navedeno je li proizvod bez glutena ili veganski"
+  ]
 }

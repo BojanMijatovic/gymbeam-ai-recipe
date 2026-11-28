@@ -14,6 +14,7 @@ import markdown
 from jinja2 import Environment, FileSystemLoader
 
 from recipe import learn
+from recipe.manifest import PHASES
 from recipe.settings import REPO_ROOT, TEMPLATES_DIR
 from recipe.util import now_iso, read_json, read_yaml
 
@@ -31,6 +32,8 @@ EVOLUTION = [
     ("learn1_p1_carousel.jpg", "Karusel nakon D33 i druge sesije učenja: proizvod dvostruko veći, strane se izmjenjuju"),
     ("typography_collision.jpg", "Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad"),
     ("typography_fixed.jpg", "Poslije: veći prored, nijedan znak nije odrezan"),
+    ("final_v1_p3_reel.jpg", "Završno pokretanje, prva verzija reela: hook obećava „3 činjenice“, a ekran broji 01, 1–3, 02 — 3,0/5"),
+    ("final_v2_p3_reel.jpg", "Nakon treće sesije učenja i D37: jedno numeriranje 01–03, lista s točkama — 3,7/5"),
 ]
 LEARN_STATUS = {"validated": "✅ provjereno u kodu", "rejected": "⛔ odbijeno u kodu", "manual": "🛠 ručna promjena",
                 "applied": "✔ primijenjeno"}
@@ -110,8 +113,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
             new_tiles.append(f"{p['folder']}/{first}")
         posts_yaml = run_dir / (brief.get("instagram_posts_file") or "")
         captured = read_yaml(posts_yaml).get("captured_at") if posts_yaml.is_file() else ""
-        profile = {"grid": f"profile/{grid.name}", "new_tiles": list(reversed(new_tiles)), "old_tiles": [],
-                   "captured_at": captured}
+        # grid order, newest first: posted 3, 2, 1, so Objava 1 is the first tile
+        profile = {"grid": f"profile/{grid.name}", "new_tiles": new_tiles, "old_tiles": [], "captured_at": captured}
 
     # wow #3 — development history (author's real runs), if the repository has it
     evolution = []
@@ -134,13 +137,18 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
     learning = learning_summary(pages)
 
     phases = []
-    for name, ph in manifest["phases"].items():
+    gate_b_done = manifest["gates"].get("B_posts", {}).get("decision") in ("approved", "edited", "auto")
+    for name in PHASES:  # pipeline order, not the manifest's key order
+        ph = manifest["phases"].get(name, {})
         dur = ""
         if ph.get("started_at") and ph.get("ended_at"):
             from datetime import datetime
             d = datetime.fromisoformat(ph["ended_at"]) - datetime.fromisoformat(ph["started_at"])
             dur = f"{int(d.total_seconds() // 60)} min {int(d.total_seconds() % 60)} s"
-        phases.append({"name": name, "status": ph.get("status"), "calls": len(ph.get("llm_calls", [])), "duration": dur})
+        status = ph.get("status")
+        if name == "qa" and gate_b_done and status != "failed":  # the page is built inside QA, after Gate B
+            status = "done"
+        phases.append({"name": name, "status": status, "calls": len(ph.get("llm_calls", [])), "duration": dur})
 
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR / "viewer")), autoescape=True)
     html = env.get_template("index.html.j2").render(

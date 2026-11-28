@@ -1,90 +1,181 @@
 {
- "caption": {
-  "hook": "100% Kreatin u 15 sekundi ⚡",
-  "body": [
-   {
-    "text": "🇩🇪 Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj.",
-    "refs": [
-     "F-023"
+  "caption": {
+    "hook": "100% Kreatin – GymBeam: kako znamo što je u vrećici? Odgovor daju testovi i certifikati 🔬",
+    "body": [
+      {
+        "text": "Listajte slajdove redom, jedna tema po slajdu.",
+        "refs": [],
+        "kind": "mood"
+      },
+      {
+        "text": "100% Kreatin – GymBeam uvršten je na Cologne List®.",
+        "refs": [
+          "F-029",
+          "F-003"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Neovisni laboratorijski anti-doping test (Cologne List) iz 2026. odnosi se na varijantu bez okusa.",
+        "refs": [
+          "F-014",
+          "F-006"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Svaka serija neovisno se testira u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+        "refs": [
+          "F-028"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Odvojeno od toga postoji neovisni laboratorijski test na kreatinin iz 2026., za varijantu bez okusa.",
+        "refs": [
+          "F-017",
+          "F-006"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvod je laboratorijski testiran metodom HPLC.",
+        "refs": [
+          "F-027"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizveden je u Njemačkoj, a navedeni certifikati su IFS, ISO i HACCP.",
+        "refs": [
+          "F-024",
+          "F-026"
+        ],
+        "kind": "fact"
+      }
     ],
-    "kind": "fact"
-   },
-   {
-    "text": "🔬 Laboratorijski testirano metodom HPLC.",
-    "refs": [
-     "F-024"
-    ],
-    "kind": "fact"
-   },
-   {
-    "text": "🌱 Pogodno za vegane.",
-    "refs": [
-     "F-025"
-    ],
-    "kind": "fact"
-   }
+    "cta": "Spremite objavu da vam bude pri ruci kad sljedeći put birate kreatin 📌",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#kreatin",
+      "#suplementi"
+    ]
+  },
+  "slides": [
+    {
+      "template": "T-cover_hook",
+      "label": null,
+      "headline": "100% Kreatin: kako znamo što je u vrećici?",
+      "sub": "Testovi i certifikati na jednom mjestu – spremite objavu",
+      "body": null,
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-003"
+      ],
+      "asset": "AS-002",
+      "duration_s": null
+    },
+    {
+      "template": "T-fact_card",
+      "label": "1",
+      "headline": "Uvršten na Cologne List®",
+      "sub": null,
+      "body": "100% Kreatin – GymBeam uvršten je na Cologne List®. Neovisni laboratorijski anti-doping test: 2026., varijanta bez okusa.",
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-029",
+        "F-014",
+        "F-003",
+        "F-006"
+      ],
+      "asset": null,
+      "duration_s": null
+    },
+    {
+      "template": "T-fact_card",
+      "label": "2",
+      "headline": "Svaka serija neovisno testirana",
+      "sub": null,
+      "body": "Svaka serija neovisno se testira u akreditiranim njemačkim laboratorijima.",
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-028"
+      ],
+      "asset": null,
+      "duration_s": null
+    },
+    {
+      "template": "T-fact_card",
+      "label": "3",
+      "headline": "Na što se testira svaka serija",
+      "sub": null,
+      "body": "Sadržaj aktivne tvari, teški metali i mikrobiologija. Odvojeno: neovisni test na kreatinin iz 2026., varijanta bez okusa.",
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-028",
+        "F-017",
+        "F-006"
+      ],
+      "asset": null,
+      "duration_s": null
+    },
+    {
+      "template": "T-fact_card",
+      "label": "4",
+      "headline": "Testirano metodom HPLC",
+      "sub": null,
+      "body": "100% Kreatin – GymBeam laboratorijski je testiran metodom HPLC.",
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-027",
+        "F-003"
+      ],
+      "asset": null,
+      "duration_s": null
+    },
+    {
+      "template": "T-fact_card",
+      "label": "5",
+      "headline": "IFS · ISO · HACCP · Njemačka",
+      "sub": null,
+      "body": "Proizvedeno u Njemačkoj. Navedeni certifikati: IFS, ISO i HACCP.",
+      "items": [],
+      "cta": null,
+      "refs": [
+        "F-024",
+        "F-026"
+      ],
+      "asset": null,
+      "duration_s": null
+    },
+    {
+      "template": "T-cta_end",
+      "label": null,
+      "headline": "Cologne List®, HPLC, IFS · ISO · HACCP",
+      "sub": null,
+      "body": null,
+      "items": [],
+      "cta": "Spremite objavu za sljedeći put",
+      "refs": [
+        "F-029",
+        "F-027",
+        "F-026"
+      ],
+      "asset": "AS-003",
+      "duration_s": null
+    }
   ],
-  "cta": "Kliknite na link u opisu profila! 🛒",
-  "hashtags": [
-   "#gymbeamhr",
-   "#gbfit",
-   "#gbmen",
-   "#kreatin"
+  "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam na svijetlosivoj pozadini, uz crni i narančasti tekst o testiranju serija, Cologne List® i certifikatima IFS, ISO i HACCP.",
+  "gaps": [
+    "Production must confirm that AS-002 and AS-003 show the current orange pouch, not the older white/orange/grey pack, and carry no claim badges.",
+    "The plan asks for orange check marks on slide 3. T-fact_card has only a body slot, so the parameters are written as text. Creatinine is kept apart as a separate 2026 test on the unflavoured variant (L-20261128-1731-01), so it should not get the same per-batch check mark.",
+    "F-015 (active ingredients, 2026, green apple) and F-016 (microbiology & heavy metals, 2026, mango-maracuja 750 g) were left out on purpose, so their variant-specific scope does not get mixed up with the per-batch statement in F-028.",
+    "T-cta_end has no items slot, so the summary checklist on slide 7 is cut down to the headline 'Cologne List®, HPLC, IFS · ISO · HACCP'."
   ]
- },
- "slides": [
-  {
-   "template": "T-scene_hook",
-   "headline": "100% Kreatin",
-   "sub": "Tri provjerene činjenice",
-   "refs": [],
-   "asset": "AS-002",
-   "duration_s": 3.0
-  },
-  {
-   "template": "T-scene_fact",
-   "label": "01",
-   "headline": "Vlastita proizvodnja u Njemačkoj",
-   "refs": [
-    "F-023"
-   ],
-   "duration_s": 3.0
-  },
-  {
-   "template": "T-scene_fact",
-   "label": "02",
-   "headline": "Laboratorijski testirano metodom HPLC",
-   "refs": [
-    "F-024"
-   ],
-   "duration_s": 3.0
-  },
-  {
-   "template": "T-scene_fact",
-   "label": "03",
-   "headline": "Pogodno za vegane",
-   "refs": [
-    "F-025"
-   ],
-   "duration_s": 2.5
-  },
-  {
-   "template": "T-scene_product",
-   "headline": "100% Kreatin – GymBeam",
-   "refs": [],
-   "asset": "AS-004",
-   "duration_s": 2.5
-  },
-  {
-   "template": "T-scene_cta",
-   "headline": "Link je u opisu profila",
-   "cta": "Saznajte više",
-   "refs": [],
-   "duration_s": 3.7
-  }
- ],
- "alt_text": "Narančasta vrećica 100% Kreatin – GymBeam i tri činjenice: proizvodnja u Njemačkoj, HPLC test, pogodno za vegane.",
- "gaps": [
-  "HC-01 nije korišten: hrvatski tekst još nije provjeren na EUR-Lexu."
- ]
 }

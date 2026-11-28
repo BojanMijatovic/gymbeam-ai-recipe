@@ -1,0 +1,49 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "slide2.body",
+      "span": "Neovisni laboratorijski anti-doping test: 2026., varijanta bez okusa.",
+      "issue": "Hrvatski pravopis piše prefiks anti- spojeno s riječju. Uz to, rečenica u obliku natuknice s dvotočkom i godinom zvuči nespretno.",
+      "fix": "Neovisni laboratorijski antidopinški test iz 2026. proveden je na varijanti bez okusa.",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[2]",
+      "span": "anti-doping test (Cologne List)",
+      "issue": "Prefiks anti- piše se spojeno.",
+      "fix": "antidopinški test (Cologne List)",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[0]",
+      "span": "Listajte slajdove redom, jedna tema po slajdu.",
+      "issue": "Rečenica zvuči kao doslovan prijevod, a kao uvod u opis ne govori ništa.",
+      "fix": "Izbacite rečenicu ili je zamijenite s „U nastavku su sve provjere, jedna po slajdu.”",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[6]",
+      "span": "a navedeni certifikati su IFS, ISO i HACCP",
+      "issue": "„Navedeni certifikati” je nespretna kalka jer nije jasno gdje su navedeni.",
+      "fix": "a nosi certifikate IFS, ISO i HACCP",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "Na slajdovima 1 i 7 natpis „GymBeam Creatine Monohydrate” na vrećici čita se jasno. Vrećica je cijela i nalazi se u bijelom krugu. Tekst je ne prekriva. Na pakiranju piše „Unflavoured”, što odgovara varijanti bez okusa koja se spominje u tekstu."
+  },
+  "rubric": {
+    "goal_fit": 3,
+    "brand_fit": 4,
+    "hook": 4,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "Sve tvrdnje imaju izvor u priloženim činjenicama. Nema tvrdnji o učinku ni o doziranju. Narančasto-crno-bijela paleta, masivna bezserifna tipografija i logo odgovaraju GymBeamu. Pitanje na naslovnici dobro uvlači čitatelja. Glavni problem je završni slajd 7. Plan je tražio sažetak koji se isplati spremiti, a dobili smo samo niz oznaka s različitim razdjelnicima (zarezi i točke): „Cologne List®, HPLC, IFS · ISO · HACCP”. Ispušteni su i najjači dokaz (testiranje svake serije u akreditiranim njemačkim laboratorijima) i podrijetlo iz Njemačke. Zbog toga je ocjena za cilj spremanja samo 3. Slajd 4 krši pravilo jedna činjenica po slajdu jer test na kreatinin dodaje uz popis onoga na što se testira svaka serija. Slajdovi 2–6 imaju puno praznog prostora i nijedan vizualni dokaz (ikonu ili pečat), pa djeluju jednolično. Alt tekst opisuje „svijetlosivu pozadinu” i „crni i narančasti tekst”, a stvarne pozadine su narančasta, bijela i crna, s bijelim tekstom na slajdu 7."
+  },
+  "top_improvement": "Slajd 7 pretvorite u pravi popis provjera za spremanje: ✓ Cologne List® ✓ svaka serija testirana u akreditiranim njemačkim laboratorijima ✓ aktivna tvar, teški metali, mikrobiologija ✓ HPLC ✓ IFS · ISO · HACCP ✓ proizvedeno u Njemačkoj. Tako post daje sažetak koji je obećao."
+}

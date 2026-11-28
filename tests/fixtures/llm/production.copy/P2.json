@@ -1,100 +1,113 @@
 {
- "caption": {
-  "hook": "Kreatin: 4 stvari koje trebate znati 💪",
-  "body": [
-   {
-    "text": "1️⃣ Mikroniziran je – samljeven u fine čestice koje se savršeno otapaju.",
-    "refs": [
-     "F-022"
+  "caption": {
+    "hook": "Just Whey dolazi u 8 okusa i u verziji bez okusa. Koji je vaš izbor? 🤔",
+    "body": [
+      {
+        "text": "Dostupni okusi:\n1. čokoladni frape\n2. gurmanska vanilija\n3. sladoled od vanilije\n4. bijela čokolada s kokosom\n5. slani karamel\n6. keksi & krema\n7. banana\n8. jogurt od borovnice",
+        "refs": [
+          "F-040",
+          "F-089"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "9. bez okusa – čista sirutka, bez sladila i aroma.",
+        "refs": [
+          "F-043",
+          "F-090"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Verziju bez okusa možete upotrijebiti i za pečenje ili u slanim receptima.",
+        "refs": [
+          "F-092"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Voćni okusi sadrže prah od liofiliziranog voća.",
+        "refs": [
+          "F-082"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.",
+        "refs": [
+          "F-070",
+          "F-071"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvod je uvršten na Cologne List®.",
+        "refs": [
+          "F-088"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Proizvod šaljemo u neovisne laboratorije na ispitivanja teških metala, mikrobioloških parametara, aminokiselinskog profila i nutritivnih vrijednosti.",
+        "refs": [
+          "F-086"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Dokumenti CoA dostupni su u odjeljku Laboratorijska ispitivanja.",
+        "refs": [
+          "F-087"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Mi se ne možemo odlučiti, zato pitamo vas.",
+        "refs": [],
+        "kind": "mood"
+      }
     ],
-    "kind": "fact"
-   },
-   {
-    "text": "2️⃣ Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj.",
-    "refs": [
-     "F-023"
-    ],
-    "kind": "fact"
-   },
-   {
-    "text": "3️⃣ Laboratorijski je testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List).",
-    "refs": [
-     "F-024",
-     "F-014"
-    ],
-    "kind": "fact"
-   },
-   {
-    "text": "4️⃣ Pogodan je za vegane.",
-    "refs": [
-     "F-025"
-    ],
-    "kind": "fact"
-   }
+    "cta": "Koji okus je vaš izbor? Napišite nam samo broj u komentarima! 👇",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#protein",
+      "#wheyprotein"
+    ]
+  },
+  "slides": [
+    {
+      "template": "T-flavour_grid",
+      "label": null,
+      "headline": "Just Whey: koji je vaš okus?",
+      "sub": null,
+      "body": null,
+      "items": [
+        "Čokoladni frape",
+        "Gurmanska vanilija",
+        "Sladoled od vanilije",
+        "Bijela čokolada s kokosom",
+        "Slani karamel",
+        "Keksi & krema",
+        "Banana",
+        "Jogurt od borovnice",
+        "Bez okusa"
+      ],
+      "cta": "Napišite nam broj u komentarima",
+      "refs": [
+        "F-040",
+        "F-089",
+        "F-043"
+      ],
+      "asset": "AS-010",
+      "duration_s": null
+    }
   ],
-  "cta": "Spremite objavu za kasnije 📌",
-  "hashtags": [
-   "#gymbeamhr",
-   "#gbfit",
-   "#gbig",
-   "#kreatin"
+  "alt_text": "Pakiranje Just Whey na bijeloj pozadini s narančastim blokom, naslov „Just Whey: koji je vaš okus?“ i numerirani popis od 1 do 9: osam okusa i verzija bez okusa.",
+  "gaps": [
+    "The items have no number prefixes. Adding '4 · ' to 'Bijela čokolada s kokosom' makes it 29 characters, over the 26-character limit. The T-flavour_grid template has to show the numbers 1–9 in the orange circles itself, otherwise the CTA asking for a number won't work.",
+    "I dropped the footer line 'min. 22 g bjelančevina / 30 g' because the T-flavour_grid template has no slot for it. The protein value is in the caption instead (F-070, F-071).",
+    "The flavour names come only from F-089. They differ from the variant names in F-046 to F-053 (e.g. 'čokoladni milkshake' vs 'čokoladni frape', 'cookies & cream' vs 'keksi & krema'). Production should check them against the shop page.",
+    "The AS-010 jar shows one specific flavour, which could bias the votes. Production should check the label or use a neutral crop."
   ]
- },
- "slides": [
-  {
-   "template": "T-cover_hook",
-   "headline": "Kreatin: 4 stvari koje trebate znati",
-   "sub": "Spremite za kasnije",
-   "refs": [],
-   "asset": "AS-003"
-  },
-  {
-   "template": "T-fact_card",
-   "label": "1",
-   "headline": "Mikroniziran je",
-   "body": "Samljeven je u fine čestice koje se savršeno otapaju – bez grudica i taloga.",
-   "refs": [
-    "F-022"
-   ]
-  },
-  {
-   "template": "T-fact_card",
-   "label": "2",
-   "headline": "Proizveden u Njemačkoj",
-   "body": "U vlastitoj proizvodnji, prema standardima IFS, ISO i HACCP.",
-   "refs": [
-    "F-023"
-   ]
-  },
-  {
-   "template": "T-fact_card",
-   "label": "3",
-   "headline": "Laboratorijski provjeren",
-   "body": "Testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List).",
-   "refs": [
-    "F-024",
-    "F-014"
-   ]
-  },
-  {
-   "template": "T-fact_card",
-   "label": "4",
-   "headline": "Pogodan za vegane",
-   "body": "Kreatin u ovom proizvodu nije životinjskog podrijetla.",
-   "refs": [
-    "F-025"
-   ]
-  },
-  {
-   "template": "T-cta_end",
-   "headline": "100% Kreatin – GymBeam",
-   "cta": "Spremite objavu za kasnije",
-   "refs": [],
-   "asset": "AS-003"
-  }
- ],
- "alt_text": "Karusel od šest slajdova o kreatinu: mikronizacija, proizvodnja u Njemačkoj, laboratorijski testovi i pogodnost za vegane.",
- "gaps": [
-  "Slajd o odobrenoj tvrdnji izostavljen dok se HR tekst ne provjeri."
- ]
 }

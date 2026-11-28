@@ -126,6 +126,26 @@ def status(run_dir: Path = typer.Option(..., "--run")) -> None:
         typer.echo(f"  ! {w['message']}")
 
 
+@app.command()
+def viewer(run_dir: Path = typer.Option(..., "--run")) -> None:
+    """Rebuild delivery/index.html of a delivered run (no AI), e.g. after a learning session or new history images."""
+    from recipe.manifest import PHASES  # noqa: F401  (keeps the import order of the pipeline)
+    from recipe.viewer import build_viewer
+
+    run_path = run_dir.resolve()
+    delivery = run_path / "delivery"
+    plan = json.loads((run_path / "04_plan.approved.json").read_text(encoding="utf-8"))
+    folders = {}
+    for i, post in enumerate(plan["posts"], 1):
+        match = sorted(delivery.glob(f"objava_{i}_*"))
+        if not match:
+            typer.echo(f"✗ {delivery.relative_to(REPO_ROOT)} has no folder for post {i}; run the pipeline to Gate B first.")
+            raise typer.Exit(1)
+        folders[post["id"]] = match[0].name
+    out = build_viewer(run_path, delivery, folders)
+    typer.echo(f"Rebuilt {out.relative_to(REPO_ROOT)}")
+
+
 learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")
 app.add_typer(learn_app, name="learn")
 

@@ -1,10 +1,127 @@
 {
   "facts": [
-    {"attribute": "form", "value": "mikroniziran, savršeno se otapa", "unit": null, "quote": "Zahvaljujući mikronizaciji samljeven je u fine čestice, koje se savršeno otapaju"},
-    {"attribute": "origin", "value": "vlastita proizvodnja u Njemačkoj", "unit": null, "quote": "Proizvodimo ga u vlastitoj proizvodnji u Njemačkoj"},
-    {"attribute": "testing", "value": "laboratorijski testirano metodom HPLC", "unit": null, "quote": "Laboratorijski testirano metodom HPLC"},
-    {"attribute": "diet", "value": "pogodno za vegane", "unit": null, "quote": "Pogodno za vegane"},
-    {"attribute": "origin", "value": "izmišljena tvrdnja za test verifikacije", "unit": null, "quote": "Ovaj citat ne postoji na stranici."}
+    {
+      "attribute": "name",
+      "value": "100% Kreatin - GymBeam",
+      "unit": null,
+      "quote": "Jeste li probali 100% Kreatin - GymBeam ?"
+    },
+    {
+      "attribute": "composition",
+      "value": "100 % mikronizirani kreatin monohidrat",
+      "unit": null,
+      "quote": "100 % Mikronizirani kreatin monohidrat od GymBeam"
+    },
+    {
+      "attribute": "composition",
+      "value": "samo čisti kreatin, bez punila i nepotrebnih primjesa",
+      "unit": null,
+      "quote": "samo čisti kreatin, bez punila i"
+    },
+    {
+      "attribute": "origin",
+      "value": "proizvedeno u Njemačkoj",
+      "unit": null,
+      "quote": "Proizvedeno u Njemačkoj"
+    },
+    {
+      "attribute": "manufacturer",
+      "value": "vlastiti njemački pogon u blizini Düsseldorfa",
+      "unit": null,
+      "quote": "Proizvodimo u vlastitom njemačkom pogonu u blizini\nDüsseldorfa"
+    },
+    {
+      "attribute": "certification",
+      "value": "IFS, ISO, HACCP",
+      "unit": null,
+      "quote": "IFS · ISO · HACCP"
+    },
+    {
+      "attribute": "testing",
+      "value": "laboratorijski testirano metodom HPLC",
+      "unit": null,
+      "quote": "Laboratorijski testirano metodom HPLC"
+    },
+    {
+      "attribute": "testing",
+      "value": "svaka serija neovisno testirana u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju",
+      "unit": null,
+      "quote": "Svaku seriju neovisno testiramo u akreditiranim\nnjemačkim laboratorijima na sadržaj aktivne tvari, teške metale i\nmikrobiologiju"
+    },
+    {
+      "attribute": "certification",
+      "value": "uvršten na Cologne List®",
+      "unit": null,
+      "quote": "Proizvod je uvršten na Cologne List®"
+    },
+    {
+      "attribute": "diet",
+      "value": "pogodno za vegane",
+      "unit": null,
+      "quote": "Pogodno\nza vegane"
+    },
+    {
+      "attribute": "diet",
+      "value": "kreatin nije životinjskog podrijetla",
+      "unit": null,
+      "quote": "Kreatin nije životinjskog podrijetla"
+    },
+    {
+      "attribute": "form",
+      "value": "mikronizirani prah 200 mesh",
+      "unit": null,
+      "quote": "Mikronizirani 200 mesh"
+    },
+    {
+      "attribute": "form",
+      "value": "min. 70 % prolazi kroz sito 200 mesh",
+      "unit": null,
+      "quote": "(min. 70 % prolazi kroz sito 200 mesh)"
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "1 mjerica (5 g) u 250–300 ml vode, soka ili proteinskog napitka",
+      "unit": null,
+      "quote": "Pomiješajte 1 mjericu (5 g) u 250–300 ml vode, soka ili\nproteinskog napitka."
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "3 g dnevno kao osnova, 5 g dnevno prema novijim studijama",
+      "unit": null,
+      "quote": "3 g dnevno kao\nosnove, 5 g dnevno prema novijim studijama"
+    },
+    {
+      "attribute": "price",
+      "value": "0,11 € po dnevnoj dozi",
+      "unit": null,
+      "quote": "0,11 €"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "pri 3 g dnevno povećava fizičku izvedbu tijekom ponavljanih kratkih intenzivnih intervala (EFSA)",
+      "unit": null,
+      "quote": "pri 3 g dnevno kreatin\npovećava fizičku izvedbu tijekom ponavljanih kratkih\nintenzivnih intervala"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "savršena topljivost, bez grudica i taloga",
+      "unit": null,
+      "quote": "Savršena topljivost"
+    },
+    {
+      "attribute": "brand_claim",
+      "value": "najbolji omjer cijene i kvalitete",
+      "unit": null,
+      "quote": "Najbolji omjer cijene i kvalitete."
+    }
   ],
-  "gaps": ["stub fixture — replace with a recorded real response"]
+  "gaps": [
+    "Nije navedena veličina pakiranja",
+    "Nije naveden broj doza",
+    "Nije navedena aroma",
+    "Nema proteina ni BCAA po dozi",
+    "Nema ocjene ni broja recenzija",
+    "Nema podataka o zalihama, popustima ni promocijama",
+    "Distributer nije naveden"
+  ]
 }
