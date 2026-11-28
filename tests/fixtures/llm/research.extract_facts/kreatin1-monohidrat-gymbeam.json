@@ -2,25 +2,19 @@
   "facts": [
     {
       "attribute": "name",
-      "value": "100% Mikronizirani kreatin monohidrat od GymBeam",
+      "value": "100% Kreatin - GymBeam",
+      "unit": null,
+      "quote": "100% Kreatin - GymBeam"
+    },
+    {
+      "attribute": "composition",
+      "value": "100 % mikronizirani kreatin monohidrat",
       "unit": null,
       "quote": "100 % Mikronizirani kreatin monohidrat od GymBeam"
     },
     {
-      "attribute": "category",
-      "value": "Kreatin monohidrat",
-      "unit": null,
-      "quote": "najbolje iz kategorije Kreatin Monohidrat"
-    },
-    {
-      "attribute": "composition",
-      "value": "čisti kreatin monohidrat, bez punila i nepotrebnih primjesa",
-      "unit": null,
-      "quote": "samo čisti kreatin, bez punila i\nnepotrebnih primjesa"
-    },
-    {
       "attribute": "origin",
-      "value": "proizvedeno u Njemačkoj",
+      "value": "Proizvedeno u Njemačkoj",
       "unit": null,
       "quote": "Proizvedeno u Njemačkoj"
     },
@@ -28,13 +22,19 @@
       "attribute": "manufacturer",
       "value": "vlastita proizvodnja GymBeam u njemačkom pogonu blizu Düsseldorfa",
       "unit": null,
-      "quote": "Proizvodimo u vlastitom njemačkom pogonu u blizini\nDüsseldorfa"
+      "quote": "Proizvodimo u vlastitom njemačkom pogonu u blizini"
     },
     {
       "attribute": "certification",
       "value": "IFS, ISO, HACCP",
       "unit": null,
       "quote": "IFS · ISO · HACCP"
+    },
+    {
+      "attribute": "certification",
+      "value": "uvršten na Cologne List®",
+      "unit": null,
+      "quote": "Proizvod je uvršten na Cologne List®"
     },
     {
       "attribute": "testing",
@@ -44,31 +44,13 @@
     },
     {
       "attribute": "testing",
-      "value": "svaka serija neovisno testirana u akreditiranim njemačkim laboratorijima na aktivnu tvar, teške metale i mikrobiologiju",
+      "value": "provjerena čistoća svake serije",
       "unit": null,
-      "quote": "Svaku seriju neovisno testiramo u akreditiranim\nnjemačkim laboratorijima na sadržaj aktivne tvari, teške metale i\nmikrobiologiju"
-    },
-    {
-      "attribute": "certification",
-      "value": "uvršten na Cologne List®",
-      "unit": null,
-      "quote": "Proizvod je uvršten na Cologne List®"
-    },
-    {
-      "attribute": "diet",
-      "value": "pogodno za vegane",
-      "unit": null,
-      "quote": "Pogodno\nza vegane"
-    },
-    {
-      "attribute": "diet",
-      "value": "kreatin nije životinjskog podrijetla",
-      "unit": null,
-      "quote": "Kreatin nije životinjskog podrijetla"
+      "quote": "Provjerena čistoća svake serije"
     },
     {
       "attribute": "form",
-      "value": "mikronizirani prah 200 mesh",
+      "value": "mikronizirani, 200 mesh",
       "unit": null,
       "quote": "Mikronizirani 200 mesh"
     },
@@ -79,62 +61,49 @@
       "quote": "(min. 70 % prolazi kroz sito 200 mesh)"
     },
     {
-      "attribute": "usage_on_label",
-      "value": "1 mjerica (5 g) u 250–300 ml vode, soka ili proteinskog napitka",
+      "attribute": "diet",
+      "value": "pogodno za vegane; nije životinjskog podrijetla",
       "unit": null,
-      "quote": "Pomiješajte 1 mjericu (5 g) u 250–300 ml vode, soka ili\nproteinskog napitka."
+      "quote": "Kreatin nije životinjskog podrijetla"
     },
     {
       "attribute": "usage_on_label",
-      "value": "3 g dnevno kao osnova, 5 g dnevno prema novijim studijama",
+      "value": "1 mjerica (5 g) u 250–300 ml vode, soka ili proteinskog napitka",
       "unit": null,
-      "quote": "3 g dnevno kao\nosnove, 5 g dnevno prema novijim studijama"
+      "quote": "Pomiješajte 1 mjericu (5 g) u 250–300 ml vode, soka ili"
     },
     {
       "attribute": "price",
       "value": "0,11 € po dnevnoj dozi",
-      "unit": null,
+      "unit": "€",
       "quote": "0,11 €"
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "povećanje fizičke izvedbe",
-      "unit": null,
-      "quote": "100% Kreatin monohidrat učinkovit je dodatak za povećanje fizičke izvedbe."
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "savršena topljivost bez grudica i taloga",
-      "unit": null,
-      "quote": "Savršena topljivost"
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "EFSA: pri 3 g dnevno povećava fizičku izvedbu",
-      "unit": null,
-      "quote": "pri 3 g dnevno kreatin\npovećava fizičku izvedbu tijekom ponavljanih kratkih\nintenzivnih intervala."
-    },
-    {
-      "attribute": "marketing_statement",
-      "value": "brža regeneracija",
-      "unit": null,
-      "quote": "Brža regeneracija."
     },
     {
       "attribute": "brand_claim",
       "value": "najbolji omjer cijene i kvalitete",
       "unit": null,
       "quote": "Najbolji omjer cijene i kvalitete."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "savršena topljivost",
+      "unit": null,
+      "quote": "Savršena topljivost"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "učinkovit dodatak za povećanje fizičke izvedbe",
+      "unit": null,
+      "quote": "učinkovit je dodatak za povećanje fizičke izvedbe"
     }
   ],
   "gaps": [
     "pakiranje/veličina nije navedena",
     "broj doza nije naveden",
     "okus nije naveden",
-    "proteini po dozi nisu navedeni",
-    "BCAA po dozi nisu navedeni",
-    "ocjena i broj recenzija nisu navedeni",
-    "zaliha, popust i promocija nisu navedeni",
-    "distributer nije naveden"
+    "nema proteina po dozi",
+    "nema BCAA po dozi",
+    "nema ocjene ni broja recenzija",
+    "nema podataka o zalihama"
   ]
 }

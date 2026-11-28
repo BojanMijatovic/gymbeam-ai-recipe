@@ -1,204 +1,151 @@
 {
   "caption": {
-    "hook": "Kako znate da je kreatin čist? Evo što provjeriti prije sljedeće kupnje 🔍",
+    "hook": "Što zapravo znači „provjereno“ kod proizvoda 100% Kreatin – GymBeam? 🔍",
     "body": [
       {
-        "text": "Svaka serija 100% Kreatin – GymBeam neovisno se testira u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju. ✅",
-        "refs": [
-          "F-029"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Neovisni laboratorijski test aktivnih tvari iz 2026. proveden je na varijanti zelena jabuka.",
-        "refs": [
-          "F-015",
-          "F-013"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Neovisni laboratorijski test mikrobiologije i teških metala iz 2026. proveden je na varijanti mango – marakuja 750 g.",
-        "refs": [
-          "F-016",
-          "F-011",
-          "F-009"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Proizvod je laboratorijski testiran metodom HPLC.",
+        "text": "Provjerena je čistoća svake serije.",
         "refs": [
           "F-028"
         ],
         "kind": "fact"
       },
       {
-        "text": "Proizvod je uvršten na Cologne List®.",
+        "text": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.",
         "refs": [
-          "F-030"
+          "F-023",
+          "F-025"
         ],
         "kind": "fact"
       },
       {
-        "text": "Neovisni laboratorijski test „Anti-Doping (Cologne List)“ iz 2026. odnosi se na varijantu bez okusa.",
+        "text": "U pakiranju je 100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane. 🌱",
         "refs": [
-          "F-014",
-          "F-006"
+          "F-022",
+          "F-029",
+          "F-031"
         ],
         "kind": "fact"
-      },
-      {
-        "text": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP. 🇩🇪",
-        "refs": [
-          "F-025",
-          "F-027"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "U pakiranju je samo čisti kreatin monohidrat, bez punila i nepotrebnih primjesa.",
-        "refs": [
-          "F-024"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Oblik: mikronizirani prah 200 mesh (min. 70 % prolazi kroz sito 200 mesh).",
-        "refs": [
-          "F-033",
-          "F-034"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Pogodno za vegane jer kreatin nije životinjskog podrijetla. 🌱",
-        "refs": [
-          "F-031",
-          "F-032"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Kratak podsjetnik za vašu sljedeću kupnju kreatina. 📌",
-        "refs": [],
-        "kind": "mood"
       }
     ],
-    "cta": "Spremite objavu da vam provjera bude pri ruci kod sljedeće kupnje! Saznajte više na linku u opisu profila.",
+    "cta": "Spremite objavu i imajte provjeru pri ruci kod sljedeće kupnje kreatina! 📌",
     "hashtags": [
       "#gymbeamhr",
+      "#gbfit",
       "#gbnutrition",
       "#kreatin"
     ]
   },
   "slides": [
     {
-      "template": "T-cover_hook",
+      "template": "T-photo_cover",
       "label": null,
-      "headline": "Kako znate da je kreatin čist?",
-      "sub": "Spremite objavu – provjere za sljedeću kupnju",
+      "headline": "100% Kreatin: što znači *provjereno*?",
+      "sub": "Spremite za kasnije",
       "body": null,
       "items": [],
       "cta": null,
-      "refs": [],
-      "asset": "AS-002",
+      "refs": [
+        "F-003"
+      ],
+      "asset": "AS-004",
       "duration_s": null
     },
     {
       "template": "T-fact_card",
       "label": "1",
-      "headline": "Svaka serija neovisno testirana",
+      "headline": "Uvršten na *Cologne List®*",
       "sub": null,
-      "body": "U akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+      "body": "Proizvod je uvršten na Cologne List®.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-029"
+        "F-026"
       ],
-      "asset": null,
+      "asset": "AS-003",
       "duration_s": null
     },
     {
       "template": "T-fact_card",
       "label": "2",
-      "headline": "Laboratorijski testirano metodom HPLC",
+      "headline": "Laboratorijski testirano metodom *HPLC*",
       "sub": null,
-      "body": null,
+      "body": "Neovisni test aktivnih sastojaka iz 2026. proveden je na varijanti s okusom zelene jabuke.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-028"
+        "F-027",
+        "F-015",
+        "F-013"
       ],
-      "asset": null,
+      "asset": "AS-002",
       "duration_s": null
     },
     {
       "template": "T-fact_card",
       "label": "3",
-      "headline": "Proizvod je uvršten na Cologne List®",
+      "headline": "Provjerena čistoća *svake serije*",
       "sub": null,
-      "body": "Neovisni laboratorijski test „Anti-Doping (Cologne List)“ iz 2026. odnosi se na varijantu bez okusa.",
+      "body": "Provjerena čistoća svake serije proizvoda 100% Kreatin – GymBeam.",
       "items": [],
       "cta": null,
       "refs": [
-        "F-030",
-        "F-014",
-        "F-006"
+        "F-028",
+        "F-003"
       ],
-      "asset": null,
+      "asset": "AS-003",
       "duration_s": null
     },
     {
       "template": "T-fact_card",
       "label": "4",
-      "headline": "Proizvedeno u Njemačkoj",
+      "headline": "S oznakama *IFS, ISO i HACCP*",
       "sub": null,
-      "body": "S oznakama IFS, ISO i HACCP.",
+      "body": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.",
       "items": [],
       "cta": null,
       "refs": [
         "F-025",
-        "F-027"
+        "F-023"
       ],
-      "asset": null,
+      "asset": "AS-002",
       "duration_s": null
     },
     {
       "template": "T-cta_end",
       "label": null,
-      "headline": "Čisti kreatin monohidrat, bez punila",
+      "headline": "100 % mikronizirani *kreatin monohidrat*",
       "sub": null,
       "body": null,
       "items": [
-        "Svaka serija neovisno testirana",
-        "Testirano metodom HPLC",
         "Uvršten na Cologne List®",
-        "IFS · ISO · HACCP",
+        "Testirano metodom HPLC",
+        "Provjerena čistoća svake serije",
         "Proizvedeno u Njemačkoj",
-        "200 mesh · pogodno za vegane"
+        "IFS · ISO · HACCP",
+        "200 mesh, pogodno za vegane"
       ],
       "cta": "Spremite za sljedeću kupnju",
       "refs": [
-        "F-024",
-        "F-029",
-        "F-028",
-        "F-030",
+        "F-022",
+        "F-026",
         "F-027",
+        "F-028",
+        "F-023",
         "F-025",
-        "F-033",
+        "F-029",
         "F-031"
       ],
       "asset": "AS-003",
       "duration_s": null
     }
   ],
-  "alt_text": "Karusel od 6 slajdova: pakiranje 100% Kreatin – GymBeam, naslov „Kako znate da je kreatin čist?“, četiri numerirane kartice s provjerama i završni popis za spremanje uz pakiranje.",
+  "alt_text": "Karusel: fotografija proizvoda 100% Kreatin – GymBeam s naslovom, četiri numerirane kartice s pakiranjem u krugu (Cologne List®, HPLC, čistoća svake serije, IFS · ISO · HACCP) i završni popis.",
   "gaps": [
-    "F-015 and F-016 (2026 independent lab tests on the green apple and mango–marakuja 750 g variants) are kept only in the caption, each with its own year and variant, so they don't look like part of per-batch testing (L-20261128-1731-01). Slide 2 cites only F-029.",
-    "HPLC, IFS, ISO, HACCP and Cologne List® are not explained, because no verified facts describe what they mean. Slide 3 has no body for this reason.",
-    "The 'mikronizirani' wording from F-033 is in the caption only. The checklist item on slide 6 says '200 mesh' to stay within the 34-character limit.",
-    "Before publishing, confirm that AS-002 and AS-003 show the current orange pouch and are not promo bundles (A-012).",
-    "There is no save data in the dataset (A-020), so set the KPI baseline from this post's own insights."
+    "The post's CTA was reworded from 'Spremite objavu 📌 da vam provjera bude pri ruci…' to 'Spremite objavu i imajte provjeru pri ruci… 📌'. This avoids the 'da + present' form and puts the emoji at the end of the line. The meaning is the same.",
+    "F-015 (active-ingredients test) is named on slide 2 only within its scope: 2026, the variant flavoured green apple. It is a separate sentence with no 'i' or 'također', so it does not read as part of the HPLC or per-batch testing (L-20261128-1731-01).",
+    "F-014 (the 2026 Anti-Doping/Cologne List lab test on the unflavoured variant) was left out on purpose, so nothing reads as an anti-doping guarantee. Slide 2 uses only F-026, 'uvršten na Cologne List®'.",
+    "F-030 ('min. 70 % prolazi kroz sito 200 mesh') is not used. The slide limits leave no room to explain it properly; it fits the alternative label-reading concept.",
+    "There is no saves baseline (A-021, A-027), so this post sets the reference value.",
+    "The asset split is AS-003 on 3 of 6 slides, AS-002 on 2 and AS-004 on 1, so no asset is on more than half of the slides."
   ]
 }

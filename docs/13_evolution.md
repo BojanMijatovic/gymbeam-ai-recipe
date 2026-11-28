@@ -140,6 +140,10 @@ Before (the delivered run) and after (the delivered copy with keywords marked, t
 
 Two old language errors came back ("neovisno se testira", "Wheyja") although rules for them existed: the rules only reported. With the author's approval the copy and plan checks now apply the language list before QA, and two learned prompt rules went in.
 
+**Second unattended run with all follow-ups** (`runs/20261128-2105_gymbeam-hr`, 17 min, 21 calls): carousel 4.0 with no major finding, reel 3.7, image 4.0, no blocker. It exposed two more things before the final run:
+- the synthesis chose the caption range itself (500, 500, 600 characters in three runs), so code now measures it from the brand's own captions (150–450);
+- the flavour-name rule had brought English variant names ('Gourmet vanilla') next to Croatian ones, so the copy now uses the shop's Croatian names.
+
 The dry run's own copy, re-rendered with the changed templates (no AI):
 
 ![The dry run's posts with the follow-up templates](evolution/d42_dryrun_after.jpg)

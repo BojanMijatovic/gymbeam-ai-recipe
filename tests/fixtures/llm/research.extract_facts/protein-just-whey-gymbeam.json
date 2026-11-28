@@ -28,7 +28,7 @@
       "attribute": "composition",
       "value": "koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)",
       "unit": null,
-      "quote": "koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)"
+      "quote": "Objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)"
     },
     {
       "attribute": "size",
@@ -50,7 +50,7 @@
     },
     {
       "attribute": "composition",
-      "value": "šest probavnih enzima: pet u kompleksu DigeZyme® te bromelain",
+      "value": "šest probavnih enzima: pet u kompleksu DigeZyme® i bromelain",
       "unit": null,
       "quote": "šest probavnih enzima – pet u patentiranom kompleksu DigeZyme® te bromelain"
     },
@@ -62,7 +62,7 @@
     },
     {
       "attribute": "composition",
-      "value": "dodani magnezij, cink, vitamini B6 i E; kalcij iz sirutke",
+      "value": "dodani magnezij, cink, vitamini B6 i E; kalcij prirodno iz sirutke",
       "unit": null,
       "quote": "Magnezij, cink i vitamini B6 i E dodani su u smjesu, a kalcij prirodno potječe iz sirutke."
     },
@@ -100,17 +100,17 @@
       "attribute": "composition",
       "value": "voćni okusi sadrže prah liofiliziranog voća",
       "unit": null,
-      "quote": "Voćni okusi sadrže prah od liofiliziranog"
+      "quote": "Voćni okusi sadrže prah od liofiliziranog , odnosno zamrzavanjem osušenog voća."
     },
     {
-      "attribute": "form",
+      "attribute": "manufacturer",
       "value": "membranska ultrafiltracija pri niskim temperaturama",
       "unit": null,
       "quote": "prolazi membransku ultrafiltraciju pri niskim temperaturama"
     },
     {
       "attribute": "manufacturer",
-      "value": "proizvodi se u vlastitom pogonu",
+      "value": "proizvodnja u vlastitom pogonu",
       "unit": null,
       "quote": "Gotov proteinski proizvod proizvodimo u vlastitom pogonu"
     },
@@ -140,9 +140,9 @@
     },
     {
       "attribute": "flavour",
-      "value": "bez okusa – bez sladila i aroma",
+      "value": "bez okusa – čista sirutka",
       "unit": null,
-      "quote": "Ako ne želite sladila ni arome, odaberite verziju bez okusa – to je čista sirutka i ništa drugo."
+      "quote": "odaberite verziju bez okusa – to je čista sirutka i ništa drugo"
     },
     {
       "attribute": "usage_on_label",
@@ -152,9 +152,15 @@
     },
     {
       "attribute": "usage_on_label",
-      "value": "verzija bez okusa za pečenje i slane recepte",
+      "value": "verzija bez okusa za pečenje ili slane recepte",
       "unit": null,
       "quote": "Možete je upotrijebiti i za pečenje ili u slanim receptima."
+    },
+    {
+      "attribute": "form",
+      "value": "dobro se otapa, glatka tekstura",
+      "unit": null,
+      "quote": "Sirutka obrađena membranskim postupkom dobro se otapa"
     },
     {
       "attribute": "diet",
@@ -164,19 +170,25 @@
     },
     {
       "attribute": "marketing_statement",
-      "value": "bjelančevine doprinose povećanju i održavanju mišićne mase",
+      "value": "doprinose povećanju i održavanju mišićne mase",
       "unit": null,
       "quote": "Just Whey stoga pruža vrlo probavljive i iskoristive bjelančevine koje doprinose povećanju i održavanju mišićne mase."
     },
     {
       "attribute": "marketing_statement",
-      "value": "sastav ne opterećuje probavu",
+      "value": "PDCAAS 1,00",
+      "unit": null,
+      "quote": "sirutka postiže najvišu moguću vrijednost PDCAAS 1,00"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "ne opterećuje probavu",
       "unit": null,
       "quote": "Sastav koji ne opterećuje probavu"
     },
     {
       "attribute": "marketing_statement",
-      "value": "cink doprinosi testosteronu i imunitetu",
+      "value": "cink doprinosi razini testosterona i imunitetu",
       "unit": null,
       "quote": "doprinosi održavanju normalne razine testosterona u krvi i normalnoj funkciji imunološkog sustava."
     },
@@ -193,23 +205,17 @@
       "quote": "doprinosi zaštiti stanica od oksidativnog stresa."
     },
     {
-      "attribute": "marketing_statement",
-      "value": "dobro se otapa, glatka tekstura",
-      "unit": null,
-      "quote": "Tekstura je glatka, bez pjeskastog osjećaja na jeziku."
-    },
-    {
       "attribute": "brand_claim",
-      "value": "mikronutrijenti kojih nema u uobičajenim proteinima",
+      "value": "mikronutrijenti kojih nema u uobičajenim proizvodima",
       "unit": null,
       "quote": "mikronutrijenti koji se ne nalaze u uobičajenim proteinskim pripravcima"
     }
   ],
   "gaps": [
-    "pakiranje (veličina) nije navedeno",
+    "pakiranje (veličina pakiranja) nije navedeno",
     "broj doza nije naveden",
-    "cijena, popusti, ocjene i broj recenzija nisu navedeni",
-    "dostupnost na zalihi nije navedena",
-    "točne količine magnezija nisu navedene"
+    "cijena, popust, ocjena i broj recenzija nisu navedeni",
+    "nije navedena prikladnost za vegane ni bezglutensku prehranu",
+    "distributer nije naveden"
   ]
 }

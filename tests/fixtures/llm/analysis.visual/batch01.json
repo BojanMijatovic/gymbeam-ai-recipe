@@ -15,25 +15,25 @@
         },
         {
           "hex": "#000000",
-          "role": "accent"
+          "role": "product"
         },
         {
           "hex": "#807164",
           "role": "background"
         },
         {
-          "hex": "#D7D1CF",
-          "role": "background"
+          "hex": "#FFFFFF",
+          "role": "product"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Vertical influencer portrait, product held lower-left",
+      "layout_pattern": "Vertical influencer portrait in home kitchen",
       "photo_or_graphic": "photo",
-      "product_presence": "Orange GymBeam shaker in foreground, bars on table",
+      "product_presence": "Orange GymBeam shaker and bars, lower frame",
       "people_presence": true,
-      "logo_presence": "GymBeam wordmark on shaker and T-shirt",
-      "mood": "Casual home influencer, warm, personal",
+      "logo_presence": "none overlaid; GymBeam on t-shirt and shaker",
+      "mood": "Glamorous, casual influencer at home",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -52,28 +52,28 @@
       "colors": [
         {
           "hex": "#FF4100",
-          "role": "product"
-        },
-        {
-          "hex": "#FF4100",
-          "role": "text"
+          "role": "accent"
         },
         {
           "hex": "#FFFFFF",
           "role": "text"
         },
         {
-          "hex": "#807164",
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#E8E7E6",
           "role": "background"
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold caps caption, white plus orange keyword",
-      "layout_pattern": "Vertical talking-to-camera video, caption bottom-left",
+      "text_style": "Bold sans caps, white plus orange word 'FRIDAY NAPOKON'",
+      "layout_pattern": "Influencer holding shaker to camera, caption bottom-left",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Orange GymBeam shaker held up to camera",
+      "product_presence": "Orange GymBeam shaker held up, supplement jar below",
       "people_presence": true,
-      "logo_presence": "GymBeam wordmark on shaker and T-shirt",
+      "logo_presence": "none overlaid; GymBeam on shaker and t-shirt",
       "mood": "Playful, energetic Black Friday promo",
       "asset_kind": null,
       "transparent_or_plain_background": null,
@@ -97,25 +97,25 @@
         },
         {
           "hex": "#FF4100",
-          "role": "text"
-        },
-        {
-          "hex": "#EEEFEF",
           "role": "accent"
         },
         {
-          "hex": "#807265",
+          "hex": "#EEEEEE",
+          "role": "product"
+        },
+        {
+          "hex": "#807164",
           "role": "background"
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold caps caption, orange-yellow word",
-      "layout_pattern": "Presenter behind product lineup on table",
+      "text_style": "Bold yellow-orange caps subtitle 'KRENUTI OD'",
+      "layout_pattern": "Presenter behind table of Christmas products",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Christmas collection: granola, nut butters, shots, advent boxes",
+      "product_presence": "Advent calendars, granola, nut butter jars, ginger shots",
       "people_presence": true,
-      "logo_presence": "GymBeam on granola box packaging",
-      "mood": "Festive, cosy holiday product presentation",
+      "logo_presence": "none overlaid; GymBeam on packaging",
+      "mood": "Festive, cosy holiday product showcase",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -133,10 +133,6 @@
       "collab_author": "dinohrenar_fitness",
       "colors": [
         {
-          "hex": "#B19E8F",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "product"
         },
@@ -145,18 +141,22 @@
           "role": "product"
         },
         {
-          "hex": "#FFFFFF",
-          "role": "text"
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
         }
       ],
       "text_on_image": true,
-      "text_style": "White subtitle on dark translucent box",
-      "layout_pattern": "Talking head behind product cluster foreground",
+      "text_style": "White sans subtitle on dark translucent box",
+      "layout_pattern": "Talking-head creator behind product lineup",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Multiple GymBeam supplements, creatine pouch prominent",
+      "product_presence": "GymBeam creatine pouch, jars, nut butter foreground",
       "people_presence": true,
-      "logo_presence": "GymBeam on creatine pouch and packaging",
-      "mood": "Informative, calm creator review",
+      "logo_presence": "none overlaid; GymBeam on packaging",
+      "mood": "Calm, informative creator recommendation",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -175,7 +175,7 @@
       "colors": [
         {
           "hex": "#FF4100",
-          "role": "text"
+          "role": "accent"
         },
         {
           "hex": "#FFFFFF",
@@ -191,13 +191,13 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Large bold sans headline, orange and white",
-      "layout_pattern": "Headline top, gym action scene, cart of products",
+      "text_style": "Heavy condensed caps, orange 'BLACK' white 'FRIDAY'",
+      "layout_pattern": "Gym photo, big headline top, products bottom-right",
       "photo_or_graphic": "mixed",
-      "product_presence": "Cart with Thor tubs, protein bars, shaker",
+      "product_presence": "Thor tubs, protein bars, shaker in shopping cart",
       "people_presence": true,
-      "logo_presence": "GymBeam on products only",
-      "mood": "Intense, humorous gym energy",
+      "logo_presence": "none overlaid; GymBeam on products",
+      "mood": "Intense, joyful gym energy",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -215,26 +215,30 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#EEEEEE",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "text"
         },
         {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
           "hex": "#D7D1CF",
+          "role": "product"
+        },
+        {
+          "hex": "#B7482E",
           "role": "product"
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold caps orange two-line headline, centered top",
-      "layout_pattern": "Centered model on plain studio background",
+      "text_style": "Bold orange-red caps, centered two lines",
+      "layout_pattern": "Full-body model centered, headline top on plain backdrop",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Sportswear outfit and hanging clothes held",
+      "product_presence": "GymBeam apparel worn and held on hangers",
       "people_presence": true,
       "logo_presence": "none",
-      "mood": "Light, playful fashion studio",
+      "mood": "Light, playful fashion humour",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,

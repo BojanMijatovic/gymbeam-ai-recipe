@@ -1,143 +1,94 @@
 {
   "caption": {
-    "hook": "Kreatin bez punila – a okus i pakiranje birate vi 🧡",
+    "hook": "Just Whey: što stane u jednu mjericu od 30 g? 🥄",
     "body": [
       {
-        "text": "100% Kreatin – GymBeam je čisti kreatin monohidrat, bez punila i nepotrebnih primjesa.",
+        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.",
         "refs": [
-          "F-004",
-          "F-024"
+          "F-067",
+          "F-068"
         ],
         "kind": "fact"
       },
       {
-        "text": "Birate između varijante bez okusa i okusa limun-limeta, mango-marakuja i zelena jabuka. 🍋",
+        "text": "Objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača.",
         "refs": [
-          "F-006",
-          "F-010",
-          "F-011",
-          "F-013"
+          "F-066",
+          "F-077"
         ],
         "kind": "fact"
       },
       {
-        "text": "Pomiješajte ga u vodi, soku ili proteinskom napitku.",
+        "text": "Proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱",
         "refs": [
-          "F-035"
+          "F-064",
+          "F-065"
         ],
         "kind": "fact"
-      },
-      {
-        "text": "Dostupan je u pakiranjima od 250 g, 500 g, 750 g, 1000 g i 1500 g.",
-        "refs": [
-          "F-007",
-          "F-008",
-          "F-009",
-          "F-005",
-          "F-012"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Pogodno za vegane – kreatin nije životinjskog podrijetla. 🌱",
-        "refs": [
-          "F-031",
-          "F-032"
-        ],
-        "kind": "fact"
-      },
-      {
-        "text": "Izbor je vaš.",
-        "refs": [],
-        "kind": "mood"
       }
     ],
-    "cta": "Odaberite svoj okus i pakiranje – kliknite na link u opisu profila! 🛒",
+    "cta": "Saznajte više na linku u opisu profila! 🛒",
     "hashtags": [
       "#gymbeamhr",
-      "#gbnutrition",
       "#gbfit",
-      "#kreatin"
+      "#gbnutrition",
+      "#whey"
     ]
   },
   "slides": [
     {
       "template": "T-scene_hook",
       "label": null,
-      "headline": "Kreatin bez punila",
-      "sub": "Sastav, okusi i miješanje",
+      "headline": "Just Whey: *mjerica od 30 g*",
+      "sub": "Evo što sadrži",
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
-        "F-024"
+        "F-037",
+        "F-067"
       ],
-      "asset": "AS-002",
+      "asset": "AS-010",
       "duration_s": null
     },
     {
       "template": "T-scene_fact",
-      "label": "01",
-      "headline": "Čisti kreatin monohidrat",
-      "sub": "Bez punila i nepotrebnih primjesa",
-      "body": null,
-      "items": [],
-      "cta": null,
-      "refs": [
-        "F-024"
-      ],
-      "asset": "AS-002",
-      "duration_s": null
-    },
-    {
-      "template": "T-scene_fact",
-      "label": "02",
-      "headline": "Bez okusa",
-      "sub": "Ili limun-limeta, mango-marakuja ili zelena jabuka",
-      "body": null,
-      "items": [],
-      "cta": null,
-      "refs": [
-        "F-006",
-        "F-010",
-        "F-011",
-        "F-013"
-      ],
-      "asset": "AS-003",
-      "duration_s": null
-    },
-    {
-      "template": "T-scene_fact",
-      "label": "03",
-      "headline": "U vodu, sok ili proteinski napitak",
-      "sub": null,
-      "body": null,
-      "items": [],
-      "cta": null,
-      "refs": [
-        "F-035"
-      ],
-      "asset": "AS-004",
-      "duration_s": null
-    },
-    {
-      "template": "T-scene_product",
       "label": null,
-      "headline": "100% Kreatin – GymBeam",
-      "sub": null,
+      "headline": "Najmanje *22 g bjelančevina*",
+      "sub": "u mjerici od 30 g",
       "body": null,
       "items": [],
       "cta": null,
       "refs": [
-        "F-004"
+        "F-067",
+        "F-068"
       ],
-      "asset": "AS-003",
+      "asset": "AS-010",
+      "duration_s": null
+    },
+    {
+      "template": "T-scene_chips",
+      "label": null,
+      "headline": "*Bez punila* i zgušnjivača",
+      "sub": null,
+      "body": null,
+      "items": [
+        "Koncentrat WPC",
+        "Izolat WPI",
+        "Hidrolizat WPH"
+      ],
+      "cta": null,
+      "refs": [
+        "F-066",
+        "F-077"
+      ],
+      "asset": "AS-010",
       "duration_s": null
     },
     {
       "template": "T-scene_cta",
       "label": null,
-      "headline": "Odaberite svoj okus",
+      "headline": "*Saznajte više*",
       "sub": null,
       "body": null,
       "items": [],
@@ -147,12 +98,11 @@
       "duration_s": null
     }
   ],
-  "alt_text": "Reel s pakiranjem 100% Kreatin – GymBeam: natpisi „Kreatin bez punila“, četiri okusa, miješanje u vodu, sok ili proteinski napitak i završni poziv na link u opisu profila.",
+  "alt_text": "Reel u 4 scene, pakiranje Just Whey u krugu. Natpisi: „Just Whey: mjerica od 30 g“, „Najmanje 22 g bjelančevina“, „Bez punila i zgušnjivača“ s čipovima WPC, WPI, WPH, „Saznajte više“.",
   "gaps": [
-    "AS-004 (lifestyle) must be checked before render: no people or hands, current pouch, no promo bundle. If it fails, use AS-002 or AS-003 with a graphic shaker for scene 4.",
-    "Confirm that all four flavours and all five pack sizes are currently sold in Croatia. The caption lists sizes and flavours separately and does not say every flavour comes in every size.",
-    "F-024 ('bez punila i nepotrebnih primjesa') comes from the general product page. Confirm it also holds for the flavoured variants. 'Jedan sastojak' was left out on purpose because flavoured variants may contain flavourings.",
-    "On-screen text is about 37 words, which is about 20 s of reading by the formula. Code scaling to 15–18 s may make scenes S2 and S3 tight. If needed, drop the S1 sub first.",
-    "The visual direction's S1 text 'TRAŽITE KREATIN?' was replaced with 'Kreatin bez punila' per learned rule L-20261128-1746-04 (no generic question in the first scene)."
+    "Only one asset (AS-010) is listed, so the scenes can't alternate assets. AS-010 appears on all three scenes that carry an image (the CTA template takes no asset). A second Just Whey packshot or flavour shot would fix this.",
+    "The hook doesn't use the plan's question 'Što stane u mjericu od 30 g?' because of L-20261128-1731-04 (the first scene must show a concrete fact or number, not a generic question) and L-20261127-1426-02 (the hook must name the product). It reads 'Just Whey: mjerica od 30 g' (F-067). The question moved to the caption hook.",
+    "The caption carries one supporting fact (made in Germany from the milk of grass-fed cows, F-064/F-065), per the task's 'at most one supporting fact' and the 450-character limit. These caption key messages were left out: BCAA 6,5 g (F-069), the DigeZyme® enzymes (F-070/F-071), mixing in 200–300 ml (F-086/F-088), and the independent lab tests and CoA documents (F-081/F-082). They could go in a follow-up post or a pinned comment.",
+    "The fact scene has no separate number label: '22 g' is 4 characters and the label slot allows 3. The number is set in the accent colour inside the headline ('Najmanje *22 g bjelančevina*'), so 'najmanje' stays next to it."
   ]
 }

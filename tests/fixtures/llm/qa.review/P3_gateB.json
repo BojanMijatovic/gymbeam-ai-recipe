@@ -1,0 +1,28 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "caption.body[1]",
+      "span": "Objedinjuje tri izvora bjelančevina sirutke",
+      "issue": "The sentence has no stated subject. Right after body[0], whose subject is \"Jedna mjerica\" (feminine), it reads as if the scoop combines the three whey sources. The next sentence, \"Proizveden je…\", is masculine, so its subject also has to be taken from the hook.",
+      "fix": "Just Whey objedinjuje tri izvora bjelančevina sirutke: …",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The GymBeam JUST WHEY tub (Chocolate Milkshake) is shown whole inside the circle in all scenes, and the name is easy to read at feed size. On the cover/scene 1 the sub line \"Evo što sadrži Just Whey\" sits very close to the outer dark ring but doesn't overlap it. The copy never names a flavour, so showing the chocolate pack is fine."
+  },
+  "rubric": {
+    "goal_fit": 3,
+    "brand_fit": 3,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 5,
+    "coherence": 4,
+    "notes": "All claims are backed by F-064–F-077, and there are no prices, promos or health claims. The type is big, bold and in high contrast, so it reads well on mobile. The orange #FF4500-style accent and the GymBeam wordmark match the brand. The concept promises to open a 30 g scoop, but no scene shows a scoop or powder. Every scene repeats the same static pack render in a circle, so the 'what fits in a scoop' payoff never shows up on screen and the hook feels flat for a reel. Closest reference: 11.jpg (product-led reel with the pack and shaker on a dark kitchen counter, a bold caption overlay with an orange accent word, and the caption CTA \"Kliknite na link u opisu profila! 🛒\"). The biggest difference is that the brand feed is live-action, handheld footage with real products in real settings. This post is a flat graphic template with a 3D render, so it reads more like an ad card than a GymBeam HR reel. The caption tone (formal vi, light emoji, 🛒 CTA) fits the feed."
+  },
+  "top_improvement": "Make the visuals match the hook. Show a real 30 g scoop of Just Whey powder, for example a scoop dipping into the tub or a heaped scoop on a counter, instead of repeating the static pack render in all four scenes. Then 'Što stane u mjericu od 30 g?' gets a visible payoff, and the reel matches the brand's live-action product style."
+}

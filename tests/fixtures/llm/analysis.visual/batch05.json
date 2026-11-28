@@ -19,7 +19,7 @@
         },
         {
           "hex": "#B7482E",
-          "role": "accent"
+          "role": "product"
         },
         {
           "hex": "#000000",
@@ -30,9 +30,9 @@
       "text_style": null,
       "layout_pattern": null,
       "photo_or_graphic": "graphic",
-      "product_presence": "Just Whey 2 kg tub, centred, full view",
+      "product_presence": "Just Whey 2 kg tub, centred, full frame",
       "people_presence": false,
-      "logo_presence": "GymBeam logo on label, center",
+      "logo_presence": "on-pack label only",
       "mood": "clean, neutral studio packshot",
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
@@ -56,7 +56,7 @@
         },
         {
           "hex": "#FFFFFF",
-          "role": "product"
+          "role": "ui"
         },
         {
           "hex": "#B19E8F",
@@ -64,16 +64,16 @@
         },
         {
           "hex": "#000000",
-          "role": "text"
+          "role": "product"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Product left, gift cutout right with plus marker",
-      "photo_or_graphic": "mixed",
-      "product_presence": "Just Whey tub left, gift socks right",
+      "layout_pattern": "Tub left, gift socks right with plus marker",
+      "photo_or_graphic": "graphic",
+      "product_presence": "Just Whey 2 kg tub plus three pairs of socks",
       "people_presence": false,
-      "logo_presence": "GymBeam on label and socks",
+      "logo_presence": "large faded brand mark in background",
       "mood": "bold promotional bundle",
       "asset_kind": "other",
       "transparent_or_plain_background": false,
@@ -97,24 +97,24 @@
         },
         {
           "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#B19E8F",
           "role": "product"
         },
         {
           "hex": "#000000",
           "role": "product"
-        },
-        {
-          "hex": "#B19E8F",
-          "role": "product"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Product left, gift cutout right with plus marker",
-      "photo_or_graphic": "mixed",
-      "product_presence": "Just Whey 1 kg tub, gift T-shirts",
+      "layout_pattern": "Tub left, gift T-shirts right with plus marker",
+      "photo_or_graphic": "graphic",
+      "product_presence": "Just Whey 1 kg tub plus white and black T-shirts",
       "people_presence": false,
-      "logo_presence": "GymBeam on label and T-shirts",
+      "logo_presence": "large faded brand mark in background",
       "mood": "bold promotional bundle",
       "asset_kind": "other",
       "transparent_or_plain_background": false,
@@ -138,24 +138,24 @@
         },
         {
           "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#807164",
           "role": "product"
         },
         {
           "hex": "#000000",
           "role": "product"
-        },
-        {
-          "hex": "#807164",
-          "role": "accent"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Product left, gift cutout right with plus marker",
-      "photo_or_graphic": "mixed",
-      "product_presence": "Smaller Just Whey tub, gift T-shirts",
+      "layout_pattern": "Jar left, gift T-shirts right with plus marker",
+      "photo_or_graphic": "graphic",
+      "product_presence": "Just Whey smaller jar plus white and black T-shirts",
       "people_presence": false,
-      "logo_presence": "GymBeam on label and T-shirts",
+      "logo_presence": "large faded brand mark in background",
       "mood": "bold promotional bundle",
       "asset_kind": "other",
       "transparent_or_plain_background": false,
@@ -178,25 +178,25 @@
           "role": "background"
         },
         {
-          "hex": "#000000",
-          "role": "product"
-        },
-        {
           "hex": "#FFFFFF",
-          "role": "product"
+          "role": "ui"
         },
         {
           "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
           "role": "product"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Product left, gift cutout right with plus marker",
-      "photo_or_graphic": "mixed",
-      "product_presence": "Just Whey 1 kg tub, two black T-shirts",
+      "layout_pattern": "Tub left, two black gift T-shirts right, plus marker",
+      "photo_or_graphic": "graphic",
+      "product_presence": "Just Whey 1 kg tub plus two black T-shirts",
       "people_presence": false,
-      "logo_presence": "GymBeam on label and T-shirts",
+      "logo_presence": "large faded brand mark in background",
       "mood": "bold promotional bundle",
       "asset_kind": "other",
       "transparent_or_plain_background": false,

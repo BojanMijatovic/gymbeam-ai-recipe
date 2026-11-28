@@ -3,30 +3,23 @@
   "language": [
     {
       "where": "caption.cta",
-      "span": "Saznajte više na linku u opisu profila.",
-      "issue": "\"na linku\" is a colloquial calque. Standard Croatian uses \"poveznica\" with \"putem\" or \"u\".",
-      "fix": "Saznajte više putem poveznice u opisu profila.",
+      "span": "da vam provjera bude pri ruci kod sljedeće kupnje kreatina",
+      "issue": "The purpose clause uses \"da\" + present, which standard Croatian prefers to replace with \"kako bi\". \"Kod\" in a time sense is colloquial. \"Provjera\" (singular) is also vague because the post contains several checks.",
+      "fix": "kako bi vam popis provjera bio pri ruci pri sljedećoj kupnji kreatina",
       "severity": "minor"
     },
     {
-      "where": "caption.body[1]",
-      "span": "proveden je na varijanti zelena jabuka",
-      "issue": "The flavour name sits next to \"varijanti\" in the nominative, which reads unnaturally. In Croatian it should be declined or phrased as \"s okusom\".",
-      "fix": "proveden je na varijanti s okusom zelene jabuke",
+      "where": "slide6.items",
+      "span": "Uvršten na Cologne List® / Testirano metodom HPLC / Proizvedeno u Njemačkoj / Pogodno za vegane",
+      "issue": "The checklist mixes grammatical gender. \"Uvršten\" is masculine (kreatin/proizvod), while the other items are neuter. A checklist reads better when every item agrees.",
+      "fix": "Uvršten na Cologne List® / Testiran metodom HPLC / Proizveden u Njemačkoj / Pogodan za vegane (the same change applies to the slide 2 and 3 headlines)",
       "severity": "minor"
     },
     {
-      "where": "caption.body[2]",
-      "span": "proveden je na varijanti mango – marakuja 750 g",
-      "issue": "Same problem: the flavour name is left undeclined after \"varijanti\".",
-      "fix": "proveden je na varijanti s okusom manga i marakuje (750 g)",
-      "severity": "minor"
-    },
-    {
-      "where": "caption.body[0]",
-      "span": "Svaka serija 100% Kreatin – GymBeam neovisno se testira",
-      "issue": "The product name is placed straight after \"serija\" with no genitive link, so the sentence reads awkwardly.",
-      "fix": "Svaka serija proizvoda 100% Kreatin – GymBeam neovisno se testira",
+      "where": "alt_text",
+      "span": "fotografija 100% Kreatin – GymBeam",
+      "issue": "The product name is left in the nominative after \"fotografija\". Without a governing noun this reads as ungrammatical.",
+      "fix": "fotografija proizvoda 100% Kreatin – GymBeam",
       "severity": "minor"
     }
   ],
@@ -34,16 +27,16 @@
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "Slides 1 and 6 show the unflavoured GymBeam Creatine Monohydrate pouch (\"100% Pure micronised\"). The GymBeam logo and the product name can be read at feed size. The pouch sits fully inside its circle and nothing covers it. The caption mentions the green apple and mango–passion fruit variants only as the samples used in lab tests, not as the product shown, so the image does not conflict with the text."
+    "note": "Every slide shows the GymBeam Creatine Monohydrate Unflavoured pouch. The GymBeam logo and the \"Creatine Monohydrate\" name are readable at feed size, including the smaller pack in the slide 6 circle. No text covers or crops the pack. The pack matches the unflavoured 100% kreatin named in the copy."
   },
   "rubric": {
     "goal_fit": 4,
-    "brand_fit": 4,
-    "hook": 4,
+    "brand_fit": 3,
+    "hook": 3,
     "clarity": 4,
     "readability": 4,
-    "coherence": 3,
-    "notes": "The orange, black and white palette, bold grotesque type, the GymBeam logo on every slide and the formal \"vi\" address all fit the brand. The cover question is a strong hook for saves, and the end slide works well as a checklist to save. Coherence suffers in two places. First, the plan promised one check per slide including composition (pure monohydrate, no fillers, 200 mesh), but there are only 4 numbered checks, and composition only shows up as the headline and last bullet of the end slide. Second, the body on slide 4 (\"…odnosi se na varijantu bez okusa\") reads like a disclaimer rather than a check readers can use, and it weakens the Cologne List point. Slides 2–5 are text-only on white with a lot of empty space above. They read fine but feel a bit sparse. All text is large enough to read on a phone."
+    "coherence": 4,
+    "notes": "The post fits a saves goal well: numbered proof cards, a final checklist and two save CTAs (cover and slide 6). The hook promises to explain what \"provjereno\" means, but slides 2 and 3 only name the proof (Cologne List, HPLC) and add no explanatory body line. Slides 4 and 5 do have one, so the cards are inconsistent and the explainer promise is only partly kept. The cover headline is mostly the product name, so the hook is weaker than a question would be. Brand: the closest reference is the Black Friday tiles in 00_grid (GymBeam orange, heavy uppercase sans, white/black type). The biggest difference is that the feed is built on lifestyle photos and reels with text overlays and energetic, emoji-heavy captions. This post uses flat graphic cards with a cut-out pack and a drier, factual caption. People are ruled out by the brief, so I did not mark the post down for leaving them out. Mobile readability is good thanks to large headlines and strong contrast. The lower-left white space on slides 2 and 4 feels empty."
   },
-  "top_improvement": "Add the missing fifth numbered check slide, \\\"5 – Čisti kreatin monohidrat, bez punila · mikronizirani 200 mesh\\\" (F-024, F-033, F-034), so the carousel gives one check per slide as planned. Also replace the body on slide 4, which reads like a disclaimer about the unflavoured variant, with a short neutral line or no body at all."
+  "top_improvement": "Add a short body line to slides 2 and 3 so each card explains its check, as the hook promises. Use only wording the facts support, for example on slide 2: \\\"Neovisni laboratorijski test, 2026.\\\" (F-014), and on slide 3: \\\"Laboratorijski testirano, neovisni test 2026.\\\" (F-027/F-017). This also matches the body-line structure of slides 4 and 5."
 }

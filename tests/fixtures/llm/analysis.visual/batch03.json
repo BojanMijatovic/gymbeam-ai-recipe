@@ -12,20 +12,16 @@
         {
           "hex": "#FF4100",
           "role": "accent"
-        },
-        {
-          "hex": "#CAB7B1",
-          "role": "accent"
         }
       ],
       "text_on_image": false,
       "text_style": null,
-      "layout_pattern": "Full-bleed illustration, single figure centred",
+      "layout_pattern": "Full-bleed illustration, woman lunging on sunset boulevard",
       "photo_or_graphic": "graphic",
       "product_presence": "none",
       "people_presence": true,
       "logo_presence": "none",
-      "mood": "Retro neon sunset, GTA-style AI illustration, playful",
+      "mood": "Playful retro GTA-style neon sunset",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -52,8 +48,8 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold uppercase caption, white plus orange keyword",
-      "layout_pattern": "Full-bleed nature footage with lower caption text",
+      "text_style": "Bold uppercase sans caption, white plus orange word",
+      "layout_pattern": "Full-frame nature shot, caption lower-left",
       "photo_or_graphic": "video_frame",
       "product_presence": "none",
       "people_presence": false,
@@ -89,13 +85,13 @@
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold white text on orange box, white subline",
-      "layout_pattern": "Product held toward camera, headline top-left",
+      "text_style": "Bold sans; white on orange label box, white subline",
+      "layout_pattern": "Hand holds jar to camera, headline top-left",
       "photo_or_graphic": "video_frame",
-      "product_presence": "Glowy Hair supplement bottle held in hand, mid-frame",
+      "product_presence": "Glowy Hair jar held toward camera, centre",
       "people_presence": true,
       "logo_presence": "none",
-      "mood": "Soft, warm, beauty/wellness",
+      "mood": "Soft, warm, wellness lifestyle",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -117,22 +113,18 @@
           "role": "accent"
         },
         {
-          "hex": "#000000",
-          "role": "background"
-        },
-        {
           "hex": "#FFFFFF",
           "role": "text"
         }
       ],
       "text_on_image": true,
-      "text_style": "Bold uppercase headlines, orange/white on dark",
-      "layout_pattern": "Mostly people-led reels, creators with products",
+      "text_style": "Bold uppercase headlines, orange and white",
+      "layout_pattern": "Creator-led video tiles, Black Friday graphic overlays",
       "photo_or_graphic": "mixed",
-      "product_presence": "Products in hands and tabletop setups",
+      "product_presence": "Products in hand and on tables",
       "people_presence": true,
-      "logo_presence": "Orange G logo avatar",
-      "mood": "Energetic, creator-driven, Black Friday promo",
+      "logo_presence": "Orange G avatar; logo on apparel",
+      "mood": "Energetic, promotional, creator-driven",
       "asset_kind": null,
       "transparent_or_plain_background": null,
       "label_legible": null,
@@ -150,12 +142,12 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#FFFFFF",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
         },
         {
           "hex": "#A8A69F",
@@ -165,10 +157,10 @@
       "text_on_image": false,
       "text_style": null,
       "layout_pattern": null,
-      "photo_or_graphic": null,
-      "product_presence": "Front-facing pouch, centred",
+      "photo_or_graphic": "photo",
+      "product_presence": "Front-facing creatine pouch, centred",
       "people_presence": false,
-      "logo_presence": null,
+      "logo_presence": "GymBeam wordmark on pack",
       "mood": null,
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
@@ -187,12 +179,12 @@
       "collab_author": null,
       "colors": [
         {
-          "hex": "#FFFFFF",
-          "role": "background"
-        },
-        {
           "hex": "#FF4100",
           "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
         },
         {
           "hex": "#A8A69F",
@@ -202,10 +194,10 @@
       "text_on_image": false,
       "text_style": null,
       "layout_pattern": null,
-      "photo_or_graphic": null,
-      "product_presence": "Three-quarter angled pouch, centred",
+      "photo_or_graphic": "photo",
+      "product_presence": "Three-quarter angled creatine pouch, centred",
       "people_presence": false,
-      "logo_presence": null,
+      "logo_presence": "GymBeam wordmark front and side",
       "mood": null,
       "asset_kind": "packshot",
       "transparent_or_plain_background": true,
@@ -216,7 +208,7 @@
     }
   ],
   "profile": {
-    "bio": "GymBeam - Fitness, lifestyle i prehrana. Najveći europski one-stop shop za svaki sport. Više od 10.000 proizvoda na zalihi. Prehrana • Oprema • Odjeća. Pratite... linkin.bio/gymbeamhr",
+    "bio": "GymBeam - Fitness, lifestyle i prehrana. Najveći europski one-stop shop za svaki sport. Više od 10.000 proizvoda na zalihi. Prehrana • Oprema • Odjeća. Pratite... (truncated) linkin.bio/gymbeamhr",
     "followers": "42,2 хиљ.",
     "highlights": [
       "Zajednica",
