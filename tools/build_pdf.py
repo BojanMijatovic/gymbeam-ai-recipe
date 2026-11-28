@@ -31,7 +31,30 @@ p, li { margin: 0 0 3pt; } ul { margin: 0 0 3pt; padding-left: 13pt; }
 table { border-collapse: collapse; width: 100%%; margin: 2pt 0 4pt; font-size: 8pt; }
 th, td { border-bottom: 0.5pt solid #ccc; padding: 2pt 4pt; text-align: left; vertical-align: top; }
 th { background: #f3f3f3; } code { font-size: 7.8pt; } a { color: #111; }
+img { width: 100%%; margin: 2pt 0 3pt; }
 """
+
+
+def thumbnail_strip(run: Path, out: Path) -> Path:
+    """The first frame of each delivered post side by side, so the PDF shows what was made."""
+    from PIL import Image
+
+    frames = []
+    for folder in sorted((run / "delivery").glob("objava_*")):
+        for name in ("slide_01.png", "image.png", "cover.png"):
+            if (folder / name).exists():
+                frames.append(Image.open(folder / name).convert("RGB"))
+                break
+    h = 420
+    frames = [im.resize((round(im.width * h / im.height), h), Image.LANCZOS) for im in frames]
+    strip = Image.new("RGB", (sum(im.width for im in frames) + 16 * (len(frames) - 1), h), "white")
+    x = 0
+    for im in frames:
+        strip.paste(im, (x, 0))
+        x += im.width + 16
+    out.parent.mkdir(parents=True, exist_ok=True)
+    strip.save(out, optimize=True)
+    return out
 
 
 def main() -> int:
@@ -54,7 +77,9 @@ def main() -> int:
         posts.append({"concept": p["concept_title_hr"], "format": p["format"], "goal": p["goal"], "retries": q["retries"],
                       "rubric_mean": q["rubric_mean"],
                       "blockers": sum(1 for r in res if not r["passed"] and r["severity"] == "blocker"),
-                      "majors": sum(1 for r in res if not r["passed"] and r["severity"] == "major")})
+                      "majors": sum(1 for r in res if not r["passed"] and r["severity"] == "major"),
+                      "minors": sum(1 for r in res if not r["passed"] and r["severity"] == "minor")})
+    thumbs = thumbnail_strip(run, a.out.with_name(a.out.stem + "_posts.png"))
     proj = Path.home() / ".claude" / "projects" / ("-" + str(ROOT).strip("/").replace("/", "-"))
     from datetime import timedelta
     time = analyse(sorted(proj.glob("*.jsonl")), timedelta(minutes=30))
@@ -69,7 +94,10 @@ def main() -> int:
         author=a.author, date=date.today().isoformat(), run_id=run.name, posts=posts, time=time, run=qa["run"],
         model=", ".join(models) or "claude-opus-5-5", checks_mvp=20, assets_total=len(review),
         assets_excluded=sum(1 for v in review.values() if not v.get("usable_in_posts")),
-        refinement=a.refinement, clean_room=a.clean_room, self_tests=str(tests))
+        refinement=a.refinement, clean_room=a.clean_room, self_tests=str(tests), thumbs=thumbs.name,
+        sessions=sum(1 for d in (ROOT / "learning").iterdir() if d.is_dir()),
+        applied=len((__import__("yaml").safe_load((ROOT / "learning" / "ledger.yaml").read_text(encoding="utf-8")) or {}).get("applied") or []),
+        threshold=qa.get("thresholds", {}).get("rubric_min_mean", 4.0))
     words = len(re.sub(r"[|#*`\-]", " ", md).split())
     if "TODO" in md:
         print("✗ placeholders left:", re.findall(r"TODO[^|\n]*", md))
