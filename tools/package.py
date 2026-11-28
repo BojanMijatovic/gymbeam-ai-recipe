@@ -63,9 +63,16 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def copy_run(run: Path, stage: Path) -> None:
-    """Copy the run folder. Media in 05_posts/ that delivery/ holds byte for byte ship once (from delivery/),
-    which keeps the ZIP under the e-mail limit; a note in each post folder says where the files are."""
+MEDIA = {".png", ".jpg", ".jpeg", ".mp4", ".svg", ".webp"}
+
+
+def copy_run(run: Path, stage: Path, shipped: dict[str, str] | None = None) -> dict[str, str]:
+    """Copy the run folder. Media in 05_posts/ that delivery/ holds byte for byte ship once (from delivery/), and an
+    extra run's images identical to ones already shipped are left out (listed in SHARED_FILES.txt), which keeps the
+    ZIP under the e-mail limit. Returns {sha256: shipped path} of the media this run shipped."""
+    shipped = {} if shipped is None else shipped
+    earlier = dict(shipped)          # only media shipped with an earlier run count as duplicates
+    shared: list[str] = []
     dst_root = stage / "runs" / run.name
     delivered = {_sha(f): f.relative_to(run) for f in (run / "delivery").rglob("*")
                  if f.is_file() and f.suffix.lower() in {".png", ".jpg", ".mp4"}} if (run / "delivery").exists() else {}
@@ -77,14 +84,25 @@ def copy_run(run: Path, stage: Path) -> None:
         if rel.parts[0] == "05_posts" and f.suffix.lower() in {".png", ".jpg", ".mp4"} and _sha(f) in delivered:
             moved.setdefault(dst_root / rel.parent, []).append(f"{f.name} → {delivered[_sha(f)]}")
             continue
+        if f.suffix.lower() in MEDIA:
+            h = _sha(f)
+            if h in earlier:
+                shared.append(f"{rel} → {earlier[h]}")
+                continue
+            shipped.setdefault(h, f"runs/{run.name}/{rel}")
         dst = dst_root / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, dst)
+    if shared:
+        (dst_root / "SHARED_FILES.txt").write_text(
+            "These files are byte for byte identical to files shipped with another run and are left out here:\n"
+            + "\n".join(f"- {x}" for x in sorted(shared)) + "\n", encoding="utf-8")
     for folder, lines in moved.items():
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "MEDIA_IN_DELIVERY.txt").write_text(
             "These rendered files are identical to the delivered ones and ship once, in delivery/:\n"
             + "\n".join(f"- {x}" for x in sorted(lines)) + "\n", encoding="utf-8")
+    return shipped
 
 
 def unlink_internal_docs(stage: Path) -> None:
@@ -130,9 +148,9 @@ def main() -> int:
         for rel in EXCLUDE_DOCS:
             (stage / rel).unlink(missing_ok=True)
         shrink_instagram(stage)
-        copy_run(run, stage)
+        shipped = copy_run(run, stage)
         for extra in a.extra_run:
-            copy_run(extra.resolve(), stage)
+            copy_run(extra.resolve(), stage, shipped)
         unlink_internal_docs(stage)
         pdf = ROOT / "submission" / "recipe_overview.pdf"  # git-ignored until final; shipped from the working tree
         if pdf.exists():
@@ -149,7 +167,7 @@ def main() -> int:
                     z.write(f, f.relative_to(stage.parent))
         size_mb = a.out.stat().st_size / 1e6
         files = sorted((f for f in stage.rglob("*") if f.is_file()), key=lambda f: -f.stat().st_size)
-        print(f"{a.out.relative_to(ROOT)}: {size_mb:.1f} MB, {len(files)} files; secret scan clean")
+        print(f"{a.out.relative_to(ROOT) if a.out.resolve().is_relative_to(ROOT) else a.out}: {size_mb:.1f} MB, {len(files)} files; secret scan clean")
         if size_mb > a.max_mb:
             print(f"✗ larger than {a.max_mb} MB — largest files:")
             for f in files[:10]:
