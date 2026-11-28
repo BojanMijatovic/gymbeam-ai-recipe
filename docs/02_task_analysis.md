@@ -75,11 +75,11 @@ Not "more AI". It means **deliberate decisions about where AI adds value and whe
 - Clean-room re-run before submission
 
 ### Nice-to-have (only if time allows, in this order of priority)
-1. Optional generative-image plugin (AI backgrounds) behind a provider switch
+1. Optional generative-image plugin (AI backgrounds) behind a provider switch (researched candidate: Higgsfield, D34 — next version)
 2. Same recipe run on a second brand (e.g. Dida Boža) — one post as proof of generality
 3. Small web form for the interactive brief
 
 ### Out of scope
 - Publishing to Instagram
 - Implementing the learning loop (proposal only, as the task allows)
-- Generative video / AI people / influencer likeness
+- Generative video in this version (Higgsfield researched for motion backgrounds in the next version, D34) / AI people / influencer likeness

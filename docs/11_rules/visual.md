@@ -53,7 +53,9 @@ Rules for templates, rendering and (optional) generated backgrounds. Brand-speci
 
 - No people on visuals (decision D7). Lifestyle images from the webshop that contain people are excluded during asset selection.
 
-## 7. Generated backgrounds (optional provider only — deferred, not in MVP)
+## 7. Generated backgrounds (optional provider only — deferred, not in MVP; first candidate: Higgsfield, D34)
+
+The rules apply to still images and to generated video alike: every frame of a video background must meet them.
 
 | Must | Must not |
 |---|---|

@@ -222,3 +222,15 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Variety (second learning session, L-20261127-1500-02):** the stage alternates sides on neighbouring fact slides (the logo moves to the other side) and on reel fact scenes. The hook, product and CTA frames stay centred as anchors of the rhythm. QA-FMT-05 now also fails when a product card covers the logo. That case was seen in a contact sheet, and the check is proven on a deliberately broken template.
   - **Framing in code:** `packshot_box` measures the product's bounding box on white. The template centres it and scales it as large as the circle allows (with the zoom headroom), never above its natural size. The file is never changed. A photo with its own background fills the circle instead.
 - **Evidence:** Re-rendered posts of the development run: the product is about 2× larger. Safe zones, overlap and no-upscaling checks pass. The before/after images are in docs/13_evolution.md. The effect on QA-CRE-01 is measured by the next real run (learning ledger). The proposal also suggested a layout check that warns about a small packshot. It is not built, because the stage sets the product's size by construction.
+
+### D34 — Higgsfield is the candidate for generated backgrounds in the next version
+- **Status:** Accepted (2026-11-28, research; not built)
+- **Context:** The posts use real packshots on flat brand colours (D2, D33). Generated backgrounds, and motion in the reel, could make them richer. Higgsfield offers about 84 image and video models behind one API, plus an official MCP server and a CLI ([03 §3.3](03_tech_stack.md)).
+- **Decision:** Not in this version. Higgsfield is recorded as the first candidate for the deferred image provider, for backgrounds only:
+  - Higgsfield generates the background layer, still or video. The templates composite the unmodified packshot and the typeset text on top, so the D2 rule holds: the product, the logo and text are never generated.
+  - Access through `IMAGE_PROVIDER=higgsfield` (API key ID and secret in `.env`) or through the MCP server inside Claude Code (account login, no key).
+  - QA-AST-01 and QA-AST-04 apply to every generated layer (sampled frames for video). A cost cap per run.
+- **Rejected for now:**
+  - Product ads generated from a product link (Marketing Studio): the docs do not promise an exact label, and supplement labels and claims must stay exact.
+  - Adding the provider now: a reviewer could not repeat the run without a Higgsfield account and paid credits (R-31), and it could not be tested before the deadline.
+- **Open:** The terms let Higgsfield train on inputs and outputs, except under enterprise agreements. Sending brand assets needs the brand's approval.

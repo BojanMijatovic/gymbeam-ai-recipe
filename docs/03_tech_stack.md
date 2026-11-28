@@ -109,10 +109,31 @@ Claude does not produce raster images. Options evaluated:
 | B. API image model (Gemini / OpenAI / fal.ai) for backgrounds & scenes | ~5–10 € total | Medium | Optional plugin — **deferred** (not in MVP; would ship untested without a key) |
 | C. Manual: recipe exports the prompt, a human generates in a free web UI and drops the file into the run folder; pipeline resumes | 0 € | Low | Documented fallback — **deferred** |
 | D. Local model (Flux / Stable Diffusion on Mac) | 0 € | Low | **Rejected** — heavy setup, slow, hard for reviewers |
+| E. Higgsfield (API or MCP server) for still and **video** backgrounds | Pay per second / per image | Medium (needs an account) | **Researched 2026-11-28: first candidate for the next version** (§3.3, D34) |
 
 Note on free tiers: public sources disagree on whether Gemini's API currently offers free image generation (claims range from ~500 images/day to "no free tier for image models", and several models were retired in 2026). **We do not depend on any free tier.**
 
 Rule regardless of provider: **generated images never contain the product, the logo or text.** They may only provide background, texture or scene; the real product is composited on top.
+
+### 3.3 Higgsfield: researched for the next version (2026-11-28)
+
+Higgsfield is a generation platform for video and images. One API covers about 84 models (17 image, 67 video), among them Kling, Seedance, Wan and its own Soul and DoP. It also has product and ad presets: Marketing Studio turns a product link into a video ad, and the CLI offers presets such as `product_shot` and `lifestyle_scene`.
+
+| Question | Finding (official pages, checked 2026-11-28) |
+|---|---|
+| Access | REST API with a key ID and secret (`Authorization: Key <id>:<secret>`). Requests are asynchronous: submit, then poll or receive a webhook. There is also an official MCP server (`https://mcp.higgsfield.ai/mcp`, OAuth login, no key) and a CLI (`higgsfield auth login`). |
+| Cost | The API is billed separately from the web plans, from a prepaid USD balance (minimum $5). Video is priced per second (e.g. Kling 2.6 from $0.07/s) and images per image. Failed requests are free. The MCP server and the CLI spend the plan's credits. |
+| Product fidelity | The docs do not promise that a product label or its text stays exact. The product presets regenerate the product from a link or an image. |
+| Terms | Outputs may be used commercially and passed to clients (Terms of Use §4.4, version of 2026-10-23). The same section lets Higgsfield use inputs and outputs to train its models, except under enterprise agreements. |
+
+**Fit with this recipe:**
+
+- **Not in this version.** Generating the product would break D2: a supplement label and its claims must stay exact, and QA-AST-01 requires unchanged source files. A reviewer also could not repeat the run without a Higgsfield account and paid credits (R-31). And it could not be tested before the deadline.
+- **Next step: generated backgrounds, including motion for the reel.** Higgsfield produces only the background layer: texture, light or an environment in the brand colours, with no product, logo, text or people (§3.2, [visual.md §7](11_rules/visual.md)). The templates composite the unmodified packshot and the typeset text on top, exactly as now. QA-AST-01 and QA-AST-04 (checked on sampled frames for video) stay in force.
+- **Integration:** `IMAGE_PROVIDER=higgsfield` through the API (key ID and secret in `.env`, never committed), or the MCP server inside Claude Code (account login, no key in the repo). A cost cap per run is set in `recipe.yaml`.
+- **Before use:** the brand must approve sending its assets to a third party, because of the training clause, or have an enterprise agreement.
+
+Sources: [Higgsfield API](https://higgsfield.ai/blog/higgsfield-api) · [What is the Higgsfield API](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-the-higgsfield-api) · [Higgsfield MCP](https://higgsfield.ai/creator-hub/help-center/integrations/what-is-higgsfield-mcp) · [Higgsfield CLI](https://higgsfield.ai/creator-hub/help-center/integrations/how-do-i-access-higgsfield-via-cli) · [API quickstart](https://docs.higgsfield.ai/docs/quickstart.md) · [Model list](https://docs.higgsfield.ai/docs/models.md) · [Terms of Use](https://higgsfield.ai/terms-of-use-agreement)
 
 ---
 

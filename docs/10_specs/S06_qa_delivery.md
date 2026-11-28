@@ -62,7 +62,7 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 | QA-AST-01 | Source asset files unchanged (sha256 = `assets/index.json`) | code | blocker | MVP |
 | QA-AST-02 | No upscaling: rendered size ≤ source size | code (`render.json`) | major | MVP |
 | QA-AST-03 | Product label legible and undistorted; nothing overlaps the label; no wrong flavour/label shown | LLM `qa.review` (vision) | blocker | MVP |
-| QA-AST-04 | Generated backgrounds contain no product, logo, text or people | LLM vision | blocker | deferred (only with the image plugin) |
+| QA-AST-04 | Generated backgrounds contain no product, logo, text or people (for a video background: sampled frames) | LLM vision | blocker | deferred (only with the image provider, D34) |
 
 ### Creative (`CRE`)
 

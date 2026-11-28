@@ -135,7 +135,7 @@ Time accounting for the PDF (R-29):
 
 | File | Holds | Committed? |
 |---|---|---|
-| `.env` | Secrets and provider switches: `LLM_PROVIDER`, `IMAGE_PROVIDER`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENAI_API_KEY` | ❌ (only `.env.example`) |
+| `.env` | Secrets and provider switches: `LLM_PROVIDER`, `IMAGE_PROVIDER`, `ANTHROPIC_API_KEY`; for the deferred image providers `HF_API_KEY_ID` + `HF_API_KEY_SECRET` (Higgsfield, D34), `GEMINI_API_KEY`, `OPENAI_API_KEY` | ❌ (only `.env.example`) |
 | `recipe.yaml` | Non-secret run settings: model and effort per task, retries, QA thresholds, fetch rate limits | ✅ (defaults) |
 | `inputs/<brand>/brief.yaml` | Everything brand-specific: URLs, products, goals, formats, audience, assets, Instagram evidence | ✅ (demo brand) |
 | `rules/*.yaml` | Machine-readable rules (claims, language, brand voice, formats) | ✅ |

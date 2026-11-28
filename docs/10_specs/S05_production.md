@@ -63,6 +63,7 @@ Fonts are loaded locally (no network at render time). Rendering is deterministic
 - Only when `IMAGE_PROVIDER != none` **and** the spec requests `background.type = generated`.
 - Prompt is built from tokens + concept; it must exclude products, logos, text, people (see [../11_rules/visual.md](../11_rules/visual.md)).
 - `manual` provider: writes `prompt.txt` to `05_posts/P<n>/generated/` and pauses; the phase resumes when the expected image file appears.
+- First candidate: `higgsfield` (D34, [../03_tech_stack.md §3.3](../03_tech_stack.md)). It returns a still or a short video per frame or scene into `05_posts/P<n>/generated/`. In the reel, the video is the layer under the product stage. The packshot, logo and text are still rendered by the templates, so the generated layer never carries them.
 
 ## 2. Template catalog (initial)
 

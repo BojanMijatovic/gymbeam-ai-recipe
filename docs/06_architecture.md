@@ -120,7 +120,7 @@ recipe run --brief … --auto-approve                   # unattended run for rev
 | Interface | Implementations | Default |
 |---|---|---|
 | `LLMProvider` (text + vision, structured output) | `claude_cli` (subprocess `claude -p`); `anthropic_api` (Python SDK — experimental, untested) | `claude_cli` |
-| `ImageProvider` (backgrounds only — never product/logo/text) | `none` in MVP; `gemini`, `openai`, `manual` deferred | `none` |
+| `ImageProvider` (backgrounds only — never product/logo/text) | `none` in MVP; deferred: `higgsfield` (first candidate, still and video backgrounds, API or MCP — D34), `gemini`, `openai`, `manual` | `none` |
 
 ## 8. Human actions (expected)
 

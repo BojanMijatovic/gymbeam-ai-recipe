@@ -9,12 +9,12 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 00 | [00_task/task_translation_en.md](00_task/task_translation_en.md) | English translation |
 | 01 | [01_requirements.md](01_requirements.md) | Every requirement with an ID and the evidence that will satisfy it |
 | 02 | [02_task_analysis.md](02_task_analysis.md) | What is really evaluated, failure points, senior-level principles, scope |
-| 03 | [03_tech_stack.md](03_tech_stack.md) | What we use and why; working without API keys |
+| 03 | [03_tech_stack.md](03_tech_stack.md) | What we use and why; working without API keys; Higgsfield research for the next version (§3.3) |
 | 04 | [04_brand_research.md](04_brand_research.md) | Preliminary GymBeam HR research with sources and verification labels |
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D32) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D34) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
@@ -48,7 +48,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Document | Scope |
 |---|---|
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent review, each with its resolution |
-| [13_evolution.md](13_evolution.md) | Six real runs and the first learning session: what the checks found, what changed, before/after images |
+| [13_evolution.md](13_evolution.md) | Six real runs and two learning sessions: what the checks found, what changed, before/after images |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
 
@@ -67,7 +67,8 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Task understanding & requirements | ✅ done |
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
-| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D31 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 36 self-tests |
-| Real AI runs | ✅ six runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.7 / 3.8 / 4.0); first learning session applied (D33) and measured |
+| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D34 (changes are always recorded in the decision log first) |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 40 self-tests |
+| Real AI runs | ✅ six runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.7 / 3.8 / 4.0); two learning sessions, four changes applied, effect measured by the final run |
+| Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
 | **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |

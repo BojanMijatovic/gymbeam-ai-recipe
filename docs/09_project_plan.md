@@ -35,7 +35,7 @@ The specs describe the full design. The **MVP** is what must work by Sunday; def
 
 | Area | MVP (build now) | Deferred |
 |---|---|---|
-| Providers | `claude_cli` | `anthropic_api` (experimental, untested); all image providers |
+| Providers | `claude_cli` | `anthropic_api` (experimental, untested); all image providers (first candidate researched: Higgsfield, D34) |
 | Phase 1 | `brief.yaml` validation; interactive prompts for required fields; screenshot normalisation (JPG, 1080 px) | Full 16-question flow with upload helpers |
 | Phase 2 | Webshop fetch (robots, cache), JSON-LD/og parsing, LLM fact extraction + quote verification, conflicts, image download + hashes, logo detection, Instagram records from `posts.yaml`, palette (Pillow quantise on logo, packshots, screenshots), claims snapshot | Font discovery from site CSS (MVP: font set in tokens with an open-licence fallback) |
 | Phase 3 | Code statistics, `analysis.visual` (incl. counts from screenshots), synthesis, `brand_tokens.json`, Markdown report | Automatic contrast *adjustment* (MVP: check + warn) |
@@ -142,4 +142,7 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 14:45–14:56 | Run 6 (real AI, D33 only) and its measurement; learning-loop fixes (baseline at apply time, same-kind coverage); reel fact spacing | 0:11 |
 | 2026-11-27 | 14:56–15:02 | L-02 applied (author's decision); second learning session (real AI) → brand-mask blind spot fixed, `learn revalidate`; learning section in the viewer | 0:06 |
 | 2026-11-27 | 15:02–15:06 | Session-2 proposals applied (author's decision): Wheya language rule; stage alternates sides; logo-vs-card check | 0:04 |
-| | | **Total wall time so far** | **5:52** |
+| 2026-11-27 | 15:08–15:10, 16:10–16:12 | Status; Instagram-evidence instructions, `posts.yaml` prepared from the example | 0:04 |
+| 2026-11-27 | 20:11–20:18 | Recipe walkthrough; deliverables checked against the task's submission list | 0:07 |
+| 2026-11-28 | 16:17–16:27 | Research: Higgsfield (API, MCP, terms) and competitor monitoring (Business Discovery, Ad Library); Higgsfield recorded as the next-version background provider (D34), docs updated | 0:10 |
+| | | **Total wall time so far** | **6:13** |

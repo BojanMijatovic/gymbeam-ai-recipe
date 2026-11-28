@@ -4,7 +4,7 @@
 
 **Package:** `gymbeam-ai-recipe.zip` — code, prompts, rules, one complete example run, the three posts in `runs/{{ run_id }}/delivery/` (open `index.html` first).
 
-GymBeam HR was chosen as recommended: a well-known reference for brand consistency, a webshop rich in verifiable product facts, and supplements, where getting claims right matters.
+GymBeam HR, as recommended: strong brand consistency, a webshop rich in verifiable facts, and supplements, where claims must be right.
 
 ## What it does
 
@@ -53,6 +53,6 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's own account (reach, saves, shares, comments, link clicks per post); Gate A/B decisions and the stored edit diffs; QA failure history; comment text.
-- **Built as a prototype:** `recipe learn propose` turns gate edits, failed checks and reviewer notes into at most six rule or prompt changes. Code rejects any pattern that misses its evidence or matches approved copy. `recipe learn apply` applies one after my approval, re-checks it through QA and logs it. The next session compares failure rates before and after. Two sessions so far: a template change and a hook rule were applied (reel 3.5 → 3.8). Validation also exposed a blind spot: the brand-name mask hid declension errors.
-- **What changes next:** approved posts become few-shot examples; topic/format weights shift toward what performs per reach; effort and model per task are tuned on QA pass rate.
+- **Built as a prototype:** `recipe learn propose` turns gate edits, failed checks and reviewer notes into at most six rule or prompt changes; code rejects any pattern that misses its evidence or matches approved copy. After my approval, `recipe learn apply` applies one, re-checks it through QA and logs it; the next session compares failure rates before and after. Two sessions, four changes so far (product stage: reel 3.5 → 3.8); validation also exposed a blind spot (the brand-name mask hid declension errors).
+- **What changes next:** approved posts become few-shot examples; topic/format weights shift toward what performs per reach; effort and model per task are tuned on QA pass rate. Researched: Higgsfield for still and motion backgrounds; product, label and text stay real.
 - **How to know it is better:** a frozen set of briefs scored by a rubric judge calibrated on human ratings (offline), zero regressions on blocker checks, then alternating versions on live posts compared on saves and comments per reach. Promote only if better offline and not worse live.
