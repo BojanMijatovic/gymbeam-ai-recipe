@@ -88,6 +88,7 @@ def main() -> int:
         b.close()
     pages = len(re.findall(rb"/Type\s*/Page[^s]", pdf))
     a.out.write_bytes(pdf)
+    a.out.with_suffix(".md").write_text(md, encoding="utf-8")  # text version: searchable, diffable
     tmp.unlink()
     shown = a.out.relative_to(ROOT) if a.out.resolve().is_relative_to(ROOT) else a.out
     print(f"{shown}: {pages} page(s), ~{words} words")

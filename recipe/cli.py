@@ -129,7 +129,6 @@ def status(run_dir: Path = typer.Option(..., "--run")) -> None:
 @app.command()
 def viewer(run_dir: Path = typer.Option(..., "--run")) -> None:
     """Rebuild delivery/index.html of a delivered run (no AI), e.g. after a learning session or new history images."""
-    from recipe.manifest import PHASES  # noqa: F401  (keeps the import order of the pipeline)
     from recipe.viewer import build_viewer
 
     run_path = run_dir.resolve()

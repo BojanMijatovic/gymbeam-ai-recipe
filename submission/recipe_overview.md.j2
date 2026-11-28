@@ -45,7 +45,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **{{ time.author_active }} author work**, **{{ time.ai_generation }} AI generation/waiting** (wall {{ time.wall }}). One pipeline run: {{ run.llm_calls }} AI calls, {{ "%.0f"|format(run.api_seconds) }} s AI time, ≈ ${{ "%.2f"|format(run.cost_usd) }} API-equivalent (covered by the subscription).
+Measured from session logs: **{{ time.author_active }} author work**, **{{ time.ai_generation }} AI generation/waiting** over two days (breaks over 30 min excluded). One pipeline run: {{ run.llm_calls }} AI calls, {{ "%.0f"|format(run.api_seconds) }} s AI time, ≈ ${{ "%.2f"|format(run.cost_usd) }} API-equivalent (covered by the subscription).
 
 **Refinement:** {{ refinement }}
 

@@ -4,7 +4,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 - **Source:** [00_task/task_translation_en.md](00_task/task_translation_en.md) (original: [Zadatak_AI_recept.pdf](00_task/Zadatak_AI_recept.pdf))
 - **Type:** `MUST` = explicitly required · `SHOULD` = explicitly desirable / recommended · `VALUE` = stated evaluation criterion
-- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-27 13:55
+- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-28 18:30
 - The "Planned evidence" column names the file or section that will prove the requirement is met. Paths refer to the planned repository layout in [06_architecture.md](06_architecture.md).
 
 ---
@@ -16,13 +16,13 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 | R-01 | MUST | Choose a real brand with an Instagram profile; state the exact profile and briefly explain the choice. | `@gymbeamhr`; rationale in [08_decisions.md](08_decisions.md) D1 and in the PDF | done |
 | R-02 | SHOULD | Recipe may start with a short interactive briefing: website/store, products to promote, audience, goals, role models & inspiration. | Phase 1 — interactive CLI questionnaire → `01_brief.json` | done |
 | R-03 | SHOULD | Allow entering links and uploading product images, logos and other references (if the approach uses them). | `inputs/<brand>/` folder + brief fields for URLs and asset paths | done |
-| R-04 | MUST | For the demo, prepare and submit own briefing answers and inputs. | `inputs/gymbeam-hr/brief.yaml` + referenced assets | in progress (Instagram evidence pending) |
+| R-04 | MUST | For the demo, prepare and submit own briefing answers and inputs. | `inputs/gymbeam-hr/brief.yaml` + referenced assets | done (15-post evidence, D35) |
 
 ## 2. Brand analysis & content plan (task §2)
 
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
-| R-05 | MUST | Study Instagram posts: tone, audience, topics, style, colours, depiction of products and people. | `03_brand_analysis.md` (sections per dimension) | in progress (analysis runs; Instagram evidence pending) |
+| R-05 | MUST | Study Instagram posts: tone, audience, topics, style, colours, depiction of products and people. | `03_brand_analysis.md` (sections per dimension) | done (`runs/20261128-1701_gymbeam-hr/03_brand_analysis.md`, 15 posts) |
 | R-06 | MUST | Use official website / webshop / catalogue / other relevant sources for facts. | `02_sources/` cache + `facts.json` | done |
 | R-07 | MUST | Cite concrete links and examples that support conclusions. | Every analysis claim links to a source ID in `facts.json` / post URL | done |
 | R-08 | MUST | Clearly distinguish verified data from assumptions; list unavailable sources. | Status labels `VERIFIED / ASSUMPTION / UNAVAILABLE` on every fact; "Unavailable sources" section | done |
@@ -59,7 +59,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 |---|---|---|---|---|
 | R-20 | MUST | Clearly separate: briefing/inputs, brand analysis, plan, production, review & delivery (order adaptable). | 6 phases in [06_architecture.md](06_architecture.md) | done |
 | R-21 | MUST | For each phase state input, what it does, and the output handed on. | Phase table in README + PDF | done |
-| R-22 | MUST | Attach key intermediate results (analysis, plan, content-production prompts). | Committed example run folder `runs/<demo>/` incl. rendered prompts | done (every run keeps prompts + responses) |
+| R-22 | MUST | Attach key intermediate results (analysis, plan, content-production prompts). | The delivered run folder `runs/<id>/` in the ZIP, incl. rendered prompts | done (every run keeps prompts + responses) |
 | R-23 | SHOULD | Work can resume from a saved phase if interrupted. | `--from <phase>`; each phase reads only files on disk | done |
 
 ## 7. Deliverables (task p.2 "Što predaješ")
@@ -67,7 +67,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
 | R-24 | MUST | Three finished posts: media files + texts, with format, goal and short justification. | `delivery/objava_N_<format>/` + `delivery/README.md` | done (`runs/20261128-1701_gymbeam-hr`) |
-| R-25 | MUST | Attach the Instagram profile, sources used, and input references needed for repetition. | `delivery/sources.md`, `inputs/` | in progress (Instagram evidence pending) |
+| R-25 | MUST | Attach the Instagram profile, sources used, and input references needed for repetition. | `delivery/sources.md`, `inputs/` | done (15-post evidence, D35) |
 | R-26 | MUST | The recipe actually used: prompts or code (+ app link if any). State starting prompt/command, tools & models, settings, required human actions. | Repo README "Quick start", `prompts/`, `.env.example`, "Human actions" section | done |
 | R-27 | MUST | Recipe must not depend on an unsubmitted conversation or unexplained manual edits. | All prompts versioned in repo; every manual step documented; manual edits logged in `manifest.json` | done |
 | R-28 | MUST | Short PDF (~1–2 pages): how to run & configure, phase overview, key decisions, result verification, limitations. | `submission/recipe_overview.pdf` (spec: [10_specs/S08_submission.md](10_specs/S08_submission.md)) | in progress (generator ready; final numbers pending) |

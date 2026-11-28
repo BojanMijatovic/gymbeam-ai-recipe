@@ -5,6 +5,7 @@
 > **Instagram:** the ~5 Instagram pages used here were viewed once, before `instagram.com/robots.txt` was checked; the Instagram figures below are therefore **preliminary** and are re-sourced in the run from the author's screenshots and verbatim caption copies. It disallows all automated agents (`User-agent: *` → `Disallow: /`) and requires Meta's written permission for automated collection, so **the recipe does not access Instagram**; it works from human-provided screenshots and post URLs ([10_specs/S01_brief.md §5](10_specs/S01_brief.md)).
 > **Labels:** `VERIFIED` = seen on the cited page on the snapshot date · `ASSUMPTION` = inferred or based on a small sample · `UNAVAILABLE` = could not be accessed.
 > Prices and ratings below are recorded as a snapshot for reference only — **they will not be used in posts** (decision D9).
+> **Final analysis:** with the author's 15-post Instagram evidence, in `runs/20261128-1701_gymbeam-hr/03_brand_analysis.md` (delivered run).
 
 ---
 

@@ -162,7 +162,7 @@ def render_report(brief: dict, findings: list[dict], tokens: dict, syn: Synthesi
     lines += ["", "## Brand tokens", "", "| Role | Colour | Status | Rationale |", "|---|---|---|---|"]
     for role, c in tokens["colors"].items():
         lines.append(f"| {role} | `{c['hex']}` | {c['status']} | {c['rationale']} |")
-    lines += ["", f"Contrast (WCAG): " + ", ".join(f"{k} {v}:1{' ✓' if tokens['contrast_ok'][k] else ' ✗'}"
+    lines += ["", "Contrast (WCAG): " + ", ".join(f"{k} {v}:1{' ✓' if tokens['contrast_ok'][k] else ' ✗'}"
                                                    for k, v in tokens["contrast"].items()),
               "", f"Typography: heading **{tokens['typography']['heading_family']} {tokens['typography']['heading_weight']}**, "
                   f"body **{tokens['typography']['body_family']} {tokens['typography']['body_weight']}**",

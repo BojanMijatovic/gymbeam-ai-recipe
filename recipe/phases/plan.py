@@ -7,7 +7,6 @@ from collections import Counter
 from recipe.context import RunContext
 from recipe.llm import call_llm
 from recipe.schemas.plan import PlanOutput
-from recipe.settings import RULES_DIR
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 

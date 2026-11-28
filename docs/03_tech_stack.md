@@ -23,7 +23,7 @@ What we will use, why, and what we rejected. Detailed per-component specs: [10_s
 | Node.js | 25.2.1 | ✅ (not planned as a dependency) |
 | Claude Code CLI | **2.1.332** (updated 2026-11-27 from 2.1.63) | ✅ headless `claude -p` **tested OK** in a plain terminal (on 2.1.63). Auth: claude.ai login, Max subscription. Cannot be launched from inside another Claude Code session (nested-session guard). |
 | ffmpeg / ffprobe | 9.1 (Homebrew) | ✅ installed 2026-11-27 |
-| git | 2.50.1 | ✅ installed; repository not yet initialised |
+| git | 2.50.1 | ✅ repository with the full history of the build |
 | uv | 0.13.10 (Homebrew) | ✅ installed 2026-11-27; Python 3.12.16 available to it (manages the project's pinned Python 3.12) |
 | Playwright (Python) | — | ❌ not installed → added as a project dependency; `uv run playwright install chromium` (a Chromium build is already cached on the machine from another tool) |
 

@@ -46,7 +46,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Consequences:** Intermediate results double as deliverables and audit trail.
 
 ### D6 — Form of address: formal/plural "Vi"
-- **Status:** Accepted (re-confirm after full 12-post analysis)
+- **Status:** Accepted; re-confirmed 2026-11-28 on the 15-post evidence: 13 'vi' forms vs 3 'ti', and 'ti' appears only in an influencer's own caption (finding A-003 of the final run)
 - **Context:** 3/3 sampled captions and webshop copy use "Vi".
 - **Decision:** "Vi" is a brand token; QA checks consistency.
 - **Rejected:** Informal "ti" (common in fitness, but not this brand's voice).

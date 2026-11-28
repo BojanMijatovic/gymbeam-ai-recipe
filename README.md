@@ -127,7 +127,7 @@ Design documentation starts at [docs/README.md](docs/README.md). How five real r
 
 ## Limitations
 
-- Instagram data comes from human-provided screenshots and caption copies (no API access to the brand's account).
+- Instagram data comes from human-provided screenshots and captions, pasted or transcribed from the screenshots and labelled accordingly (no API access to the brand's account).
 - Health claims are used only after their Croatian wording is verified by a human on EUR-Lex.
 - The `anthropic_api` provider and generative-image backgrounds are not built (no key to test them). Researched next step: Higgsfield for still and motion backgrounds behind the real product; the product, logo and text are never generated ([D34](docs/08_decisions.md), [research](docs/03_tech_stack.md)).
 - Croatian copy is checked by rules and an AI proofreader; no native Croatian proofreader was available.

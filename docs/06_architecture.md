@@ -91,7 +91,7 @@ runs/<YYYYMMDD-HHMM>_<brand-slug>/    # run ID format: S00 §1
 │   ├── render/              # html→png, frames→mp4
 │   ├── qa/                  # checks
 │   └── schemas/             # pydantic models for every phase output
-├── runs/                    # example run committed for reviewers
+├── runs/                    # runs (not in git); the delivered run ships in the ZIP
 ├── tests/
 ├── docs/                    # this documentation
 └── submission/              # PDF + packaging
