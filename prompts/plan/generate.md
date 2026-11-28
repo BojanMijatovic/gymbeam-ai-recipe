@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.8.0
+version: 1.9.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -56,6 +56,11 @@ Dominant format on the profile: {{ dominant_format or "unknown (no Instagram evi
 Address form: {{ tokens.voice.address_form }}; CTA patterns: {{ tokens.voice.cta_patterns | join(" / ") }}; brand colour {{ tokens.colors.brand.hex }}, ink {{ tokens.colors.ink.hex }}, paper {{ tokens.colors.paper.hex }}.
 </brand_tokens>
 
+<layouts>
+What the recipe's templates can render (code renders every post from these; nothing else):
+{% for fmt, items in layouts.items() %}- {{ fmt }}: {% for name, layout in items %}{{ name }} — {{ layout }}{% if not loop.last %}; {% endif %}{% endfor %}
+{% endfor %}</layouts>
+
 ## Task
 
 Return {{ post_count }} posts. For each: goal, primary KPI, format and format_spec, product, a Croatian working title (+ English gloss), a 1–2 sentence concept, ≥ 2 key messages with refs and placement, ≥ 2 rationale items citing A-… findings, visual direction, the asset IDs to use, a Croatian CTA, risks, and one alternative concept.
@@ -75,6 +80,7 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 11. Show the payoff: if a concept promises proof or an answer (e.g. "who tests it?"), that answer must appear on the slides/scenes, not only in the caption.
 12. Inspirations: borrow only what each entry names (an idea, a pacing, a text style) and say in the rationale which post borrows what. Never copy their content, people or claims; the rules above and the brief's must-avoid list still apply.
 13. Competition: if the analysis has DIM-12 findings about competitors, every post's rationale cites one of them and says how the post differs from what competitors post. Differ by content, format or angle; never name, copy or disparage a competitor in the post itself.
+14. Visual direction: describe the post with the layouts in <layouts> (which template on which slide or scene, with which asset). Never promise a layout, illustration, prop or effect they cannot render (e.g. a product in the centre of a board, a wheel, a flat-lay): the post is reviewed against its plan.
 
 ## Learned rules
 

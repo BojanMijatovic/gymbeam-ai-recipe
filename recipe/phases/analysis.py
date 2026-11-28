@@ -141,7 +141,18 @@ def _status(evidence: list[str], verified_ids: set[str]) -> str:
     return "VERIFIED" if sum(1 for e in evidence if e in verified_ids) >= 5 else "ASSUMPTION"
 
 
-def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], logo_id: str | None) -> dict:
+def caption_range(posts: list[dict]) -> tuple[int, int] | None:
+    """D42: the brand's caption length, measured instead of chosen by the model (the synthesis gave 500, 500 and 600 in
+    three runs): the middle 60 % of the brand's own captions, P20 rounded down to 10 and P80 rounded up to 50."""
+    lengths = sorted(len((p.get("caption") or "").strip()) for p in posts if not p.get("is_collab") and p.get("caption"))
+    if len(lengths) < 6:
+        return None
+    q = statistics.quantiles(lengths, n=10, method="inclusive")
+    return int(q[1] // 10 * 10), int(-(-q[7] // 50) * 50)
+
+
+def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], logo_id: str | None,
+                 posts: list[dict] | None = None) -> dict:
     cand = [c["hex"] for c in palette]
     colors = {}
     for role, tok in syn.colors.model_dump().items():
@@ -170,6 +181,11 @@ def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], log
     typo["files"] = {fam: LOCAL_FONTS[fam] for fam in {typo["heading_family"], typo["body_family"]}}
     voice = syn.voice.model_dump()
     voice["hashtags"]["total_max"] = min(voice["hashtags"]["total_max"], 5)
+    measured = caption_range(posts or [])
+    if measured:
+        voice["caption_chars_min"], voice["caption_chars_max"] = measured
+        voice["caption_chars_source"] = (f"code: P20–P80 of the brand's own captions "
+                                         f"(n={sum(1 for p in posts if not p.get('is_collab') and p.get('caption'))})")
     return {
         "schema": "brand_tokens", "schema_version": "1.0.0",
         "colors": colors, "contrast": checks, "contrast_ok": contrast_ok,
@@ -287,7 +303,7 @@ def run(ctx: RunContext) -> None:
                                  "status": "UNAVAILABLE", "confidence_note": "added by code (S03 acceptance)"})
 
         logo = next((a["id"] for a in assets if a["kind"] == "logo"), None)
-        tokens = build_tokens(ctx, syn, palette, logo)
+        tokens = build_tokens(ctx, syn, palette, logo, posts)
         asset_review = {}
         for o in observations:
             if o["image_type"] != "product_asset":

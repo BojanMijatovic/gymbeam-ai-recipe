@@ -491,3 +491,12 @@ def test_posting_times_are_decoded_from_links_and_suggest_slots():
     slots = suggested_slots([{"id": "P1", "format": "carousel"}, {"id": "P2", "format": "reel"}], pt)
     assert slots["P2"]["day"] == 1 and slots["P2"]["time"] == "18:00"          # posted first, so P1 leads the grid
     assert slots["P1"] == {"day": 2, "time": "09:00", "basis": "glavni termin brenda: 1 od 3 objava u 09:00"}
+
+
+def test_caption_range_is_measured_from_the_brands_own_captions():
+    from recipe.phases.analysis import caption_range
+
+    lengths = [76, 79, 149, 168, 195, 230, 261, 270, 321, 426, 594, 639]       # the demo brand's own captions
+    posts = [{"caption": "x" * n, "is_collab": False} for n in lengths] + [{"caption": "y" * 2000, "is_collab": True}]
+    assert caption_range(posts) == (150, 450)                                  # partners' captions do not count
+    assert caption_range(posts[:5]) is None                                    # too few to measure: keep the analysis's

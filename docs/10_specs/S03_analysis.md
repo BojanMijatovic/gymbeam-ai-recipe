@@ -24,6 +24,7 @@ The model never counts. Code computes and hands over (statistics over verbatim c
 | CTA phrases (lines containing imperative + link/comment/save verbs) | captions |
 | Likes / comments per post, per format | posts |
 | Collab posts (author ≠ brand) | posts |
+| Caption length range for the brand tokens: P20–P80 of the brand's own captions, rounded (D42; replaces the model's choice) | captions |
 | Publication times of the brand's own posts: hours per format, weekdays, share published on the hour (`posting_times`, D43) | the media ID in each post's link (VERIFIED, no request to Instagram) |
 
 → `03_stats.json`

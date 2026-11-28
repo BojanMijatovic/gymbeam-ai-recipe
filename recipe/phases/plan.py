@@ -8,6 +8,7 @@ from recipe.context import RunContext
 from recipe.llm import call_llm
 from recipe.phases.production import language_issues
 from recipe.schemas.plan import PlanOutput
+from recipe.schemas.production import CATALOG
 from recipe.settings import run_rules
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
@@ -144,6 +145,9 @@ def run(ctx: RunContext) -> None:
             "implications": analysis.get("implications_for_plan", []), "dominant_format": dominant,
             "facts": usable_facts, "claims": list(claims.values()), "assets": list(usable_assets.values()),
             "tokens": tokens,
+            # the layouts the templates can render, so the visual direction promises nothing production cannot make
+            "layouts": {fmt: [(name, t["layout"]) for name, t in CATALOG.items() if fmt in t["formats"]]
+                        for fmt in brief["formats_allowed"] if fmt in ("image", "carousel", "reel")},
         }
         finding_ids = {f["id"] for f in analysis["findings"]}
         competition = {f["id"] for f in analysis["findings"]
