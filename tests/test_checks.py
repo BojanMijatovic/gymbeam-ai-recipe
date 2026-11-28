@@ -106,6 +106,17 @@ def test_posts_yaml_placeholder_rejected():
                                            "caption": "<paste caption here>"})
 
 
+def test_editor_with_arguments(monkeypatch):
+    from pathlib import Path
+
+    from recipe.gates import editor_command
+
+    monkeypatch.setenv("EDITOR", "code --wait")
+    assert editor_command(Path("/tmp/p.json")) == ["code", "--wait", "/tmp/p.json"]
+    monkeypatch.delenv("EDITOR")
+    assert editor_command(Path("x.txt")) == ["nano", "x.txt"]
+
+
 def test_site_css_colours_stay_palette_candidates():
     from recipe.phases.research import palette_candidates
 

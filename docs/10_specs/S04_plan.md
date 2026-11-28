@@ -65,7 +65,7 @@ recipe approve --run runs/<id> --gate plan            # shows 04_plan.md, asks: 
 | Choice | Effect |
 |---|---|
 | approve | Copies plan to `04_plan.approved.json` |
-| edit | Opens `04_plan.json` in `$EDITOR`; on save, re-validates; diff stored as `04_plan.edits.diff` |
+| edit | Opens a copy of `04_plan.json` in `$EDITOR` (arguments allowed, e.g. `EDITOR="code --wait"`); on save, re-validates; diff stored as `04_plan.edits.diff`. If the editor exits with an error, nothing is approved |
 | swap *(deferred)* | Promotes a post's `alternative` to primary (re-validated). MVP: done by hand via "edit" |
 | reject *(deferred)* | Writes feedback to `04_plan.feedback.md`; `plan.generate` re-runs with it (max 1 time). MVP: `--from plan` re-run |
 

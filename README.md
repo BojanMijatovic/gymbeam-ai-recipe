@@ -16,7 +16,7 @@ A reproducible AI recipe that turns a brand's public website and Instagram evide
 uv sync
 uv run playwright install chromium
 uv run recipe run --brief inputs/gymbeam-hr/brief.yaml          # stops at Gate A (plan) and Gate B (posts)
-uv run recipe approve --run runs/<run-id> --gate plan           # or --edit to change the plan first
+uv run recipe approve --run runs/<run-id> --gate plan           # or --edit (EDITOR="code --wait") to change the plan first
 uv run recipe run --run runs/<run-id>                           # continues to Gate B
 uv run recipe approve --run runs/<run-id> --gate posts          # or --edit-post P2 to edit a caption
 uv run recipe run --run runs/<run-id>                           # builds delivery/

@@ -9,6 +9,7 @@ from __future__ import annotations
 import difflib
 import json
 import os
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -22,6 +23,11 @@ from recipe.util import read_json, write_json_atomic, write_text_atomic
 
 class GateError(RuntimeError):
     pass
+
+
+def editor_command(path: Path) -> list[str]:
+    """$EDITOR may carry arguments ("code --wait"), as git allows; split it instead of running it as one name."""
+    return [*shlex.split(os.environ.get("EDITOR") or "nano"), str(path)]
 
 
 def _diff(a: Path, b: Path) -> str:
@@ -53,8 +59,9 @@ def approve_plan(ctx: RunContext, edit: bool) -> str:
         return "approved"
     working = ctx.path("04_plan.edit.json")
     shutil.copy2(plan_path, working)
-    editor = os.environ.get("EDITOR", "nano")
-    subprocess.run([editor, str(working)], check=False)
+    if subprocess.run(editor_command(working), check=False).returncode != 0:
+        working.unlink(missing_ok=True)
+        raise GateError("The editor exited with an error, so nothing was approved.")
     data = read_json(working)
     try:
         for p in data["posts"]:
@@ -94,7 +101,8 @@ def approve_posts(ctx: RunContext, edit_post: str | None) -> str:
     original = caption.with_suffix(".ai.txt")
     if not original.exists():
         shutil.copy2(caption, original)
-    subprocess.run([os.environ.get("EDITOR", "nano"), str(caption)], check=False)
+    if subprocess.run(editor_command(caption), check=False).returncode != 0:
+        raise GateError("The editor exited with an error, so nothing was recorded.")
     diff = _diff(original, caption)
     write_text_atomic(ctx.path("05_posts", edit_post, "caption.edits.diff"), diff or "(no changes)\n")
     edits = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
