@@ -4,7 +4,7 @@ Usage:  uv run python tools/package.py --run runs/<run-id> [--out dist/gymbeam-a
 
 - Internal planning docs (docs/02, 07, 09, 12) are left out.
 - Instagram screenshots are shipped as JPG (≤ 1080 px, q85); posts.yaml in the package is rewritten to match.
-- The run folder ships without reel frame folders and review frames.
+- The run folder ships without reel frame folders and review frames; media identical to delivery/ ship once.
 - Fails if a secret pattern is found or the ZIP exceeds --max-mb.
 """
 
@@ -57,15 +57,34 @@ def shrink_instagram(stage: Path) -> None:
         posts_yaml.write_text(re.sub(r"(\b(?:file|grid_file):\s*\S+)\.png\b", r"\1.jpg", text), encoding="utf-8")
 
 
+def _sha(path: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 def copy_run(run: Path, stage: Path) -> None:
+    """Copy the run folder. Media in 05_posts/ that delivery/ holds byte for byte ship once (from delivery/),
+    which keeps the ZIP under the e-mail limit; a note in each post folder says where the files are."""
     dst_root = stage / "runs" / run.name
+    delivered = {_sha(f): f.relative_to(run) for f in (run / "delivery").rglob("*")
+                 if f.is_file() and f.suffix.lower() in {".png", ".jpg", ".mp4"}} if (run / "delivery").exists() else {}
+    moved: dict[Path, list[str]] = {}
     for f in run.rglob("*"):
         rel = f.relative_to(run)
         if f.is_dir() or RUN_EXCLUDE.search("/" + str(rel)):
             continue
+        if rel.parts[0] == "05_posts" and f.suffix.lower() in {".png", ".jpg", ".mp4"} and _sha(f) in delivered:
+            moved.setdefault(dst_root / rel.parent, []).append(f"{f.name} → {delivered[_sha(f)]}")
+            continue
         dst = dst_root / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(f, dst)
+    for folder, lines in moved.items():
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "MEDIA_IN_DELIVERY.txt").write_text(
+            "These rendered files are identical to the delivered ones and ship once, in delivery/:\n"
+            + "\n".join(f"- {x}" for x in sorted(lines)) + "\n", encoding="utf-8")
 
 
 def secret_scan(stage: Path) -> list[str]:
