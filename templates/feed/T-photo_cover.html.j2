@@ -1,0 +1,31 @@
+{% extends "base.html.j2" %}
+{# D42 — photo cover. The brand's feed is photo-led, so a carousel opens with a real product photo when one is usable.
+   The photo is placed as-is at full width on the bottom edge (only scaled down, never cropped at the sides). The canvas
+   above it continues the photo's own top edge (colours sampled in code, `photo_edge`), and a soft fade hides the seam,
+   so the headline sits on the photo's background. The keyword gets a solid accent box: orange text on a light photo
+   background would not reach 3:1. The sub line is a small label in the top row (the brand's label-box idiom), so
+   nothing covers the product; Instagram shows its own slide counter on carousels. #}
+{% block style %}
+.canvas { background: linear-gradient(90deg, {{ edge.top | join(", ") }}); }
+.photo { position: absolute; left: 0; bottom: 0; width: var(--w); height: auto; display: block;
+         -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 120px);
+         mask-image: linear-gradient(to bottom, transparent 0, #000 120px); }
+.headline { position: absolute; left: var(--m); top: 146px; width: 952px; height: 226px; font-size: 100px;
+            color: {{ "var(--on-primary)" if edge.dark else "var(--primary)" }}; }
+.headline .kw { background: var(--accent); color: var(--on-accent); padding: 0 0.12em; margin: 0 -0.02em;
+                -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.sub { position: absolute; right: var(--m); top: var(--m); max-width: 600px; text-align: right; }
+.sub .pill { background: var(--primary); color: var(--on-primary); font-size: 26px; font-weight: 800; padding: 14px 24px;
+             text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; max-width: 600px; margin-top: 0; }
+.swipe { position: absolute; right: var(--m); bottom: var(--m); width: 80px; height: 80px; border-radius: 50%;
+         background: var(--accent); }
+.swipe::after { content: ''; position: absolute; left: 22px; top: 28px; width: 20px; height: 20px;
+                border: solid var(--on-accent-small); border-width: 6px 6px 0 0; transform: rotate(45deg); }
+{% endblock %}
+{% block content %}
+<img class="photo" src="{{ asset_url }}">
+<div class="logo{{ ' on-dark' if edge.dark else '' }}" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
+<div class="headline h-xl up txt fit" data-min="60">{{ s.headline | kw }}</div>
+{% if s.sub %}<div class="sub"><div class="pill txt fit" data-min="24">{{ s.sub }}</div></div>{% endif %}
+{% if counter %}<div class="swipe"></div>{% endif %}
+{% endblock %}

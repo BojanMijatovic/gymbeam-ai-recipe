@@ -6,11 +6,13 @@ All on-image text is rendered from the copy with the brand font, so Croatian dia
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
+from markupsafe import Markup, escape
 from playwright.sync_api import Page, sync_playwright
 
 from recipe.settings import REPO_ROOT, TEMPLATES_DIR
@@ -18,10 +20,22 @@ from recipe.settings import REPO_ROOT, TEMPLATES_DIR
 FEED = (1080, 1350)
 REEL = (1080, 1920)
 FPS = 30
+KEYWORD = re.compile(r"\*([^*\n]+?)\*")
+
+
+def keyword_html(text: str | None) -> Markup:
+    """D42, the brand's headline idiom: '*čist*' marks the one word set in the accent colour. The text is escaped
+    first, so only the marker becomes markup; a stray asterisk is dropped."""
+    if not text:
+        return Markup("")
+    html = KEYWORD.sub(r'<span class="kw">\1</span>', str(escape(text)))
+    return Markup(html.replace("*", ""))
+
 
 _env = Environment(loader=FileSystemLoader([str(TEMPLATES_DIR), str(TEMPLATES_DIR / "feed"),
                                             str(TEMPLATES_DIR / "reel")]),
                    undefined=StrictUndefined, autoescape=True)
+_env.filters["kw"] = keyword_html
 
 
 def file_url(p: Path) -> str:
@@ -69,14 +83,15 @@ _MEASURE_JS = """
                     font_size: parseFloat(cs.fontSize), overflow: el.dataset.overflow === '1',
                     font_family: cs.fontFamily, scene: sc ? sc.id : null});
   });
-  document.querySelectorAll('.card img, .logo img').forEach(img => {
+  document.querySelectorAll('.card img, .logo img, img.photo').forEach(img => {
     const r = img.getBoundingClientRect();
     const sc = img.closest('.scene');
     const box = (img.closest('.card') || img).getBoundingClientRect();   // the visible card, not just the img
     out.images.push({src: img.getAttribute('src'), w: r.width, h: r.height,
                      natural_w: img.naturalWidth, natural_h: img.naturalHeight,
                      x: box.x, y: box.y, box_w: box.width, box_h: box.height,
-                     is_logo: !!img.closest('.logo'), scene: sc ? sc.id : null});
+                     is_logo: !!img.closest('.logo'), is_photo: img.classList.contains('photo'),
+                     scene: sc ? sc.id : null});
   });
   return out;
 }

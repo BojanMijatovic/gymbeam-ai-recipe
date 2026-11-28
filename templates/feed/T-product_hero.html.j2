@@ -2,7 +2,7 @@
 {% block style %}
 .canvas { background: var(--bg); }
 .top { position: absolute; left: 0; top: 0; width: var(--w); height: 690px; background: var(--accent); }
-.headline { position: absolute; left: var(--m); top: 150px; width: 952px; height: 300px; font-size: 96px; color: var(--on-accent); }
+.headline { position: absolute; left: var(--m); top: 150px; width: 952px; height: 300px; font-size: 96px; color: var(--on-accent); --kw: var(--primary); }
 .body-t { position: absolute; left: var(--m); top: 470px; width: 560px; height: 190px; font-size: 40px; color: var(--primary); }
 .asset { left: 330px; top: 520px; width: 690px; height: 690px; padding: 30px; }
 {% endblock %}
@@ -10,7 +10,7 @@
 <div class="top"></div>
 <div class="logo" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--primary)">{{ counter }}</div>{% endif %}
-<div class="headline h-l txt fit" data-min="52">{{ s.headline }}</div>
+<div class="headline h-l up txt fit" data-min="52">{{ s.headline | kw }}</div>
 {% if s.body %}<div class="body-t body txt fit" data-min="26">{{ s.body }}</div>{% endif %}
 {% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
 {% endblock %}

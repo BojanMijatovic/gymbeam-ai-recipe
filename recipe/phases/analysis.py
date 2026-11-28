@@ -12,7 +12,7 @@ from recipe.colors import contrast, nearest
 from recipe.context import RunContext
 from recipe.llm import call_llm
 from recipe.schemas.analysis import DIMENSIONS, SynthesisOutput, VisualBatch
-from recipe.settings import RULES_DIR
+from recipe.settings import run_rules
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 BATCH = 6
@@ -210,7 +210,7 @@ def run(ctx: RunContext) -> None:
         palette = read_json(inputs[4])["colors"]
         fonts = read_json(inputs[5])
         sources = read_json(ctx.path("02_sources", "index.json"))["sources"]
-        lang = read_yaml(RULES_DIR / "croatian_language.yaml")
+        lang = read_yaml(run_rules(ctx.run_dir, "croatian_language.yaml"))
         css_colors = ctx.manifest.data["phases"]["research"].get("css_colors", {})
         comp_file = ctx.path("competitor_posts.json")
         competitors = read_json(comp_file)["competitors"] if comp_file.exists() else []

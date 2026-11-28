@@ -93,6 +93,9 @@ def check_format(post: dict, post_dir: Path, copy: dict, render: dict, tokens: d
                       "render"))
     cap_len = len((post_dir / "caption.txt").read_text(encoding="utf-8"))
     res.append(_r("QA-FMT-03", "blocker", cap_len <= 2200, f"caption {cap_len} chars"))
+    brand_max = tokens["voice"].get("caption_chars_max")
+    if brand_max:   # D42: the brand's own length (the delivered captions ran 552–1,105 against its 500)
+        res.append(_r("QA-FMT-03", "major", cap_len <= brand_max, f"caption {cap_len} chars (brand maximum {brand_max})"))
     hook = copy["caption"]["hook"]
     res.append(_r("QA-FMT-03", "major", len(hook) <= 125, f"hook {len(hook)} chars"))
     tags = copy["caption"]["hashtags"]
@@ -106,7 +109,7 @@ def check_format(post: dict, post_dir: Path, copy: dict, render: dict, tokens: d
     if fmt == "carousel":
         n = len(render["files"])
         first = render["slides"][0]["template"] if render["slides"] else None
-        res.append(_r("QA-FMT-06", "blocker", 2 <= n <= 20 and first == "T-cover_hook",
+        res.append(_r("QA-FMT-06", "blocker", 2 <= n <= 20 and first in ("T-photo_cover", "T-cover_hook"),
                       f"{n} slides, first={first}", "layout"))
     return res
 
@@ -121,8 +124,10 @@ def _overlap(t: dict, i: dict) -> float:
 
 def text_image_collisions(texts: list[dict], images: list[dict], where: str) -> list[str]:
     """Text boxes must not overlap product cards or the logo (seen in the first real run: sub-line into the card),
-    and a product card must not cover the logo (seen when the fact-card stage alternated sides)."""
+    and a product card must not cover the logo (seen when the fact-card stage alternated sides). A full-width photo
+    (D42) is the background the text is designed to sit on; the reviewer judges whether text covers the product."""
     out = []
+    images = [i for i in images if not i.get("is_photo")]
     for t in texts:
         for i in images:
             if _overlap(t, i) > 16:  # more than a 4×4 px corner

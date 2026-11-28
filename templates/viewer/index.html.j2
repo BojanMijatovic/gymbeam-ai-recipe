@@ -76,7 +76,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
   <div class="strip">
     {% for p in posts %}<span class="chip">Objava {{ loop.index }} · {{ p.format_word }} · <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span>{% endfor %}
     <span class="chip">{{ run.llm_calls }} AI poziva · {{ "%.0f"|format(run.api_seconds / 60) }} min AI vremena</span>
-    <span class="chip">Gate A: {{ gates.A_plan.decision }} · Gate B: {{ gates.B_posts.decision }}</span>
+    <span class="chip">Gate A: {{ decision_label.get(gates.A_plan.decision, gates.A_plan.decision) }} · Gate B: {{ decision_label.get(gates.B_posts.decision, gates.B_posts.decision) }}</span>
   </div>
 </header>
 <main>
@@ -111,7 +111,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
   <div class="meta">
     <h2>Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</h2>
     <p class="sub">{{ p.plan.concept_title_en }} · {{ p.plan.concept_summary }}</p>
-    <div class="tags"><span class="tag goal">Cilj: {{ p.plan.goal }}</span><span class="tag">{{ p.format_word }}</span><span class="tag">KPI: {{ p.plan.primary_kpi }}</span>
+    <div class="tags"><span class="tag goal">Cilj: {{ goal_label.get(p.plan.goal, p.plan.goal) }}</span><span class="tag">{{ p.format_word }}</span><span class="tag" title="{{ p.plan.primary_kpi }}">KPI iz plana (EN): {{ p.plan.primary_kpi|truncate(60) }}</span>
       <span class="tag">QA: <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span></div>
     <h3>Zašto odgovara brendu</h3>
     <ul class="rationale">{% for r in p.plan.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>
@@ -119,9 +119,9 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
     <div class="caption" id="cap{{ loop.index }}">{{ p.caption }}<button class="copy" data-target="cap{{ loop.index }}">Kopiraj</button></div>
     <h3>Provjera (QA)</h3>
     <div class="rubric">{% for k, v in p.rubric.items() %}<span>{{ rubric_label.get(k, k) }}</span><span class="bar"><i style="width: {{ v * 20 }}%"></i></span><span>{{ v }}</span>{% endfor %}</div>
-    <details><summary>Prošlo je {{ p.checks_passed }} od {{ p.checks_total }} provjera · zadržana verzija: {{ p.qa.kept or "original" }}</summary>
+    <details><summary>Prošlo je {{ p.checks_passed }} od {{ p.checks_total }} provjera · zadržana verzija: {{ kept_label(p.qa.kept) }}</summary>
       <table><tr><th>Provjera</th><th>Težina</th><th>Rezultat</th><th>Detalj</th></tr>
-      {% for r in p.qa.results %}<tr><td>{{ r.check }}</td><td>{{ r.severity }}</td><td class="{{ 'pass' if r.passed else 'fail' }}">{{ '✓' if r.passed else '✗' }}</td><td>{{ r.message }}{% if r.details and not r.passed %}: {{ r.details[:3]|join("; ") }}{% endif %}</td></tr>{% endfor %}</table>
+      {% for r in p.qa.results %}<tr><td>{{ r.check }}</td><td>{{ severity_label.get(r.severity, r.severity) }}</td><td class="{{ 'pass' if r.passed else 'fail' }}">{{ '✓' if r.passed else '✗' }}</td><td>{{ r.message }}{% if r.details and not r.passed %}: {{ r.details[:3]|join("; ") }}{% endif %}</td></tr>{% endfor %}</table>
       <p><b>Prijedlog recenzenta:</b> {{ p.qa.top_improvement }}</p>
     </details>
     <details><summary>Činjenice i izvori ({{ p.facts|length }})</summary>
@@ -145,8 +145,8 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
 <section class="block" id="postupak">
   <h2>Postupak</h2>
   <table><tr><th>Faza</th><th>Status</th><th>AI poziva</th><th>Trajanje</th></tr>
-  {% for ph in phases %}<tr><td>{{ ph.name }}</td><td>{{ ph.status }}</td><td>{{ ph.calls }}</td><td>{{ ph.duration }}</td></tr>{% endfor %}</table>
-  <p>Detalji: <a href="pages/plan.html">plan (Gate A)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
+  {% for ph in phases %}<tr><td>{{ phase_label.get(ph.name, ph.name) }}</td><td>{{ phase_status.get(ph.status, ph.status) }}</td><td>{{ ph.calls }}</td><td>{{ ph.duration }}</td></tr>{% endfor %}</table>
+  <p>Detalji: <a href="pages/plan.html">odobreni plan (Gate A)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
 </section>
 
 {% if evolution %}

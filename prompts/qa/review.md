@@ -1,6 +1,6 @@
 ---
 id: qa.review
-version: 1.1.0
+version: 1.2.0
 phase: qa
 model: claude-opus-5-5
 effort: medium
@@ -23,6 +23,7 @@ Goal: {{ post.goal }} · Format: {{ post.format }} · Concept: {{ post.concept_t
 <copy>
 {{ copy_json }}
 </copy>
+In headlines, `*word*` marks the keyword that the template sets in the accent colour; the asterisks are not visible.
 
 <referenced_facts>
 {% for f in facts -%}
@@ -41,13 +42,19 @@ Goal: {{ post.goal }} · Format: {{ post.format }} · Concept: {{ post.concept_t
 - {{ img }}
 {% endfor -%}
 </images>
+{% if feed %}
+<brand_feed>
+Reference only, not part of the post: screenshots of {{ brand_name }}'s own Instagram (the profile grid and recent posts){% for img in feed %}{% if loop.first %}: {% endif %}{{ img }}{% if not loop.last %}, {% endif %}{% endfor %}.
+The brief rules out: {{ must_avoid | join("; ") or "nothing" }}.
+</brand_feed>
+{% endif %}
 
 ## Task
 
 1. `claims`: any sentence (caption or image) that implies an effect, property, promise or comparison **not supported by its referenced facts/claims**; any statement attributed to a real person; any price/promo/rating content. Severity blocker for unsupported health/effect statements, major otherwise.
 2. `language`: standard Croatian proofreading of caption and on-image text — spelling, grammar, diacritics, punctuation, Serbian/Bosnian/ekavian forms the word lists might miss, "da li", "da + present", wrong case endings, unnatural calques. Address form must be plural/formal ("vi"). Give the exact span and a fix.
 3. `label`: from the images — `legible`: is the **product/brand name** on the pack readable at feed size (fine print such as the flavour line or net weight does not need to be readable); `overlapped_or_cropped`: is the pack cut off or covered by text/graphics; `wrong_variant_or_label`: does an image show a different product or flavour than the text **explicitly** names? A generic product post showing one flavour's pack is fine.
-4. `rubric` (1–5 each): goal fit, brand fit (colours, type, tone of {{ brand_name }}), hook strength, clarity/hierarchy, mobile readability, slide/scene coherence. 3 = acceptable, 4 = good, 5 = excellent.
+4. `rubric` (1–5 each): goal fit, brand fit, hook strength, clarity/hierarchy, mobile readability, slide/scene coherence. 3 = acceptable, 4 = good, 5 = excellent.{% if feed %} Score brand fit by comparing the post with <brand_feed>: would a follower scrolling that grid recognise it as {{ brand_name }}'s post (colours, type, headline style, how the product is shown, tone of the caption)? Do not mark it down for leaving out what the brief rules out (e.g. people). Name in `notes` the closest reference image and the biggest difference from it.{% else %} Brand fit: colours, type and tone of {{ brand_name }}.{% endif %}
 5. `top_improvement`: the one change that would improve the post most.
 
 ## Self-check

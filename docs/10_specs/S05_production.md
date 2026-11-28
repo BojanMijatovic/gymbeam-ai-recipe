@@ -21,6 +21,8 @@ plan post ─▶ (1) copy + template choice (AI) ─▶ copy.json ─▶ (2) cod
 - Writes: caption, on-image texts for every slide/scene, hashtags, alt text.
 - Every sentence with factual or health content is a **copy block with refs**; decorative lines (hook, CTA) have `refs: []` and `kind` set accordingly.
 - Follows [../11_rules/brand_voice.md](../11_rules/brand_voice.md), [../11_rules/croatian_language.md](../11_rules/croatian_language.md), [../11_rules/claims.md](../11_rules/claims.md).
+- Gets the brand's caption length range and up to three of the brand's own captions as tone examples. Code picks them: posted by the brand alone, no promotion, no effect or health wording, within the range, pasted captions first (D42).
+- Marks one keyword per headline as `*word*`; templates set headlines in capitals and the keyword in the accent colour (D42). Alt text follows each template's layout description, not the plan's visual direction.
 
 ```jsonc
 // copy.json
@@ -43,8 +45,8 @@ plan post ─▶ (1) copy + template choice (AI) ─▶ copy.json ─▶ (2) cod
 
 ### (2) Code checks, timing and typesetting (no AI — D19, D26, D28)
 
-- `check_copy`: template allowed for the format, slot limits, required assets, refs valid, claims caption-only in reels, every on-screen key message of the approved plan present on a slide/scene, hashtags ≤ 5, hook ≤ 125 chars. Violations → one repair call with the violations fed back.
-- Reel timing: each scene gets 1.5 s + 0.3 s per word (labels and numbers excluded), scaled to a 15–18 s reel; more text than ~18 s of reading is a violation (D26, D31).
+- `check_copy`: template allowed for the format, slot limits (without the keyword markers), required assets, refs valid, claims caption-only in reels, every on-screen key message of the approved plan present on a slide/scene, hashtags ≤ 5, hook ≤ 125 chars. D42 adds: the caption within the brand's maximum; one marked keyword (exactly one on the cover and reel hook); a carousel opens with `T-photo_cover` when a usable photo exists; every carousel fact card carries a product asset; no asset on more than half of the slides or scenes when several are usable; a reel product scene states a fact. Violations → one repair call with the violations fed back.
+- Reel timing: each scene gets 1.5 s + 0.3 s per word (labels and numbers excluded; a chip counts as one word), scaled to a 12–15 s reel; more text than ~15 s of reading is a violation (D26, D31, D42).
 - Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28); a separator (·, –, |) never starts a line, a short number stays with the word it counts, a spaced hyphen becomes an en dash (D37), and a one-letter word (s, u, i, a, o, k, z, v) never ends a line (D40).
 - Numbering and counts (D37): when a reel numbers its fact scenes, every content scene (fact or list) gets the next number and list items show bullets. If the hook promises a count ("3 činjenice"), it must equal the numbered scenes or fact slides; otherwise the copy gets its repair round.
 
@@ -70,16 +72,18 @@ Fonts are loaded locally (no network at render time). Rendering is deterministic
 
 | Template | Use | Slots (max chars) |
 |---|---|---|
-| `T-cover_hook` | Carousel/image cover | headline (44), sub (60), asset optional |
-| `T-fact_card` | One numbered statement per slide; with an asset, text on top and the product stage below (D27, D33) | label (3), headline (48), body (150), asset optional |
+| `T-photo_cover` | Carousel/image cover on a real photo (D42): the photo as-is at full width, the canvas above continues its top edge, headline in capitals with the keyword in an accent box, the sub line as a label top right | headline (40), sub (36), a lifestyle photo |
+| `T-cover_hook` | Carousel/image cover without a usable photo | headline (44), sub (60), asset optional |
+| `T-fact_card` | One numbered statement per slide, text on top and the product stage below (D27, D33); the asset is required in a carousel when usable assets exist (D42) | label (3), headline (48), body (150), asset |
 | `T-product_hero` | Product + message | headline (44), body (110), asset |
 | `T-flavour_grid` | Comments post: hero packshot + numbered **text** tiles (official flavour names) | headline (40), items[≤ 9] (26 each), cta (34), asset optional |
 | `T-cta_end` | Closing slide | headline (44), cta (32), logo, asset optional |
-| `T-scene_hook` / `T-scene_fact` | Reel opener / one fact per scene; every reel scene carries the product stage (the post's first image when the scene has none, D33) | headline (34 / 46), sub (46 / 60), asset optional |
+| `T-scene_hook` / `T-scene_fact` | Reel opener on a dark background (D42) / one fact per scene; every reel scene carries the product stage (the post's first image when the scene has none, D33) | headline (34 / 46), sub (46 / 60), asset optional |
 | `T-scene_list` | Reel enumeration: ≤ 3 equal-weight items per scene, numbered and continuing across scenes (D26); in a reel with numbered fact scenes the scene itself takes the next number and its items get bullets (D37) | headline (30), items[≤ 3] (28 each) |
-| `T-scene_product` / `T-scene_cta` | Product hero / closing scene | headline (34), asset / cta (30) |
+| `T-scene_chips` | Names such as flavours or variants as chips, glanced rather than read (D42) | headline (30), items[≤ 9] (22 each), asset optional |
+| `T-scene_product` / `T-scene_cta` | Product hero, only with a fact (D42) / closing scene | headline (34), asset / cta (30) |
 
-Health claims never appear on reel scenes (D18). Typography: headline line-heights 1.06–1.12 and auto-fit boxes that never clip carons or descenders (D30).
+Health claims never appear on reel scenes (D18). Typography: headline line-heights 1.06–1.12 and auto-fit boxes that never clip carons or descenders (D30); headlines in capitals with one keyword in the accent colour, or in ink on an orange background (D42).
 
 MVP builds only these templates (the ones the three planned posts need). Limits are initial and get tuned during visual polish.
 

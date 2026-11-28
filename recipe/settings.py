@@ -18,6 +18,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 PROMPTS_DIR = REPO_ROOT / "prompts"
 TEMPLATES_DIR = REPO_ROOT / "templates"
 RULES_DIR = REPO_ROOT / "rules"
+
+
+def run_rules(run_dir: Path, name: str) -> Path:
+    """A rules file as the run saw it: the run's snapshot (taken in research), else the repository's current file
+    (runs made before the language rules were snapshotted)."""
+    snap = run_dir / "rules_snapshot" / name
+    return snap if snap.exists() else RULES_DIR / name
 RUNS_DIR = REPO_ROOT / "runs"
 FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 

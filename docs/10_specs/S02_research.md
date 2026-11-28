@@ -37,7 +37,7 @@
 10. **Missing screenshots**: Instagram-derived findings become `UNAVAILABLE`; the phase continues and the report lists the missing human action.
 11. **Palette candidates** (code): dominant colours from the logo and packshots (Pillow quantise, k = 6 per image) plus the colours declared in the site's CSS (frequency-weighted; the five most used are always kept) → `palette_candidates.json` with frequency per source. Instagram screenshots are **not** measured (D36): most of their pixels are the app's interface and photos of people. Phase 3 assigns roles to these measured colours and uses the screenshots to see which of them the feed uses; the model does not guess hex values.
 12. **Font candidates** (code) — *deferred*: fetch linked CSS from the homepage, collect `font-family` and `@font-face` names → `font_candidates.json`. **MVP:** the font is set in the tokens (brand font if identifiable and licensed, else an open-licence fallback with Croatian glyphs) and labelled accordingly.
-13. **Claims snapshot**: copy `rules/claims_allowlist.yaml` and `rules/claims_denylist.yaml` into the run (the run must not change if rules change later).
+13. **Rules snapshot**: copy `rules/claims_allowlist.yaml`, `rules/claims_denylist.yaml`, `rules/fact_attributes.yaml` and (since D42) `rules/croatian_language.yaml` into `rules_snapshot/` (the run must not change if rules change later, e.g. when `recipe learn apply` adds a language rule).
 
 ## 3. Schemas
 

@@ -101,7 +101,7 @@ LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-
 uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
 ```
 
-Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub. The fixtures come from the delivered run, so the stub run reproduces its QA results exactly.
+Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub. The fixtures come from the delivered run, so the stub run replays its AI responses and reproduces its QA results up to Gate B; the author's Gate A and Gate B edits are not replayed, and research still fetches the live product pages, so a changed page can change a fact.
 
 Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submission.md)):
 

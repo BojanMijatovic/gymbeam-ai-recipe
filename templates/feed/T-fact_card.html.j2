@@ -24,7 +24,7 @@
 {% if counter %}<div class="counter txt" style="color: var(--text)">{{ counter }}</div>{% endif %}
 <div class="content">
   {% if s.label %}<div class="num txt">{{ s.label }}</div>{% endif %}
-  <div class="headline h-l txt fit" data-min="44">{{ s.headline }}</div>
+  <div class="headline h-l up txt fit" data-min="44">{{ s.headline | kw }}</div>
   {% if s.body %}<div class="body-t body txt fit" data-min="28">{{ s.body }}</div>{% endif %}
 </div>
 {% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 600) }}</div>{% endif %}

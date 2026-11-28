@@ -10,6 +10,7 @@ import functools
 import json
 import math
 import re
+from collections import Counter
 from pathlib import Path
 
 from PIL import Image
@@ -21,12 +22,21 @@ from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 READ_S_BASE, READ_S_PER_WORD = 1.5, 0.3
-REEL_MIN_S, REEL_MAX_S = 15.0, 18.0
+REEL_MIN_S, REEL_MAX_S = 12.0, 15.0     # D42: shorter reels (was 15–18 s)
+COVER_TEMPLATES = ("T-photo_cover", "T-cover_hook")
+DISPLAY_TEMPLATES = ("T-photo_cover", "T-cover_hook", "T-scene_hook")   # the headline must mark one keyword
+
+
+def plain(text: str | None) -> str:
+    """Text without the *keyword* markers (D42): what the viewer reads and what slot limits count."""
+    return (text or "").replace("*", "")
 
 
 def scene_words(s) -> int:
-    """Words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read)."""
-    text = " ".join([x for x in (s.headline, s.sub, s.cta) if x] + list(s.items or []))
+    """Words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read).
+    Chips (names such as flavours) are glanced: one unit each, whatever their length."""
+    items = [f"x{i}" for i in range(len(s.items or []))] if s.template == "T-scene_chips" else list(s.items or [])
+    text = " ".join([plain(x) for x in (s.headline, s.sub, s.cta) if x] + items)
     return sum(1 for w in text.split() if any(ch.isalpha() for ch in w))
 
 
@@ -36,13 +46,16 @@ _INTRA_HYPHEN = re.compile(r"(?<=\w)-(?=\w)")
 _ENUM = re.compile(r"^\s*\d{1,2}\s*[.)]\s+")
 _SPACED_HYPHEN = re.compile(r"(?<=\w) - (?=\w)")     # 'limun - limeta' → 'limun – limeta' (Croatian typography)
 _SEP = re.compile(r" ([·•–—|]) ")                    # a separator never starts a line
-_NUM_WORD = re.compile(r"(?<![\d.,])(\d{1,3}) (?=[^\W\d_])")  # a short number stays with the word it counts
-_ONE_LETTER = re.compile(r"(?<![\w.])([sSuUiIaAoOkKzZvV]) (?=\w)")  # "s kokosom": a one-letter word never ends a line
+_NUM_WORD = re.compile(r"(?<![\d.,])(\d{1,3}) (?=\*?[^\W\d_])")  # a short number stays with the word it counts
+_ONE_LETTER = re.compile(r"(?<![\w.])([sSuUiIaAoOkKzZvV]) (?=\*?\w)")  # "s kokosom": a one-letter word never ends a line
 _NUM_LABEL = re.compile(r"^\s*\d{1,2}\s*$")
 _COUNT_WORDS = {"dva": 2, "dvije": 2, "tri": 3, "četiri": 4, "pet": 5, "šest": 6, "sedam": 7}
 _PROMISE = re.compile(r"\b(\d{1,2}|dva|dvije|tri|četiri|pet|šest|sedam)\s+"
                       r"(činjenic\w*|stvar\w*|razlog\w*|korak\w*|savjet\w*|pitanj\w*|dokaz\w*)", re.IGNORECASE)
-CONTENT_TEMPLATES = {"reel": ("T-scene_fact", "T-scene_list"), "carousel": ("T-fact_card",)}
+_MARKED = re.compile(r"\*([^*\n]+?)\*")
+CONTENT_TEMPLATES = {"reel": ("T-scene_fact", "T-scene_list", "T-scene_chips"), "carousel": ("T-fact_card",)}
+_PROMO = re.compile(r"popust|akcij|black friday|\bkod\b|besplatn|giveaway|nagrad|ograničen|-\s?\d+\s?%", re.IGNORECASE)
+_EFFECT = re.compile(r"djelovanj|imun|zdrav|antibakterij|oporav|energij|mršav", re.IGNORECASE)
 
 
 def promised_count(text: str) -> int | None:
@@ -82,14 +95,14 @@ def typeset(sd: dict) -> dict:
 
     out = dict(sd)
     for k in ("label", "headline", "sub", "body", "cta"):
-        if out.get(k):
-            out[k] = fix(out[k])
-    out["items"] = [fix(_ENUM.sub("", x)) for x in out.get("items") or []]
+        if out.get(k):   # only a headline keeps its *keyword* marker (D42); templates turn it into the accent span
+            out[k] = fix(out[k] if k == "headline" else plain(out[k]))
+    out["items"] = [fix(_ENUM.sub("", plain(x))) for x in out.get("items") or []]
     return out
 
 
 def set_scene_durations(copy: CopyOutput) -> None:
-    """D26: scene lengths come from the reading-time rule, scaled to a 15–18 s reel (no LLM arithmetic)."""
+    """D26: scene lengths come from the reading-time rule, scaled to a 12–15 s reel (no LLM arithmetic, D42)."""
     need = [READ_S_BASE + READ_S_PER_WORD * scene_words(s) for s in copy.slides]
     total = sum(need)
     target = min(max(total, REEL_MIN_S), REEL_MAX_S) if total <= REEL_MAX_S else total
@@ -108,10 +121,16 @@ def claims_for_copy(claims_doc: dict) -> tuple[list[dict], str | None]:
     return out, (stmt.get("text_hr") if stmt.get("verified") else None)
 
 
-def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: dict, max_hashtags: int) -> list[str]:
+def is_photo(asset: dict | None) -> bool:
+    return bool(asset) and asset.get("kind") == "lifestyle"
+
+
+def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: dict, max_hashtags: int,
+               caption_max: int | None = None) -> list[str]:
     v: list[str] = []
     fmt = post["format"]
     spec = post["format_spec"]
+    photos = [a for a in assets if is_photo(assets[a])]
     for i, s in enumerate(copy.slides, 1):
         t = CATALOG[s.template]
         if fmt not in t["formats"]:
@@ -120,15 +139,26 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
             if slot == "items":
                 if len(s.items) > t.get("max_items", 9):
                     v.append(f"slide {i}: too many items ({len(s.items)})")
-                v += [f"slide {i}: item '{x}' > {limit} chars" for x in s.items if len(x) > limit]
+                v += [f"slide {i}: item '{x}' > {limit} chars" for x in s.items if len(plain(x)) > limit]
                 continue
             val = getattr(s, slot)
-            if val and len(val) > limit:
-                v.append(f"slide {i}: {slot} has {len(val)} chars (limit {limit}): '{val}'")
-        if t["asset"] == "required" and not s.asset:
+            if val and len(plain(val)) > limit:
+                v.append(f"slide {i}: {slot} has {len(plain(val))} chars (limit {limit}): '{val}'")
+        # D42: the brand's headline idiom, one marked keyword (exactly one on the cover or hook)
+        marked = len(_MARKED.findall(s.headline or ""))
+        if marked > 1 or (s.headline or "").count("*") != 2 * marked:
+            v.append(f"slide {i}: mark at most one keyword in the headline, as *word* ('{s.headline}')")
+        elif marked == 0 and s.template in DISPLAY_TEMPLATES:
+            v.append(f"slide {i}: the {s.template} headline must mark its keyword as *word* ('{s.headline}')")
+        if t["asset"] in ("required", "photo") and not s.asset:
             v.append(f"slide {i}: {s.template} needs an asset")
         if s.asset and s.asset not in assets:
             v.append(f"slide {i}: asset {s.asset} is not usable for this product")
+        elif t["asset"] == "photo" and s.asset and not is_photo(assets[s.asset]):
+            v.append(f"slide {i}: {s.template} needs a lifestyle photo ({', '.join(photos) or 'none listed'}), "
+                     f"not the packshot {s.asset}")
+        if fmt == "carousel" and s.template == "T-fact_card" and assets and not s.asset:
+            v.append(f"slide {i}: the product is on every slide (D33) — give this T-fact_card a product asset")
         for r in s.refs:
             if r.startswith("HC-") and fmt == "reel":
                 v.append(f"slide {i}: health claims are caption-only in reels (D18)")
@@ -138,29 +168,46 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
                 v.append(f"slide {i}: claim {r} is not available")
     if fmt == "reel":
         total = sum(s.duration_s or 0 for s in copy.slides)
-        if not 15 <= total <= 18.5:
-            v.append(f"reel duration {total:.1f}s outside 15–18 s")
+        if not REEL_MIN_S <= total <= REEL_MAX_S + 0.5:
+            v.append(f"reel duration {total:.1f}s outside {REEL_MIN_S:.0f}–{REEL_MAX_S:.0f} s: shorten the on-screen text")
         for i, s in enumerate(copy.slides, 1):
             words = scene_words(s)
             need = READ_S_BASE + READ_S_PER_WORD * words
             if (s.duration_s or 0) < need:
                 v.append(f"scene {i}: {words} words need ≥ {need:.1f}s, has {s.duration_s}")
+            if s.template == "T-scene_product" and not s.refs:
+                v.append(f"scene {i}: a T-scene_product without a fact is filler — give it a fact with refs or drop "
+                         "it (the CTA scene already shows the product)")
         if copy.slides[0].template != "T-scene_hook" or copy.slides[-1].template != "T-scene_cta":
             v.append("reel must start with T-scene_hook and end with T-scene_cta")
     if fmt in CONTENT_TEMPLATES and copy.slides:
         hook = copy.slides[0]
-        promised = promised_count(" ".join(x for x in (hook.headline, hook.sub, hook.body) if x))
+        promised = promised_count(" ".join(plain(x) for x in (hook.headline, hook.sub, hook.body) if x))
         n_content = sum(1 for s in copy.slides if s.template in CONTENT_TEMPLATES[fmt])
         if promised is not None and promised != n_content:
             v.append(f"the hook promises {promised} items but the {fmt} has {n_content} numbered "
-                     f"{'scenes (fact + list)' if fmt == 'reel' else 'fact slides'}: make the count and the hook match")
-    elif fmt == "carousel":
+                     f"{'scenes (fact, list, chips)' if fmt == 'reel' else 'fact slides'}: make the count and the hook match")
+    if fmt == "carousel":
         if len(copy.slides) != (spec.get("slides") or len(copy.slides)):
             v.append(f"carousel needs {spec.get('slides')} slides, got {len(copy.slides)}")
-        if copy.slides[0].template != "T-cover_hook":
-            v.append("carousel slide 1 must be T-cover_hook")
-    elif len(copy.slides) != 1:
+        first = copy.slides[0].template if copy.slides else None
+        if first not in COVER_TEMPLATES:
+            v.append("carousel slide 1 must be T-photo_cover or T-cover_hook")
+        elif photos and first != "T-photo_cover":
+            v.append(f"carousel slide 1 must be T-photo_cover with the lifestyle photo {photos[0]}: the brand's feed "
+                     "is photo-led (D42)")
+    elif fmt == "image" and len(copy.slides) != 1:
         v.append("image post must have exactly 1 slide")
+    # D42: vary the product views when there are several (the reviewer saw one packshot in 5 of 6 scenes)
+    used = [s.asset for s in copy.slides if s.asset]
+    if len(assets) >= 2 and used:
+        aid, n = Counter(used).most_common(1)[0]
+        if n > math.ceil(len(used) / 2):
+            v.append(f"asset {aid} is on {n} of {len(used)} slides/scenes with an image: alternate the listed assets "
+                     f"({', '.join(sorted(assets))})")
+    if caption_max and len(assemble_caption(copy)) > caption_max:
+        v.append(f"caption has {len(assemble_caption(copy))} characters, the brand's maximum is {caption_max}: cut "
+                 "body lines, keep the hook, one or two facts and the CTA")
     # plan → production traceability: every on-screen key message of the approved plan appears on a slide/scene
     slide_refs = {r for s in copy.slides for r in s.refs}
     for m in post.get("key_messages", []):
@@ -210,6 +257,35 @@ def packshot_box(path: str) -> dict | None:
             "diag": math.hypot(x1 - x0, y1 - y0)}
 
 
+@functools.lru_cache(maxsize=64)
+def photo_edge(path: str, n: int = 6) -> dict:
+    """D42 photo cover: the photo's top edge as n colours (left → right), so the canvas above the photo continues
+    its own background; `dark` picks the headline colour. Read only — the photo is placed as-is."""
+    with Image.open(path) as im:
+        rgb = im.convert("RGB")
+    strip = rgb.crop((0, 0, rgb.width, max(4, rgb.height // 100))).resize((n, 1), Image.Resampling.BOX)
+    cols = [strip.getpixel((i, 0)) for i in range(n)]
+    luma = sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in cols) / n / 255
+    return {"top": ["#%02X%02X%02X" % c for c in cols], "dark": luma < 0.5}
+
+
+def voice_examples(posts: list[dict], handle: str, voice: dict, denylist: dict, n: int = 3) -> list[dict]:
+    """D42: up to n of the brand's own captions as tone examples for the copywriter. Only posts by the brand
+    alone, with no promotion, no effect or health wording and within the brand's caption length; pasted
+    (VERIFIED) captions first, then the length closest to the middle of the range."""
+    lo, hi = voice.get("caption_chars_min", 0), voice.get("caption_chars_max", 2200)
+    deny = [re.compile(p, re.IGNORECASE) for r in denylist["rules"] for p in r["patterns"]]
+
+    def fits(p: dict) -> bool:
+        cap = (p.get("caption") or "").strip()
+        return (p.get("author") == handle and not p.get("is_collab") and lo <= len(cap) <= hi
+                and not _PROMO.search(cap) and not _EFFECT.search(cap) and not any(d.search(cap) for d in deny))
+
+    ok = sorted((p for p in posts if fits(p)),
+                key=lambda p: (p.get("caption_status") != "VERIFIED", abs(len(p["caption"]) - (lo + hi) / 2)))
+    return [{"id": p["id"], "status": p.get("caption_status"), "caption": p["caption"].strip()} for p in ok[:n]]
+
+
 def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutput, tokens: dict,
                 assets: dict, logo: Path | None) -> dict:
     out_dir = ctx.path("05_posts", post["id"])
@@ -252,9 +328,11 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         files = []
         for i, s in enumerate(copy.slides, 1):
             name = "image.png" if post["format"] == "image" else f"slide_{i:02d}.png"
+            path = str(ctx.run_dir / assets[s.asset]["path"]) if s.asset else None
             variables = {**bv, "s": typeset(s.model_dump()), "counter": f"{i}/{n}" if n > 1 else None, "index": i,
-                         "asset_url": (ctx.run_dir / assets[s.asset]["path"]).resolve().as_uri() if s.asset else None,
-                         "asset_box": packshot_box(str(ctx.run_dir / assets[s.asset]["path"])) if s.asset else None}
+                         "asset_url": Path(path).resolve().as_uri() if path else None,
+                         "asset_box": packshot_box(path) if path else None,
+                         "edge": photo_edge(path) if path and s.template == "T-photo_cover" else None}
             m = renderer.render_still(s.template, variables, out_dir / "html" / f"slide_{i:02d}.html", out_dir / name)
             report["slides"].append({"slide": i, "template": s.template, "file": name, **m})
             files.append(name)
@@ -267,9 +345,16 @@ def load_shared(ctx: RunContext) -> dict:
     assets_all = read_json(ctx.path("assets", "index.json"))["assets"]
     claims_list, required_statement = claims_for_copy(read_yaml(ctx.path("rules_snapshot", "claims_allowlist.yaml")))
     logo_asset = next((a for a in assets_all if a["kind"] == "logo"), None)
+    tokens = read_json(ctx.path("brand_tokens.json"))
+    ig = ctx.path("instagram_posts.json")
+    examples = voice_examples(read_json(ig)["posts"], read_json(ctx.path("01_brief.json"))["instagram_handle"],
+                              tokens["voice"], read_yaml(ctx.path("rules_snapshot", "claims_denylist.yaml"))) \
+        if ig.exists() else []
     return {
         "plan": read_json(ctx.path("04_plan.approved.json")),
-        "tokens": read_json(ctx.path("brand_tokens.json")),
+        "tokens": tokens,
+        "voice_examples": examples,
+        "caption_max": tokens["voice"].get("caption_chars_max"),
         "facts_all": read_json(ctx.path("facts.json"))["facts"],
         "assets_all": assets_all,
         "review": read_json(ctx.path("03_analysis.json")).get("asset_review", {}),
@@ -299,18 +384,20 @@ def produce_post(ctx: RunContext, shared: dict, post: dict, renderer: Renderer,
         "assets": list(assets.values()), "voice": shared["tokens"]["voice"], "catalog": CATALOG,
         "format": post["format"], "scenes": post["format_spec"].get("scenes"),
         "duration": post["format_spec"].get("duration_s"), "slides": post["format_spec"].get("slides"),
+        "examples": shared["voice_examples"], "caption_max": shared["caption_max"],
+        "photos": [a for a in assets if is_photo(assets[a])], "reel_min": int(REEL_MIN_S), "reel_max": int(REEL_MAX_S),
     }
     copy = write_post(ctx, post, variables, feedback, key=f"{post['id']}{key_suffix}")
     if post["format"] == "reel":
         set_scene_durations(copy)
-    violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
+    violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
     if violations:
         ctx.manifest.warn(f"{post['id']}: {len(violations)} copy check issue(s) → one repair round")
         copy = write_post(ctx, post, variables, (feedback or []) + violations,
                           key=f"{post['id']}{key_suffix}_repair")
         if post["format"] == "reel":
             set_scene_durations(copy)
-        violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"])
+        violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
     out_dir = ctx.path("05_posts", post["id"])
     write_json_atomic(out_dir / "copy.json", {**copy.model_dump(), "post_id": post["id"],
                                               "check_violations": violations})

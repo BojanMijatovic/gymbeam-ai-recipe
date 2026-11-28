@@ -1,6 +1,6 @@
 {% extends "base.html.j2" %}
 {% block style %}
-.canvas { background: var(--accent); }
+.canvas { background: var(--accent); --kw: var(--primary); }
 .headline { position: absolute; left: var(--m); top: 150px; width: 600px; height: 300px; font-size: 80px; color: var(--on-accent); }
 .has-sub .headline { height: 220px; }
 .sub { position: absolute; left: var(--m); top: 386px; width: 600px; height: 84px; font-size: 34px; font-weight: 600;
@@ -18,7 +18,7 @@
 {% endblock %}
 {% block content %}
 <div class="logo" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
-<div class="{{ 'has-sub' if s.sub else '' }}"><div class="headline h-l txt fit" data-min="48">{{ s.headline }}</div></div>
+<div class="{{ 'has-sub' if s.sub else '' }}"><div class="headline h-l up txt fit" data-min="48">{{ s.headline | kw }}</div></div>
 {% if s.sub %}<div class="sub txt fit" data-min="24">{{ s.sub }}</div>{% endif %}
 {% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
 <div class="grid">

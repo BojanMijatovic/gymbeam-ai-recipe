@@ -19,10 +19,15 @@ from recipe.qa import checks
 from recipe.render.engine import Renderer
 from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.schemas.qa import ReviewOutput
-from recipe.settings import RULES_DIR
+from recipe.settings import run_rules
 from recipe.util import dump_json, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 FORMAT_WORD = {"reel": "reel", "carousel": "karusel", "image": "slika"}
+
+
+def language_rules(ctx: RunContext) -> dict:
+    """The Croatian language rules this run was checked with (snapshotted in research since D42)."""
+    return read_yaml(run_rules(ctx.run_dir, "croatian_language.yaml"))
 
 
 # ------------------------------------------------------------------ review (one vision call per post)
@@ -41,6 +46,21 @@ def review_images(post: dict, post_dir: Path, render: dict) -> list[Path]:
     return out
 
 
+def feed_references(ctx: RunContext, n: int = 4) -> list[Path]:
+    """D42: the brand's own feed for the brand-fit score, which the reviewer used to judge blind (4 of 5 for every
+    post): the profile grid plus the posts the author chose as inspiration (else the newest screenshots)."""
+    brief = read_json(ctx.path("01_brief.json"))
+    out: list[Path] = []
+    if brief.get("instagram_grid") and ctx.path(brief["instagram_grid"]).exists():
+        out.append(ctx.path(brief["instagram_grid"]))
+    ig = ctx.path("instagram_posts.json")
+    posts = read_json(ig)["posts"] if ig.exists() else []
+    chosen = {(i.get("ref") if isinstance(i, dict) else i) for i in brief.get("inspirations") or []}
+    picked = [p for p in posts if p.get("url") in chosen] or posts
+    out += [ctx.path(p["screenshot"]) for p in picked if p.get("screenshot") and ctx.path(p["screenshot"]).exists()]
+    return out[:n]
+
+
 def run_review(ctx: RunContext, shared: dict, post: dict, key: str) -> ReviewOutput:
     post_dir = ctx.path("05_posts", post["id"])
     copy = read_json(post_dir / "copy.json")
@@ -48,13 +68,15 @@ def run_review(ctx: RunContext, shared: dict, post: dict, key: str) -> ReviewOut
     facts, _ = post_scope(shared, post)
     refs = {r for b in copy["caption"]["body"] for r in b["refs"]} | {r for s in copy["slides"] for r in s.get("refs", [])}
     images = review_images(post, post_dir, render)
-    brand_name = read_json(ctx.path("01_brief.json"))["brand_name"]
+    feed = feed_references(ctx)
+    brief = read_json(ctx.path("01_brief.json"))
     return call_llm(ctx, "qa", "qa.review", {
-        "brand_name": brand_name, "post": post,
+        "brand_name": brief["brand_name"], "post": post,
         "copy_json": json.dumps({k: copy[k] for k in ("caption", "slides", "alt_text")}, ensure_ascii=False, indent=1),
         "facts": [f for fid, f in facts.items() if fid in refs], "claims": shared["claims_list"],
-        "images": [p.name for p in images],
-    }, ReviewOutput, key=key, images=images)
+        "images": [p.name for p in images], "feed": [p.name for p in feed],
+        "must_avoid": brief.get("must_avoid") or [],
+    }, ReviewOutput, key=key, images=images + feed)
 
 
 def on_image(where: str) -> bool:
@@ -93,7 +115,7 @@ def check_post(ctx: RunContext, shared: dict, post: dict, key: str) -> tuple[lis
     render = read_json(post_dir / "render.json")
     facts, _ = post_scope(shared, post)
     denylist = read_yaml(ctx.path("rules_snapshot", "claims_denylist.yaml"))
-    lang = read_yaml(RULES_DIR / "croatian_language.yaml")
+    lang = language_rules(ctx)
     assets_index = {a["id"]: a for a in shared["assets_all"]}
     res = checks.check_format(post, post_dir, copy, render, shared["tokens"], shared["max_tags"])
     res += checks.check_truth(post, copy, facts, shared["claims"], denylist, shared["required_statement"])
@@ -212,7 +234,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         copy = read_json(src / "copy.json")
         readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
-                   f"- **Concept:** {post['concept_summary']}",
+                   f"- **Concept (approved plan, written before the post was made):** {post['concept_summary']}",
                    "- **Why it fits the brand:** " + " ".join(f"{r['reason']} ({', '.join(r['evidence'])})."
                                                              for r in post["rationale"]),
                    f"- **Files:** {', '.join(render['files'])}, caption.txt",
@@ -248,7 +270,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
 def _recheck_edited_captions(ctx: RunContext) -> None:
     """Gate B caption edits are re-checked with the code rules before delivery (R-27)."""
     denylist = read_yaml(ctx.path("rules_snapshot", "claims_denylist.yaml"))
-    lang = read_yaml(RULES_DIR / "croatian_language.yaml")
+    lang = language_rules(ctx)
     for e in ctx.manifest.data["gates"]["B_posts"].get("edits", []):
         text = ctx.path("05_posts", e["post"], "caption.txt").read_text(encoding="utf-8")
         t = checks.mask(text, denylist["product_name_allowlist"] + lang["brand_terms"])
@@ -331,7 +353,7 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
     if post["format"] == "reel":
         set_scene_durations(new)
     facts, assets = post_scope(shared, post)
-    violations = check_copy(new, post, facts, shared["claims"], assets, shared["max_tags"])
+    violations = check_copy(new, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
     if violations:
         raise gates.GateError("The edit breaks the copy rules, nothing was changed: " + "; ".join(violations))
     backup = post_dir.with_name(f"{post_id}.before_gate_b_edit")
@@ -429,6 +451,47 @@ def run(ctx: RunContext) -> None:
     ctx.manifest.finish("qa", [report_path, ctx.path("06_qa_report.md")] + outputs)
 
 
+AI_CHECKS = {"QA-TRU-05", "QA-LNG-03", "QA-AST-03", "QA-CRE-01"}   # rows written from the AI review
+
+
+def code_checks_on_edited_caption(ctx: RunContext, shared: dict, post: dict) -> list[checks.CheckResult]:
+    """The code checks of one post, run on its caption as edited at Gate B (caption.txt), not the AI's copy.json.
+    The edited text keeps the AI caption's refs, so claim rules still know which claims the post uses."""
+    post_dir = ctx.path("05_posts", post["id"])
+    copy = read_json(post_dir / "copy.json")
+    render = read_json(post_dir / "render.json")
+    refs = sorted({r for b in copy["caption"]["body"] for r in b["refs"]})
+    text = (post_dir / "caption.txt").read_text(encoding="utf-8").strip()
+    first = text.split("\n", 1)[0]
+    edited = {**copy, "caption": {"hook": first, "cta": "", "hashtags": copy["caption"]["hashtags"],
+                                  "body": [{"text": text, "refs": refs, "kind": "mood"}]}}
+    facts, _ = post_scope(shared, post)
+    denylist = read_yaml(ctx.path("rules_snapshot", "claims_denylist.yaml"))
+    res = checks.check_format(post, post_dir, edited, render, shared["tokens"], shared["max_tags"])
+    res += checks.check_truth(post, edited, facts, shared["claims"], denylist, shared["required_statement"])
+    res += checks.check_language(edited, render, language_rules(ctx), shared["tokens"]["voice"]["address_form"])
+    res += checks.check_brand_assets(post, post_dir, ctx.run_dir, render, shared["tokens"],
+                                     {a["id"]: a for a in shared["assets_all"]})
+    return res
+
+
+def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
+    """D42: after a Gate B caption edit the report's code-check rows are recomputed on the edited caption, so it no
+    longer lists a finding about wording the human already changed (seen in the delivered run: QA-LNG-01 on P1).
+    The AI review rows stay as they were and the report says they predate the edit."""
+    edited = {e["post"] for e in ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+              if e.get("kind", "caption") == "caption"}
+    plan = {p["id"]: p for p in shared["plan"]["posts"]}
+    for entry in report["posts"]:
+        if entry["id"] not in edited:
+            continue
+        fresh = [r.to_dict() for r in code_checks_on_edited_caption(ctx, shared, plan[entry["id"]])]
+        for r in fresh:
+            r["message"] += " (re-checked on the caption edited at Gate B)"
+        entry["results"] = fresh + [r for r in entry["results"] if r["check"] in AI_CHECKS]
+        entry["status"] = status_of([checks.CheckResult(**r) for r in entry["results"]])
+
+
 def deliver(ctx: RunContext, shared: dict | None = None) -> list[Path]:
     """After Gate B: re-check edited captions, add the human's edits to the QA report, (re)build delivery/.
     No AI call, so `recipe deliver` can rebuild a delivered run after a later Gate B edit."""
@@ -436,6 +499,7 @@ def deliver(ctx: RunContext, shared: dict | None = None) -> list[Path]:
     _recheck_edited_captions(ctx)
     report_path = ctx.path("06_qa_report.json")
     report = read_json(report_path)
+    recheck_caption_edits(ctx, shared, report)
     report["gate_b_edits"] = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
     write_json_atomic(report_path, report)
     write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))

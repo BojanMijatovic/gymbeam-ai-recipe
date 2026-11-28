@@ -309,3 +309,24 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Next:** with the brand's Meta app, Business Discovery and the Ad Library replace the screenshots as the source; the rest stays.
 - **Evidence:** `test_competitor_evidence_and_plan_rule`; a full stub run without competitors; a demonstration run with real competitor evidence (analysis and plan only) is described in [14_competitor_benchmark.md](14_competitor_benchmark.md).
 
+
+### D42 — The posts follow the brand's own idiom, and the reviewer sees the feed
+- **Status:** Accepted (2026-11-28, after the second independent review)
+- **Context:** The second independent review scored the project 6/10: "an impressive machine, average posts". Its findings about the delivered run were checked one by one and held:
+  - captions of 1,105, 715 and 552 characters against the brand's own maximum of 500, which the analysis measured but the copy step never received;
+  - no product on carousel slides 2–5 (against D33), because the template made the asset optional;
+  - an 18.3 s reel with the same packshot in five of six scenes and a product scene that said nothing;
+  - no way to render the brand's on-image idiom (short uppercase lines with one word in orange, on photos), and no photo frames at all;
+  - the AI reviewer scored brand fit without seeing the brand's feed, so it gave 4 of 5 to every post;
+  - the viewer's plan page showed the AI draft, not the plan approved at Gate A; a caption edited at Gate B kept its old code-check findings in the report; the language rules were read live, not from the run.
+- **Decision:**
+  - **Headline idiom:** templates set headlines in capitals; the copy marks one keyword as `*word*`, rendered in the accent colour (ink on an orange background). Code requires exactly one on the cover and the reel hook and at most one elsewhere; slot limits ignore the markers.
+  - **Photo cover:** `T-photo_cover` places a usable lifestyle photo as-is at full width. The canvas above it continues the photo's top edge (colours sampled in code), so the headline sits on the photo's own background; the keyword gets a solid orange box, because orange text on a light photo would not reach 3:1. When such a photo exists, code requires it as slide 1 of a carousel.
+  - **Product on every slide:** code requires an asset on every carousel fact card, and no asset on more than half of the slides or scenes when several are usable.
+  - **Captions:** the copy prompt gets the brand's length range and up to three of the brand's own captions as tone examples, chosen by code (posted by the brand alone, no promotion, no effect or health wording, within the range; pasted captions first). Code rejects a caption over the maximum before QA, and QA-FMT-03 (major) checks it again.
+  - **Shorter reel:** 12–15 s and 4–5 scenes (was 15–18 s and 5–6); a product scene must state a fact; `T-scene_chips` shows names such as flavours as chips; the hook moves to a dark background, so the reel's grid tile differs from an orange carousel cover.
+  - **Reviewer with the feed:** the QA review also gets the profile grid and the author's inspiration posts and scores brand fit against them, without marking a post down for what the brief rules out (people).
+  - **Alt text** is written from each template's layout description, not from the plan's visual direction (the delivered P2's alt text placed the tub "in the middle"; it is top right).
+  - **Credibility fixes:** the viewer renders the approved plan and shows enum values in Croatian; after a Gate B caption edit the report's code-check rows are recomputed on the edited caption; research snapshots `croatian_language.yaml` with the other rules.
+- **Not done:** no generated imagery and no health claim on the reel. The authorised creatine claim stays unused until its Croatian wording is checked on EUR-Lex (D18), a deliberate choice for this delivery.
+- **Evidence:** seven new tests (`test_keyword_markup_becomes_one_accent_span`, `test_copy_checks_enforce_photo_cover_product_on_every_slide_and_caption_length`, `test_reel_checks_filler_scene_and_one_packshot_everywhere`, `test_voice_examples_skip_promotions_health_wording_and_partner_posts`, …); the delivered run's posts re-rendered with the new templates and checked by the layout checks; the next final run.

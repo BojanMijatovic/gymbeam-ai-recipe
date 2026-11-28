@@ -22,7 +22,7 @@
 <div class="logo on-dark" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--on-primary)">{{ counter }}</div>{% endif %}
 <div class="{{ 'with-list' if s['items'] else '' }}">
-<div class="headline h-l txt fit" data-min="52">{{ s.headline }}</div>
+<div class="headline h-l up txt fit" data-min="52">{{ s.headline | kw }}</div>
 {% if s['items'] %}<div class="list">{% for item in s['items'] %}<div class="it"><div class="ck"></div><div class="tx txt fit" data-min="26">{{ item }}</div></div>{% endfor %}</div>{% endif %}
 {% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 380 if s['items'] else 560) }}</div>{% endif %}
 </div>

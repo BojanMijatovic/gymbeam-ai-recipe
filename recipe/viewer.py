@@ -15,6 +15,7 @@ from jinja2 import Environment, FileSystemLoader
 
 from recipe import learn
 from recipe.manifest import PHASES
+from recipe.phases.plan import render_plan_md
 from recipe.settings import REPO_ROOT, TEMPLATES_DIR
 from recipe.util import now_iso, read_json, read_yaml
 
@@ -39,6 +40,25 @@ EVOLUTION = [
     ("final2_p2_after.jpg", "Nakon ljudske izmjene teksta na slici (D40): točna tvrdnja, naslov riječima samog brenda; "
                             "objava ponovno iscrtana i provjerena — 4,0/5, bez napomena"),
 ]
+# enum values shown in Croatian (the page is for the brand's Croatian team; plan texts stay as written)
+GOAL_LABEL = {"education": "edukacija", "saves": "spremanja", "comments": "komentari", "reactions": "reakcije",
+              "product_presentation": "predstavljanje proizvoda", "purchase_interest": "interes za kupnju"}
+DECISION_LABEL = {"approved": "odobreno", "edited": "odobreno uz izmjene", "auto": "automatski", None: "—"}
+PHASE_LABEL = {"brief": "brief", "research": "istraživanje", "analysis": "analiza", "plan": "plan",
+               "production": "izrada", "qa": "provjera i isporuka"}
+PHASE_STATUS = {"done": "gotovo", "running": "u tijeku", "failed": "neuspjelo", "waiting_gate": "čeka odobrenje",
+                None: "—"}
+SEVERITY_LABEL = {"blocker": "blokira", "major": "veća", "minor": "manja"}
+
+
+def kept_label(kept: str | None) -> str:
+    if not kept or kept == "original":
+        return "izvorna"
+    if kept.startswith("retry"):
+        return f"{kept[5:]}. ispravak"
+    return "izmijenjena na Gate B" if "Gate B" in kept else kept
+
+
 LEARN_STATUS = {"validated": "✅ provjereno u kodu", "rejected": "⛔ odbijeno u kodu", "manual": "🛠 ručna promjena",
                 "applied": "✔ primijenjeno"}
 LEARN_KIND = {"denylist_pattern": "zabranjeni izraz", "language_rule": "jezično pravilo", "prompt_rule": "pravilo u promptu",
@@ -70,8 +90,9 @@ PAGE_CSS = ("body{font:15px/1.55 -apple-system,BlinkMacSystemFont,Helvetica,Aria
             "code,pre{background:#f4f4f2;border-radius:6px}pre{padding:12px;overflow:auto}a{color:#111}")
 
 
-def _md_page(src: Path, dst: Path, title: str) -> None:
-    html = markdown.markdown(src.read_text(encoding="utf-8"), extensions=["tables", "fenced_code"])
+def _md_page(src: Path | str, dst: Path, title: str) -> None:
+    text = src if isinstance(src, str) else src.read_text(encoding="utf-8")
+    html = markdown.markdown(text, extensions=["tables", "fenced_code"])
     dst.write_text(f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{title}</title>"
                    f"<style>{PAGE_CSS}</style></head><body><p><a href='../index.html'>← natrag</a></p>{html}</body></html>",
                    encoding="utf-8")
@@ -132,8 +153,13 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
 
     pages = delivery / "pages"
     pages.mkdir(exist_ok=True)
-    for src, name, title in ((run_dir / "04_plan.md", "plan.html", "Plan"),
-                             (run_dir / "03_brand_analysis.md", "analysis.html", "Analiza brenda"),
+    # the plan the posts were made from: the one approved at Gate A, with the author's edits (not the AI draft)
+    gate_a = manifest["gates"].get("A_plan", {})
+    note = (f"Plan approved at Gate A ({gate_a.get('decision', '?')})"
+            + (" — the author's edits are in 04_plan.edits.diff" if gate_a.get("decision") == "edited" else "")
+            + f"; AI draft {plan['created_at']}.")
+    _md_page(render_plan_md(plan, [], note), pages / "plan.html", "Plan")
+    for src, name, title in ((run_dir / "03_brand_analysis.md", "analysis.html", "Analiza brenda"),
                              (run_dir / "06_qa_report.md", "qa.html", "QA izvještaj")):
         if src.exists():
             _md_page(src, pages / name, title)
@@ -158,7 +184,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
     html = env.get_template("index.html.j2").render(
         brand=brief, run_id=run_dir.name, created=now_iso()[:16].replace("T", " "), posts=posts, profile=profile,
         evolution=evolution, learning=learning, learn_status=LEARN_STATUS, learn_kind=LEARN_KIND, phases=phases, run=qa["run"], gates=manifest["gates"], accent=tokens["colors"]["brand"]["hex"],
-        status_label=STATUS_LABEL, rubric_label=RUBRIC_LABEL)
+        status_label=STATUS_LABEL, rubric_label=RUBRIC_LABEL, goal_label=GOAL_LABEL, decision_label=DECISION_LABEL,
+        phase_label=PHASE_LABEL, phase_status=PHASE_STATUS, severity_label=SEVERITY_LABEL, kept_label=kept_label)
     out = delivery / "index.html"
     out.write_text(html, encoding="utf-8")
     return out

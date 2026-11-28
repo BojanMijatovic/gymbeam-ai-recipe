@@ -448,7 +448,7 @@ def run(ctx: RunContext) -> None:
 
         snap = ctx.path("rules_snapshot")
         snap.mkdir(exist_ok=True)
-        for name in ("claims_allowlist.yaml", "claims_denylist.yaml", "fact_attributes.yaml"):
+        for name in ("claims_allowlist.yaml", "claims_denylist.yaml", "fact_attributes.yaml", "croatian_language.yaml"):
             shutil.copy2(RULES_DIR / name, snap / name)
 
         fetcher = Fetcher(ctx.settings.get("fetch", "user_agent"),

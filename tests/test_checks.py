@@ -185,7 +185,7 @@ def test_scene_durations_follow_reading_time():
                    {"template": "T-scene_cta", "headline": "Napišite broj u komentaru", "cta": "Komentirajte"}]})
     set_scene_durations(copy)
     total = sum(s.duration_s for s in copy.slides)
-    assert 15 <= total <= 18.05
+    assert 12 <= total <= 15.05                     # D42: 12–15 s reels
     for s in copy.slides:  # every scene gets at least its reading time
         assert s.duration_s + 1e-6 >= READ_S_BASE + READ_S_PER_WORD * scene_words(s)
 
@@ -319,3 +319,109 @@ def test_product_card_must_not_cover_logo():
     card = {"x": 64, "y": 686, "box_w": 600, "box_h": 600, "is_logo": False}
     assert checks.text_image_collisions([], [logo, card], "slide_02.png") == ["slide_02.png: a product card covers the logo"]
     assert checks.text_image_collisions([], [logo, {**card, "x": 416}], "slide_03.png") == []
+
+
+# ---------------------------------------------------------------- D42: the brand's idiom and feed fit
+def test_keyword_markup_becomes_one_accent_span():
+    from recipe.render.engine import keyword_html
+
+    assert str(keyword_html("Kako znate da je kreatin *čist*?")) == 'Kako znate da je kreatin <span class="kw">čist</span>?'
+    assert str(keyword_html("<b>*x*</b> 3*")) == '&lt;b&gt;<span class="kw">x</span>&lt;/b&gt; 3'   # escaped, stray * dropped
+    assert str(keyword_html(None)) == ""
+
+
+def test_typeset_keeps_the_marker_only_in_headlines():
+    from recipe.phases.production import typeset
+
+    out = typeset({"headline": "Kreatin: *3* činjenice", "sub": "okus *banana*", "items": ["*Banana*"], "cta": "*Spremite*"})
+    assert out["headline"].count("*") == 2 and out["sub"] == "okus banana" and out["items"] == ["Banana"]
+    assert out["cta"] == "Spremite"
+    assert "u\u00a0*ključ*" in typeset({"headline": "u *ključ*"})["headline"]   # a one-letter word still holds on
+
+
+def _copy(slides, caption_body=None):
+    from recipe.schemas.production import CopyOutput
+
+    return CopyOutput.model_validate({"caption": {"hook": "Kratko 👇", "body": caption_body or [], "cta": "Spremite.",
+                                                  "hashtags": ["#gymbeamhr", "#gbfit"]},
+                                      "alt_text": "a", "slides": slides})
+
+
+def test_copy_checks_enforce_photo_cover_product_on_every_slide_and_caption_length():
+    from recipe.phases.production import check_copy
+
+    post = {"format": "carousel", "format_spec": {"slides": 3}, "key_messages": []}
+    assets = {"AS-002": {"kind": "packshot"}, "AS-003": {"kind": "packshot"}, "AS-004": {"kind": "lifestyle"}}
+    facts = {"F-001": {}}
+    bad = _copy([{"template": "T-cover_hook", "headline": "Kako znate da je kreatin čist?", "asset": "AS-002"},
+                 {"template": "T-fact_card", "label": "1", "headline": "Svaka *serija* testirana", "refs": ["F-001"]},
+                 {"template": "T-cta_end", "headline": "*Spremite* i *podijelite*", "asset": "AS-002"}],
+                [{"text": "x" * 600, "refs": ["F-001"], "kind": "fact"}])
+    v = " | ".join(check_copy(bad, post, facts, {}, assets, 5, caption_max=500))
+    assert "must be T-photo_cover" in v                          # a usable photo exists → photo cover
+    assert "must mark its keyword" in v                          # the cover headline has no *keyword*
+    assert "product is on every slide" in v                      # fact card without a product asset
+    assert "at most one keyword" in v                            # two marked phrases
+    assert "brand's maximum is 500" in v
+    good = _copy([{"template": "T-photo_cover", "headline": "Kako znate da je kreatin *čist*?", "asset": "AS-004"},
+                  {"template": "T-fact_card", "label": "1", "headline": "Svaka *serija* testirana", "refs": ["F-001"],
+                   "asset": "AS-002"},
+                  {"template": "T-cta_end", "headline": "Čisti kreatin, *bez punila*", "asset": "AS-003"}],
+                 [{"text": "Svaka serija se testira.", "refs": ["F-001"], "kind": "fact"}])
+    assert check_copy(good, post, facts, {}, assets, 5, caption_max=500) == []
+    packshot_cover = good.model_copy(deep=True)
+    packshot_cover.slides[0].asset = "AS-002"
+    assert any("needs a lifestyle photo" in x for x in check_copy(packshot_cover, post, facts, {}, assets, 5))
+
+
+def test_reel_checks_filler_scene_and_one_packshot_everywhere():
+    from recipe.phases.production import check_copy, set_scene_durations
+
+    post = {"format": "reel", "format_spec": {}, "key_messages": []}
+    assets = {"AS-002": {"kind": "packshot"}, "AS-003": {"kind": "packshot"}}
+    reel = _copy([{"template": "T-scene_hook", "headline": "Kreatin *bez punila*", "asset": "AS-002"},
+                  {"template": "T-scene_chips", "headline": "Bez okusa ili *s okusom*",
+                   "items": ["Bez okusa", "Limun-limeta", "Mango-marakuja"], "asset": "AS-002", "refs": ["F-001"]},
+                  {"template": "T-scene_product", "headline": "100 % *Kreatin*", "asset": "AS-002"},
+                  {"template": "T-scene_cta", "headline": "Odaberite *okus*", "cta": "Link u opisu profila"}])
+    set_scene_durations(reel)
+    v = " | ".join(check_copy(reel, post, {"F-001": {}}, {}, assets, 5))
+    assert "filler" in v and "asset AS-002 is on 3 of 3" in v
+    assert 12 <= sum(s.duration_s for s in reel.slides) <= 15.05
+
+
+def test_voice_examples_skip_promotions_health_wording_and_partner_posts():
+    import yaml
+
+    from recipe.phases.production import voice_examples
+    from recipe.settings import RULES_DIR
+
+    deny = yaml.safe_load((RULES_DIR / "claims_denylist.yaml").read_text(encoding="utf-8"))
+    voice = {"caption_chars_min": 20, "caption_chars_max": 120}
+    base = {"author": "brand", "is_collab": False, "caption_status": "ASSUMPTION"}
+    posts = [{**base, "id": "IG-01", "caption": "Black Friday je tu! Popusti do -80 % na sve. 🛒"},
+             {**base, "id": "IG-02", "caption": "Med s prirodnim antibakterijskim djelovanjem. 🍯 Ništa drugo."},
+             {**base, "id": "IG-03", "caption": "Pumpkin spice, bilo je zabavno. Ali Božić je preuzeo glavnu riječ. 🎄"},
+             {**base, "id": "IG-04", "author": "partner", "caption": "Moj omiljeni okus ove sezone, probajte ga. ✨"},
+             {**base, "id": "IG-05", "caption_status": "VERIFIED", "caption": "Tri maslaca. Jedna preukusna sezona. 🥄"}]
+    out = voice_examples(posts, "brand", voice, deny)
+    assert [e["id"] for e in out] == ["IG-05", "IG-03"]           # pasted captions first; no promo, health or partner
+
+
+def test_photo_edge_samples_the_top_edge(tmp_path):
+    from PIL import Image
+
+    from recipe.phases.production import photo_edge
+
+    im = Image.new("RGB", (300, 300), (220, 214, 210))
+    im.paste((20, 20, 20), (0, 150, 300, 300))
+    im.save(tmp_path / "p.png")
+    edge = photo_edge(str(tmp_path / "p.png"), 3)
+    assert edge == {"top": ["#DCD6D2"] * 3, "dark": False}
+
+
+def test_text_over_a_full_width_photo_is_not_a_collision():
+    texts = [{"text": "KAKO ZNATE", "x": 64, "y": 146, "w": 900, "h": 200}]
+    photo = {"src": "p.png", "x": 0, "y": 270, "box_w": 1080, "box_h": 1080, "is_logo": False, "is_photo": True}
+    assert checks.text_image_collisions(texts, [photo], "slide_01.png") == []
+    assert checks.text_image_collisions(texts, [{**photo, "is_photo": False}], "slide_01.png")

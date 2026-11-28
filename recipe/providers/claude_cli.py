@@ -1,8 +1,8 @@
 """Default provider: Claude Code headless (`claude -p`) with the user's subscription login (S07 §2).
 
 Never uses --bare (it ignores the subscription login). Slim flags cut per-call overhead
-from ~22.8K to ~834 tokens. The working directory is the run folder, so the model cannot
-see repository files such as `.env`.
+from ~22.8K to ~834 tokens, and `--restricted` to ~577 (D23). The working directory is the run
+folder, so the model cannot see repository files such as `.env`.
 """
 
 from __future__ import annotations

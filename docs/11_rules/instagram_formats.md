@@ -32,7 +32,7 @@ The reel's usable text area is therefore about 875 × 980 px in the upper-middle
 |---|---|
 | Codec | H.264 (High profile), `yuv420p` |
 | Frame rate | 30 fps |
-| Duration | 10–20 s allowed; target 15–18 s |
+| Duration | 10–20 s allowed; target 12–15 s (D42; was 15–18 s) |
 | Audio | AAC track present (silent; designed for sound-off viewing — music is added in-app, licensing out of scope) |
 | Container | MP4 with `+faststart` |
 | Reading time | Each on-screen text stays ≥ 1.5 s + 0.3 s per word; the sum over scenes must fit the duration — checked at art direction |

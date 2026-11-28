@@ -73,7 +73,7 @@ def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, finding
             v.append(f"{tag}: reel needs scenes and duration_s")
         if p.format == "reel":
             on_screen = [m for m in p.key_messages if m.placement in ("on_screen", "both")]
-            if len(on_screen) > 3:  # D31: a 15–18 s reel fits at most three readable fact scenes
+            if len(on_screen) > 3:  # D31/D42: a 12–15 s reel fits at most three readable on-screen messages
                 v.append(f"{tag}: reel has {len(on_screen)} on-screen messages (max 3; move the rest to the caption)")
         if p.format == "carousel" and not p.format_spec.slides:
             v.append(f"{tag}: carousel needs slides")
@@ -87,8 +87,8 @@ def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, finding
     return v
 
 
-def render_plan_md(plan: dict, violations: list[str]) -> str:
-    lines = ["# Content plan", "", f"_Generated {plan['created_at']} — review at Gate A._", ""]
+def render_plan_md(plan: dict, violations: list[str], note: str | None = None) -> str:
+    lines = ["# Content plan", "", f"_{note or 'Generated ' + plan['created_at'] + ' — review at Gate A.'}_", ""]
     if violations:
         lines += ["> ⚠️ Open plan-check findings (fix at Gate A or re-run):", ""] + [f"> - {x}" for x in violations] + [""]
     lines += ["| Post | Goal | Format | Product | Concept |", "|---|---|---|---|---|"]

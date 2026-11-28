@@ -21,7 +21,7 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 |---|---|---|---|---|
 | QA-FMT-01 | Canvas size exact (feed 1080×1350; reel 1080×1920) | code (Pillow / ffprobe) | blocker | MVP |
 | QA-FMT-02 | Reel: H.264, `yuv420p`, 30 fps, 10–20 s, audio track present | code (ffprobe) | blocker | MVP |
-| QA-FMT-03 | Caption ≤ 2,200 chars (blocker); hook ≤ 125 chars (major) | code | blocker · major | MVP |
+| QA-FMT-03 | Caption ≤ 2,200 chars (blocker); caption within the brand's own maximum, `voice.caption_chars_max` (major, D42); hook ≤ 125 chars (major) | code | blocker · major | MVP |
 | QA-FMT-04 | Hashtags: total within token range (4–5), **≤ 5 platform limit**, always-tags present | code | blocker (> 5) · major | MVP |
 | QA-FMT-05 | All text boxes inside safe zones ([../11_rules/instagram_formats.md](../11_rules/instagram_formats.md) §2); no text box overlaps a product card or the logo (D27); no overflowing text | code (`render.json` geometry) | blocker | MVP |
 | QA-FMT-06 | Carousel: 2–20 slides, same size, slide 1 = cover template | code | blocker | MVP |
@@ -72,7 +72,8 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 
 ## 2. `qa.review` (one call per post)
 
-- **Input:** rendered media (stills; for reels the cover + one frame per scene), `copy.json` with refs, the referenced facts and claims, tokens, the post's goal.
+- **Input:** rendered media (stills; for reels the cover + one frame per scene), `copy.json` with refs, the referenced facts and claims, tokens, the post's goal, and, as reference only, the brand's feed: the profile grid and the author's inspiration posts (else the newest screenshots), up to four images (D42).
+- **Brand fit** is scored against that feed: would a follower recognise the post as the brand's? A post is not marked down for what the brief rules out (people). The reviewer names the closest reference image and the biggest difference.
 - **Output schema:** `{ claims: [{block, issue, severity}], language: [{span, issue, fix}], label: {legible, overlapped, wrong_variant, note}, rubric: {goal_fit, brand_fit, hook, clarity, readability, coherence, notes} }`.
 - Results map to QA-TRU-05, QA-LNG-03, QA-AST-03 and QA-CRE-01.
 
@@ -97,6 +98,8 @@ recipe approve --run runs/<id> --gate posts
 ```
 
 Shows each post (paths), caption and QA summary. Choices: approve all / request changes on post N (free-text feedback → production re-runs for that post) / edit a caption directly (diff stored) / waive a major check (reason required). Decision, edits and waivers are recorded in the manifest. In the demo run this gate is done **by hand**, and at least one real edit becomes the PDF's refinement example (R-29).
+
+After a caption edit, delivery re-runs the post's code checks on the edited caption and replaces those rows in the QA report; the AI review rows stay and are marked as predating the edit (D42).
 
 With `--auto-approve` (D16), Gate B approves automatically **only if no blocker failed**; majors are reported, not waived. The manifest records `decision: "auto"`.
 

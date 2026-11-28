@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.10.0
+version: 1.11.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -37,39 +37,50 @@ Verified facts you may use (cite by ID):
 
 <assets>
 {% for a in assets -%}
-- {{ a.id }} {{ a.kind }} ({{ a.width }}×{{ a.height }})
+- {{ a.id }} {{ a.kind }}{% if a.id in photos %} (a photo with its own background){% endif %} ({{ a.width }}×{{ a.height }})
 {% endfor -%}
 </assets>
 
 <voice>
 Address: plural/formal "vi" (Spremite, Napišite, Kliknite; lowercase vam/vaš mid-sentence). Emoji {{ voice.emoji_min }}–{{ voice.emoji_max }} per caption, at line ends, never on slides. CTA patterns: {{ voice.cta_patterns | join(" / ") }}.
 Hashtags: {{ voice.hashtags.total_min }}–{{ voice.hashtags.total_max }} total (Instagram maximum 5): always {{ voice.hashtags.always | join(" ") }}; one or two of {{ voice.hashtags.audience | join(" ") }}; at most {{ voice.hashtags.topical_max }} topical tag.
+Length: the whole caption, hashtags included, is {{ voice.caption_chars_min }}–{{ caption_max }} characters (the brand's range; code rejects a longer caption). The brand writes a punchy first line, two or three short lines and the CTA, not paragraphs.
+{% if examples %}
+The brand's own recent captions, for tone and rhythm only. Never copy their products, facts or claims:
+{% for e in examples %}
+<example id="{{ e.id }}">
+{{ e.caption }}
+</example>
+{% endfor %}{% endif %}
 </voice>
 
 <templates>
 {% for name, t in catalog.items() if format in t.formats -%}
-- {{ name }}: slots {% for slot, n in t.slots.items() %}{{ slot }} ≤ {{ n }} chars{% if not loop.last %}, {% endif %}{% endfor %}; asset {{ t.asset }}{% if t.get('max_items') %}; items ≤ {{ t.max_items }}{% endif %}
+- {{ name }}: slots {% for slot, n in t.slots.items() %}{{ slot }} ≤ {{ n }} chars{% if not loop.last %}, {% endif %}{% endfor %}; asset {{ t.asset }}{% if t.get('max_items') %}; items ≤ {{ t.max_items }}{% endif %}. Layout: {{ t.layout }}
 {% endfor -%}
 </templates>
 
 ## Task
 
-Return the caption, the slides in order, and alt text (Croatian, ≤ 200 chars, describing the visual).
+Return the caption, the slides in order, and alt text (Croatian, ≤ 200 chars, describing the visual as the templates lay it out — see each template's layout above — not as the plan's visual direction imagines it).
 
 Format rules for this post ({{ format }}):
 {% if format == "reel" -%}
-- About {{ scenes }} scenes. Order: T-scene_hook → T-scene_fact (one fact each, `label` "01", "02"…) and/or T-scene_list (any enumeration: ≤ 3 items per scene, each item gets its own large number automatically and numbering continues across list scenes) → T-scene_product → T-scene_cta.
-- Every key message the plan places `on_screen`/`both` gets its own scene (code checks this). Give fact scenes the product asset (a small card) so the product stays visible through the reel.
-- Scene durations are computed by code from the amount of text (≈ 1.5 s + 0.3 s per word, scaled to 15–18 s), so keep on-screen text short: the whole reel should need no more than ~18 s of reading.
+- 4–5 scenes, {{ reel_min }}–{{ reel_max }} s. Order: T-scene_hook → 2–3 content scenes → T-scene_cta. Content scenes: T-scene_fact (one fact each), T-scene_list (an enumeration, ≤ 3 items per scene, numbered automatically) or T-scene_chips (names such as flavours or variants, ≤ 9 short chips). Use T-scene_product only for a product fact with refs: a product scene without a fact is filler, and the CTA scene already shows the product.
+- Every key message the plan places `on_screen`/`both` gets its own scene (code checks this). Give the hook and the content scenes a product asset so the product stays in view, and alternate the listed assets (no asset on more than half of the scenes with an image).
+- Scene durations are computed by code from the amount of text (≈ 1.5 s + 0.3 s per word; a chip counts as one word), scaled to {{ reel_min }}–{{ reel_max }} s, so keep on-screen text short: the whole reel should need no more than ~{{ reel_max }} s of reading.
 - Health claims (HC-…) go in the caption only, never on a scene.
 {%- elif format == "carousel" -%}
 - Every key message the plan places `on_screen`/`both` appears on a slide (code checks this).
-- Exactly {{ slides }} slides: slide 1 T-cover_hook (with a "spremite"-style sub line), middle slides T-fact_card (label "1", "2"…), last slide T-cta_end with the product; for a saves goal it also lists the post's points as short checklist items (≤ 6), so the slide is the summary worth saving.
+- Exactly {{ slides }} slides. Slide 1: {% if photos %}T-photo_cover with the photo {{ photos | join(" or ") }} (the brand's feed is photo-led; code checks this){% else %}T-cover_hook{% endif %}, with a short "spremite"-style sub line. Middle slides: T-fact_card (label "1", "2"…), each with a product asset: the product is on every slide (code checks this). Last slide: T-cta_end with the product; for a saves goal it also lists the post's points as short checklist items (≤ 6), so the slide is the summary worth saving.
+- When several assets are listed, alternate them, so no asset appears on more than half of the slides with an image (code checks this).
 {%- else -%}
 - Exactly 1 slide (single image).
 {%- endif %}
 
-Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fact/claim sentence its own block with refs; mood lines `kind: mood` with no refs) → `cta` (from the post's CTA) → hashtags. Total ≤ 2,200 chars.
+Headlines follow the brand's on-image idiom: the templates set every headline in capitals, so write headlines in normal sentence case, short, and mark the one word or short phrase that carries the message with asterisks, e.g. `Kako znate da je kreatin *čist*?` or `*8 okusa* i verzija bez okusa`. The marked words are set in the accent colour. At most one marked phrase per headline, and exactly one on the cover or hook; no asterisks in any other slot or in the caption.
+
+Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fact/claim sentence its own block with refs; mood lines `kind: mood` with no refs) → `cta` (from the post's CTA) → hashtags. Total {{ voice.caption_chars_min }}–{{ caption_max }} characters with hashtags, so pick the two or three facts that matter most; the slides carry the rest. State a fact's scope (variant, year) inside the sentence that gives the fact, never as a separate disclaimer sentence.
 
 ## Rules
 
@@ -78,7 +89,7 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 3. Never: prices, discounts, "akcija", dates of promotions, ratings, "najbolji", "#1", testimonials, people, medical words, promises of results or timeframes, dosage amounts (except an authorised claim's condition).
 3a. `mood` lines carry no facts and no promises (not "sve je dokumentirano", "uvijek provjereno") — anything factual is a `fact` block with refs.
 4. Standard Croatian: okus (not ukus), tjedan, tisuća, pakiranje, žličica, mjerica, vježba, bjelančevine, sportaš, kupnja, dostava, točno, sigurnost; "je li / jeste li" (never "da li"); infinitive (never "da + present"); decimal comma; space before units (3 g); Croatian quotes „…“.
-5. Slot limits are hard limits (characters including spaces). Slides carry no emoji and no hashtags.
+5. Slot limits are hard limits (characters including spaces; the asterisks around a keyword do not count). Slides carry no emoji and no hashtags.
 6. Assets: only listed IDs; templates with a required asset must have one.
 
 ## Learned rules
@@ -96,4 +107,5 @@ Each rule was proposed by `recipe learn` and approved by a human (learning/ledge
 
 1. Every fact/claim block and slide statement has refs from the inputs.
 2. No forbidden content; no Serbian/ekavian forms; address form is "vi".
-3. Slot limits, slide count, scene durations and hashtag count respected.
+3. Slot limits, slide count, scene durations, caption length and hashtag count respected.
+4. Every headline marks one keyword as *word* (exactly one on the cover or hook); the product is on every slide or scene that can carry it.
