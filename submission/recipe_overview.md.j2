@@ -6,7 +6,7 @@
 
 ![The three posts]({{ thumbs }})
 
-Why GymBeam HR: a consistent brand, verifiable facts, and supplements, where claims matter.
+Why GymBeam HR: a consistent brand, verifiable facts, claims that matter.
 
 ## What it does
 
@@ -23,13 +23,13 @@ A Python CLI runs six resumable phases; each writes to `runs/<id>/`, so a run is
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `recipe approve …` continues; `--auto-approve` runs unattended in about 20 min). Human inputs, because scraping and bot-bypassing are off-limits: Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new brand = a new folder).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `recipe approve …` continues; `--auto-approve` runs unattended in about 20 min). Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new brand = a new folder).
 
 ## Key decisions
 
 - **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand font and colours (Inter, #FF4100, black, white), measured from the site CSS.
 - **Facts vs claims.** Product facts need a verified quote; health statements may only use the EU-authorised wording (Reg. 432/2012) with its condition. Until a human enters the Croatian text from EUR-Lex, the posts deliberately state facts only.
-- **The brand's idiom, measured.** Captions within its measured length, with its own captions as tone examples; capitals with one orange keyword; a product-photo cover; the product on every slide. The reviewer judges brand fit against its feed.
+- **The brand's idiom, measured.** Captions within its measured length, its own captions as tone examples, capitals with one orange keyword, a product-photo cover, the product on every slide; the reviewer judges brand fit against its feed.
 - **No people** (D7): real people need image rights, generated ones invent likenesses. This is the main difference from the brand's people-led feed.
 - **Claude Code headless** (577 tokens overhead per call). Reproducibility comes from structure, not sampling settings: schemas, fact store, templates, checks, gates.
 
@@ -40,11 +40,11 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 {% for p in posts -%}
 | Objava {{ loop.index }} — {{ p.concept }} | {{ p.format }} · {{ p.goal }} | {{ p.blockers }} / {{ p.majors }} / {{ p.minors }} | {{ p.retries }} | {{ "%.1f"|format(p.rubric_mean) }} |
 {% endfor %}
-Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. {{ self_tests }} self-tests. A clean-room re-run from the ZIP {{ clean_room }}.
+Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. {{ self_tests }} self-tests. Clean-room: {{ clean_room }}.
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed from screenshots, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. Unattended runs are weaker: the clean-room run without gates scored 4.0 / 3.7 / 3.5 and repeated a case error a human had caught at Gate A, so a human decides at both gates. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed from screenshots, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. Unattended runs are weaker (two runs without gates: 4.0 / 3.3 / 3.7 and 4.0 / 3.7 / 4.0), and the final run's copy brought back an error removed at Gate A, so a human decides at both gates. The AI reviewer moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 
@@ -55,6 +55,6 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; comment text; competitors' EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect. {{ sessions }} sessions, {{ applied }} applied changes. The effects are mixed on 3–9 posts each: one rule clearly helped (a one-off test worded as per-batch testing: 2 of 6 posts → 0), most changed nothing measurable, one got worse.
-- **What changes next:** approved posts become few-shot examples; format and topic weights follow reach; the competitor benchmark (D41) moves from screenshots to Business Discovery; Higgsfield (researched) adds backgrounds.
+- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
+- **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, competitor tracking moves to Business Discovery, Higgsfield adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a rubric judge calibrated on human ratings, with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach. Promote only if better offline and not worse live.

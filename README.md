@@ -83,7 +83,7 @@ Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI
 
 **Competitor benchmark (D41).** The brief may list up to three competitors, with evidence captured the same way as the brand's. The analysis compares them with the brand (DIM-12 findings, a statistics table), and code requires every planned post to say how it differs. See [docs/14_competitor_benchmark.md](docs/14_competitor_benchmark.md).
 
-So far: five sessions, fourteen changes applied by the author, six proposals rejected by code. The measured effects are mixed. One rule clearly helped: the test-scope rule (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 6 over the next two runs. Most changes showed no measurable effect and one got worse. Each was measured on 3–9 posts, so this is a signal, not proof.
+So far: five sessions, fourteen changes applied by the author, six proposals rejected by code. The measured effects are mixed. The test-scope rule (L-20261128-1731-01) cut QA-TRU-05 failures from 2 of 6 posts to 2 of 15 over the next five runs. Running the language list before QA (L-20261128-1941-05) cut QA-LNG-01 failures from 3 of 12 posts to 0 of 6. Most other changes showed no measurable effect. With samples this small, this is a signal, not proof.
 
 ## Configuration
 

@@ -26,7 +26,8 @@ CSS = """
 @page { size: A4; margin: 13mm 14mm; }
 body { font-family: Inter, sans-serif; font-size: 8.6pt; line-height: 1.36; color: #111; }
 h1 { font-size: 15pt; margin: 0 0 4pt; font-weight: 800; letter-spacing: -0.02em; }
-h2 { font-size: 10.2pt; margin: 8pt 0 3pt; color: #FF4100; font-weight: 800; }
+h2 { font-size: 10.2pt; margin: 8pt 0 3pt; color: #FF4100; font-weight: 800; break-after: avoid; page-break-after: avoid; }
+table, tr { break-inside: avoid; page-break-inside: avoid; }
 p, li { margin: 0 0 3pt; } ul { margin: 0 0 3pt; padding-left: 13pt; }
 table { border-collapse: collapse; width: 100%%; margin: 2pt 0 4pt; font-size: 8pt; }
 th, td { border-bottom: 0.5pt solid #ccc; padding: 2pt 4pt; text-align: left; vertical-align: top; }
