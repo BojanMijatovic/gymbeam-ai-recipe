@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.4.0
+version: 1.5.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -72,6 +72,12 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 9. No dosing guides or dosage instructions: the label's own dose statements conflict and dosage advice is regulated. Usage facts may say how to mix (liquid), never how much to take — the only allowed amount is an authorised claim's condition.
 10. Format fit: a comments post works best as a single image where the question and every option are visible at once; a reel suits product presentation or purchase interest; a carousel suits education and saves. If the profile has a dominant format, give it to the post it fits best.
 11. Show the payoff: if a concept promises proof or an answer (e.g. "who tests it?"), that answer must appear on the slides/scenes, not only in the caption.
+
+## Learned rules
+
+Each rule was proposed by `recipe learn` and approved by a human (learning/ledger.yaml). Follow them like the rules above.
+
+- **L-20261128-1731-02:** Do not attach authorised health claims (HC-xx) to any post in the plan unless the brief explicitly asks for a health-claim post. By default, plan fact-based posts that use only product facts (F-xxx).
 
 ## Self-check
 

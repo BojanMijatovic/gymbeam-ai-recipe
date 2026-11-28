@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.4.0
+version: 1.6.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -86,6 +86,8 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 Each rule was proposed by `recipe learn` and approved by a human (learning/ledger.yaml). Follow them like the rules above.
 
 - **L-20261127-1426-02:** Write the cover hook so that, read on its own, it names the product (or the product category) and tells the reader what they will find out or get from the post, for example 'X stvari koje trebate znati o…'. Never put an effect or health promise in the hook. Any number in the hook must say what it measures (e.g. '30 g porcija').
+- **L-20261128-1731-01:** State each test or certificate fact only within its own scope. Never use 'i', 'također' or present-tense routine wording that suggests a one-off test (e.g. the 2026 creatinine test on the unflavoured variant) is part of per-batch testing or of another test. Name the test's year and variant when the fact gives them.
+- **L-20261128-1731-06:** For posts whose goal is comments, put the comment prompt (e.g. 'Upišite broj u komentar 👇') in the most prominent CTA element on the image, such as the bottom button or pill. Put supporting product facts in the caption or a small note.
 
 ## Self-check
 

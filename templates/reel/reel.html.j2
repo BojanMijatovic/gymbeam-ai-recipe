@@ -64,13 +64,21 @@
     </div>
     {% if img %}{{ stage(img, box, 130, 700, 800, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_list" %}
-    <div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>
+    {# numbered reels (number_reel_scenes): the list scene carries the next scene number like a fact scene, and its
+       items get bullets, so the reel reads 01, 02, 03 instead of 01, 1–3, 02 #}
+    {% set numbered = sc.s.label %}
+    {% if not numbered %}<div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>{% endif %}
     <div class="safe">
-      {% if sc.s.headline %}<div class="hl h-m txt fit" data-min="40" style="top: 80px; height: 130px; font-size: 64px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.headline }}</div>{% endif %}
+      {% if numbered %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
+      {% if sc.s.headline %}<div class="hl h-m txt fit" data-min="40" style="top: {{ 240 if numbered else 80 }}px; height: {{ 110 if numbered else 130 }}px; font-size: 64px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.headline }}</div>{% endif %}
       {% for item in sc.s['items'] %}
-      <div class="hl" style="top: {{ 250 + loop.index0 * 240 }}px; height: 210px; display: flex; align-items: center; gap: 36px; animation: slideL .45s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 + loop.index0 * 0.18 }}s both;">
+      <div class="hl" style="top: {{ (370 + loop.index0 * 200) if numbered else (250 + loop.index0 * 240) }}px; height: {{ 180 if numbered else 210 }}px; display: flex; align-items: center; gap: 36px; animation: slideL .45s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 + loop.index0 * 0.18 }}s both;">
+        {% if sc.s.bullets %}
+        <div style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--accent);"></div>
+        {% else %}
         <div class="txt" style="flex: 0 0 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--text-on-accent, var(--on-accent)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 104px; letter-spacing: -0.04em;">{{ sc.s.get('start_index', 1) + loop.index0 }}</div>
-        <div class="h-m txt fit" data-min="34" style="flex: 1; height: 190px; font-size: 64px; color: var(--text); display: flex; flex-direction: column; justify-content: center;">{{ item }}</div>
+        {% endif %}
+        <div class="h-m txt fit" data-min="34" style="flex: 1; height: {{ 160 if numbered else 190 }}px; font-size: 64px; color: var(--text); display: flex; flex-direction: column; justify-content: center;">{{ item }}</div>
       </div>
       {% endfor %}
     </div>

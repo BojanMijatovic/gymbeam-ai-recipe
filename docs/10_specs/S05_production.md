@@ -45,7 +45,8 @@ plan post ─▶ (1) copy + template choice (AI) ─▶ copy.json ─▶ (2) cod
 
 - `check_copy`: template allowed for the format, slot limits, required assets, refs valid, claims caption-only in reels, every on-screen key message of the approved plan present on a slide/scene, hashtags ≤ 5, hook ≤ 125 chars. Violations → one repair call with the violations fed back.
 - Reel timing: each scene gets 1.5 s + 0.3 s per word (labels and numbers excluded), scaled to a 15–18 s reel; more text than ~18 s of reading is a violation (D26, D31).
-- Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28).
+- Typesetting before render: non-breaking space between number and unit and after ≥/≤, non-breaking hyphen inside words, hand-written numbering removed from list items (D28); a separator (·, –, |) never starts a line, a short number stays with the word it counts, a spaced hyphen becomes an en dash (D37).
+- Numbering and counts (D37): when a reel numbers its fact scenes, every content scene (fact or list) gets the next number and list items show bullets. If the hook promises a count ("3 činjenice"), it must equal the numbered scenes or fact slides; otherwise the copy gets its repair round.
 
 ### (3) Render (code)
 
@@ -75,7 +76,7 @@ Fonts are loaded locally (no network at render time). Rendering is deterministic
 | `T-flavour_grid` | Comments post: hero packshot + numbered **text** tiles (official flavour names) | headline (40), items[≤ 9] (26 each), cta (34), asset optional |
 | `T-cta_end` | Closing slide | headline (44), cta (32), logo, asset optional |
 | `T-scene_hook` / `T-scene_fact` | Reel opener / one fact per scene; every reel scene carries the product stage (the post's first image when the scene has none, D33) | headline (34 / 46), sub (46 / 60), asset optional |
-| `T-scene_list` | Reel enumeration: ≤ 3 equal-weight numbered items per scene, numbering continues across scenes (D26) | headline (30), items[≤ 3] (28 each) |
+| `T-scene_list` | Reel enumeration: ≤ 3 equal-weight items per scene, numbered and continuing across scenes (D26); in a reel with numbered fact scenes the scene itself takes the next number and its items get bullets (D37) | headline (30), items[≤ 3] (28 each) |
 | `T-scene_product` / `T-scene_cta` | Product hero / closing scene | headline (34), asset / cta (30) |
 
 Health claims never appear on reel scenes (D18). Typography: headline line-heights 1.06–1.12 and auto-fit boxes that never clip carons or descenders (D30).

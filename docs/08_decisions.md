@@ -253,3 +253,12 @@ Architecture Decision Records in short form. Each decision states context, the c
   - The spec said to ignore interface colours, but the code did not.
 - **Decision:** Palette candidates come from the logo, the packshots and the site's CSS. The five most used CSS colours are always candidates. Screenshots are not measured; vision uses them to see which candidate colours the feed uses. The final run was restarted from Phase 2 before Gate A, so the plan was generated again.
 - **Evidence:** `palette_candidates.json` of the final run before and after; test `test_site_css_colours_stay_palette_candidates`.
+
+### D37 — One numbering per post; a promised count is checked in code
+- **Status:** Accepted (2026-11-28, final run, Gate B review)
+- **Context:** The final run's reel had the hook "Kreatin: 3 činjenice", but the screen read 01, then a flavour list numbered 1–3, then 02. The reviewer scored coherence 2/5. The carousel's last slide started a line with "· IFS", the hook left "3" alone at a line end, and flavour names kept a spaced hyphen. The learning session ranked these as one-off or template issues, so they are developer changes.
+- **Decision:**
+  - When a reel numbers its fact scenes, code gives every content scene (fact or list) the next number, and list items show bullets.
+  - If a hook promises a count, code checks it against the numbered scenes (reel) or fact slides (carousel). A mismatch gets the copy repair round.
+  - Typesetting: a separator never starts a line, a short number stays with its word, and a spaced hyphen becomes an en dash.
+- **Evidence:** Re-render of the final run's reel with unchanged copy: 01 → 02 (bullets) → 03, matching the hook. 3 new tests.

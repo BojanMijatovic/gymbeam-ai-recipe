@@ -106,6 +106,38 @@ def test_posts_yaml_placeholder_rejected():
                                            "caption": "<paste caption here>"})
 
 
+def test_typeset_keeps_separators_and_counts_on_their_line():
+    from recipe.phases.production import typeset
+
+    out = typeset({"headline": "Cologne List® · HPLC · IFS", "sub": "Kreatin: 3 činjenice", "items": ["Limun - limeta"]})
+    assert out["headline"] == "Cologne List® · HPLC · IFS"   # no line can start with '·'
+    assert out["sub"] == "Kreatin: 3 činjenice"                    # '3' can't end a line alone
+    assert out["items"] == ["Limun – limeta"]                       # spaced hyphen → en dash
+
+
+def test_reel_numbering_includes_list_scenes():
+    from recipe.phases.production import number_reel_scenes
+
+    sds = [{"template": "T-scene_hook"}, {"template": "T-scene_fact", "label": "01"},
+           {"template": "T-scene_list", "items": ["a", "b"]}, {"template": "T-scene_fact", "label": "02"},
+           {"template": "T-scene_cta"}]
+    number_reel_scenes(sds)
+    assert [sd.get("label") for sd in sds] == [None, "01", "02", "03", None]
+    assert sds[2]["bullets"] is True
+    plain = [{"template": "T-scene_fact", "label": None}, {"template": "T-scene_list", "items": ["a"]}]
+    number_reel_scenes(plain)                      # no numbered facts: lists keep their own 1–n numbers
+    assert "bullets" not in plain[1] and plain[1].get("label") is None
+
+
+def test_hook_promise_is_counted():
+    from recipe.phases.production import promised_count
+
+    assert promised_count("Kreatin: 3 činjenice") == 3
+    assert promised_count("Tri razloga za kreatin") == 3
+    assert promised_count("6 probavnih enzima") is None
+    assert promised_count("Najmanje 22 g bjelančevina") is None
+
+
 def test_editor_with_arguments(monkeypatch):
     from pathlib import Path
 
@@ -173,7 +205,7 @@ def test_typeset_keeps_numbers_units_and_hyphenated_words_together():
                    "items": ["1. čokoladni milkshake", "bijela čokolada - kokos"]})
     assert out["headline"] == "≥ 22 g u 30 g"
     assert "Anti‑Doping" in out["body"] and "70 %" in out["body"]
-    assert out["items"] == ["čokoladni milkshake", "bijela čokolada - kokos"]
+    assert out["items"] == ["čokoladni milkshake", "bijela čokolada – kokos"]  # spaced hyphen → en dash
 
 
 def _review(mean_score: int):

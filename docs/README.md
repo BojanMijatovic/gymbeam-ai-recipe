@@ -14,7 +14,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D35) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D37) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
@@ -67,8 +67,8 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Task understanding & requirements | ✅ done |
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
-| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D35 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 41 self-tests |
+| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D37 (changes are always recorded in the decision log first) |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 46 self-tests |
 | Real AI runs | ✅ six runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.7 / 3.8 / 4.0); two learning sessions, four changes applied, effect measured by the final run |
 | Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
 | **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |

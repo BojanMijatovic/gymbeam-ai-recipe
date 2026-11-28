@@ -34,6 +34,37 @@ _UNIT = re.compile(r"(\d)\s+(g|kg|mg|µg|ml|l|%|mesh|kom\.?|doza)(?=\b|\s|$)", r
 _REL = re.compile(r"([≥≤<>~±])\s+(\d)")
 _INTRA_HYPHEN = re.compile(r"(?<=\w)-(?=\w)")
 _ENUM = re.compile(r"^\s*\d{1,2}\s*[.)]\s+")
+_SPACED_HYPHEN = re.compile(r"(?<=\w) - (?=\w)")     # 'limun - limeta' → 'limun – limeta' (Croatian typography)
+_SEP = re.compile(r" ([·•–—|]) ")                    # a separator never starts a line
+_NUM_WORD = re.compile(r"(?<![\d.,])(\d{1,3}) (?=[^\W\d_])")  # a short number stays with the word it counts
+_NUM_LABEL = re.compile(r"^\s*\d{1,2}\s*$")
+_COUNT_WORDS = {"dva": 2, "dvije": 2, "tri": 3, "četiri": 4, "pet": 5, "šest": 6, "sedam": 7}
+_PROMISE = re.compile(r"\b(\d{1,2}|dva|dvije|tri|četiri|pet|šest|sedam)\s+"
+                      r"(činjenic\w*|stvar\w*|razlog\w*|korak\w*|savjet\w*|pitanj\w*|dokaz\w*)", re.IGNORECASE)
+CONTENT_TEMPLATES = {"reel": ("T-scene_fact", "T-scene_list"), "carousel": ("T-fact_card",)}
+
+
+def promised_count(text: str) -> int | None:
+    """'Kreatin: 3 činjenice' → 3. The number a hook promises, if it promises one."""
+    m = _PROMISE.search(text or "")
+    if not m:
+        return None
+    word = m.group(1).lower()
+    return int(word) if word.isdigit() else _COUNT_WORDS[word]
+
+
+def number_reel_scenes(sds: list[dict]) -> None:
+    """One numbering per reel. When the copy numbers its fact scenes ('01'), every content scene (fact or list)
+    gets the next number and list items show bullets, so a reel can't read '01, 1–3, 02' (final run, Gate B)."""
+    content = [sd for sd in sds if sd.get("template") in CONTENT_TEMPLATES["reel"]]
+    labels = [(sd.get("label") or "") for sd in content if sd["template"] == "T-scene_fact"]
+    if not any(_NUM_LABEL.match(x) for x in labels):
+        return
+    width = 2 if any(x.strip().startswith("0") for x in labels) else 1
+    for n, sd in enumerate(content, 1):
+        sd["label"] = f"{n:0{width}d}"
+        if sd["template"] == "T-scene_list":
+            sd["bullets"] = True
 
 
 def typeset(sd: dict) -> dict:
@@ -42,6 +73,9 @@ def typeset(sd: dict) -> dict:
     def fix(s: str) -> str:
         s = _UNIT.sub("\\1\u00a0\\2", s)
         s = _REL.sub("\\1\u00a0\\2", s)
+        s = _SPACED_HYPHEN.sub(" \u2013 ", s)
+        s = _SEP.sub("\u00a0\\1 ", s)
+        s = _NUM_WORD.sub("\\1\u00a0", s)
         return _INTRA_HYPHEN.sub("\u2011", s)
 
     out = dict(sd)
@@ -111,6 +145,13 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
                 v.append(f"scene {i}: {words} words need ≥ {need:.1f}s, has {s.duration_s}")
         if copy.slides[0].template != "T-scene_hook" or copy.slides[-1].template != "T-scene_cta":
             v.append("reel must start with T-scene_hook and end with T-scene_cta")
+    if fmt in CONTENT_TEMPLATES and copy.slides:
+        hook = copy.slides[0]
+        promised = promised_count(" ".join(x for x in (hook.headline, hook.sub, hook.body) if x))
+        n_content = sum(1 for s in copy.slides if s.template in CONTENT_TEMPLATES[fmt])
+        if promised is not None and promised != n_content:
+            v.append(f"the hook promises {promised} items but the {fmt} has {n_content} numbered "
+                     f"{'scenes (fact + list)' if fmt == 'reel' else 'fact slides'}: make the count and the hook match")
     elif fmt == "carousel":
         if len(copy.slides) != (spec.get("slides") or len(copy.slides)):
             v.append(f"carousel needs {spec.get('slides')} slides, got {len(copy.slides)}")
@@ -180,9 +221,10 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
     if post["format"] == "reel":
         bv = base_vars(tokens, logo, *REEL)
         scenes, t, item_no, fact_no = [], 0.0, 1, 0
-        for s in copy.slides:
+        sds = [typeset(s.model_dump()) for s in copy.slides]
+        number_reel_scenes(sds)
+        for s, sd in zip(copy.slides, sds):
             dur = float(s.duration_s or 3)
-            sd = typeset(s.model_dump())
             fact_no += s.template == "T-scene_fact"  # fact scenes alternate the stage side (L-20261127-1500-02)
             if s.template == "T-scene_list":  # numbering continues across list scenes: 1–3, 4–6, 7–9
                 sd["start_index"] = item_no
