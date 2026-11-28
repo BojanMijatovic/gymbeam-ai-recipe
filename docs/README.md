@@ -48,7 +48,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Document | Scope |
 |---|---|
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent review, each with its resolution |
-| [13_evolution.md](13_evolution.md) | Six real runs and two learning sessions: what the checks found, what changed, before/after images |
+| [13_evolution.md](13_evolution.md) | Six development runs, the final run and four learning sessions: what the checks found, what changed, before/after images |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
 
@@ -69,6 +69,6 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Tech stack & architecture (overview) | ✅ done |
 | Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D37 (changes are always recorded in the decision log first) |
 | Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 46 self-tests |
-| Real AI runs | ✅ six runs on live GymBeam data (without Instagram evidence); latest: all three posts pass every blocker check (rubric 3.7 / 3.8 / 4.0); two learning sessions, four changes applied, effect measured by the final run |
+| Real AI runs | ✅ six development runs on live GymBeam data, then the **final run** with the author's Instagram evidence (`runs/20261128-1701_gymbeam-hr`): Gate A edited by the author, Gate B approved; carousel 3.7, image 4.5, reel 3.7, no blocker; four learning sessions, eight changes applied (D35–D37 came from this run) |
 | Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
-| **Next** | ⏳ final demo run with the author's Instagram evidence and manual Gate A/B decisions → PDF, ZIP, clean-room re-run, e-mail |
+| **Next** | ⏳ PDF with the final numbers, ZIP, clean-room re-run from the ZIP, e-mail |

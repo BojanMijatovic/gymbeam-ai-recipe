@@ -1,10 +1,10 @@
-# 13 — How the recipe improved itself: six real runs
+# 13 — How the recipe improved itself: six development runs and the final run
 
 The recipe was first built and tested on recorded (stub) responses. Then it was run five times end-to-end with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D31), and the next run resumed from the earliest affected phase.
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
-Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`.
+Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The final run with the author's Instagram evidence is a separate folder; it is the one delivered ([below](#the-final-run-2026-11-28)).
 
 ---
 
@@ -69,9 +69,32 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ---
 
+## The final run (2026-11-28)
+
+`runs/20261128-1701_gymbeam-hr` is the delivered run. It is the first run with the author's Instagram evidence (15 posts from 18–28 Nov, D35), and the author made both gate decisions.
+
+| Step | What happened |
+|---|---|
+| Plan, first version | The 16 screenshots outvoted the brand's own colours. The brand colour came out as #B7482E, and ink as Instagram's dark-mode panel colour. This was caught in review before Gate A. Fix: D36 (colours come from the brand's files and CSS only), then a restart from Phase 2. The new plan uses #FF4100. |
+| Gate A, author's edit | The plan put the EU creatine claim HC-01 into the reel caption. Its Croatian wording is not verified, and its condition ("3 g a day") reads like a dose. The author removed it (diff stored, 7 lines). |
+| Gate B, version 1 | P1 4.0, but one slide extended a one-off creatinine test to every batch (QA-TRU-05, major). P2 4.3. P3 3.0: the hook promised "3 činjenice", and the screen counted 01, 1–3, 02. |
+| Third learning session | Six proposals from the QA results and the author's Gate A edit. The author applied four: test scope, no unrequested health claims in plans, clitic order, and the comment prompt on comment-goal images. Code rejected two, because they would have blocked approved copy. Developer changes from the same review: one numbering per reel, the hook's count checked in code, and typesetting (D37). |
+| Gate B, version 2 (approved) | P1 3.7, with the testing facts now correct. P2 **4.5**, with no failed check. P3 **3.7**. A stub run with fixtures refreshed from this run reproduces these results exactly. |
+| Fourth learning session | Measured the session-3 changes: QA-TRU-05 failed in 2/6 posts before and 0/3 after. Three new proposals (certification calques, alt-text colours, the reel's opening frame) wait for the next human review. |
+
+**Final-run reel, version 1 → version 2:**
+
+![Final run reel, version 1](evolution/final_v1_p3_reel.jpg)
+
+![Final run reel, version 2](evolution/final_v2_p3_reel.jpg)
+
+---
+
 ## What this showed
 
 1. **The guardrails held.** No invented fact, price or unauthorised health claim reached a deliverable post in any run. Posts with dosing advice, text over the product or an over-long reel were blocked before delivery.
 2. **The AI reviewer finds what rules cannot.** Examples: an implied claim ("pure, no fillers" next to the list of flavoured variants), a gender agreement error ("kreatin… pogodno"), a clipped caron, a reel whose numbers did not match its call to action.
 3. **The AI reviewer is not perfectly consistent.** The same image scored 4.3 in one run and was blocked in another, until the criterion was made precise. Hence precise criteria, never keeping a worse retry, and a human decision at Gate B.
 4. **Moving work from the model to code made runs cheaper and more stable.** Scene timing, typesetting and overlap detection are now code. AI calls per production+QA round dropped from 21 to 9, and API-equivalent cost from about $4.8 to $1.8.
+5. **Real evidence finds what development data cannot.** The first run with screenshots exposed a palette rule that the code had never followed (D36), and a link list that missed a post owned by a partner account (D35).
+6. **A human edit is the strongest signal.** The author's one Gate A edit became a plan rule in the next learning session (L-20261128-1731-02).

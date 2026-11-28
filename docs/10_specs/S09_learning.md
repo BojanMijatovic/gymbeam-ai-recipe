@@ -61,6 +61,15 @@ For every ledger entry, the report compares two shares of posts that failed its 
 
 Next step (not built, needs the brand's account): add reach, saves and comments per post from the Instagram Graph API as signals, and compare versions on a frozen set of briefs before live use (PDF, "Next version").
 
+## 7. Sessions so far
+
+| Session | Runs | Applied by the author | Rejected by code | Measured afterwards |
+|---|---|---|---|---|
+| 20261127-1426 | development run 5 | product stage (manual, D33), cover-hook prompt rule | — | reel 3.5 → 3.8 (run 6) |
+| 20261127-1500 | run 6 | „Wheya“ language rule (after the brand-mask fix), stage alternating sides (manual) | the same language rule, first version: correctly, it exposed the mask bug | — |
+| 20261128-1731 | final run, version 1 | test scope, no unrequested health claims in plans (from the author's Gate A edit), clitic order, comment prompt on comment-goal images | two patterns that would block approved copy | QA-TRU-05: 2/6 → 0/3 posts; reel 3.0 → 3.7, image 4.3 → 4.5 |
+| 20261128-1746 | final run, version 2 | — (three proposals left for the next human review) | one pattern | effects table of all eight changes |
+
 ## 6. Acceptance criteria
 
 - [x] Signals and proposals are reproducible from the run folders alone.

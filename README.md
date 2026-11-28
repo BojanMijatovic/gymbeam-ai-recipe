@@ -3,9 +3,10 @@
 A reproducible AI recipe that turns a brand's public website and Instagram evidence into **three finished, brand-consistent Instagram posts** — with every statement traced to a verified source.
 
 - **Brand (demo):** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
-- **Output:** `runs/<run-id>/delivery/` → `objava_1_reel/`, `objava_2_karusel/`, `objava_3_slika/` (media + caption), README with goal, format and rationale, sources, QA summary
+- **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
 - **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
+- **Delivered run:** `runs/20261128-1701_gymbeam-hr/` — carousel 3.7, image 4.5, reel 3.7 (rubric 1–5), no blocker; the author edited the plan at Gate A and approved the posts at Gate B ([how it got there](docs/13_evolution.md#the-final-run-2026-11-28))
 
 ---
 
@@ -70,6 +71,8 @@ uv run recipe learn revalidate <SESSION>    # re-check open proposals after a ru
 
 Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI call proposes at most six changes. Code rejects any pattern that misses its own evidence or would block copy that was already approved. Nothing reaches the rules without a human `apply`. Every applied change is logged in `learning/ledger.yaml`, and the next session shows how often its checks failed before and after. The delivery viewer shows the ledger and the latest session (section "Učenje"). Details: [S09](docs/10_specs/S09_learning.md).
 
+So far: four sessions, eight changes applied by the author, four proposals rejected by code. Measured example: the rule on test scope (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 3.
+
 ## Configuration
 
 | File | Holds |
@@ -93,9 +96,10 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ```bash
 uv run pytest -q                                                       # rule-engine self-tests
 LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI
+uv run recipe viewer --run runs/<id>                                   # rebuild delivery/index.html (no AI)
 ```
 
-Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub.
+Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub. The fixtures come from the delivered run, so the stub run reproduces its QA results exactly.
 
 Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submission.md)):
 

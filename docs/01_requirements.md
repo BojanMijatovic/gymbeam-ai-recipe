@@ -66,7 +66,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
-| R-24 | MUST | Three finished posts: media files + texts, with format, goal and short justification. | `delivery/objava_N_<format>/` + `delivery/README.md` | in progress (final demo run pending) |
+| R-24 | MUST | Three finished posts: media files + texts, with format, goal and short justification. | `delivery/objava_N_<format>/` + `delivery/README.md` | done (`runs/20261128-1701_gymbeam-hr`) |
 | R-25 | MUST | Attach the Instagram profile, sources used, and input references needed for repetition. | `delivery/sources.md`, `inputs/` | in progress (Instagram evidence pending) |
 | R-26 | MUST | The recipe actually used: prompts or code (+ app link if any). State starting prompt/command, tools & models, settings, required human actions. | Repo README "Quick start", `prompts/`, `.env.example`, "Human actions" section | done |
 | R-27 | MUST | Recipe must not depend on an unsubmitted conversation or unexplained manual edits. | All prompts versioned in repo; every manual step documented; manual edits logged in `manifest.json` | done |
