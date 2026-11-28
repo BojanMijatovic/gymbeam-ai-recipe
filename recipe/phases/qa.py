@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 from collections import Counter
+from datetime import date
 from pathlib import Path
 from statistics import mean
 
@@ -210,7 +211,7 @@ def run_summary(ctx: RunContext) -> dict:
 
 
 # ------------------------------------------------------------------ delivery
-def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict[str, str], start: "date",
+def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict[str, str], start: date,
                         tz: str = "Europe/Zagreb") -> str:
     """D48: the suggested slots as an iCalendar file a social team can import, day 1 = `start`. Times are converted to
     UTC (no VTIMEZONE needed); each event says which folder to post from and what to check before publishing."""
