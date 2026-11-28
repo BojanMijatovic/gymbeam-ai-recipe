@@ -346,3 +346,13 @@ Architecture Decision Records in short form. Each decision states context, the c
   - Delivery suggests a slot for each post: one post a day in the order 3, 2, 1, so post 1 ends up first in the grid, each at the brand's most common hour for its format. It appears in the delivery README and the viewer.
   - It follows the brand's habit. Which slot performs best is not measured; that needs Instagram Insights (PDF, next version).
 - **Evidence:** `test_posting_times_are_decoded_from_links_and_suggest_slots`.
+
+### D44 — A fact's value stays within its quote; the QA report reflects human caption edits
+- **Status:** Accepted (2026-11-28, final run 3, Gate B)
+- **Context:** At Gate B of final run 3 the reviewer noticed that "pogodno za vegane" goes beyond its fact. The quote, which code verifies on the page, says only "Kreatin nije životinjskog podrijetla"; the extraction had added the interpretation to the value, and earlier delivered runs carried it too. Two smaller report problems showed up at the same gate. The AI review reads the AI's caption, so the report kept flagging wording the author had already fixed. And "Cologne List®" broke across two lines on a slide.
+- **Decision:**
+  - **Research:** a value that claims suitability (vegan, vegetarian, gluten, lactose, halal, kosher, keto, sugar-free, allergen-free) without that word in its quote is replaced by the quote.
+  - **Delivery:** an AI caption finding is settled by a Gate B caption edit only if its quoted text is gone from the edited caption. It moves to `superseded` and the report says so; findings whose text is still there stay.
+  - **Report:** a caption edited twice is listed once, because its diff is cumulative.
+  - **Typesetting:** a name ending in ® or ™ stays on one line.
+- **Evidence:** `test_a_fact_value_cannot_claim_more_suitability_than_its_quote`, `test_ai_caption_findings_settled_only_when_their_text_is_gone`, `test_a_trademarked_name_never_breaks_across_lines`.

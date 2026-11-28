@@ -6,7 +6,7 @@ A reproducible AI recipe that turns a brand's public website and Instagram evide
 - **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
 - **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
-- **Delivered run:** `runs/20261128-1849_gymbeam-hr/` — carousel 3.8, image 4.0 (no findings), reel 3.8 (rubric 1–5), no blocker. The author edited the plan at Gate A (two edits) and the posts at Gate B (P2's on-image text and two captions). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-2-delivered-2026-11-28)
+- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.5, image 4.0 (no findings), reel 3.7 (rubric 1–5), no blocker. The reviewer now scores against the brand's photo-led feed. The author edited the plan at Gate A (two one-off lab tests kept out of P1's per-batch claims, the photo cover) and the posts at Gate B (P1's on-image text and caption, including a 'suitable for vegans' that the product page never says; the reel's hook). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
 
 ---
 

@@ -4,7 +4,7 @@ The recipe was first built and tested on recorded (stub) responses. Then it was 
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
-Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The two final runs with the author's Instagram evidence have their own folders; the second one is delivered ([below](#final-run-2-delivered-2026-11-28)).
+Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The final runs with the author's Instagram evidence have their own folders; the third one is delivered ([below](#final-run-3-delivered-2026-11-28-evening)).
 
 ---
 
@@ -88,7 +88,7 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ![Final run reel, version 2](evolution/final_v2_p3_reel.jpg)
 
-## Final run 2, delivered (2026-11-28)
+## Final run 2 (2026-11-28, delivered until final run 3)
 
 `runs/20261128-1849_gymbeam-hr` is the delivered run. Before it, an independent review read the package cold and scored it 6/10: strong engineering, weak last mile. Its fixes went in first:
 - language errors in on-image text count as major (D38);
@@ -147,6 +147,27 @@ Two old language errors came back ("neovisno se testira", "Wheyja") although rul
 The dry run's own copy, re-rendered with the changed templates (no AI):
 
 ![The dry run's posts with the follow-up templates](evolution/d42_dryrun_after.jpg)
+
+## Final run 3, delivered (2026-11-28 evening)
+
+`runs/20261128-2123_gymbeam-hr`, with every D42/D43 change and the three learning rules applied that evening. 20 AI calls, about $4.35 API-equivalent. The caption range was measured from the brand's own captions (150–450), and the analysis chose white for headlines on orange, as the brand does.
+
+| Step | What happened |
+|---|---|
+| Gate A, author's edits | The plan again tied one-off 2026 lab tests (creatinine on the unflavoured variant; microbiology and heavy metals on one flavour; anti-doping on the unflavoured variant) to P1's "every batch is checked" and Cologne List messages. The author kept only the facts that say so, and set the photo cover the code would require anyway. |
+| Production and QA | Carousel 3.7, image 4.0 (no findings), reel 3.5. The copy step put the creatinine test back under the HPLC headline (QA-TRU-05, major), and the reel opened on a label ("Just Whey: mjerica od 30 g"; hook 2/5). |
+| Gate B, author's edits | P1: the bodies that brought the tests back were deleted, the closing headline matched its checklist, and one label style ran through the carousel. The reviewer also noticed that "pogodno za vegane" goes beyond the page, which says only "Kreatin nije životinjskog podrijetla". The author used the page's wording on the slide and in the caption, and research now keeps such values within their quote. P3: the hook became the concept's question (hook 2 → 3). Each image edit was re-rendered and re-reviewed. |
+| Delivered | Carousel 3.5, image 4.0, reel 3.7, no blocker. Each re-review found a new small point and moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
+
+![The delivered posts](evolution/final3_posts.jpg)
+
+**Before and after the author's Gate B edits** (P1 slides 2, 3 and 6; the reel's first scene):
+
+![As the AI made them](evolution/final3_gateb_before.jpg)
+
+![After the author's edits](evolution/final3_gateb_after.jpg)
+
+**Clean-room check.** A fresh `git clone` in an empty folder ran `uv sync` and the 62 self-tests, then a stub run. The stub replayed the recorded AI responses to delivery with the same QA results up to Gate B (3.7 / 4.0 / 3.5) and the same on-image text.
 
 ---
 
