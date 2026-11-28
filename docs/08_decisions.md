@@ -277,3 +277,9 @@ Architecture Decision Records in short form. Each decision states context, the c
   - Hygiene: manifests store relative paths and the version of every rules file; the package leaves out render intermediates and turns links to internal docs into plain text.
 - **Evidence:** test renders of both templates; `test_on_image_language_error_is_major`. A new final run with the author at both gates follows.
 
+### D39 — Small text on the brand colour must pass 4.5:1
+- **Status:** Accepted (2026-11-28, new final run, before Gate A)
+- **Context:** In the new final run the analysis chose white as the text colour on GymBeam orange (3.5:1) and warned that this pair is for large text only. The templates also used it for sub lines and the CTA pill.
+- **Decision:** Large headlines keep the brand's on-brand colour. Text under about 48 px on the brand colour (sub lines, the closing CTA pill, the reel hook's sub line) gets a colour that passes 4.5:1, chosen in code from ink and paper; black on #FF4100 is 6:1. This builds S03's deferred contrast adjustment into the templates.
+- **Evidence:** `test_small_text_on_brand_colour_passes_contrast`.
+

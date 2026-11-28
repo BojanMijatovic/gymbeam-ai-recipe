@@ -28,11 +28,28 @@ def file_url(p: Path) -> str:
     return p.resolve().as_uri()
 
 
+def contrast(a: str, b: str) -> float:
+    """WCAG contrast ratio of two #RRGGBB colours."""
+    def lum(hexv: str) -> float:
+        ch = [int(hexv[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        ch = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in ch]
+        return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+    hi, lo = sorted((lum(a), lum(b)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def small_text_on(bg: str, preferred: str, *options: str) -> str:
+    """Small text needs 4.5:1. Keep the brand's choice when it passes, else take the option with the most contrast."""
+    return preferred if contrast(preferred, bg) >= 4.5 else max(options, key=lambda x: contrast(x, bg))
+
+
 def base_vars(tokens: dict, logo: Path | None, w: int, h: int) -> dict:
     t = {k: v["hex"] for k, v in tokens["colors"].items()}
     # D24 roles → template CSS variables (accent = brand blocks, primary = ink/dark, background = paper)
     c = {"accent": t["brand"], "primary": t["ink"], "background": t["paper"], "text": t["ink"],
-         "text_on_accent": t["on_brand"], "text_on_primary": t["on_ink"], "neutral": t["neutral"]}
+         "text_on_accent": t["on_brand"], "text_on_primary": t["on_ink"], "neutral": t["neutral"],
+         # large headlines keep the brand's on-brand colour; text under ~48 px gets one that passes 4.5:1 (D39)
+         "text_on_accent_small": small_text_on(t["brand"], t["on_brand"], t["ink"], t["paper"])}
     font_file = REPO_ROOT / tokens["typography"]["files"][tokens["typography"]["heading_family"]]
     return {"c": c, "w": w, "h": h, "font_url": file_url(font_file),
             "heading_weight": tokens["typography"]["heading_weight"],

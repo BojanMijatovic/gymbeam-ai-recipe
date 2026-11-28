@@ -218,6 +218,14 @@ def _review(mean_score: int):
                                         "rubric": {**r, "notes": ""}})
 
 
+def test_small_text_on_brand_colour_passes_contrast():
+    from recipe.render.engine import contrast, small_text_on
+
+    assert round(contrast("#FFFFFF", "#FF4100"), 1) == 3.5            # white on GymBeam orange: large text only
+    assert small_text_on("#FF4100", "#FFFFFF", "#000000", "#FFFFFF") == "#000000"
+    assert small_text_on("#000000", "#FFFFFF", "#000000", "#FFFFFF") == "#FFFFFF"   # a passing choice is kept
+
+
 def test_on_image_language_error_is_major():
     from recipe.phases.qa import review_results
     from recipe.schemas.qa import LanguageIssue
