@@ -287,6 +287,19 @@ def apply_slide_edits(copy: CopyOutput, edited: dict) -> CopyOutput:
     return CopyOutput.model_validate(new.model_dump())
 
 
+def write_slides_diff(post_dir: Path, post_id: str) -> str:
+    """Diff of the on-image text from the AI original (copy.ai.json) to the current copy: repeated edits add up."""
+    def text(name: str) -> str:
+        raw = read_json(post_dir / name)
+        return dump_json(editable_slides(CopyOutput.model_validate({k: raw[k] for k in ("caption", "slides", "alt_text",
+                                                                                       "gaps")}), post_id))
+    diff = "".join(difflib.unified_diff(text("copy.ai.json").splitlines(keepends=True),
+                                        text("copy.json").splitlines(keepends=True),
+                                        fromfile=f"{post_id} slides (AI)", tofile=f"{post_id} slides (edited at Gate B)"))
+    write_text_atomic(post_dir / "slides.edits.diff", diff)
+    return diff
+
+
 def edit_slides(ctx: RunContext, post_id: str) -> str:
     """Gate B: a human edits the text on one post's images. Code checks the copy rules, re-renders the post, re-runs
     its checks and the AI review, stores the diff and updates the QA report. A rule-breaking edit changes nothing."""
@@ -339,9 +352,7 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
         raise gates.GateError(f"Edit rolled back, the post is unchanged: {type(exc).__name__}: {exc}") from exc
     finally:
         shutil.rmtree(backup, ignore_errors=True)
-    write_text_atomic(post_dir / "slides.edits.diff", "".join(difflib.unified_diff(
-        before.splitlines(keepends=True), after.splitlines(keepends=True),
-        fromfile=f"{post_id} slides (AI)", tofile=f"{post_id} slides (edited at Gate B)")))
+    write_slides_diff(post_dir, post_id)   # always AI original → current, like caption edits
     report_path = ctx.path("06_qa_report.json")
     report = read_json(report_path)
     scores = review.rubric.model_dump()
@@ -354,7 +365,8 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
     report["run"] = run_summary(ctx)
     write_json_atomic(report_path, report)
     write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))
-    edits = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+    edits = [e for e in ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+             if not (e["post"] == post_id and e.get("kind") == "slides")]   # one entry per post and kind
     edits.append({"post": post_id, "kind": "slides", "diff": f"05_posts/{post_id}/slides.edits.diff"})
     ctx.manifest.record_gate("B_posts", "edited", edits=edits)
     return f"edited ({post_id} re-rendered and re-checked: {status_of(results)}, rubric {mean(scores.values()):.1f})"
