@@ -27,7 +27,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_DOCS = {"docs/02_task_analysis.md", "docs/07_content_plan_draft.md", "docs/09_project_plan.md",
                 "docs/12_review_log.md"}
-RUN_EXCLUDE = re.compile(r"(/frames/|/review_frames/)")
+RUN_EXCLUDE = re.compile(r"(/frames/|/review_frames/|/05_posts/[^/]+/html/)")  # html = render intermediates (local file URLs)
 SECRET_PATTERNS = [re.compile(p) for p in (r"sk-ant-[A-Za-z0-9_-]{10,}", r"AIza[0-9A-Za-z_-]{30,}",
                                            r"\bsk-[A-Za-z0-9]{32,}", r"(?m)^\s*[A-Z_]*API_KEY=\S+",
                                            r"Authorization:\s*Bearer\s+\S{20,}")]
@@ -87,6 +87,17 @@ def copy_run(run: Path, stage: Path) -> None:
             + "\n".join(f"- {x}" for x in sorted(lines)) + "\n", encoding="utf-8")
 
 
+def unlink_internal_docs(stage: Path) -> None:
+    """Links to the internal docs left out of the package become plain text, so a reviewer meets no broken link."""
+    names = "|".join(re.escape(Path(d).name) for d in EXCLUDE_DOCS)
+    link = re.compile(rf"\[([^\]]+)\]\((?:\.\./)?(?:docs/)?(?:{names})[^)]*\)")
+    for md in stage.rglob("*.md"):
+        text = md.read_text(encoding="utf-8")
+        new = link.sub(r"\1 (internal working note, not in the package)", text)
+        if new != text:
+            md.write_text(new, encoding="utf-8")
+
+
 def secret_scan(stage: Path) -> list[str]:
     hits = []
     for f in stage.rglob("*"):
@@ -118,6 +129,7 @@ def main() -> int:
             (stage / rel).unlink(missing_ok=True)
         shrink_instagram(stage)
         copy_run(run, stage)
+        unlink_internal_docs(stage)
         pdf = ROOT / "submission" / "recipe_overview.pdf"  # git-ignored until final; shipped from the working tree
         if pdf.exists():
             (stage / "submission").mkdir(exist_ok=True)

@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.6.0
+version: 1.10.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -64,7 +64,7 @@ Format rules for this post ({{ format }}):
 - Health claims (HC-…) go in the caption only, never on a scene.
 {%- elif format == "carousel" -%}
 - Every key message the plan places `on_screen`/`both` appears on a slide (code checks this).
-- Exactly {{ slides }} slides: slide 1 T-cover_hook (with a "spremite"-style sub line), middle slides T-fact_card (label "1", "2"…), last slide T-cta_end with the product.
+- Exactly {{ slides }} slides: slide 1 T-cover_hook (with a "spremite"-style sub line), middle slides T-fact_card (label "1", "2"…), last slide T-cta_end with the product; for a saves goal it also lists the post's points as short checklist items (≤ 6), so the slide is the summary worth saving.
 {%- else -%}
 - Exactly 1 slide (single image).
 {%- endif %}
@@ -88,6 +88,9 @@ Each rule was proposed by `recipe learn` and approved by a human (learning/ledge
 - **L-20261127-1426-02:** Write the cover hook so that, read on its own, it names the product (or the product category) and tells the reader what they will find out or get from the post, for example 'X stvari koje trebate znati o…'. Never put an effect or health promise in the hook. Any number in the hook must say what it measures (e.g. '30 g porcija').
 - **L-20261128-1731-01:** State each test or certificate fact only within its own scope. Never use 'i', 'također' or present-tense routine wording that suggests a one-off test (e.g. the 2026 creatinine test on the unflavoured variant) is part of per-batch testing or of another test. Name the test's year and variant when the fact gives them.
 - **L-20261128-1731-06:** For posts whose goal is comments, put the comment prompt (e.g. 'Upišite broj u komentar 👇') in the most prominent CTA element on the image, such as the bottom button or pill. Put supporting product facts in the caption or a small note.
+- **L-20261128-1746-02:** Name certifications in a short, natural Croatian construction that stays tied to the fact, e.g. 'Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.' Do not use noun-chain calques such as 'oznake certifikacije' or 'navedeni certifikati su'.
+- **L-20261128-1746-03:** In alt text, describe the product, the on-image text and the layout. Do not name background or text colours unless the slide spec explicitly fixes the colour for every slide or scene.
+- **L-20261128-1746-04:** For reels, the first scene must show on screen the single most striking supported fact or number (e.g. '30 g → 22 g', 'bez punila'), never a topic label or a generic question. Take it verbatim from the facts list.
 
 ## Self-check
 

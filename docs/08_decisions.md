@@ -262,3 +262,18 @@ Architecture Decision Records in short form. Each decision states context, the c
   - If a hook promises a count, code checks it against the numbered scenes (reel) or fact slides (carousel). A mismatch gets the copy repair round.
   - Typesetting: a separator never starts a line, a short number stays with its word, and a spaced hyphen becomes an en dash.
 - **Evidence:** Re-render of the final run's reel with unchanged copy: 01 → 02 (bullets) → 03, matching the hook. 3 new tests.
+
+### D38 — Pre-submission review: what a human cannot fix later must be fixed by the recipe
+- **Status:** Accepted (2026-11-28, after an independent review of the package)
+- **Context:** An independent reviewer read the package cold and scored it 6/10. The engineering held, but the posts did not:
+  - language errors that QA had marked "minor" were shipped on the images;
+  - P2's sub line was in the copy but no template rendered it;
+  - the closing slide promised a summary but had no place for one;
+  - the brief's inspirations reached no prompt.
+- **Decision:**
+  - A language error in on-image text counts as major, so it triggers the fix retry. A caption can still be corrected at Gate B; rendered text cannot.
+  - `T-flavour_grid` renders the sub line. `T-cta_end` takes up to six checklist items (a drawn check mark, the product stage beside them), and the copy prompt asks for them on saves posts.
+  - The plan prompt receives the brief's inspirations (rule 12: borrow only what each names, and say which post borrows what). The demo brief names the brand's three best posts from the evidence.
+  - Hygiene: manifests store relative paths and the version of every rules file; the package leaves out render intermediates and turns links to internal docs into plain text.
+- **Evidence:** test renders of both templates; `test_on_image_language_error_is_major`. A new final run with the author at both gates follows.
+

@@ -218,6 +218,20 @@ def _review(mean_score: int):
                                         "rubric": {**r, "notes": ""}})
 
 
+def test_on_image_language_error_is_major():
+    from recipe.phases.qa import review_results
+    from recipe.schemas.qa import LanguageIssue
+
+    review = _review(4)
+    review.language = [LanguageIssue(where="slide2.body", span="anti-doping", issue="compound", fix="antidopinški",
+                                     severity="minor"),
+                       LanguageIssue(where="caption.hook", span="pogodnost", issue="word", fix="prikladnost",
+                                     severity="minor")]
+    res = {(r.check, r.severity): r for r in review_results({"format": "carousel"}, review, False, 3, 4.0)}
+    assert not res[("QA-LNG-03", "major")].passed and "slide2.body" in res[("QA-LNG-03", "major")].details[0]
+    assert [d for d in res[("QA-LNG-03", "minor")].details if "caption.hook" in d]
+
+
 def test_retry_policy_and_best_of_score():
     from recipe.phases.qa import score, worth_retry
 

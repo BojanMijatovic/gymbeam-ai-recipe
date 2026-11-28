@@ -42,7 +42,7 @@ Both runs wrote 'anti-doping' as an English compound before a noun. Standard Cro
 - Expected effect: QA-LNG-01 catches the form in code, so QA-LNG-03 proofreading flags for it become rarer.
 - Risk: Low. It could match a quoted English brand or programme name, but none appear in the facts.
 
-### L-20261128-1746-02 · prompt_rule · ✅ validated
+### L-20261128-1746-02 · prompt_rule · ✔ applied
 
 **calque-like phrasing for certifications** — target `prompts/production/copy.md` · evidence SG-03, SG-21 (QA-LNG-03) · source: AI
 
@@ -52,9 +52,9 @@ Both runs listed IFS, ISO and HACCP through awkward noun phrases ('uz oznake cer
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: Fewer QA-LNG-03 calque flags on the certification sentence, which appears in almost every creatine post.
 - Risk: The generator might reword the certifications beyond what the facts state. The rule keeps the wording tied to the fact.
-- Apply: `uv run recipe learn apply L-20261128-1746-02`
+- Applied 2026-11-28T18:47:26+01:00: prompts/production/copy.md rule added, version 1.6.0 → 1.7.0
 
-### L-20261128-1746-03 · prompt_rule · ✅ validated
+### L-20261128-1746-03 · prompt_rule · ✔ applied
 
 **alt text names background or text colours that don't match the render** — target `prompts/production/copy.md` · evidence SG-08, SG-22 (QA-CRE-01) · source: AI
 
@@ -64,9 +64,9 @@ In both runs the alt text described colours (e.g. orange/white, 'svijetlosiva po
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: QA-CRE-01 rubric notes about alt text contradicting the image become rarer.
 - Risk: Alt text becomes slightly less descriptive. Accessibility is kept because it still covers the product, the on-image text and the layout.
-- Apply: `uv run recipe learn apply L-20261128-1746-03`
+- Applied 2026-11-28T18:47:26+01:00: prompts/production/copy.md rule added, version 1.7.0 → 1.8.0
 
-### L-20261128-1746-04 · prompt_rule · ✅ validated
+### L-20261128-1746-04 · prompt_rule · ✔ applied
 
 **reel opening frame is a topic label instead of a concrete fact** — target `prompts/production/copy.md` · evidence SG-09, SG-27, SG-28 (QA-CRE-01) · source: AI
 
@@ -76,7 +76,7 @@ Even after the earlier cover-hook rule, reels opened on a generic question or a 
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: Higher hook scores in QA-CRE-01 for reels, with fewer reviewer notes asking for a stronger first frame.
 - Risk: Overlaps a little with the earlier cover-hook rule. It could push the generator toward claim-like hooks, but the hook must come from an existing fact and the denylist still applies.
-- Apply: `uv run recipe learn apply L-20261128-1746-04`
+- Applied 2026-11-28T18:47:26+01:00: prompts/production/copy.md rule added, version 1.8.0 → 1.9.0
 
 ## Not actionable
 

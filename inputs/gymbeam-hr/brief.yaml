@@ -18,8 +18,15 @@ goals: [purchase_interest, saves, comments]
 formats_allowed: [reel, carousel, image]
 post_count: 3
 
-# TODO(author, Q6): add 1–2 real accounts or posts that inspire the demo
-inspirations: []
+# The brand's own best posts in the author's 15-post evidence (likes as seen on 2026-11-28; sample median 29).
+# Each note names what to borrow ('posudi'); the brief's must-avoid list still applies (no people, no prices).
+inspirations:
+  - ref: https://www.instagram.com/gymbeamhr/p/Df7kb_8Cg5L/
+    note: "ilustracija sa @zanamari, najviše sviđanja u uzorku (2.149) — posudi: jedna smjela vizualna ideja umjesto katalognog prikaza"
+  - ref: https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/
+    note: "reel sa @zanamari (222 sviđanja, 10 komentara) — posudi: kratka rečenica po kadru, jedna riječ istaknuta narančastom bojom"
+  - ref: https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/
+    note: "Black Friday reel (207 sviđanja) — posudi: izravno obraćanje i brzi rezovi; bez cijena i popusta"
 
 must_include: []
 must_avoid:
@@ -28,7 +35,7 @@ must_avoid:
   - osobe na vizualima
 
 assets:
-  logo: inputs/gymbeam-hr/logo.png            # saved by the author from gymbeam.hr (upload input); auto-detect is the fallback
+  logo: null                                  # taken from the gymbeam.hr header (inline SVG) in Phase 2; a file path here would override it
   product_images: []                          # auto-downloaded from the product pages in Phase 2
   instagram_screenshots_dir: inputs/gymbeam-hr/instagram/
 

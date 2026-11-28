@@ -1,6 +1,6 @@
 ---
 id: plan.generate
-version: 1.5.0
+version: 1.6.0
 phase: plan
 model: claude-opus-5-5
 effort: high
@@ -23,6 +23,7 @@ Products: {% for p in products %}{{ p.slug }}{% if not loop.last %}, {% endif %}
 Audience (brief): {{ audience or "derive from analysis" }}
 Must avoid: {{ must_avoid | join("; ") or "—" }}
 Must include: {{ must_include | join("; ") or "—" }}
+Inspirations (brief): {% for i in inspirations %}{{ i.ref }} — {{ i.note }}{% if not loop.last %} | {% endif %}{% else %}—{% endfor %}
 </brief>
 
 <analysis>
@@ -72,6 +73,7 @@ Return {{ post_count }} posts. For each: goal, primary KPI, format and format_sp
 9. No dosing guides or dosage instructions: the label's own dose statements conflict and dosage advice is regulated. Usage facts may say how to mix (liquid), never how much to take — the only allowed amount is an authorised claim's condition.
 10. Format fit: a comments post works best as a single image where the question and every option are visible at once; a reel suits product presentation or purchase interest; a carousel suits education and saves. If the profile has a dominant format, give it to the post it fits best.
 11. Show the payoff: if a concept promises proof or an answer (e.g. "who tests it?"), that answer must appear on the slides/scenes, not only in the caption.
+12. Inspirations: borrow only what each entry names (an idea, a pacing, a text style) and say in the rationale which post borrows what. Never copy their content, people or claims; the rules above and the brief's must-avoid list still apply.
 
 ## Learned rules
 

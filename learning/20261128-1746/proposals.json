@@ -183,6 +183,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T18:47:26+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.6.0 → 1.7.0",
       "evidence": [
         "SG-03",
         "SG-21"
@@ -199,7 +201,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "Name certifications in a short, natural Croatian construction that stays tied to the fact, e.g. 'Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.' Do not use noun-chain calques such as 'oznake certifikacije' or 'navedeni certifikati su'.",
       "tier": null,
@@ -210,6 +212,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T18:47:26+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.7.0 → 1.8.0",
       "evidence": [
         "SG-08",
         "SG-22"
@@ -226,7 +230,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "In alt text, describe the product, the on-image text and the layout. Do not name background or text colours unless the slide spec explicitly fixes the colour for every slide or scene.",
       "tier": null,
@@ -237,6 +241,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T18:47:26+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.8.0 → 1.9.0",
       "evidence": [
         "SG-09",
         "SG-27",
@@ -254,7 +260,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "For reels, the first scene must show on screen the single most striking supported fact or number (e.g. '30 g → 22 g', 'bez punila'), never a topic label or a generic question. Take it verbatim from the facts list.",
       "tier": null,

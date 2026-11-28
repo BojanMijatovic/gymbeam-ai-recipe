@@ -257,8 +257,9 @@ def check_brand_assets(post: dict, post_dir: Path, run_dir: Path, render: dict, 
         for s in render["slides"]:
             if not any((i.get("src") or "").endswith(("logo.png", "logo.svg")) for i in s.get("images", [])):
                 logo_missing.append(s["file"])
-    res.append(_r("QA-BRD-04", "major", not logo_missing, "logo on every feed slide / reel hook and CTA",
-                  "layout", logo_missing))
+    res.append(_r("QA-BRD-04", "major", not logo_missing,
+                  "logo on every feed slide" if post["format"] != "reel"
+                  else "reel: the hook and CTA templates carry the logo (not measured per scene)", "layout", logo_missing))
     changed = []
     for aid, used in render.get("assets_used", {}).items():
         src = run_dir / used["path"]

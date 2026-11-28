@@ -2,6 +2,9 @@
 {% block style %}
 .canvas { background: var(--accent); }
 .headline { position: absolute; left: var(--m); top: 150px; width: 600px; height: 300px; font-size: 80px; color: var(--on-accent); }
+.has-sub .headline { height: 220px; }
+.sub { position: absolute; left: var(--m); top: 386px; width: 600px; height: 84px; font-size: 34px; font-weight: 600;
+       line-height: 1.2; color: var(--on-accent); }
 .asset { right: var(--m); top: 120px; width: 330px; height: 330px; padding: 20px; }
 .grid { position: absolute; left: var(--m); top: 490px; width: 952px; display: grid; grid-template-columns: repeat(3, 1fr);
         gap: 20px; }
@@ -15,7 +18,8 @@
 {% endblock %}
 {% block content %}
 <div class="logo" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
-<div class="headline h-l txt fit" data-min="48">{{ s.headline }}</div>
+<div class="{{ 'has-sub' if s.sub else '' }}"><div class="headline h-l txt fit" data-min="48">{{ s.headline }}</div></div>
+{% if s.sub %}<div class="sub txt fit" data-min="24">{{ s.sub }}</div>{% endif %}
 {% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
 <div class="grid">
 {% for item in s['items'] %}<div class="tile"><div class="n txt">{{ loop.index }}</div><div class="name txt fit" data-min="20">{{ item }}</div></div>

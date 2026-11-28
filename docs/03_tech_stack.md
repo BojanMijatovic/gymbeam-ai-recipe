@@ -90,7 +90,7 @@ Command per alias: `claude -p "Reply with exactly: OK" --output-format json --mo
 | `opus` | `claude-opus-5-5` | 834 | $0.0077 |
 | `sonnet` | `claude-sonnet-5-5` | 838 | $0.0034 |
 
-→ Slim flags reduce per-call overhead from **22,820 to ~834 tokens (−96 %)** and work with the subscription login. Default model for the recipe: `claude-opus-5-5` (see [10_specs/S07_llm_provider.md](10_specs/S07_llm_provider.md)).
+→ Slim flags reduce per-call overhead from **22,820 to ~834 tokens (−96 %)** and work with the subscription login; `--restricted` later took it to **577** (D23). Default model for the recipe: `claude-opus-5-5` (see [10_specs/S07_llm_provider.md](10_specs/S07_llm_provider.md)).
 
 To test during build: how images reach the model for vision steps — `Read` tool on a file path vs. image content blocks via `--input-format stream-json`.
 

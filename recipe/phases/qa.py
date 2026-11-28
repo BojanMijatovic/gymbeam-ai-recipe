@@ -54,12 +54,20 @@ def run_review(ctx: RunContext, shared: dict, post: dict, key: str) -> ReviewOut
     }, ReviewOutput, key=key, images=images)
 
 
+def on_image(where: str) -> bool:
+    """'slide2.body', 'scene03.items', 'render.2' are text on the image; 'caption.hook', 'alt_text' are not."""
+    return where.strip().lower().startswith(("slide", "scene", "render"))
+
+
 def review_results(post: dict, review: ReviewOutput, has_assets: bool, rmin: int, rmean: float) -> list[checks.CheckResult]:
     r = checks._r
     blockers = [f"{c.where}: {c.issue} ('{c.text[:60]}')" for c in review.claims if c.severity == "blocker"]
     majors = [f"{c.where}: {c.issue} ('{c.text[:60]}')" for c in review.claims if c.severity != "blocker"]
-    lang = [f"{x.where}: '{x.span}' → '{x.fix}' ({x.issue})" for x in review.language if x.severity == "major"]
-    lang_minor = [f"{x.where}: '{x.span}' → '{x.fix}' ({x.issue})" for x in review.language if x.severity == "minor"]
+    # an error in on-image text counts as major: a human can fix a caption at Gate B, not the rendered text (D38)
+    lang = [f"{x.where}: '{x.span}' → '{x.fix}' ({x.issue})" for x in review.language
+            if x.severity == "major" or on_image(x.where)]
+    lang_minor = [f"{x.where}: '{x.span}' → '{x.fix}' ({x.issue})" for x in review.language
+                  if x.severity == "minor" and not on_image(x.where)]
     scores = review.rubric.model_dump()
     notes = scores.pop("notes")
     res = [r("QA-TRU-05", "blocker", not blockers, "unsupported effect/health statements", "copy", blockers),
@@ -212,8 +220,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     write_text_atomic(out / "sources.md", "\n".join(src_lines) + "\n")
     write_text_atomic(out / "inputs.md", "# Inputs needed to repeat\n\n- `inputs/" + brief["brand_slug"] +
                       "/brief.yaml` (brief answers)\n- `inputs/" + brief["brand_slug"] +
-                      "/instagram/` (screenshots + posts.yaml with URLs and verbatim captions)\n"
-                      "- `rules/` (claims allow/denylist incl. EUR-Lex wording, language rules)\n\n## Brief\n\n```json\n"
+                      "/instagram/` (screenshots + posts.yaml with URLs and captions: pasted = VERIFIED, transcribed = ASSUMPTION)\n"
+                      "- `rules/` (claims allow/denylist — Croatian claim wording is entered from EUR-Lex by a human; until then claims stay unused — and language rules)\n\n## Brief\n\n```json\n"
                       + json.dumps(brief, ensure_ascii=False, indent=2) + "\n```\n")
     shutil.copy2(ctx.path("06_qa_report.md"), out / "qa_summary.md")
     run = run_summary(ctx)

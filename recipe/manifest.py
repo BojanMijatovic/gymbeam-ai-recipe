@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import Any, Iterator
 
 from recipe import __version__
+from recipe.settings import REPO_ROOT
 from recipe.util import now_iso, read_json, sha256_file, write_json_atomic
 
 PHASES = ["brief", "research", "analysis", "plan", "production", "qa"]
@@ -24,6 +25,18 @@ def _tool_version(cmd: list[str]) -> str | None:
         return out.splitlines()[0] if out else None
     except Exception:  # noqa: BLE001 — informational only
         return None
+
+
+def _rules_versions() -> dict[str, str]:
+    """Version of every rules file at run start (bumped by `recipe learn apply`)."""
+    import re as _re
+
+    out = {}
+    for f in sorted((REPO_ROOT / "rules").glob("*.yaml")):
+        m = _re.search(r"(?m)^rules_version:\s*(\S+)", f.read_text(encoding="utf-8"))
+        if m:
+            out[f.stem] = m.group(1)
+    return out
 
 
 class Manifest:
@@ -43,7 +56,7 @@ class Manifest:
             "created_at": now_iso(),
             "brief": brief_path,
             "settings": "recipe.yaml",
-            "rules_version": "1.0.0",
+            "rules_version": _rules_versions(),
             "providers": {"llm": llm_provider, "image": "none"},
             "environment": {
                 "python": platform.python_version(),
@@ -130,7 +143,10 @@ class Manifest:
         self.save()
 
     def _rel(self, p: Path) -> str:
-        try:
-            return str(p.resolve().relative_to(self.run_dir.resolve()))
-        except ValueError:
-            return str(p)
+        """Paths relative to the run, else to the repository, so a manifest never carries a machine's home path."""
+        for base in (self.run_dir, REPO_ROOT):
+            try:
+                return str(p.resolve().relative_to(base.resolve()))
+            except ValueError:
+                continue
+        return str(p)

@@ -123,7 +123,7 @@ docs/          task, requirements, analysis, architecture, decisions, specs (10_
 spike/         provider spike used to verify `claude -p` behaviour
 ```
 
-Design documentation starts at [docs/README.md](docs/README.md). How five real runs found weaknesses and what changed: [docs/13_evolution.md](docs/13_evolution.md).
+Design documentation starts at [docs/README.md](docs/README.md). How six development runs and the final run found weaknesses and what changed: [docs/13_evolution.md](docs/13_evolution.md).
 
 ## Limitations
 

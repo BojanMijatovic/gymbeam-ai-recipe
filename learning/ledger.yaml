@@ -179,3 +179,65 @@ applied:
   baseline:
     failing: 0
     posts: 6
+- id: L-20261128-1746-02
+  applied_at: '2026-11-28T18:47:26+01:00'
+  kind: prompt_rule
+  target: prompts/production/copy.md
+  title: calque-like phrasing for certifications
+  change: rule added
+  pattern: null
+  text: Name certifications in a short, natural Croatian construction that stays tied
+    to the fact, e.g. 'Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.' Do not
+    use noun-chain calques such as 'oznake certifikacije' or 'navedeni certifikati
+    su'.
+  version: 1.6.0 → 1.7.0
+  evidence:
+  - SG-03
+  - SG-21
+  evidence_checks:
+  - QA-LNG-03
+  session: 20261128-1746
+  baseline:
+    failing: 5
+    posts: 6
+- id: L-20261128-1746-03
+  applied_at: '2026-11-28T18:47:26+01:00'
+  kind: prompt_rule
+  target: prompts/production/copy.md
+  title: alt text names background or text colours that don't match the render
+  change: rule added
+  pattern: null
+  text: In alt text, describe the product, the on-image text and the layout. Do not
+    name background or text colours unless the slide spec explicitly fixes the colour
+    for every slide or scene.
+  version: 1.7.0 → 1.8.0
+  evidence:
+  - SG-08
+  - SG-22
+  evidence_checks:
+  - QA-CRE-01
+  session: 20261128-1746
+  baseline:
+    failing: 4
+    posts: 6
+- id: L-20261128-1746-04
+  applied_at: '2026-11-28T18:47:26+01:00'
+  kind: prompt_rule
+  target: prompts/production/copy.md
+  title: reel opening frame is a topic label instead of a concrete fact
+  change: rule added
+  pattern: null
+  text: For reels, the first scene must show on screen the single most striking supported
+    fact or number (e.g. '30 g → 22 g', 'bez punila'), never a topic label or a generic
+    question. Take it verbatim from the facts list.
+  version: 1.8.0 → 1.9.0
+  evidence:
+  - SG-09
+  - SG-27
+  - SG-28
+  evidence_checks:
+  - QA-CRE-01
+  session: 20261128-1746
+  baseline:
+    failing: 4
+    posts: 6

@@ -4,13 +4,27 @@
 .canvas { background: var(--primary); }
 .headline { position: absolute; left: var(--m); top: 170px; width: 952px; height: 330px; font-size: 100px; color: var(--on-primary); }
 .asset { left: 260px; top: 530px; width: 560px; height: 560px; }   /* product stage (D33) */
+/* a closing checklist (saves goal): the list on the left, a smaller product stage on the right */
+.with-list .headline { height: 260px; }
+.list { position: absolute; left: var(--m); top: 470px; width: 560px; height: 600px; display: flex; flex-direction: column;
+        justify-content: center; gap: 22px; }
+.list .it { display: flex; align-items: center; gap: 20px; }
+.list .ck { flex: 0 0 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--on-accent);
+            display: flex; align-items: center; justify-content: center; }
+.list .ck::after { content: ''; width: 13px; height: 25px; margin-top: -6px; border: solid var(--on-accent);
+                   border-width: 0 6px 6px 0; transform: rotate(45deg); }  /* drawn, not a font glyph */
+.list .tx { font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.015em; color: var(--on-primary); }
+.with-list .asset { left: 650px; top: 590px; width: 380px; height: 380px; }
 .cta { position: absolute; left: var(--m); bottom: 110px; max-width: 952px; }
 .cta .pill { background: var(--accent); color: var(--on-accent); font-size: 44px; padding: 26px 44px; }
 {% endblock %}
 {% block content %}
 <div class="logo on-dark" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--on-primary)">{{ counter }}</div>{% endif %}
+<div class="{{ 'with-list' if s['items'] else '' }}">
 <div class="headline h-l txt fit" data-min="52">{{ s.headline }}</div>
-{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 560) }}</div>{% endif %}
+{% if s['items'] %}<div class="list">{% for item in s['items'] %}<div class="it"><div class="ck"></div><div class="tx txt fit" data-min="26">{{ item }}</div></div>{% endfor %}</div>{% endif %}
+{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 380 if s['items'] else 560) }}</div>{% endif %}
+</div>
 {% if s.cta %}<div class="cta"><span class="pill txt">{{ s.cta }}</span></div>{% endif %}
 {% endblock %}
