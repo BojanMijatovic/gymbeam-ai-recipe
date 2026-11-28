@@ -68,7 +68,8 @@ Next step (not built, needs the brand's account): add reach, saves and comments 
 | 20261127-1426 | development run 5 | product stage (manual, D33), cover-hook prompt rule | — | reel 3.5 → 3.8 (run 6) |
 | 20261127-1500 | run 6 | „Wheya“ language rule (after the brand-mask fix), stage alternating sides (manual) | the same language rule, first version: correctly, it exposed the mask bug | — |
 | 20261128-1731 | final run, version 1 | test scope, no unrequested health claims in plans (from the author's Gate A edit), clitic order, comment prompt on comment-goal images | two patterns that would block approved copy | QA-TRU-05: 2/6 → 0/3 posts; reel 3.0 → 3.7, image 4.3 → 4.5 |
-| 20261128-1746 | final run, version 2 | — (three proposals left for the next human review) | one pattern | effects table of all eight changes |
+| 20261128-1746 | final run 1, version 2 | certification wording, alt text without colours, a reel opens on a concrete fact (applied before final run 2) | one pattern | effects of all eight earlier changes |
+| 20261128-1941 | final runs 1 and 2 | — (two validated rules wait: product-name inflection; a fact about one variant must not read as the whole range, learned from the author's P2 edit; two manual: language rules on plan text, reel background jumps) | three patterns | QA-TRU-05 test-scope errors 0/6 posts over two runs |
 
 ## 6. Acceptance criteria
 

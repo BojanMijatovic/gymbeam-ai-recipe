@@ -146,4 +146,10 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 20:11–20:18 | Recipe walkthrough; deliverables checked against the task's submission list | 0:07 |
 | 2026-11-28 | 16:17–16:27 | Research: Higgsfield (API, MCP, terms) and competitor monitoring (Business Discovery, Ad Library); Higgsfield recorded as the next-version background provider (D34), docs updated | 0:10 |
 | 2026-11-28 | 16:28–17:04 | Instagram evidence (author's screenshots, 15 posts): link–screenshot pairs checked by the post time in each link, 13 captions transcribed + 2 copied, contact names painted over, `caption_source` labels (D35) | 0:36 |
-| | | **Total wall time so far** | **6:49** |
+| 2026-11-28 | 17:04–17:48 | Final run 1: palette bug caught before Gate A (D36) and restart; author's Gate A edit; Gate B review; third learning session + D37; re-run; approval; fourth session | 0:44 |
+| 2026-11-28 | 17:48–18:15 | Delivery, viewer fixes, fixtures, docs, ZIP (duplicates removed, 21.5 → 15.2 MB), clean-room stub + real-AI run from the ZIP | 0:27 |
+| 2026-11-28 | 18:15–18:47 | Independent cold review (6/10), its claims verified; review fixes (statuses, D6, lint) | 0:32 |
+| 2026-11-28 | 18:47–19:12 | Pre-submission fixes (D38, D39), final run 2 to Gate A, author's Gate A edits | 0:25 |
+| 2026-11-28 | 19:12–19:28 | On-image edits at Gate B (D40) and their follow-ups; Gate B edits; competitor benchmark built (D41) | 0:16 |
+| 2026-11-28 | 19:28–19:58 | Competitor evidence (author's screenshots, Polleo Sport) and benchmark run; fifth learning session; docs for the delivered run | 0:30 |
+| | | **Total wall time so far** | **9:43** |

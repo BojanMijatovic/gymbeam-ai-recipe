@@ -40,7 +40,7 @@ def git_archive(dest: Path) -> None:
 
 
 def shrink_instagram(stage: Path) -> None:
-    for posts_yaml in stage.glob("inputs/*/instagram/posts.yaml"):
+    for posts_yaml in [*stage.glob("inputs/*/instagram/posts.yaml"), *stage.glob("inputs/*/competitors/*/posts.yaml")]:
         folder = posts_yaml.parent
         data = yaml.safe_load(posts_yaml.read_text(encoding="utf-8"))
         for entry in data.get("posts", []) + ([{"file": data["grid_file"]}] if data.get("grid_file") else []):

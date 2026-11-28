@@ -1,10 +1,10 @@
-# 13 — How the recipe improved itself: six development runs and the final run
+# 13 — How the recipe improved itself: six development runs and two final runs
 
 The recipe was first built and tested on recorded (stub) responses. Then it was run five times end-to-end with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D31), and the next run resumed from the earliest affected phase.
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
-Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The final run with the author's Instagram evidence is a separate folder; it is the one delivered ([below](#the-final-run-2026-11-28)).
+Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The two final runs with the author's Instagram evidence have their own folders; the second one is delivered ([below](#final-run-2-delivered-2026-11-28)).
 
 ---
 
@@ -69,9 +69,9 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ---
 
-## The final run (2026-11-28)
+## Final run 1 (2026-11-28): learning in the loop
 
-`runs/20261128-1701_gymbeam-hr` is the delivered run. It is the first run with the author's Instagram evidence (15 posts from 18–28 Nov, D35), and the author made both gate decisions.
+`runs/20261128-1701_gymbeam-hr` is the first run with the author's Instagram evidence (15 posts from 18–28 Nov, D35). The author made both gate decisions. It is kept as history; the delivered run is final run 2.
 
 | Step | What happened |
 |---|---|
@@ -88,6 +88,29 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ![Final run reel, version 2](evolution/final_v2_p3_reel.jpg)
 
+## Final run 2, delivered (2026-11-28)
+
+`runs/20261128-1849_gymbeam-hr` is the delivered run. Before it, an independent review read the package cold and scored it 6/10: strong engineering, weak last mile. Its fixes went in first:
+- language errors in on-image text count as major (D38);
+- the brief's inspirations reach the plan;
+- the closing checklist and P2's sub line got template slots;
+- small text on orange passes 4.5:1 (D39).
+
+| Step | What happened |
+|---|---|
+| Gate A, author's edits | The plan again folded the one-off creatinine test (F-017) into the "every batch is tested" message. It also titled P2 "Koji okus Just Wheyja…", in the wrong case. The author removed F-017 from that message and corrected the title. |
+| Production and QA | Carousel 4.0, image 3.8, reel 3.8. The image's sub line said "Osam okusa i verzija bez okusa – bez sladila i aroma", as if the whole range had no sweeteners; the flavours contain stevia. QA-TRU-05 flagged it as major, even after the retry. |
+| Gate B, author's edits | New: the text on the images can be edited at Gate B (D40). P2's sub line now says that only the unflavoured version has no sweeteners. The headline uses the brand's own wording ("Just Whey: koji okus prvi isprobavate?"). The post was re-rendered and reviewed again: **4.0, no findings**. P1's checklist was made consistent, and two captions were corrected. |
+| Fifth learning session | It learned from the P2 edit: "a fact about one variant must not read as if it covered the whole range" (validated; waits for the author). The test-scope rule held at 0/6 posts over two runs. |
+
+**P2 before and after the author's Gate B edit:**
+
+![P2 as the AI wrote it](evolution/final2_p2_before.jpg)
+
+![P2 after the edit](evolution/final2_p2_after.jpg)
+
+**Competitor benchmark.** A separate run adds one competitor's evidence (Polleo Sport) and shows D41 at work: the same statistics, DIM-12 findings, and every planned post saying how it differs. Details: [14_competitor_benchmark.md](14_competitor_benchmark.md).
+
 ---
 
 ## What this showed
@@ -98,3 +121,4 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 4. **Moving work from the model to code made runs cheaper and more stable.** Scene timing, typesetting and overlap detection are now code. AI calls per production+QA round dropped from 21 to 9, and API-equivalent cost from about $4.8 to $1.8.
 5. **Real evidence finds what development data cannot.** The first run with screenshots exposed a palette rule that the code had never followed (D36), and a link list that missed a post owned by a partner account (D35).
 6. **A human edit is the strongest signal.** The author's one Gate A edit became a plan rule in the next learning session (L-20261128-1731-02).
+7. **A human gate needs the right handle.** When Gate B could only edit captions, an error on an image could only be fixed by another production gamble. With D40 it takes the author two minutes, and the post is re-checked.

@@ -6,7 +6,7 @@ A reproducible AI recipe that turns a brand's public website and Instagram evide
 - **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
 - **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
-- **Delivered run:** `runs/20261128-1701_gymbeam-hr/` — carousel 3.7, image 4.5, reel 3.7 (rubric 1–5), no blocker; the author edited the plan at Gate A and approved the posts at Gate B ([how it got there](docs/13_evolution.md#the-final-run-2026-11-28))
+- **Delivered run:** `runs/20261128-1849_gymbeam-hr/` — carousel 3.8, image 4.0 (no findings), reel 3.8 (rubric 1–5), no blocker. The author edited the plan at Gate A (two edits) and the posts at Gate B (P2's on-image text and two captions). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-2-delivered-2026-11-28)
 
 ---
 
@@ -73,7 +73,7 @@ Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI
 
 **Competitor benchmark (D41).** The brief may list up to three competitors, with evidence captured the same way as the brand's. The analysis compares them with the brand (DIM-12 findings, a statistics table), and code requires every planned post to say how it differs. See [docs/14_competitor_benchmark.md](docs/14_competitor_benchmark.md).
 
-So far: four sessions, eight changes applied by the author, four proposals rejected by code. Measured example: the rule on test scope (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 3.
+So far: five sessions, eleven changes applied by the author, six proposals rejected by code. Measured example: the rule on test scope (L-20261128-1731-01) took QA-TRU-05 failures from 2 of 6 posts to 0 of 6 over the next two runs.
 
 ## Configuration
 

@@ -4,7 +4,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 - **Source:** [00_task/task_translation_en.md](00_task/task_translation_en.md) (original: [Zadatak_AI_recept.pdf](00_task/Zadatak_AI_recept.pdf))
 - **Type:** `MUST` = explicitly required · `SHOULD` = explicitly desirable / recommended · `VALUE` = stated evaluation criterion
-- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-28 18:30
+- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-28 20:00
 - The "Planned evidence" column names the file or section that will prove the requirement is met. Paths refer to the planned repository layout in [06_architecture.md](06_architecture.md).
 
 ---
@@ -70,8 +70,8 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 | R-25 | MUST | Attach the Instagram profile, sources used, and input references needed for repetition. | `delivery/sources.md`, `inputs/` | done (15-post evidence, D35) |
 | R-26 | MUST | The recipe actually used: prompts or code (+ app link if any). State starting prompt/command, tools & models, settings, required human actions. | Repo README "Quick start", `prompts/`, `.env.example`, "Human actions" section | done |
 | R-27 | MUST | Recipe must not depend on an unsubmitted conversation or unexplained manual edits. | All prompts versioned in repo; every manual step documented; manual edits logged in `manifest.json` | done |
-| R-28 | MUST | Short PDF (~1–2 pages): how to run & configure, phase overview, key decisions, result verification, limitations. | `submission/recipe_overview.pdf` (spec: [10_specs/S08_submission.md](10_specs/S08_submission.md)) | in progress (generator ready; final numbers pending) |
-| R-29 | MUST | PDF states time spent (active work separated from generation waiting) and one concrete example of own refinement of an AI suggestion. | Time split derived from session timestamps + pipeline manifest ([S08 §1](10_specs/S08_submission.md)); refinement example = a **real edit made by the author** at Gate A/B in the demo run (stored diff); backup: health-claim correction ([05](05_health_claims_compliance.md) §4) | in progress (time report ready; refinement example = author's gate edit) |
+| R-28 | MUST | Short PDF (~1–2 pages): how to run & configure, phase overview, key decisions, result verification, limitations. | `submission/recipe_overview.pdf` (spec: [10_specs/S08_submission.md](10_specs/S08_submission.md)) | done (final PDF, 2 pages, ≤ 1,000 words) |
+| R-29 | MUST | PDF states time spent (active work separated from generation waiting) and one concrete example of own refinement of an AI suggestion. | Time split derived from session timestamps + pipeline manifest ([S08 §1](10_specs/S08_submission.md)); refinement example = a **real edit made by the author** at Gate A/B in the demo run (stored diff); backup: health-claim correction ([05](05_health_claims_compliance.md) §4) | done (time from session logs; refinement = the author's Gate B edit of P2's on-image text) |
 | R-30 | MUST | No API keys, passwords or secrets. For code, include an example config without keys. | `.env.example`; `.gitignore` covers `.env`; pre-submission secret scan | done |
 | R-31 | MUST | State what may vary between runs and what is needed to re-run. Expectation: comparable quality, brand identity, goals met — not identical pixels/text. | README + PDF section "Reproducibility: what varies / what's required" | done |
 
