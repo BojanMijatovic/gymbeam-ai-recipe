@@ -106,6 +106,17 @@ def test_posts_yaml_placeholder_rejected():
                                            "caption": "<paste caption here>"})
 
 
+def test_site_css_colours_stay_palette_candidates():
+    from recipe.phases.research import palette_candidates
+
+    # 40 image sources with 6 colours each would fill the top 30; the site's main CSS colour must survive
+    shares = {f"S{i}": {f"#{i:02X}{j:02X}40": 0.5 for j in range(6)} for i in range(40)}
+    out = palette_candidates(shares, {"#FF4100": 28, "#E9E9E9": 24, "#123456": 1})
+    hexes = [c["hex"] for c in out]
+    assert "#FF4100" in hexes and "#E9E9E9" in hexes
+    assert next(c for c in out if c["hex"] == "#FF4100")["sources"] == {"css": 0.528}
+
+
 def test_transcribed_caption_is_an_assumption():
     from pydantic import ValidationError
 

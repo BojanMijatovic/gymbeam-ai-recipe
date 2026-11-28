@@ -244,3 +244,12 @@ Architecture Decision Records in short form. Each decision states context, the c
   - `posts.yaml` records `caption_source`. A pasted caption is `VERIFIED`; a transcribed one is `ASSUMPTION`, the same label the recipe gives other machine-read data (S00 §2).
   - Lines that name the viewer's own contacts are painted over before packaging.
 - **Spec:** [S01 §5](10_specs/S01_brief.md).
+
+### D36 — Brand colours are measured from the brand's own files and CSS, not from screenshots
+- **Status:** Accepted (2026-11-28, final run, before Gate A)
+- **Context:** The first run with real Instagram evidence (16 screenshots) proposed #B7482E as the brand colour and #212429 as ink.
+  - #212429 is the dark-mode panel of Instagram's interface. It is in every screenshot.
+  - The site's main CSS colour, #FF4100, had dropped out of the 30 candidates, because each screenshot added six colours with the same weight as a packshot.
+  - The spec said to ignore interface colours, but the code did not.
+- **Decision:** Palette candidates come from the logo, the packshots and the site's CSS. The five most used CSS colours are always candidates. Screenshots are not measured; vision uses them to see which candidate colours the feed uses. The final run was restarted from Phase 2 before Gate A, so the plan was generated again.
+- **Evidence:** `palette_candidates.json` of the final run before and after; test `test_site_css_colours_stay_palette_candidates`.

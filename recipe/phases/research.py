@@ -371,14 +371,41 @@ def _instagram(ctx: RunContext, reg: Registry, brief: dict, handle: str) -> list
     return posts
 
 
-def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
-    """Measured colours (S02 step 11): logo, packshots, screenshots; vision only assigns roles later."""
-    images: list[tuple[str, Path]] = [(a.id, ctx.run_dir / a.path) for a in reg.assets if a.kind in ("logo", "packshot")]
-    images += [(f"IG:{Path(s).stem}", ctx.run_dir / s) for s in brief.get("instagram_screenshots", [])]
+def palette_candidates(shares: dict[str, dict[str, float]], css_colors: dict[str, int],
+                       top: int = 30, css_keep: int = 5) -> list[dict]:
+    """Merge measured colours into candidates. `shares`: source id → {hex: share of that source's pixels}.
+    CSS colours count by frequency (total weight 1). The site's most used CSS colours are always kept, so a brand
+    colour cannot drop out of the list when other sources contribute many colours (D36)."""
     totals: Counter = Counter()
     per_source: dict[str, dict[str, float]] = defaultdict(dict)
-    for sid, path in images:
-        with Image.open(path) as im:
+    for sid, colours in shares.items():
+        for hexv, share in colours.items():
+            totals[hexv] += share
+            per_source[hexv][sid] = round(share, 3)
+    total_css = sum(css_colors.values()) or 1
+    for hexv, n in css_colors.items():
+        totals[hexv] += n / total_css
+        per_source[hexv]["css"] = round(n / total_css, 3)
+    keep = [hexv for hexv, _ in totals.most_common(top)]
+    keep += [hexv for hexv, _ in Counter(css_colors).most_common(css_keep) if hexv not in keep]
+    out = []
+    for hexv in keep:
+        r, g, b = (int(hexv[i:i + 2], 16) for i in (1, 3, 5))
+        out.append({"hex": hexv, "score": round(totals[hexv], 3), "sources": per_source[hexv],
+                    "neutral": max(r, g, b) - min(r, g, b) < 18 and (max(r, g, b) > 235 or max(r, g, b) < 40)})
+    return out
+
+
+def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
+    """Measured colours (S02 step 11, D36): the brand's own files (logo, packshots) and the site's CSS.
+    Instagram screenshots are not measured: most of their pixels are the app's interface (dark-mode panels,
+    white text) and photos of people, and there are many of them, so they outvoted the brand's colours in the
+    first run with real evidence. Phase 3 vision uses them to see which of these colours the feed uses."""
+    shares: dict[str, dict[str, float]] = {}
+    for a in reg.assets:
+        if a.kind not in ("logo", "packshot"):
+            continue
+        with Image.open(ctx.run_dir / a.path) as im:
             im = im.convert("RGBA")
             im.thumbnail((240, 240))
             px = [p for p in im.getdata() if p[3] > 200]
@@ -388,25 +415,14 @@ def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
         rgb.putdata([p[:3] for p in px])
         q = rgb.quantize(colors=6, method=Image.Quantize.MEDIANCUT)
         pal = q.getpalette()
-        counts = Counter(q.getdata())
-        for idx, n in counts.items():
+        colours: dict[str, float] = defaultdict(float)
+        for idx, n in Counter(q.getdata()).items():
             r, g, b = pal[idx * 3: idx * 3 + 3]
-            hexv = f"#{r:02X}{g:02X}{b:02X}"
-            share = n / len(px)
-            totals[hexv] += share
-            per_source[hexv][sid] = round(share, 3)
+            colours[f"#{r:02X}{g:02X}{b:02X}"] += n / len(px)
+        shares[a.id] = dict(colours)
     # colours declared in the site's CSS (frequency-weighted), measured in Phase 2's homepage step
     css_colors = ctx.manifest.data["phases"]["research"].get("css_colors", {})
-    total_css = sum(css_colors.values()) or 1
-    for hexv, n in css_colors.items():
-        totals[hexv] += n / total_css
-        per_source[hexv]["css"] = round(n / total_css, 3)
-    out = []
-    for hexv, score in totals.most_common(30):
-        r, g, b = (int(hexv[i:i + 2], 16) for i in (1, 3, 5))
-        out.append({"hex": hexv, "score": round(score, 3), "sources": per_source[hexv],
-                    "neutral": max(r, g, b) - min(r, g, b) < 18 and (max(r, g, b) > 235 or max(r, g, b) < 40)})
-    return out
+    return palette_candidates(shares, css_colors)
 
 
 # ---------------------------------------------------------------------------- run
