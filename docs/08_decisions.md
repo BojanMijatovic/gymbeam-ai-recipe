@@ -402,3 +402,13 @@ Architecture Decision Records in short form. Each decision states context, the c
   - `tools/calibrate.py report` computes rank correlation, mean difference and bias against the reviewer's rubric, and writes `calibration/`.
 - **First round discarded:** the author entered the first ratings quickly, without reading every post. They are not a measurement, so no result is reported and none is used.
 - **Next:** a careful rating by one or more people, then anchoring the reviewer with those ratings and re-measuring on the same page.
+
+### D50 — Fact extraction catches the sentences that explain a fact; captions open in the brand's rhythm
+- **Status:** Accepted (2026-11-28, final run 3)
+- **Context:**
+  - **Extraction:** at low effort and with the rule "report each fact once, the smallest phrase", research missed the sentences that explain the creatine checks, and a heading („Pogodno za vegane“) got folded into another fact's value. In final run 3 the author had to add five facts by hand (D47).
+  - **Captions:** they were accurate, but they listed page facts, while the brand opens with short, playful lines („Nije samo med. Nešto izvanredno.“).
+- **Decision:**
+  - **Extraction (prompt 1.1.0, effort medium):** it also reports explaining sentences (what a test checks, what a listing or standard means) and headings or badges. When a fact repeats, it quotes the sentence that says the most. A value may only say what its own quote says (code enforces this, D44/D45).
+    - *Test* (`runs/20261128-2325_gymbeam-hr`, research only): all five page sentences the author had added are now found, each with its own verified quote. 133 facts instead of 96, none dropped.
+  - **Captions (author's Gate B edits):** each caption opens in the brand's rhythm without a new claim — P1 „Nije samo kreatin. Provjeren kreatin.“, P2 „Devet okusa. Jedno pitanje.“, P3 „Jedna mjerica. Tri sirutke. Bez punila.“ — and the product name stays in the caption. The code checks were re-run on the edited captions.

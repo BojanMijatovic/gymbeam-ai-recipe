@@ -6,7 +6,7 @@ defaults:
 
 # Per-task model/effort (docs/10_specs/S07_llm_provider.md §4)
 tasks:
-  research.extract_facts:     { effort: low }
+  research.extract_facts:     { effort: medium }   # low missed explaining sentences (final run 3, D50)
   analysis.visual:            { effort: medium }
   analysis.synthesis:         { effort: high }
   plan.generate:              { effort: high }

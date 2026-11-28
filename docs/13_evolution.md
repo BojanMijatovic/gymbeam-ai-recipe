@@ -160,6 +160,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 | Third independent review | 6.5/10: a strong recipe, posts that are still templates. It found a white first frame and touching words in the reel, a 4-vs-6 mismatch on P1, "čista sirutka" on P2 next to added vitamins, and overstatements in the PDF (D45). The author approved the content fixes. Each edit and one re-render (`--rerender`) was re-reviewed. |
 | Flavour colours | Each flavour tile got a colour cue (D46); re-rendered with `--rerender P2` and re-reviewed: the image went from 3.8 to **4.5, no finding**. |
 | Fourth independent review | 7/10. It found that P1 named its checks without explaining them although the page explains each one, and that the docs claimed the page never says „Pogodno za vegane“ when it does (a search error by the assistant at Gate B). Five missed sentences became facts with `recipe add-fact`, each quote verified by code. P1's cards each got one explaining line with exact refs, and the vegan statement was corrected everywhere (D47). P1 went from 3.5 to 4.0. |
+| Last refinements | Each caption opens in the brand's rhythm („Nije samo kreatin. Provjeren kreatin.“). Fact extraction now catches the explaining sentences the author had added by hand: 5 of 5 in a research-only test run (D50). |
 | Delivered | Carousel 4.0, image 4.5 (no finding), reel 3.7, no blocker. Re-reviews moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
 
 ![The delivered posts](evolution/final3_posts.jpg)
