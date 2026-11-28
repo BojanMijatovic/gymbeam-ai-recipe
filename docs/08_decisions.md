@@ -394,14 +394,11 @@ Architecture Decision Records in short form. Each decision states context, the c
   - The README carries the same checklist, and the viewer links the file.
 - **Evidence:** `test_publishing_calendar_has_one_event_per_slot_in_utc`, `test_calendar_lines_are_folded_at_75_octets`.
 
-### D49 — The AI reviewer, calibrated against the author's blind ratings
-- **Status:** Accepted (2026-11-28)
+### D49 — A tool to calibrate the AI reviewer against human ratings
+- **Status:** Tool built (2026-11-28); no valid measurement yet.
 - **Context:** The PDF proposes judging the recipe offline with a rubric judge calibrated on human ratings, but the reviewer had never been compared with a person. Four independent reviews and the reviewer itself disagreed about how good the posts are.
 - **Decision:**
-  - `tools/calibrate.py` builds a blind rating page with every real run's posts (18). The order is random, no AI scores are shown, and the brand's grid is the reference.
-  - The author rated each post on the reviewer's 1–5 scale (overall, brand fit, hook), and the tool computes rank correlation, mean difference and bias against the reviewer's rubric.
-  - The results (`calibration/report.md`): overall ρ = 0.21; brand fit ρ = −0.40; hook bias −0.94. The reviewer's scores span 3.3–4.5, the author's 2–5.
-- **Consequence:**
-  - The rubric is a weak proxy for human judgement, so it stays a major finding, never a blocker, and quality is decided at Gate B.
-  - Next version: anchor the reviewer with the author's ratings and re-measure on the same page, promoting the change only if agreement rises.
-- **Limits:** one rater, 18 posts.
+  - `tools/calibrate.py page` builds a blind rating page with every real run's posts (18 so far). The order is random, no AI scores are shown, and the brand's grid is the reference. A person rates each post on the reviewer's 1–5 scale (overall, brand fit, hook).
+  - `tools/calibrate.py report` computes rank correlation, mean difference and bias against the reviewer's rubric, and writes `calibration/`.
+- **First round discarded:** the author entered the first ratings quickly, without reading every post. They are not a measurement, so no result is reported and none is used.
+- **Next:** a careful rating by one or more people, then anchoring the reviewer with those ratings and re-measuring on the same page.

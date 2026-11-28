@@ -49,7 +49,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **4:42 author work**, **9:44 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 30 AI calls, 1258 s AI time, ≈ $6.41 API-equivalent (covered by the subscription).
+Measured from session logs: **4:43 author work**, **9:45 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 30 AI calls, 1258 s AI time, ≈ $6.41 API-equivalent (covered by the subscription).
 
 **Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as code-verified facts, so every card explains its check (3.5 → 4.0).
 
@@ -58,4 +58,4 @@ Measured from session logs: **4:42 author work**, **9:44 AI generation/waiting**
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; comment text; competitors' EU ads (Meta Ad Library).
 - **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect: 5 sessions, 14 changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
-- **How to know it is better:** frozen briefs scored offline by a rubric judge calibrated on human ratings (first calibration on 18 posts I rated blind: ρ = 0.21, scores 3.3–4.5 vs my 2–5, so it needs anchoring first), with zero blocker regressions; then alternating versions on live posts over several weeks, compared on saves and comments per reach. Promote only if better offline and not worse live.
+- **How to know it is better:** frozen briefs scored offline by a rubric judge calibrated on human ratings (`tools/calibrate.py` builds the blind rating page), with zero blocker regressions; then alternating versions on live posts over several weeks, compared on saves and comments per reach. Promote only if better offline and not worse live.
