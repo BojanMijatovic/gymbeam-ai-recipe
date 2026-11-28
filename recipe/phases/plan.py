@@ -150,8 +150,10 @@ def run(ctx: RunContext) -> None:
                         for fmt in brief["formats_allowed"] if fmt in ("image", "carousel", "reel")},
         }
         finding_ids = {f["id"] for f in analysis["findings"]}
+        # D41 rule 13 only when the brief names competitors: without evidence the synthesis still writes a DIM-12
+        # "no competitor evidence" finding, and requiring it made every post repeat that paragraph (third review)
         competition = {f["id"] for f in analysis["findings"]
-                       if f["dimension"] == "DIM-12" and f["status"] != "UNAVAILABLE"}
+                       if f["dimension"] == "DIM-12" and f["status"] != "UNAVAILABLE"} if brief.get("competitors") else set()
         plan = call_llm(ctx, "plan", "plan.generate", variables, PlanOutput, key="main")
         lang = read_yaml(run_rules(ctx.run_dir, "croatian_language.yaml"))
         violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition, lang)

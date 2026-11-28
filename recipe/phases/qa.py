@@ -189,6 +189,8 @@ def render_report(report: dict) -> str:
         for e in report["gate_b_edits"]:
             what = ("text on the images — re-rendered; code checks and the AI review above were repeated"
                     if e.get("kind") == "slides" else
+                    "re-rendered with the current templates, text unchanged; code checks and the AI review above "
+                    "were repeated" if e.get("kind") == "rerender" else
                     "caption — the code rules were re-checked; AI findings above about the caption predate this edit")
             lines.append(f"- {e['post']}: {what} (`{e['diff']}`)")
     lines += ["", "Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, "
@@ -236,6 +238,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     out.mkdir()
     folders: dict[str, str] = {}
     status = {p["id"]: p for p in report["posts"]}
+    dim12 = {f["id"] for f in read_json(ctx.path("03_analysis.json"))["findings"] if f["dimension"] == "DIM-12"}
+    informative = (lambda r: brief.get("competitors") or not set(r["evidence"]) <= dim12)
     stats_path = ctx.path("03_stats.json")
     slots = suggested_slots(plan["posts"], read_json(stats_path).get("posting_times") if stats_path.exists() else None)
     readme = [f"# {brief['brand_name']} — tri objave (demo)", "",
@@ -258,8 +262,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
                    f"- **Concept (approved plan, written before the post was made):** {post['concept_summary']}",
-                   "- **Why it fits the brand:** " + " ".join(f"{r['reason']} ({', '.join(r['evidence'])})."
-                                                             for r in post["rationale"]),
+                   "- **Why it fits the brand (approved plan):** " + " ".join(
+                       f"{r['reason']} ({', '.join(r['evidence'])})." for r in post["rationale"] if informative(r)),
                    f"- **Files:** {', '.join(render['files'])}, caption.txt",
                    f"- **QA:** {status[post['id']]['status']}, rubric mean {status[post['id']]['rubric_mean']:.1f}",
                    f"- **Alt text:** {copy['alt_text']}"]
@@ -349,7 +353,7 @@ def write_slides_diff(post_dir: Path, post_id: str) -> str:
     return diff
 
 
-def edit_slides(ctx: RunContext, post_id: str) -> str:
+def edit_slides(ctx: RunContext, post_id: str, rerender_only: bool = False) -> str:
     """Gate B: a human edits the text on one post's images. Code checks the copy rules, re-renders the post, re-runs
     its checks and the AI review, stores the diff and updates the QA report. A rule-breaking edit changes nothing."""
     shared = load_shared(ctx)
@@ -362,21 +366,23 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
     if not (post_dir / "copy.ai.json").exists():
         shutil.copy2(post_dir / "copy.json", post_dir / "copy.ai.json")
     before = dump_json(editable_slides(copy, post_id))
-    work = post_dir / "slides.edit.json"
-    work.write_text(before, encoding="utf-8")
-    if subprocess.run(gates.editor_command(work), check=False).returncode != 0:
-        work.unlink(missing_ok=True)
-        raise gates.GateError("The editor exited with an error, so nothing was recorded.")
-    try:
-        edited = json.loads(work.read_text(encoding="utf-8"))
-        new = apply_slide_edits(copy, edited)
-    except (json.JSONDecodeError, ValueError) as exc:
-        raise gates.GateError(f"Edit not applied: {exc}") from exc
-    finally:
-        work.unlink(missing_ok=True)
-    after = dump_json(editable_slides(new, post_id))
-    if after == before:
-        return "no changes"
+    if rerender_only:   # same text, current templates (e.g. after a template fix found at Gate B)
+        new = copy
+    else:
+        work = post_dir / "slides.edit.json"
+        work.write_text(before, encoding="utf-8")
+        if subprocess.run(gates.editor_command(work), check=False).returncode != 0:
+            work.unlink(missing_ok=True)
+            raise gates.GateError("The editor exited with an error, so nothing was recorded.")
+        try:
+            edited = json.loads(work.read_text(encoding="utf-8"))
+            new = apply_slide_edits(copy, edited)
+        except (json.JSONDecodeError, ValueError) as exc:
+            raise gates.GateError(f"Edit not applied: {exc}") from exc
+        finally:
+            work.unlink(missing_ok=True)
+        if dump_json(editable_slides(new, post_id)) == before:
+            return "no changes"
     if post["format"] == "reel":
         set_scene_durations(new)
     facts, assets = post_scope(shared, post)
@@ -415,11 +421,13 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
     report["run"] = run_summary(ctx)
     write_json_atomic(report_path, report)
     write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))
+    kind = "rerender" if rerender_only else "slides"
     edits = [e for e in ctx.manifest.data["gates"]["B_posts"].get("edits", [])
-             if not (e["post"] == post_id and e.get("kind") == "slides")]   # one entry per post and kind
-    edits.append({"post": post_id, "kind": "slides", "diff": f"05_posts/{post_id}/slides.edits.diff"})
+             if not (e["post"] == post_id and e.get("kind") == kind)]   # one entry per post and kind
+    edits.append({"post": post_id, "kind": kind, "diff": f"05_posts/{post_id}/slides.edits.diff"})
     ctx.manifest.record_gate("B_posts", "edited", edits=edits)
-    return f"edited ({post_id} re-rendered and re-checked: {status_of(results)}, rubric {mean(scores.values()):.1f})"
+    return (f"{'re-rendered' if rerender_only else 'edited'} ({post_id} re-rendered and re-checked: "
+            f"{status_of(results)}, rubric {mean(scores.values()):.1f})")
 
 
 # ------------------------------------------------------------------ run
@@ -524,6 +532,7 @@ def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
 
 
 _QUOTED = (re.compile(r"\('(.+)'\)$"), re.compile(r"^[^:]+: '(.+?)' → "))   # TRU-05 text / LNG-03 span
+_FIX = re.compile(r" → '(.+?)' \(")                                            # LNG-03 suggested fix
 
 
 def settle_caption_findings(row: dict, caption: str) -> dict:
@@ -539,7 +548,9 @@ def settle_caption_findings(row: dict, caption: str) -> dict:
             keep.append(d)
             continue
         quote = next((m.group(1) for p in _QUOTED if (m := p.search(d))), None)
-        (gone if quote and normalise(quote).lower().rstrip(".") not in norm else keep).append(d)
+        fix = (m.group(1) if (m := _FIX.search(d)) else "")
+        applied = bool(fix) and normalise(fix).lower().rstrip(".")[:60] in norm      # the suggested wording is in
+        (gone if quote and (normalise(quote).lower().rstrip(".") not in norm or applied) else keep).append(d)
     if not gone:
         return row
     return {**row, "details": keep, "superseded": gone, "passed": not keep,

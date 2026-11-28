@@ -115,7 +115,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
       <span class="tag">QA: <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span>
       {% if p.slot %}<span class="tag" title="{{ p.slot.basis }}; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan {{ p.slot.day }}, {{ p.slot.time }}</span>{% endif %}</div>
     <h3>Zašto odgovara brendu</h3>
-    <ul class="rationale">{% for r in p.plan.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>
+    <ul class="rationale">{% for r in p.rationale %}<li>{{ r.reason }} <span class="ids">{{ r.evidence|join(", ") }}</span></li>{% endfor %}</ul>
     <h3>Caption</h3>
     <div class="caption" id="cap{{ loop.index }}">{{ p.caption }}<button class="copy" data-target="cap{{ loop.index }}">Kopiraj</button></div>
     <h3>Provjera (QA)</h3>

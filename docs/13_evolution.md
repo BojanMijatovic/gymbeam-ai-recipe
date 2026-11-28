@@ -157,7 +157,8 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 | Gate A, author's edits | The plan again tied one-off 2026 lab tests (creatinine on the unflavoured variant; microbiology and heavy metals on one flavour; anti-doping on the unflavoured variant) to P1's "every batch is checked" and Cologne List messages. The author kept only the facts that say so, and set the photo cover the code would require anyway. |
 | Production and QA | Carousel 3.7, image 4.0 (no findings), reel 3.5. The copy step put the creatinine test back under the HPLC headline (QA-TRU-05, major), and the reel opened on a label ("Just Whey: mjerica od 30 g"; hook 2/5). |
 | Gate B, author's edits | P1: the bodies that brought the tests back were deleted, the closing headline matched its checklist, and one label style ran through the carousel. The reviewer also noticed that "pogodno za vegane" goes beyond the page, which says only "Kreatin nije životinjskog podrijetla". The author used the page's wording on the slide and in the caption, and research now keeps such values within their quote. P3: the hook became the concept's question (hook 2 → 3). Each image edit was re-rendered and re-reviewed. |
-| Delivered | Carousel 3.5, image 4.0, reel 3.7, no blocker. Each re-review found a new small point and moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
+| Third independent review | 6.5/10: a strong recipe, posts that are still templates. It found a white first frame and touching words in the reel, a 4-vs-6 mismatch on P1, "čista sirutka" on P2 next to added vitamins, and overstatements in the PDF (D45). The author approved the content fixes. Each edit and one re-render (`--rerender`) was re-reviewed. |
+| Delivered | Carousel 3.5, image 3.8, reel 3.7, no blocker. The only finding left on each post is the rubric (below 4.0). Re-reviews moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
 
 ![The delivered posts](evolution/final3_posts.jpg)
 
@@ -173,7 +174,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 
 ## What this showed
 
-1. **The guardrails held.** No invented fact, price or unauthorised health claim reached a deliverable post in any run. Posts with dosing advice, text over the product or an over-long reel were blocked before delivery.
+1. **The guardrails mostly held.** No invented price or unauthorised health claim reached a deliverable post. One interpretation did: "suitable for vegans", for a page that says only "not of animal origin", was in earlier deliveries until the reviewer caught it in final run 3 (D44). Posts with dosing advice, text over the product or an over-long reel were blocked before delivery.
 2. **The AI reviewer finds what rules cannot.** Examples: an implied claim ("pure, no fillers" next to the list of flavoured variants), a gender agreement error ("kreatin… pogodno"), a clipped caron, a reel whose numbers did not match its call to action.
 3. **The AI reviewer is not perfectly consistent.** The same image scored 4.3 in one run and was blocked in another, until the criterion was made precise. Hence precise criteria, never keeping a worse retry, and a human decision at Gate B.
 4. **Moving work from the model to code made runs cheaper and more stable.** Scene timing, typesetting and overlap detection are now code. AI calls per production+QA round dropped from 21 to 9, and API-equivalent cost from about $4.8 to $1.8.

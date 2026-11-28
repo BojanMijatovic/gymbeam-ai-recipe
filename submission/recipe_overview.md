@@ -37,21 +37,21 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 
 | Post | Format · goal | Failed checks (blocker / major / minor) | Retries | Rubric (target ≥ 4.0) |
 |---|---|---|---|---|
-| Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 2 / 0 | 1 | 3.5 |
-| Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.0 |
-| Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 1 | 0 | 3.7 |
+| Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 1 / 0 | 1 | 3.5 |
+| Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 1 / 0 | 0 | 3.8 |
+| Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.7 |
 
-Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. 65 self-tests. Clean-room: a fresh clone (`uv sync`, 62 tests) replayed the recorded AI responses to delivery with the same QA results up to Gate B, and two unattended real-AI runs delivered three posts with no blocker.
+Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. 67 self-tests. Clean-room: a fresh clone (`uv sync`, 62 tests) replayed the recorded AI responses to delivery with the same QA results up to Gate B, and two unattended real-AI runs delivered three posts with no blocker.
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed from screenshots, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. Unattended runs are weaker (two runs without gates: 4.0 / 3.3 / 3.7 and 4.0 / 3.7 / 4.0), and the final run's copy brought back an error removed at Gate A, so a human decides at both gates. The AI reviewer moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed from screenshots, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0), but the final run's copy brought back a test removed at Gate A. The AI reviewer moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 
-Measured from session logs: **4:24 author work**, **8:48 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 23 AI calls, 1056 s AI time, ≈ $5.06 API-equivalent (covered by the subscription).
+Measured from session logs: **4:24 author work**, **9:11 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 27 AI calls, 1163 s AI time, ≈ $5.84 API-equivalent (covered by the subscription).
 
-**Refinement:** At Gate A I removed two one-off 2026 lab tests from P1's per-batch and Cologne List messages. At Gate B the copy had put the creatinine test back (QA major) and called the creatine "suitable for vegans", which the page never says: I removed the test, used the page's wording, and turned the reel's label hook into a question (hook 2 → 3).
+**Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages. At Gate B, on QA's findings, I removed the creatinine test the copy had put back, replaced "suitable for vegans" (the page says only "not of animal origin") with the page's wording, and made the closing checklist match the cover's four checks.
 
 ## Next version: learning from results
 

@@ -532,3 +532,20 @@ def test_ai_caption_findings_settled_only_when_their_text_is_gone():
            "details": ["caption.cta: 'da vam provjera bude pri ruci' → 'kako bi vam provjera bila pri ruci' (da + present)"]}
     assert settle_caption_findings(lng, "Spremite objavu kako bi vam provjera bila pri ruci!")["passed"] is True
     assert settle_caption_findings(lng, "Spremite objavu da vam provjera bude pri ruci!")["passed"] is False   # still there
+
+
+def test_any_fact_value_word_missing_from_the_quote_falls_back_to_the_quote():
+    from recipe.phases.research import value_within_quote
+
+    q = "Sirutka obrađena membranskim postupkom dobro se otapa"
+    assert value_within_quote("dobro se otapa, glatka tekstura", q) == q            # 'glatka tekstura' is not on the page
+    assert value_within_quote("najmanje 22 g", "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina") == "najmanje 22 g"
+
+
+def test_ai_caption_finding_settled_when_the_suggested_fix_is_in():
+    from recipe.phases.qa import settle_caption_findings
+
+    row = {"check": "QA-LNG-03", "severity": "minor", "passed": False, "message": "proofreading (minor)", "target": "copy",
+           "details": ["caption.body[1]: 'Objedinjuje tri izvora' → 'Just Whey objedinjuje tri izvora' (no subject)"]}
+    assert settle_caption_findings(row, "Just Whey objedinjuje tri izvora bjelančevina.")["passed"] is True
+    assert settle_caption_findings(row, "Mjerica. Objedinjuje tri izvora bjelančevina.")["passed"] is False

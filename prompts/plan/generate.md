@@ -57,7 +57,7 @@ Address form: {{ tokens.voice.address_form }}; CTA patterns: {{ tokens.voice.cta
 </brand_tokens>
 
 <layouts>
-What the recipe's templates can render (code renders every post from these; nothing else):
+What the recipe's templates can render (code renders every post from these; nothing else). Every headline is set in capitals with one keyword in the accent colour:
 {% for fmt, items in layouts.items() %}- {{ fmt }}: {% for name, layout in items %}{{ name }} — {{ layout }}{% if not loop.last %}; {% endif %}{% endfor %}
 {% endfor %}</layouts>
 

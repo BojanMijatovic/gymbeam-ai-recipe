@@ -6,6 +6,7 @@
    D42: one rhythm — dark hook and content scenes, the brand colour for the closing CTA; headlines in capitals appear
    word by word with the keyword popping in; a brand-colour wipe cuts between scenes. #}
 {% block style %}
+html, body { background: var(--primary); }   /* never a white frame between or before scenes (third review) */
 .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
 .scene.dark   { background: var(--primary); --fg: var(--on-primary); --fg2: #D2D2D2; }
 .scene.light  { background: var(--bg); --fg: var(--text); --fg2: #2B2B2B; }
@@ -36,7 +37,7 @@
 @keyframes drift    { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes grow     { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 0.16; } }
 @keyframes wIn      { from { transform: translateY(0.5em); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes wPop     { 0% { transform: translateY(0.5em) scale(0.9); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; }
+@keyframes wPop     { 0% { transform: translateY(0.5em); opacity: 0; } 60% { transform: translateY(-0.1em); opacity: 1; }
                       100% { transform: none; opacity: 1; } }
 @keyframes wipe     { 0% { transform: translateX(-101%); } 46%, 54% { transform: none; } 100% { transform: translateX(101%); } }
 {% endblock %}
@@ -52,7 +53,7 @@
 {% for sc in scenes %}
 {% set t0 = sc.start %}{% set t1 = sc.start + sc.duration %}{% set img = sc.asset_url or hero_url %}{% set box = sc.asset_box if sc.asset_url else hero_box %}
 <div class="scene {{ sc.bg }}" id="scene{{ loop.index }}"
-     style="animation: sceneIn .2s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .2s ease-in {{ t1 - 0.2 }}s forwards{% endif %};">
+     style="{% if loop.first %}opacity: 1;{% if not loop.last %} animation: sceneOut .2s ease-in {{ t1 - 0.2 }}s forwards;{% endif %}{% else %}animation: sceneIn .2s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .2s ease-in {{ t1 - 0.2 }}s forwards{% endif %};{% endif %}">
   {% if sc.template == "T-scene_hook" %}
     {{ logo(sc) }}
     <div class="safe">

@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import re
+import unicodedata
 import shutil
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -49,9 +50,19 @@ SUITABILITY = re.compile(r"vegan\w*|vegetarij\w*|gluten\w*|laktoz\w*|halal|koše
                          re.IGNORECASE)
 
 
+def _fold(text: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", (text or "").lower()) if unicodedata.category(c) != "Mn")
+
+
 def value_within_quote(value: str, quote: str) -> str:
+    """A fact's value may only say what its verified quote says. A suitability claim the quote lacks (D44), or any
+    content word of four or more letters whose stem is not in the quote (third review: 'glatka tekstura' for a quote
+    that says only 'dobro se otapa'), makes the value the quote itself, which code has verified on the page."""
+    q = _fold(quote)
     claimed = {m.group(0).lower() for m in SUITABILITY.finditer(value or "")}
     if claimed and not all(c in (quote or "").lower() for c in claimed):
+        return normalise(quote)
+    if any(w[:5] not in q for w in re.findall(r"[^\W\d_]{4,}", _fold(value))):
         return normalise(quote)
     return value
 

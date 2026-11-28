@@ -356,3 +356,22 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Report:** a caption edited twice is listed once, because its diff is cumulative.
   - **Typesetting:** a name ending in ® or ™ stays on one line.
 - **Evidence:** `test_a_fact_value_cannot_claim_more_suitability_than_its_quote`, `test_ai_caption_findings_settled_only_when_their_text_is_gone`, `test_a_trademarked_name_never_breaks_across_lines`.
+
+### D45 — The third independent review (6.5/10) and its fixes
+- **Status:** Accepted (2026-11-28, after final run 3)
+- **Context:** A third cold review of final run 3 scored it 6.5/10: "good, not excellent". It rated the recipe strongly and the posts as still template cards. Its verifiable findings held.
+  - **Reel:** the first frame was white, and the keyword "pop" let two words touch ("MJERICUOD") during the animation.
+  - **P1:** the cover promised 4 checks while the closing list had 6 items. Slide 4's body did not support its headline, and the caption left out HPLC.
+  - **P2:** "koja je čista sirutka" quotes the shop, but the same page says vitamins and minerals are added to the blend.
+  - **P3:** the caption's second sentence had no subject.
+  - **Repetition:** every post repeated a "no competitor evidence (A-031)" reason. Plan rule 13 had required a DIM-12 citation, and the synthesis writes a DIM-12 finding even when the brief has no competitors.
+  - **Overstatement in the PDF and docs:** the refinement credited the author with two catches the AI reviewer made, said two tests where there were three, and called unattended runs "weaker" although their scores were not. The evolution doc said no invented fact had reached a post. The README said every failed edit rolls back.
+- **Decision:**
+  - **Gate B (author's decisions):** P1's checklist, slide 4, caption and P2's sub line and caption were fixed, and P3 got a shorter hook. Each edit was re-rendered and re-reviewed.
+  - **Reel template:** the first scene is visible from frame 0 on the reel's dark colour, and the keyword pops with a short vertical bounce instead of growing.
+  - **Re-render:** `recipe approve --gate posts --rerender P<n>` re-renders a post with the current templates, re-checks it and repeats the AI review. It is recorded as a Gate B entry.
+  - **Competitors:** rule 13 applies only when the brief names competitors. The delivery leaves out reasons that rest only on DIM-12, and labels the remaining reasons as the approved plan's.
+  - **Fact values:** research replaces any value with a content word its quote lacks by the quote (it generalises D44; 4 of the final run's 96 facts would have changed).
+  - **Wording:** the PDF, README and evolution doc were corrected. The refinement now says the author decided while QA flagged, three tests, and "the gates are for correctness, not scores".
+- **Not fixed:** the posts are still templates on official packshots and one official photo. The reviewer's main point ("show a real scoop", "real-scene footage") needs photography or video the recipe does not have (D7, D34).
+- **Evidence:** `test_any_fact_value_word_missing_from_the_quote_falls_back_to_the_quote`; the smallest gap between neighbouring words during the reel's hook animation is 21 px (measured frame by frame).

@@ -117,6 +117,7 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str], sl
     facts = {f["id"]: f for f in read_json(run_dir / "facts.json")["facts"]}
     sources = {s["id"]: s for s in read_json(run_dir / "02_sources" / "index.json")["sources"]}
     qa_by_id = {p["id"]: p for p in qa["posts"]}
+    dim12 = {f["id"] for f in read_json(run_dir / "03_analysis.json")["findings"] if f["dimension"] == "DIM-12"}
 
     posts = []
     for post in plan["posts"]:
@@ -134,6 +135,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str], sl
             "qa": q, "rubric": rubric, "facts": used,
             "checks_total": len(q["results"]), "checks_passed": sum(1 for r in q["results"] if r["passed"]),
             "slot": (slots or {}).get(post["id"]),
+            # without competitor evidence, a reason resting only on DIM-12 ("no competitor evidence") says nothing
+            "rationale": [r for r in post["rationale"] if brief.get("competitors") or not set(r["evidence"]) <= dim12],
         })
 
     # wow #2 — profile preview, only when the author provided Instagram screenshots

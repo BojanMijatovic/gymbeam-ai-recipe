@@ -1,12 +1,12 @@
 # GymBeam HR — AI Instagram recipe
 
-A reproducible AI recipe that turns a brand's public website and Instagram evidence into **three finished, brand-consistent Instagram posts** — with every statement traced to a verified source.
+A reproducible AI recipe that turns a brand's public website and Instagram evidence into **three finished Instagram posts in the brand's colours, type and voice**, with every statement traced to a verified source.
 
 - **Brand (demo):** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
 - **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
 - **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
 - **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
-- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.5, image 4.0 (no findings), reel 3.7 (rubric 1–5), no blocker. The reviewer now scores against the brand's photo-led feed. The author edited the plan at Gate A (two one-off lab tests kept out of P1's per-batch claims, the photo cover) and the posts at Gate B (P1's on-image text and caption, including a 'suitable for vegans' that the product page never says; the reel's hook). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
+- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.5, image 3.8, reel 3.7 (rubric 1–5), no blocker and no language or claim finding left. The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (two one-off lab tests kept out of P1's per-batch claims, the photo cover) and the posts at Gate B (P1's on-image text and caption, including a 'suitable for vegans' that the product page never says; the reel's hook). The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
 
 ---
 
@@ -58,7 +58,7 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 | Before the run | Instagram evidence: screenshots of the profile and the 12 latest posts + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
 | Before the run (once) | Copy the Croatian wording of the EU health claims from EUR-Lex into `rules/claims_allowlist.yaml` | EUR-Lex blocks automated requests; until verified, QA blocks all health claims |
 | Gate A | Approve or edit the plan | Strategic choice |
-| Gate B | Approve, edit a caption, or edit the text on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (rolled back if anything fails) |
+| Gate B | Approve, edit a caption, or edit the text on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (an edit that breaks a copy rule changes nothing; the post is restored if rendering or the review fails) |
 
 ## Learning loop (prototype)
 
