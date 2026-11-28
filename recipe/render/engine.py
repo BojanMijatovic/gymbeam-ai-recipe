@@ -63,11 +63,47 @@ def words_html(text: str | None, t0: float = 0.0, step: float = 0.06, start: flo
     return Markup(" ".join(words))
 
 
+# A colour cue per flavour (third review: the flavour board read as a flat banner). Fixed mapping from words in the
+# shop's flavour name, most specific first; illustrative only, never a product claim. Unknown flavours get none.
+FLAVOUR_COLOURS = [
+    (r"bijel\w* čokolad|white chocolate", "#EFE3C8"), (r"čokolad|kakao|chocolate", "#5B3A29"),
+    (r"keks|cookie", "#3E3A36"), (r"karamel|caramel", "#C6873A"), (r"vanilij|vanilla", "#F2DFA7"),
+    (r"banan", "#F6D24A"), (r"borovnic|blueberr", "#5A4E9C"), (r"jagod|strawberr", "#E2474E"),
+    (r"malin|raspberr", "#D8345F"), (r"limun|limet|lemon|lime", "#C8DC52"), (r"mango|marakuj", "#F6A33A"),
+    (r"jabuk|apple", "#8CC152"), (r"kokos|coconut", "#F4F1EA"), (r"kav[aeiu]|coffee|espresso", "#6F4E37"),
+    (r"pistac", "#A3C46F"), (r"bez okusa|unflavou?red", "#E6E6E6"),
+]
+
+
+def flavour_colour(name: str | None) -> str | None:
+    low = (name or "").lower()
+    return next((c for pattern, c in FLAVOUR_COLOURS if re.search(pattern, low)), None)
+
+
+def band_style(name: str | None) -> str:
+    """A flavour-coloured band along the bottom of a tile, like the colour band on a pack (inset: no layout change)."""
+    colour = flavour_colour(name)
+    return f"box-shadow: inset 0 -12px 0 {colour};" if colour else ""
+
+
+def swatch_style(name: str | None) -> str:
+    """CSS for a flavour tile's number circle: the flavour's colour, a readable number on it, and a thin outline when
+    the colour is too light to show on a white tile. Empty when the name matches no flavour word."""
+    colour = flavour_colour(name)
+    if not colour:
+        return ""
+    ink = "#FFFFFF" if contrast(colour, "#FFFFFF") >= contrast(colour, "#000000") else "#000000"
+    outline = " box-shadow: inset 0 0 0 3px rgba(0,0,0,0.14);" if contrast(colour, "#FFFFFF") < 1.3 else ""
+    return f"background: {colour}; color: {ink};{outline}"
+
+
 _env = Environment(loader=FileSystemLoader([str(TEMPLATES_DIR), str(TEMPLATES_DIR / "feed"),
                                             str(TEMPLATES_DIR / "reel")]),
                    undefined=StrictUndefined, autoescape=True)
 _env.filters["kw"] = keyword_html
 _env.filters["words"] = words_html
+_env.filters["swatch"] = swatch_style
+_env.filters["band"] = band_style
 
 
 def file_url(p: Path) -> str:

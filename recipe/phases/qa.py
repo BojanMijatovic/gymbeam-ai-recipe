@@ -262,6 +262,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
                    f"- **Concept (approved plan, written before the post was made):** {post['concept_summary']}",
+                   *([f"- **Why this post (the author, after Gate B):** {(src / 'justification.md').read_text(encoding='utf-8').strip()}"]
+                     if (src / "justification.md").exists() else []),
                    "- **Why it fits the brand (approved plan):** " + " ".join(
                        f"{r['reason']} ({', '.join(r['evidence'])})." for r in post["rationale"] if informative(r)),
                    f"- **Files:** {', '.join(render['files'])}, caption.txt",

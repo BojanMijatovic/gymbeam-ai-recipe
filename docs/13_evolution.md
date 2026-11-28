@@ -158,7 +158,8 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 | Production and QA | Carousel 3.7, image 4.0 (no findings), reel 3.5. The copy step put the creatinine test back under the HPLC headline (QA-TRU-05, major), and the reel opened on a label ("Just Whey: mjerica od 30 g"; hook 2/5). |
 | Gate B, author's edits | P1: the bodies that brought the tests back were deleted, the closing headline matched its checklist, and one label style ran through the carousel. The reviewer also noticed that "pogodno za vegane" goes beyond the page, which says only "Kreatin nije životinjskog podrijetla". The author used the page's wording on the slide and in the caption, and research now keeps such values within their quote. P3: the hook became the concept's question (hook 2 → 3). Each image edit was re-rendered and re-reviewed. |
 | Third independent review | 6.5/10: a strong recipe, posts that are still templates. It found a white first frame and touching words in the reel, a 4-vs-6 mismatch on P1, "čista sirutka" on P2 next to added vitamins, and overstatements in the PDF (D45). The author approved the content fixes. Each edit and one re-render (`--rerender`) was re-reviewed. |
-| Delivered | Carousel 3.5, image 3.8, reel 3.7, no blocker. The only finding left on each post is the rubric (below 4.0). Re-reviews moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
+| Flavour colours | Each flavour tile got a colour cue (D46); re-rendered with `--rerender P2` and re-reviewed: the image went from 3.8 to **4.5, no finding**. |
+| Delivered | Carousel 3.5, image 4.5, reel 3.7, no blocker. The only finding left on the carousel and the reel is the rubric (below 4.0): the carousel names its checks, but the page gives no supported sentence that explains them. Re-reviews moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
 
 ![The delivered posts](evolution/final3_posts.jpg)
 

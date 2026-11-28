@@ -375,3 +375,11 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Wording:** the PDF, README and evolution doc were corrected. The refinement now says the author decided while QA flagged, three tests, and "the gates are for correctness, not scores".
 - **Not fixed:** the posts are still templates on official packshots and one official photo. The reviewer's main point ("show a real scoop", "real-scene footage") needs photography or video the recipe does not have (D7, D34).
 - **Evidence:** `test_any_fact_value_word_missing_from_the_quote_falls_back_to_the_quote`; the smallest gap between neighbouring words during the reel's hook animation is 21 px (measured frame by frame).
+
+### D46 — Flavour colour cues and the author's justification per post
+- **Status:** Accepted (2026-11-28, after the third review)
+- **Context:** The third review called the flavour board a flat banner. It also found the delivery's "why this post" text to be the plan's AI rationale, which partly no longer matched the finished posts (e.g. "the templates cannot highlight a single word").
+- **Decision:**
+  - **Flavour board:** each tile gets a colour cue: the number circle and a band along the bottom. The colour comes from a fixed code mapping of words in the shop's flavour name (chocolate, vanilla, caramel, banana, blueberry…). It is illustrative only, never a claim, and a flavour no word matches gets no colour.
+  - **Justification:** a post may carry the author's short justification (`05_posts/P<n>/justification.md`), written after Gate B from the finished post and the analysis findings it cites. The delivery README and the viewer show it as "Why this post (the author)" above the plan's rationale, which stays labelled as the approved plan's. Writing it is recorded as a human action in the manifest.
+- **Effect:** after `--rerender P2` the image scored 4.5 with no finding (was 3.8). The other two posts keep their rubric findings.

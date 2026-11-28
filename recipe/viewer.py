@@ -135,6 +135,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str], sl
             "qa": q, "rubric": rubric, "facts": used,
             "checks_total": len(q["results"]), "checks_passed": sum(1 for r in q["results"] if r["passed"]),
             "slot": (slots or {}).get(post["id"]),
+            "justification": ((run_dir / "05_posts" / post["id"] / "justification.md").read_text(encoding="utf-8").strip()
+                              if (run_dir / "05_posts" / post["id"] / "justification.md").exists() else None),
             # without competitor evidence, a reason resting only on DIM-12 ("no competitor evidence") says nothing
             "rationale": [r for r in post["rationale"] if brief.get("competitors") or not set(r["evidence"]) <= dim12],
         })

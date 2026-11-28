@@ -8,7 +8,7 @@
 .asset { right: var(--m); top: 120px; width: 330px; height: 330px; padding: 20px; }
 .grid { position: absolute; left: var(--m); top: 490px; width: 952px; display: grid; grid-template-columns: repeat(3, 1fr);
         gap: 20px; }
-.tile { background: #FFFFFF; border-radius: 22px; height: 192px; padding: 20px 20px 18px; display: flex; flex-direction: column;
+.tile { background: #FFFFFF; border-radius: 22px; height: 192px; padding: 18px 20px 30px; display: flex; flex-direction: column;   /* room above the flavour band */
         justify-content: space-between; }
 .tile .n { width: 58px; height: 58px; border-radius: 50%; background: var(--primary); color: var(--on-primary);
            font-weight: 900; font-size: 32px; display: flex; align-items: center; justify-content: center; }
@@ -16,7 +16,7 @@
 .tile .name::first-letter { text-transform: uppercase; }   /* shop variant names are lower case: 'zelena jabuka' */
 /* four or fewer options: a balanced 2 × 2 answer board with larger tiles (the reviewer saw 3 + 1 and an empty third) */
 .few .grid { grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.few .tile { height: 290px; padding: 28px 28px 26px; }
+.few .tile { height: 290px; padding: 28px 28px 36px; }
 .few .tile .n { width: 84px; height: 84px; font-size: 46px; }
 .few .tile .name { font-size: 46px; height: 104px; }
 .cta { position: absolute; left: var(--m); bottom: 64px; }
@@ -29,7 +29,7 @@
 {% if s.sub %}<div class="sub txt fit" data-min="24">{{ s.sub }}</div>{% endif %}
 {% if asset_url %}<div class="card asset"><img src="{{ asset_url }}"></div>{% endif %}
 <div class="grid">
-{% for item in s['items'] %}<div class="tile"><div class="n txt">{{ loop.index }}</div><div class="name txt fit" data-min="20">{{ item }}</div></div>
+{% for item in s['items'] %}<div class="tile" style="{{ item | band }}"><div class="n txt" style="{{ item | swatch }}">{{ loop.index }}</div><div class="name txt fit" data-min="20">{{ item }}</div></div>
 {% endfor %}
 </div>
 {% if s.cta %}<div class="cta"><span class="pill txt">{{ s.cta }}</span></div>{% endif %}

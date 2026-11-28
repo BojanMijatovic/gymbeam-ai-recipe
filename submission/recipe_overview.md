@@ -38,7 +38,7 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 | Post | Format · goal | Failed checks (blocker / major / minor) | Retries | Rubric (target ≥ 4.0) |
 |---|---|---|---|---|
 | Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 1 / 0 | 1 | 3.5 |
-| Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 1 / 0 | 0 | 3.8 |
+| Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.7 |
 
 Code checks cover formats, safe zones, references, claims, Croatian vs Serbian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, label legibility and a creative rubric. 67 self-tests. Clean-room: a fresh clone (`uv sync`, 62 tests) replayed the recorded AI responses to delivery with the same QA results up to Gate B, and two unattended real-AI runs delivered three posts with no blocker.
@@ -49,7 +49,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **4:24 author work**, **9:11 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 27 AI calls, 1163 s AI time, ≈ $5.84 API-equivalent (covered by the subscription).
+Measured from session logs: **4:27 author work**, **9:15 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 28 AI calls, 1183 s AI time, ≈ $5.92 API-equivalent (covered by the subscription).
 
 **Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages. At Gate B, on QA's findings, I removed the creatinine test the copy had put back, replaced "suitable for vegans" (the page says only "not of animal origin") with the page's wording, and made the closing checklist match the cover's four checks.
 
