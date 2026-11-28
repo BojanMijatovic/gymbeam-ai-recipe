@@ -234,3 +234,13 @@ Architecture Decision Records in short form. Each decision states context, the c
   - Product ads generated from a product link (Marketing Studio): the docs do not promise an exact label, and supplement labels and claims must stay exact.
   - Adding the provider now: a reviewer could not repeat the run without a Higgsfield account and paid credits (R-31), and it could not be tested before the deadline.
 - **Open:** The terms let Higgsfield train on inputs and outputs, except under enterprise agreements. Sending brand assets needs the brand's approval.
+
+### D35 — Instagram evidence: the grid defines the sample, links are checked, transcribed captions are assumptions
+- **Status:** Accepted (2026-11-28, collecting the demo evidence)
+- **Context:** The demo evidence was collected from screenshots. The link list prepared the day before missed a collaboration owned by an influencer account, and two reels were copied as `/p/` links. Thirteen of the fifteen captions were read from the screenshots, not pasted.
+- **Decision:**
+  - The sample is every post in the brand's grid over a period (18–28 Nov, 15 posts), including collaborations owned by partner accounts.
+  - Each link–screenshot pair is checked: the post time encoded in the link must match the date on the screenshot.
+  - `posts.yaml` records `caption_source`. A pasted caption is `VERIFIED`; a transcribed one is `ASSUMPTION`, the same label the recipe gives other machine-read data (S00 §2).
+  - Lines that name the viewer's own contacts are painted over before packaging.
+- **Spec:** [S01 §5](10_specs/S01_brief.md).

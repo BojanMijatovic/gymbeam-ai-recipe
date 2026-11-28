@@ -100,7 +100,7 @@ The recipe never accesses Instagram automatically: `instagram.com/robots.txt` di
 
 1. Open `https://www.instagram.com/gymbeamhr/` in a normal browser.
 2. Screenshot the **profile header + grid** → `inputs/gymbeam-hr/instagram/00_grid.png`.
-3. Open each of the **12 most recent posts** and screenshot it with the image/first frame **and** the caption visible (expand "više" first) → `01.png` … `12.png` (newest = `01`).
+3. Open each of the **12 most recent posts** (at least; the demo uses all 15 posts from 18 to 28 Nov) and screenshot it with the image/first frame **and** the caption visible (expand "više" first) → `01.png` … `12.png` (newest = `01`).
 4. Fill `inputs/gymbeam-hr/instagram/posts.yaml` — URL and a **verbatim copy of the caption** (select the caption text in the browser and paste it):
 
 ```yaml
@@ -119,6 +119,15 @@ posts:
 ```
 
 Captions entered this way are exact inputs with a source URL (`VERIFIED`). Post type, visible counts and visual observations are read from the screenshots by Claude vision in Phase 3 and labelled `ASSUMPTION` (machine-transcribed). The URLs make every Instagram-based conclusion traceable (R-07).
+
+A caption that was not pasted but read from the screenshot (by a person or by Claude) is marked `caption_source: transcribed` and labelled `ASSUMPTION`; the default is `copied`.
+
+Lessons from collecting the demo evidence (2026-11-28):
+- **Collaborations count.** A post owned by a partner account (an influencer) appears in the brand's grid. Take the grid as the list of posts; a list of links can miss these posts.
+- **Reels need a `/reel/` link with the account** (`instagram.com/<account>/reel/<id>/`). Instagram's "copy link" may give `/p/<id>/` without the account, while the recipe reads the format and the account from the URL.
+- **A long caption scrolls inside its box.** Zoom out (Cmd + −) until the whole caption is visible, or paste the caption.
+- **Each link encodes its post time** (the Instagram media ID). Comparing it with the date on the screenshot catches a wrong link–screenshot pair. Instagram shows elapsed days rounded down (1.95 days = "1 d").
+- **Hide what is personal.** A logged-in browser shows lines such as "X follows this" or "liked by X and others", where X is one of the viewer's contacts. Paint those lines over before the screenshots are packaged.
 
 Phase 1 copies the screenshots into the run as JPG (quality 85, 1080 px wide). The submission ZIP carries these normalised JPGs, not the original PNGs, to stay small ([S08 §2](S08_submission.md)).
 

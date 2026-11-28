@@ -106,6 +106,20 @@ def test_posts_yaml_placeholder_rejected():
                                            "caption": "<paste caption here>"})
 
 
+def test_transcribed_caption_is_an_assumption():
+    from pydantic import ValidationError
+
+    from recipe.phases.research import caption_status
+    from recipe.schemas.brief import InstagramPostInput
+
+    base = {"file": "01.png", "url": "https://www.instagram.com/x/p/a/", "caption": "Tekst"}
+    assert InstagramPostInput.model_validate(base).caption_source == "copied"
+    assert caption_status(base) == "VERIFIED"
+    assert caption_status({**base, "caption_source": "transcribed"}) == "ASSUMPTION"
+    with pytest.raises(ValidationError):
+        InstagramPostInput.model_validate({**base, "caption_source": "guessed"})
+
+
 def test_scene_durations_follow_reading_time():
     from recipe.phases.production import READ_S_BASE, READ_S_PER_WORD, scene_words, set_scene_durations
     from recipe.schemas.production import CopyOutput

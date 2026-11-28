@@ -145,4 +145,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 15:08–15:10, 16:10–16:12 | Status; Instagram-evidence instructions, `posts.yaml` prepared from the example | 0:04 |
 | 2026-11-27 | 20:11–20:18 | Recipe walkthrough; deliverables checked against the task's submission list | 0:07 |
 | 2026-11-28 | 16:17–16:27 | Research: Higgsfield (API, MCP, terms) and competitor monitoring (Business Discovery, Ad Library); Higgsfield recorded as the next-version background provider (D34), docs updated | 0:10 |
-| | | **Total wall time so far** | **6:13** |
+| 2026-11-28 | 16:28–17:04 | Instagram evidence (author's screenshots, 15 posts): link–screenshot pairs checked by the post time in each link, 13 captions transcribed + 2 copied, contact names painted over, `caption_source` labels (D35) | 0:36 |
+| | | **Total wall time so far** | **6:49** |

@@ -98,6 +98,8 @@ class InstagramPostInput(BaseModel):
     file: str
     url: HttpUrl
     caption: str = Field(min_length=1)
+    # copied = pasted from Instagram (exact input, VERIFIED); transcribed = read from the screenshot (ASSUMPTION)
+    caption_source: Literal["copied", "transcribed"] = "copied"
 
     @field_validator("caption")
     @classmethod

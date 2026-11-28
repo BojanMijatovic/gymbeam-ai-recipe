@@ -5,6 +5,9 @@
 # 2. Screenshot the profile header + grid  → 00_grid.png (in this folder)
 # 3. Open each of the 12 most recent posts, expand "više", screenshot image/first frame + caption → 01.png … 12.png (newest = 01)
 # 4. Copy this file to posts.yaml, put each post's URL and paste its caption EXACTLY (emoji and hashtags included).
+#    For a reel, use the /reel/ link: the format statistics read the format from the URL.
+#    Collaborations owned by a partner account (e.g. an influencer) also count; they appear in the brand's grid.
+# 5. If the caption box scrolls, zoom out (Cmd + −) until the whole caption is visible before the screenshot.
 #
 # The URLs below are the 12 latest posts as of 2026-11-27 09:20 — replace them if newer posts exist.
 

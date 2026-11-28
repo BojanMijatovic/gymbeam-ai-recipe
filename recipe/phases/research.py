@@ -344,6 +344,11 @@ def _svg_to_png(svg: Path, png: Path, scale: int = 6) -> None:
         browser.close()
 
 
+def caption_status(post: dict) -> str:
+    """A caption pasted from Instagram is an exact input; one transcribed from a screenshot is machine-read (S00 §2)."""
+    return "VERIFIED" if post.get("caption_source", "copied") == "copied" else "ASSUMPTION"
+
+
 def _instagram(ctx: RunContext, reg: Registry, brief: dict, handle: str) -> list[InstagramPost]:
     posts: list[InstagramPost] = []
     if not brief.get("instagram_posts_file"):
@@ -359,7 +364,7 @@ def _instagram(ctx: RunContext, reg: Registry, brief: dict, handle: str) -> list
         author = urlparse(p["url"]).path.strip("/").split("/")[0]
         posts.append(InstagramPost(
             id=f"IG-{i:02d}", url=p["url"], screenshot=shot if (ctx.run_dir / shot).exists() else None,
-            source_id=shot_src.id, caption=p["caption"].strip(), caption_status="VERIFIED",
+            source_id=shot_src.id, caption=p["caption"].strip(), caption_status=caption_status(p),
             hashtags=hashtags(p["caption"]), author=author, is_collab=author.lower() != handle.lower(),
         ))
     ctx.manifest.data["phases"]["research"]["instagram_source"] = yaml_src.id
