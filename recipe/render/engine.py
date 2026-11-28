@@ -23,19 +23,51 @@ FPS = 30
 KEYWORD = re.compile(r"\*([^*\n]+?)\*")
 
 
+UNIT_AFTER_NUMBER = re.compile(r"(\d)([\u00a0 ])(g|kg|mg|µg|ml|l)(?!\w)")
+
+
+def _units_lower(html: str) -> str:
+    """Headlines are set in capitals, but units keep their case: '22 g', never '22 G' (seen by the reviewer)."""
+    return UNIT_AFTER_NUMBER.sub(r'\1\2<span class="nt">\3</span>', html)
+
+
 def keyword_html(text: str | None) -> Markup:
     """D42, the brand's headline idiom: '*čist*' marks the one word set in the accent colour. The text is escaped
     first, so only the marker becomes markup; a stray asterisk is dropped."""
     if not text:
         return Markup("")
     html = KEYWORD.sub(r'<span class="kw">\1</span>', str(escape(text)))
-    return Markup(html.replace("*", ""))
+    return Markup(_units_lower(html.replace("*", "")))
+
+
+def words_html(text: str | None, t0: float = 0.0, step: float = 0.06, start: float = 0.12) -> Markup:
+    """Reel headlines appear word by word (D42 motion): each word is a span with its own animation delay, and a word
+    in the marked keyword pops in. Words joined by a non-breaking space move together."""
+    if not text:
+        return Markup("")
+    words, inside = [], False
+    for i, token in enumerate(str(text).split(" ")):
+        html, buf, has_kw = "", "", False
+        for ch in token + "\0":
+            if ch in "*\0":
+                if buf:
+                    html += f'<span class="kw">{escape(buf)}</span>' if inside else str(escape(buf))
+                    has_kw |= inside
+                    buf = ""
+                if ch == "*":
+                    inside = not inside
+            else:
+                buf += ch
+        cls = "w pop" if has_kw else "w"
+        words.append(f'<span class="{cls}" style="animation-delay: {t0 + start + i * step:.2f}s">{_units_lower(html)}</span>')
+    return Markup(" ".join(words))
 
 
 _env = Environment(loader=FileSystemLoader([str(TEMPLATES_DIR), str(TEMPLATES_DIR / "feed"),
                                             str(TEMPLATES_DIR / "reel")]),
                    undefined=StrictUndefined, autoescape=True)
 _env.filters["kw"] = keyword_html
+_env.filters["words"] = words_html
 
 
 def file_url(p: Path) -> str:
@@ -63,7 +95,10 @@ def base_vars(tokens: dict, logo: Path | None, w: int, h: int) -> dict:
     c = {"accent": t["brand"], "primary": t["ink"], "background": t["paper"], "text": t["ink"],
          "text_on_accent": t["on_brand"], "text_on_primary": t["on_ink"], "neutral": t["neutral"],
          # large headlines keep the brand's on-brand colour; text under ~48 px gets one that passes 4.5:1 (D39)
-         "text_on_accent_small": small_text_on(t["brand"], t["on_brand"], t["ink"], t["paper"])}
+         "text_on_accent_small": small_text_on(t["brand"], t["on_brand"], t["ink"], t["paper"]),
+         # D42: the keyword in a headline on the brand colour must differ from the rest of the headline
+         # (ink when the headline is light, paper when the analysis chose dark text on the brand colour)
+         "kw_on_accent": t["ink"] if contrast(t["on_brand"], t["ink"]) >= 3 else t["paper"]}
     font_file = REPO_ROOT / tokens["typography"]["files"][tokens["typography"]["heading_family"]]
     return {"c": c, "w": w, "h": h, "font_url": file_url(font_file),
             "heading_weight": tokens["typography"]["heading_weight"],

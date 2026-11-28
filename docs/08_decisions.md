@@ -330,3 +330,19 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Credibility fixes:** the viewer renders the approved plan and shows enum values in Croatian; after a Gate B caption edit the report's code-check rows are recomputed on the edited caption; research snapshots `croatian_language.yaml` with the other rules.
 - **Not done:** no generated imagery and no health claim on the reel. The authorised creatine claim stays unused until its Croatian wording is checked on EUR-Lex (D18), a deliberate choice for this delivery.
 - **Evidence:** seven new tests (`test_keyword_markup_becomes_one_accent_span`, `test_copy_checks_enforce_photo_cover_product_on_every_slide_and_caption_length`, `test_reel_checks_filler_scene_and_one_packshot_everywhere`, `test_voice_examples_skip_promotions_health_wording_and_partner_posts`, …); the delivered run's posts re-rendered with the new templates and checked by the layout checks; the next final run.
+- **Follow-ups from an unattended dry run** (`runs/20261128-2038_gymbeam-hr`, real AI, no gates: carousel 4.0, image 3.3, reel 3.7, no blocker). With the feed in view, the reviewer was stricter and more specific. Each finding below was checked and fixed:
+  - **Invisible keyword.** That run's analysis chose black for text on orange, so a black keyword vanished in a black headline. The keyword on the brand colour now takes whichever of ink and paper contrasts with the headline. The synthesis prompt asks for the colour the brand itself sets large text in, since code handles small text (D39).
+  - **Carousel.** Five identical white cards. Every other fact card is now set on the brand colour, the product stage is larger, and the body is capped at 110 characters to make room for it.
+  - **Image post.** Four options left a third of the canvas empty. Four or fewer options now form a balanced 2 × 2 board, and shop variant names start with a capital letter.
+  - **Reel.** It jumped black → white → white → orange and had no logo on its fact scenes. Hook and content scenes are now dark, the CTA stays orange, and every scene carries the logo. Headlines come in word by word with the keyword popping in, a brand-colour wipe cuts between scenes, and units stay lower case in capitals ("22 g", not "22 G").
+  - **Caption vs reel.** The two told different stories. The caption now repeats the reel's on-screen facts and adds at most one more.
+  - **Recurring language errors.** The same errors came back ("Svaka serija neovisno se testira", "Wheyja") because the learned language rules only reported them. With the author's approval, the copy and plan checks now run the language list before QA (L-20261128-1941-05), and two prompt rules were applied (-03 product names, -04 a one-variant fact never reads as the whole range).
+
+### D43 — Suggested publishing times follow the brand's own schedule
+- **Status:** Accepted (2026-11-28)
+- **Context:** A social team publishes posts at set times. An Instagram link's shortcode encodes the media ID, and the ID encodes the publication time. The same decoding already checks each link against its screenshot (S01 §5).
+- **Decision:**
+  - The analysis decodes the publication times of the brand's own posts (not partners') and records them in `stats.posting_times`, VERIFIED with no access to Instagram. In the demo, all 12 brand posts went out within three minutes of the hour, mostly at 18:00 (5 of 9 reels) and 09:00.
+  - Delivery suggests a slot for each post: one post a day in the order 3, 2, 1, so post 1 ends up first in the grid, each at the brand's most common hour for its format. It appears in the delivery README and the viewer.
+  - It follows the brand's habit. Which slot performs best is not measured; that needs Instagram Insights (PDF, next version).
+- **Evidence:** `test_posting_times_are_decoded_from_links_and_suggest_slots`.

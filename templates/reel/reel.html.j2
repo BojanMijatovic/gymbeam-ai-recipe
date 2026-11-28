@@ -2,14 +2,18 @@
 {% from "_stage.html.j2" import stage_img %}
 {# Reel 1080×1920. Text stays in the safe area x 65–940, y 270–1250 (11_rules/instagram_formats.md §2).
    D33: one background colour per scene (no empty block in the UI zone) and the product as the anchor of every
-   scene: a large white "stage" circle that may extend into the lower UI zone (image only, never text). #}
+   scene: a large white "stage" circle that may extend into the lower UI zone (image only, never text).
+   D42: one rhythm — dark hook and content scenes, the brand colour for the closing CTA; headlines in capitals appear
+   word by word with the keyword popping in; a brand-colour wipe cuts between scenes. #}
 {% block style %}
 .scene { position: absolute; inset: 0; opacity: 0; overflow: hidden; }
-.scene.accent { background: var(--accent); --kw: var(--primary); }
-.scene.light { background: var(--bg); }
-.scene.dark { background: var(--primary); }
+.scene.dark   { background: var(--primary); --fg: var(--on-primary); --fg2: #D2D2D2; }
+.scene.light  { background: var(--bg); --fg: var(--text); --fg2: #2B2B2B; }
+.scene.accent { background: var(--accent); --fg: var(--on-accent); --fg2: var(--on-accent-small); --kw: var(--kw-on-accent); }
 .safe { position: absolute; left: 65px; top: 270px; width: 875px; height: 980px; }
 .hl { position: absolute; left: 0; width: 875px; }
+.fg { color: var(--fg); }
+.fg2 { color: var(--fg2); }
 .r-label { font-size: 220px; font-weight: 900; letter-spacing: -0.06em; line-height: 0.9; color: var(--accent); }
 .r-pill { display: inline-block; border-radius: 999px; padding: 24px 40px; font-weight: 800; font-size: 46px; }
 .card.stage { box-shadow: 0 40px 90px rgba(0,0,0,0.22); }
@@ -21,91 +25,103 @@
 .chips { display: flex; flex-wrap: wrap; gap: 16px 14px; }
 .chip { background: var(--accent); color: var(--on-accent); border-radius: 999px; padding: 22px 40px;
         font-weight: 800; font-size: 60px; letter-spacing: -0.015em; line-height: 1.1; white-space: nowrap; }  /* ≥ 48 px: large text, white passes 3:1 (D39) */
-@keyframes sceneIn  { from { opacity: 0; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+.w { display: inline-block; animation: wIn .36s cubic-bezier(.2,.8,.2,1) both; }
+.w.pop { animation-name: wPop; animation-duration: .5s; }
+.wipe { position: absolute; inset: 0; background: var(--accent); z-index: 10; transform: translateX(-101%); }
+@keyframes sceneIn  { from { opacity: 0; } to { opacity: 1; } }
 @keyframes sceneOut { from { opacity: 1; } to { opacity: 0; } }
 @keyframes up       { from { transform: translateY(70px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes pop      { from { transform: scale(0.82) translateY(60px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes slideL   { from { transform: translateX(-90px); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes drift    { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes grow     { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 0.16; } }
+@keyframes wIn      { from { transform: translateY(0.5em); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes wPop     { 0% { transform: translateY(0.5em) scale(0.9); opacity: 0; } 60% { transform: scale(1.1); opacity: 1; }
+                      100% { transform: none; opacity: 1; } }
+@keyframes wipe     { 0% { transform: translateX(-101%); } 46%, 54% { transform: none; } 100% { transform: translateX(101%); } }
 {% endblock %}
 {% macro stage(url, box, left, top, size, t0, dur) -%}
 <div class="halo" style="left: {{ left - size * 0.12 }}px; top: {{ top - size * 0.12 }}px; width: {{ size * 1.24 }}px; height: {{ size * 1.24 }}px; animation: grow .7s ease-out {{ t0 + 0.2 }}s both;"></div>
 <div class="card stage" style="left: {{ left }}px; top: {{ top }}px; width: {{ size }}px; height: {{ size }}px; animation: pop .6s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.25 }}s both;">
 {{ stage_img(url, box, size, 1.05, "animation: drift " ~ dur ~ "s linear " ~ t0 ~ "s both;") }}</div>
 {%- endmacro %}
+{% macro logo(sc, size=48) -%}
+<div class="logo{{ ' on-dark' if sc.bg == 'dark' else '' }}" style="left: 65px; top: 270px; height: {{ size }}px;"><img src="{{ logo_url }}"></div>
+{%- endmacro %}
 {% block content %}
 {% for sc in scenes %}
 {% set t0 = sc.start %}{% set t1 = sc.start + sc.duration %}{% set img = sc.asset_url or hero_url %}{% set box = sc.asset_box if sc.asset_url else hero_box %}
 <div class="scene {{ sc.bg }}" id="scene{{ loop.index }}"
-     style="animation: sceneIn .32s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .25s ease-in {{ t1 - 0.25 }}s forwards{% endif %};">
+     style="animation: sceneIn .2s ease-out {{ t0 }}s both{% if not loop.last %}, sceneOut .2s ease-in {{ t1 - 0.2 }}s forwards{% endif %};">
   {% if sc.template == "T-scene_hook" %}
-    <div class="logo{{ ' on-dark' if sc.bg == 'dark' else '' }}" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
+    {{ logo(sc) }}
     <div class="safe">
-      <div class="hl h-xl up txt fit" data-min="64" style="top: 100px; height: 400px; font-size: 128px; color: {{ 'var(--on-primary)' if sc.bg == 'dark' else 'var(--on-accent)' }}; display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;"><span>{{ sc.s.headline | kw }}</span></div>
-      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 520px; height: 90px; font-size: 50px; color: {{ 'var(--on-primary)' if sc.bg == 'dark' else 'var(--on-accent-small)' }}; animation: up .5s ease-out {{ t0 + 0.3 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      <div class="hl h-xl up txt fit fg" data-min="64" style="top: 100px; height: 400px; font-size: 128px; display:flex; flex-direction:column; justify-content:flex-end;"><span>{{ sc.s.headline | words(t0) }}</span></div>
+      {% if sc.s.sub %}<div class="hl body txt fit fg2" data-min="30" style="top: 520px; height: 90px; font-size: 50px; animation: up .5s ease-out {{ t0 + 0.45 }}s both;">{{ sc.s.sub }}</div>{% endif %}
     </div>
     {% if img %}{{ stage(img, box, 150, 940, 780, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_fact" %}
+    {% if not sc.s.label %}{{ logo(sc, 44) }}{% endif %}{# the reviewer missed the logo on fact scenes #}
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
       {% if img %}
-      <div class="hl" style="top: 250px; height: 440px; display: flex; flex-direction: column; gap: 26px;">{# sub follows the headline, no fixed gap #}
-        <div class="h-l up txt fit" data-min="50" style="max-height: 290px; font-size: 96px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline | kw }}</div>
-        {% if sc.s.sub %}<div class="body txt fit" data-min="28" style="max-height: 120px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.38 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      <div class="hl" style="top: {{ 250 if sc.s.label else 100 }}px; height: {{ 440 if sc.s.label else 560 }}px; display: flex; flex-direction: column; gap: 26px;">{# sub follows the headline, no fixed gap #}
+        <div class="h-l up txt fit fg" data-min="50" style="max-height: {{ 290 if sc.s.label else 420 }}px; font-size: 96px;">{{ sc.s.headline | words(t0) }}</div>
+        {% if sc.s.sub %}<div class="body txt fit fg2" data-min="28" style="max-height: 120px; font-size: 46px; animation: up .5s ease-out {{ t0 + 0.45 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       </div>
       {% else %}
-      <div class="hl h-l up txt fit" data-min="56" style="top: 300px; height: 470px; font-size: 100px; color: var(--text); animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 }}s both;">{{ sc.s.headline | kw }}</div>
-      {% if sc.s.sub %}<div class="hl body txt fit" data-min="30" style="top: 800px; height: 150px; font-size: 46px; color: #2B2B2B; animation: up .5s ease-out {{ t0 + 0.4 }}s both;">{{ sc.s.sub }}</div>{% endif %}
+      <div class="hl h-l up txt fit fg" data-min="56" style="top: {{ 300 if sc.s.label else 120 }}px; height: 470px; font-size: 100px;">{{ sc.s.headline | words(t0) }}</div>
+      {% if sc.s.sub %}<div class="hl body txt fit fg2" data-min="30" style="top: {{ 800 if sc.s.label else 620 }}px; height: 150px; font-size: 46px; animation: up .5s ease-out {{ t0 + 0.45 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       {% endif %}
     </div>
     {% if img %}{{ stage(img, box, 60 if sc.flip else 280, 1010, 680, t0, sc.duration) }}{% endif %}{# sides alternate between fact scenes #}
   {% elif sc.template == "T-scene_product" %}
-    <div class="logo on-dark" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
+    {{ logo(sc) }}
     <div class="safe">
-      <div class="hl h-xl up txt fit" data-min="56" style="top: 110px; height: 290px; font-size: 108px; color: var(--on-primary); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;"><span>{{ sc.s.headline | kw }}</span></div>
+      <div class="hl h-xl up txt fit fg" data-min="56" style="top: 110px; height: 290px; font-size: 108px; display:flex; flex-direction:column; justify-content:flex-end;"><span>{{ sc.s.headline | words(t0) }}</span></div>
     </div>
     {% if img %}{{ stage(img, box, 130, 700, 800, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_list" %}
     {# numbered reels (number_reel_scenes): the list scene carries the next scene number like a fact scene, and its
        items get bullets, so the reel reads 01, 02, 03 instead of 01, 1–3, 02 #}
     {% set numbered = sc.s.label %}
-    {% if not numbered %}<div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>{% endif %}
+    {% if not numbered %}{{ logo(sc, 44) }}{% endif %}
     <div class="safe">
       {% if numbered %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
-      {% if sc.s.headline %}<div class="hl h-m up txt fit" data-min="40" style="top: {{ 240 if numbered else 80 }}px; height: {{ 110 if numbered else 130 }}px; font-size: 64px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.headline | kw }}</div>{% endif %}
+      {% if sc.s.headline %}<div class="hl h-m up txt fit fg" data-min="40" style="top: {{ 240 if numbered else 80 }}px; height: {{ 110 if numbered else 130 }}px; font-size: 64px;">{{ sc.s.headline | words(t0) }}</div>{% endif %}
       {% for item in sc.s['items'] %}
-      <div class="hl" style="top: {{ (370 + loop.index0 * 200) if numbered else (250 + loop.index0 * 240) }}px; height: {{ 180 if numbered else 210 }}px; display: flex; align-items: center; gap: 36px; animation: slideL .45s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.2 + loop.index0 * 0.18 }}s both;">
+      <div class="hl" style="top: {{ (370 + loop.index0 * 200) if numbered else (250 + loop.index0 * 240) }}px; height: {{ 180 if numbered else 210 }}px; display: flex; align-items: center; gap: 36px; animation: slideL .45s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.3 + loop.index0 * 0.18 }}s both;">
         {% if sc.s.bullets %}
         <div style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--accent);"></div>
         {% else %}
-        <div class="txt" style="flex: 0 0 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--text-on-accent, var(--on-accent)); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 104px; letter-spacing: -0.04em;">{{ sc.s.get('start_index', 1) + loop.index0 }}</div>
+        <div class="txt" style="flex: 0 0 170px; height: 170px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 104px; letter-spacing: -0.04em;">{{ sc.s.get('start_index', 1) + loop.index0 }}</div>
         {% endif %}
-        <div class="h-m txt fit" data-min="34" style="flex: 1; height: {{ 160 if numbered else 190 }}px; font-size: 64px; color: var(--text); display: flex; flex-direction: column; justify-content: center;">{{ item }}</div>
+        <div class="h-m txt fit fg" data-min="34" style="flex: 1; height: {{ 160 if numbered else 190 }}px; font-size: 64px; display: flex; flex-direction: column; justify-content: center;">{{ item }}</div>
       </div>
       {% endfor %}
     </div>
   {% elif sc.template == "T-scene_chips" %}
     {# D42: names such as flavours or variants as chips, glanced rather than read; the product stays in view #}
-    {% if not sc.s.label %}<div class="logo" style="left: 65px; top: 270px; height: 44px;"><img src="{{ logo_url }}"></div>{% endif %}
+    {% if not sc.s.label %}{{ logo(sc, 44) }}{% endif %}
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
-      <div class="hl h-l up txt fit" data-min="48" style="top: {{ 240 if sc.s.label else 90 }}px; height: 230px; font-size: 104px; color: var(--text); animation: up .45s ease-out {{ t0 + 0.12 }}s both;">{{ sc.s.headline | kw }}</div>
+      <div class="hl h-l up txt fit fg" data-min="48" style="top: {{ 240 if sc.s.label else 90 }}px; height: 230px; font-size: 104px;">{{ sc.s.headline | words(t0) }}</div>
       <div class="hl chips" style="top: {{ 500 if sc.s.label else 350 }}px;">
-        {% for item in sc.s['items'] %}<span class="chip txt" style="animation: pop .4s ease-out {{ t0 + 0.3 + loop.index0 * 0.07 }}s both;">{{ item }}</span>{% endfor %}
+        {% for item in sc.s['items'] %}<span class="chip txt" style="animation: pop .4s ease-out {{ t0 + 0.45 + loop.index0 * 0.07 }}s both;">{{ item }}</span>{% endfor %}
       </div>
     </div>
     {% set few = sc.s['items'] | length <= 4 and not sc.s.label %}{# room for a large stage under two rows of chips #}
     {% if img %}{{ stage(img, box, 230 if few else 300, 1000 if few else 1290, 620 if few else 480, t0, sc.duration) }}{% endif %}
   {% elif sc.template == "T-scene_cta" %}
-    <div class="logo" style="left: 65px; top: 270px; height: 48px;"><img src="{{ logo_url }}"></div>
+    {{ logo(sc) }}
     <div class="safe">
-      <div class="hl h-xl up txt fit" data-min="64" style="top: 100px; height: 400px; font-size: 124px; color: var(--on-accent); display:flex; flex-direction:column; justify-content:flex-end; animation: up .5s cubic-bezier(.2,.8,.2,1) {{ t0 + 0.12 }}s both;"><span>{{ sc.s.headline | kw }}</span></div>
-      {% if sc.s.cta %}<div class="hl" style="top: 540px; animation: pop .5s ease-out {{ t0 + 0.35 }}s both;"><span class="r-pill txt" style="background: var(--primary); color: var(--on-primary);">{{ sc.s.cta }}</span></div>{% endif %}
+      <div class="hl h-xl up txt fit fg" data-min="64" style="top: 100px; height: 400px; font-size: 124px; display:flex; flex-direction:column; justify-content:flex-end;"><span>{{ sc.s.headline | words(t0) }}</span></div>
+      {% if sc.s.cta %}<div class="hl" style="top: 540px; animation: pop .5s ease-out {{ t0 + 0.5 }}s both;"><span class="r-pill txt" style="background: var(--primary); color: var(--on-primary);">{{ sc.s.cta }}</span></div>{% endif %}
     </div>
     {% if img %}{{ stage(img, box, 230, 1000, 640, t0, sc.duration) }}{% endif %}
   {% endif %}
 </div>
+{% if not loop.last %}<div class="wipe" style="animation: wipe .5s cubic-bezier(.7,0,.3,1) {{ t1 - 0.25 }}s both;"></div>{% endif %}
 {% endfor %}
 <script>
 window.__seek = (ms) => { document.getAnimations().forEach(a => { a.pause(); a.currentTime = ms; }); };

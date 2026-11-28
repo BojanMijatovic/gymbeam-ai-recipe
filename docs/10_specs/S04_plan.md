@@ -21,6 +21,7 @@
 7. Posts must differ in goal **and** concept; at most two posts may feature the same product.
 8. Every `HC-` message names its placement; in reels a health claim may only be placed in the caption, together with its condition (D18).
 9. Education concepts use only statements the facts and allowlisted claims can support — no "myth vs fact" framings that require safety or health answers (D18).
+10. The plan's Croatian text (concept titles, CTA, the alternative's title) passes the Croatian language list, so a known error never reaches Gate A (L-20261128-1941-05, D42).
 
 ## 2. Schema — `04_plan.json`
 

@@ -7,6 +7,7 @@
 :root {
   --primary: {{ c.primary }}; --accent: {{ c.accent }}; --bg: {{ c.background }}; --text: {{ c.text }};
   --on-primary: {{ c.text_on_primary }}; --on-accent: {{ c.text_on_accent }}; --on-accent-small: {{ c.text_on_accent_small }};
+  --kw-on-accent: {{ c.kw_on_accent }};
   --w: {{ w }}px; --h: {{ h }}px; --m: 64px; --radius: 28px;
   --hw: {{ heading_weight }}; --bw: {{ body_weight }};
 }
@@ -24,6 +25,7 @@ body { font-family: "BrandSans", sans-serif; color: var(--text); -webkit-font-sm
 /* D42 — the brand's headline idiom: capitals, one keyword in the accent colour (--kw: the accent, or ink on accent) */
 .up { text-transform: uppercase; letter-spacing: -0.02em; }
 .kw { color: var(--kw, var(--accent)); }
+.nt { text-transform: none; }   /* units stay lower case in capitals: 22 g */
 .logo { position: absolute; height: 40px; }
 .logo img { height: 100%; display: block; }
 .logo.on-dark img { filter: invert(1); }   /* white variant (used on the official packaging) */
@@ -52,6 +54,8 @@ function overflows(el, size) {
   return el.scrollHeight > el.clientHeight + 0.3 * size || el.scrollWidth > el.clientWidth + 2;
 }
 function fitAll() {
+  // measure the final layout: a word still moving in (reel, D42) would count as overflow and shrink the text
+  document.getAnimations().forEach(a => a.finish());
   document.querySelectorAll('.fit').forEach(el => {
     let size = parseFloat(getComputedStyle(el).fontSize);
     const min = parseFloat(el.dataset.min || 24);

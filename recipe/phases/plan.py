@@ -6,7 +6,9 @@ from collections import Counter
 
 from recipe.context import RunContext
 from recipe.llm import call_llm
+from recipe.phases.production import language_issues
 from recipe.schemas.plan import PlanOutput
+from recipe.settings import run_rules
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 
@@ -20,7 +22,8 @@ def _dominant_format(stats: dict) -> str | None:
 
 
 def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, findings: set[str],
-               usable_assets: dict, dominant: str | None, competition: set[str] = frozenset()) -> list[str]:
+               usable_assets: dict, dominant: str | None, competition: set[str] = frozenset(),
+               lang: dict | None = None) -> list[str]:
     """Code checks 1–8 of S04 §1. Returns human-readable violations."""
     v: list[str] = []
     posts = plan.posts
@@ -84,6 +87,12 @@ def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, finding
         v.append(f"more than two posts feature the same product: {dict(per_product)}")
     if len({p.concept_title_hr.lower() for p in posts}) < len(posts):
         v.append("posts must have different concepts")
+    # the Croatian language list on the plan's Croatian text, so a known error never reaches Gate A (L-20261128-1941-05)
+    for i, p in enumerate(posts, 1):
+        texts = {"caption": {"hook": p.concept_title_hr, "cta": p.cta_hr, "body": [
+                    {"text": p.alternative.concept_title_hr, "refs": [], "kind": "mood"}]}, "slides": []}
+        v += [f"P{i}: {x.replace('caption.hook', 'concept_title_hr').replace('caption.cta', 'cta_hr').replace('caption.body[0]', 'alternative.concept_title_hr')}"
+              for x in language_issues(texts, lang)]
     return v
 
 
@@ -140,14 +149,15 @@ def run(ctx: RunContext) -> None:
         competition = {f["id"] for f in analysis["findings"]
                        if f["dimension"] == "DIM-12" and f["status"] != "UNAVAILABLE"}
         plan = call_llm(ctx, "plan", "plan.generate", variables, PlanOutput, key="main")
-        violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition)
+        lang = read_yaml(run_rules(ctx.run_dir, "croatian_language.yaml"))
+        violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition, lang)
         if violations:  # one repair round with the violations fed back (S04)
             variables_fix = dict(variables)
             ctx.manifest.warn(f"plan check: {len(violations)} issue(s) → one repair round")
             variables_fix["must_include"] = list(variables["must_include"]) + [
                 "Fix these plan-check findings: " + " | ".join(violations)]
-            plan = call_llm(ctx, "plan", "plan.generate", variables_fix, PlanOutput, key="repair")
-            violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition)
+            plan = call_llm(ctx, "plan", "plan.generate", variables_fix, PlanOutput, key="main_repair")
+            violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition, lang)
         data = {"schema": "plan", "schema_version": "1.0.0", "created_at": now_iso(),
                 "posts": [{"id": f"P{i}", **p.model_dump()} for i, p in enumerate(plan.posts, 1)],
                 "coverage": {"goals": {p.goal: f"P{i}" for i, p in enumerate(plan.posts, 1)}},

@@ -18,7 +18,9 @@ from PIL import Image
 from recipe.context import RunContext
 from recipe.llm import call_llm
 from recipe.render.engine import FEED, REEL, Renderer, base_vars
+from recipe.qa import checks
 from recipe.schemas.production import CATALOG, CopyOutput
+from recipe.settings import run_rules
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 READ_S_BASE, READ_S_PER_WORD = 1.5, 0.3
@@ -121,12 +123,22 @@ def claims_for_copy(claims_doc: dict) -> tuple[list[dict], str | None]:
     return out, (stmt.get("text_hr") if stmt.get("verified") else None)
 
 
+def language_issues(texts: dict, lang: dict | None, address_form: str = "vi") -> list[str]:
+    """The Croatian language list of QA-LNG-01/02 (deny and prefer forms, address form), run before QA so the copy's
+    repair round fixes known errors instead of QA only logging them (L-20261128-1941-05). `texts` is a copy dict or
+    any dict with a caption and slides."""
+    if not lang:
+        return []
+    res = checks.check_language(texts, {"slides": []}, lang, address_form)
+    return [f"{d} (Croatian language list)" for r in res if not r.passed for d in r.details]
+
+
 def is_photo(asset: dict | None) -> bool:
     return bool(asset) and asset.get("kind") == "lifestyle"
 
 
 def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: dict, max_hashtags: int,
-               caption_max: int | None = None) -> list[str]:
+               caption_max: int | None = None, lang: dict | None = None) -> list[str]:
     v: list[str] = []
     fmt = post["format"]
     spec = post["format_spec"]
@@ -205,6 +217,7 @@ def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: 
         if n > math.ceil(len(used) / 2):
             v.append(f"asset {aid} is on {n} of {len(used)} slides/scenes with an image: alternate the listed assets "
                      f"({', '.join(sorted(assets))})")
+    v += language_issues(copy.model_dump(), lang)
     if caption_max and len(assemble_caption(copy)) > caption_max:
         v.append(f"caption has {len(assemble_caption(copy))} characters, the brand's maximum is {caption_max}: cut "
                  "body lines, keep the hook, one or two facts and the CTA")
@@ -355,6 +368,7 @@ def load_shared(ctx: RunContext) -> dict:
         "tokens": tokens,
         "voice_examples": examples,
         "caption_max": tokens["voice"].get("caption_chars_max"),
+        "lang": read_yaml(run_rules(ctx.run_dir, "croatian_language.yaml")),
         "facts_all": read_json(ctx.path("facts.json"))["facts"],
         "assets_all": assets_all,
         "review": read_json(ctx.path("03_analysis.json")).get("asset_review", {}),
@@ -390,14 +404,16 @@ def produce_post(ctx: RunContext, shared: dict, post: dict, renderer: Renderer,
     copy = write_post(ctx, post, variables, feedback, key=f"{post['id']}{key_suffix}")
     if post["format"] == "reel":
         set_scene_durations(copy)
-    violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
+    violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"],
+                            shared["lang"])
     if violations:
         ctx.manifest.warn(f"{post['id']}: {len(violations)} copy check issue(s) → one repair round")
         copy = write_post(ctx, post, variables, (feedback or []) + violations,
                           key=f"{post['id']}{key_suffix}_repair")
         if post["format"] == "reel":
             set_scene_durations(copy)
-        violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
+        violations = check_copy(copy, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"],
+                                shared["lang"])
     out_dir = ctx.path("05_posts", post["id"])
     write_json_atomic(out_dir / "copy.json", {**copy.model_dump(), "post_id": post["id"],
                                               "check_violations": violations})

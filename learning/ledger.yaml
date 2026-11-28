@@ -241,3 +241,80 @@ applied:
   baseline:
     failing: 4
     posts: 6
+- id: L-20261128-1941-03
+  applied_at: '2026-11-28T21:01:05+01:00'
+  kind: prompt_rule
+  target: prompts/production/copy.md
+  title: product and flavour names inflected awkwardly or left undeclined
+  change: rule added
+  pattern: null
+  text: 'Keep brand and product names in the nominative: front them in headlines (''Just
+    Whey: koji okus prvi isprobavate?'') and write questions as full sentences with
+    a verb. In running copy, link names with ''proizvoda'' (''serija proizvoda 100%
+    Kreatin'') and link flavours with ''s okusom'' plus the genitive (''varijanta
+    s okusom zelene jabuke''). Never place a nominative name directly after another
+    noun.'
+  version: 1.11.0 → 1.12.0
+  evidence:
+  - SG-30
+  - SG-31
+  - SG-32
+  - SG-07
+  - SG-39
+  evidence_checks:
+  - QA-LNG-03
+  session: 20261128-1941
+  baseline:
+    failing: 11
+    posts: 12
+- id: L-20261128-1941-04
+  applied_at: '2026-11-28T21:01:05+01:00'
+  kind: prompt_rule
+  target: prompts/production/copy.md
+  title: variant-specific fact readable as applying to the whole range
+  change: rule added
+  pattern: null
+  text: When a fact applies to only one variant or one test, tie it grammatically
+    to that variant with a relative clause ('verzija bez okusa, koja nema sladila
+    ni aroma'). Never attach it with a dash, colon or 'i' after a list, where it could
+    be read as covering every item.
+  version: 1.12.0 → 1.13.0
+  evidence:
+  - SG-33
+  - SG-01
+  - SG-05
+  - SG-40
+  evidence_checks:
+  - QA-CRE-01
+  - QA-TRU-05
+  session: 20261128-1941
+  baseline:
+    failing: 8
+    posts: 12
+- id: L-20261128-1941-05
+  applied_at: '2026-11-28T21:01:06+01:00'
+  kind: manual
+  target: qa/ (QA-LNG-01 runner and fix-round input)
+  title: language-list hits skip plan text and prefer warnings are not fixed in retries
+  change: check_copy and the plan check run the Croatian language list (deny and prefer
+    forms, address form) before QA, so the copy's or plan's repair round fixes them;
+    prefer-tier QA-LNG-01 hits also go into the QA fix round (D42 follow-up, approved
+    by the author 2026-11-28)
+  pattern: null
+  text: Run the QA-LNG-01 Croatian language list on plan fields (concept titles, key
+    messages, headline drafts) before Gate A. Include every prefer-tier hit, with
+    its 'use' form, in the fix-round instructions so the retry applies it rather than
+    only logging a warning.
+  version: —
+  evidence:
+  - SG-30
+  - SG-38
+  - SG-35
+  - SG-42
+  - SG-20
+  evidence_checks:
+  - QA-LNG-01
+  session: 20261128-1941
+  baseline:
+    failing: 3
+    posts: 12

@@ -1,6 +1,6 @@
 ---
 id: analysis.synthesis
-version: 1.2.0
+version: 1.3.0
 phase: analysis
 model: claude-opus-5-5
 effort: high
@@ -87,7 +87,7 @@ Preliminary desk-research seeds — confirm or contradict them with evidence, ne
 
 1. Findings for every dimension DIM-01 … DIM-12 ({{ dimensions }}). At least one finding per dimension; if the evidence is missing, write a finding that says so (DIM-11 lists all unavailable sources and conflicts). DIM-12 Competition: with competitor evidence, write 2–4 findings comparing how each competitor posts with the brand (formats, hooks, CTAs, people, promotions, visible engagement; cite stats.competitors.<handle>.… and CP…/VIS-… IDs), and name where the brand can stand out. Describe them; never copy their content or claims, and never disparage them.
 2. Brand tokens:
-   - colours: pick each role from the palette candidates. Roles are fixed: `brand` = the signature brand colour used for large colour blocks and highlights (the colour people recognise the brand by — not a grey); `ink` = the darkest colour for text and dark backgrounds; `paper` = the light background; `neutral` = a quiet secondary surface; `on_brand` / `on_ink` = text colours readable on `brand` / `ink`.
+   - colours: pick each role from the palette candidates. Roles are fixed: `brand` = the signature brand colour used for large colour blocks and highlights (the colour people recognise the brand by — not a grey); `ink` = the darkest colour for text and dark backgrounds; `paper` = the light background; `neutral` = a quiet secondary surface; `on_brand` / `on_ink` = text colours readable on `brand` / `ink`. For `on_brand`, take the colour the brand itself sets large text and its logo in on its brand colour (in the evidence), even if its contrast only suits large text: code gives small text on the brand colour a 4.5:1 colour of its own (D39).
    - typography: families must be available locally; prefer the font the website declares.
    - voice: address form, emoji range, caption length range, CTA patterns and hashtag rules as observed (max 5 hashtags per post — Instagram limit).
    - visual: logo placement, layout patterns, photo style, do / don't.

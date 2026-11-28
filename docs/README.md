@@ -14,7 +14,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D42) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D43) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
@@ -68,8 +68,8 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Task understanding & requirements | ✅ done |
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
-| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D42 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 57 self-tests |
+| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D43 (changes are always recorded in the decision log first) |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 61 self-tests |
 | Real AI runs | ✅ six development runs; final run 1 (`20261128-1701`: palette bug caught before Gate A, learning in the loop); an independent review (6/10) and its fixes (D38–D40); **final run 2, delivered** (`20261128-1849`): carousel 3.8, image 4.0, reel 3.8, no blocker, author's edits at Gate A and Gate B; competitor benchmark run (`20261128-1940`, D41); five learning sessions, eleven changes applied |
 | Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
 | **Next** | ⏳ second review's findings built in (D42: the brand's headline idiom, photo cover, product on every slide, captions within the brand's length, 12–15 s reel, reviewer sees the feed) → final run 3 with the author at Gate A and B → PDF, ZIP and its clean-room check → a third independent review → e-mail |

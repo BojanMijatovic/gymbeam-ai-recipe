@@ -39,6 +39,11 @@ EVOLUTION = [
                              "i aroma“, kao da cijeli asortiman nema sladila (okusi imaju steviju); naslov bez glagola"),
     ("final2_p2_after.jpg", "Nakon ljudske izmjene teksta na slici (D40): točna tvrdnja, naslov riječima samog brenda; "
                             "objava ponovno iscrtana i provjerena — 4,0/5, bez napomena"),
+    ("d42_before.jpg", "Druga neovisna recenzija: objave ne izgledaju kao feed brenda, proizvoda nema na slajdovima 2–5, "
+                       "opisi su 552–1.105 znakova (brend piše do 500)"),
+    ("d42_dryrun_after.jpg", "D42, prvo pokretanje bez ljudi: AI je sam izabrao naslovnicu sa službenom fotografijom i "
+                             "označio ključne riječi; velika slova s jednom istaknutom riječju kao u feedu brenda, proizvod "
+                             "na svakom slajdu, izmjenični slajdovi, tamni reel s narančastim pozivom"),
 ]
 # enum values shown in Croatian (the page is for the brand's Croatian team; plan texts stay as written)
 GOAL_LABEL = {"education": "edukacija", "saves": "spremanja", "comments": "komentari", "reactions": "reakcije",
@@ -98,7 +103,7 @@ def _md_page(src: Path | str, dst: Path, title: str) -> None:
                    encoding="utf-8")
 
 
-def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) -> Path:
+def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str], slots: dict | None = None) -> Path:
     brief = read_json(run_dir / "01_brief.json")
     plan = read_json(run_dir / "04_plan.approved.json")
     qa = read_json(run_dir / "06_qa_report.json")
@@ -123,6 +128,7 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str]) ->
             "copy": copy, "caption": (delivery / folder / "caption.txt").read_text(encoding="utf-8").strip(),
             "qa": q, "rubric": rubric, "facts": used,
             "checks_total": len(q["results"]), "checks_passed": sum(1 for r in q["results"] if r["passed"]),
+            "slot": (slots or {}).get(post["id"]),
         })
 
     # wow #2 — profile preview, only when the author provided Instagram screenshots

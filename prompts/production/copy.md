@@ -1,6 +1,6 @@
 ---
 id: production.copy
-version: 1.11.0
+version: 1.13.0
 phase: production
 model: claude-opus-5-5
 effort: high
@@ -70,6 +70,7 @@ Format rules for this post ({{ format }}):
 - Every key message the plan places `on_screen`/`both` gets its own scene (code checks this). Give the hook and the content scenes a product asset so the product stays in view, and alternate the listed assets (no asset on more than half of the scenes with an image).
 - Scene durations are computed by code from the amount of text (≈ 1.5 s + 0.3 s per word; a chip counts as one word), scaled to {{ reel_min }}–{{ reel_max }} s, so keep on-screen text short: the whole reel should need no more than ~{{ reel_max }} s of reading.
 - Health claims (HC-…) go in the caption only, never on a scene.
+- The caption tells the same story as the scenes: it repeats the reel's on-screen facts in fuller words and adds at most one supporting fact, so the reel and its caption never read as two separate messages.
 {%- elif format == "carousel" -%}
 - Every key message the plan places `on_screen`/`both` appears on a slide (code checks this).
 - Exactly {{ slides }} slides. Slide 1: {% if photos %}T-photo_cover with the photo {{ photos | join(" or ") }} (the brand's feed is photo-led; code checks this){% else %}T-cover_hook{% endif %}, with a short "spremite"-style sub line. Middle slides: T-fact_card (label "1", "2"…), each with a product asset: the product is on every slide (code checks this). Last slide: T-cta_end with the product; for a saves goal it also lists the post's points as short checklist items (≤ 6), so the slide is the summary worth saving.
@@ -84,7 +85,7 @@ Caption: `hook` (≤ 125 chars, ends with one emoji) → `body` blocks (each fac
 
 ## Rules
 
-1. Facts: only from <facts>; keep the meaning of the source wording; product names exactly as in the facts ("100% Kreatin – GymBeam", "Just Whey").
+1. Facts: only from <facts>; keep the meaning of the source wording; product names exactly as in the facts ("100% Kreatin – GymBeam", "Just Whey"). Flavour and variant names as the shop's variant selector shows them (the facts that name one variant each), so a reader finds the flavour they pick; names from a descriptive list only when those facts are missing.
 2. Claims: only those marked USE VERBATIM, word for word, with their condition. Never describe effects on the body, performance, recovery, energy or health in your own words.
 3. Never: prices, discounts, "akcija", dates of promotions, ratings, "najbolji", "#1", testimonials, people, medical words, promises of results or timeframes, dosage amounts (except an authorised claim's condition).
 3a. `mood` lines carry no facts and no promises (not "sve je dokumentirano", "uvijek provjereno") — anything factual is a `fact` block with refs.
@@ -102,6 +103,8 @@ Each rule was proposed by `recipe learn` and approved by a human (learning/ledge
 - **L-20261128-1746-02:** Name certifications in a short, natural Croatian construction that stays tied to the fact, e.g. 'Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.' Do not use noun-chain calques such as 'oznake certifikacije' or 'navedeni certifikati su'.
 - **L-20261128-1746-03:** In alt text, describe the product, the on-image text and the layout. Do not name background or text colours unless the slide spec explicitly fixes the colour for every slide or scene.
 - **L-20261128-1746-04:** For reels, the first scene must show on screen the single most striking supported fact or number (e.g. '30 g → 22 g', 'bez punila'), never a topic label or a generic question. Take it verbatim from the facts list.
+- **L-20261128-1941-03:** Keep brand and product names in the nominative: front them in headlines ('Just Whey: koji okus prvi isprobavate?') and write questions as full sentences with a verb. In running copy, link names with 'proizvoda' ('serija proizvoda 100% Kreatin') and link flavours with 's okusom' plus the genitive ('varijanta s okusom zelene jabuke'). Never place a nominative name directly after another noun.
+- **L-20261128-1941-04:** When a fact applies to only one variant or one test, tie it grammatically to that variant with a relative clause ('verzija bez okusa, koja nema sladila ni aroma'). Never attach it with a dash, colon or 'i' after a list, where it could be read as covering every item.
 
 ## Self-check
 

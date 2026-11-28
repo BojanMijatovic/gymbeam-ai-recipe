@@ -62,5 +62,23 @@ def read_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+_IG_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+_IG_EPOCH_MS = 1314220021721   # an Instagram media ID carries its creation time: ms since this epoch, in the top bits
+
+
+def media_time(url: str, tz: str = "Europe/Zagreb") -> datetime | None:
+    """When an Instagram post was published, decoded from the shortcode in its link (no request to Instagram).
+    Used to check a link against its screenshot and to measure the brand's posting times."""
+    import re
+
+    m = re.search(r"/(?:p|reel|tv)/([A-Za-z0-9_-]{11})", url or "")
+    if not m:
+        return None
+    n = 0
+    for ch in m.group(1):
+        n = n * 64 + _IG_ALPHABET.index(ch)
+    return datetime.fromtimestamp(((n >> 23) + _IG_EPOCH_MS) / 1000, ZoneInfo(tz))
+
+
 def read_yaml(path: Path) -> Any:
     return yaml.safe_load(path.read_text(encoding="utf-8"))

@@ -7,6 +7,7 @@ import json
 import re
 import shutil
 import subprocess
+from collections import Counter
 from pathlib import Path
 from statistics import mean
 
@@ -156,7 +157,7 @@ def score(results: list[checks.CheckResult], review: ReviewOutput) -> tuple:
 def feedback_from(results: list[checks.CheckResult], review: ReviewOutput) -> list[str]:
     fb = []
     for r in results:
-        if not r.passed and r.severity in ("blocker", "major"):
+        if not r.passed and (r.severity in ("blocker", "major") or r.check == "QA-LNG-01"):
             items = r.details or [r.message]
             fb += [f"{r.check} ({r.severity}): {d}" for d in items]
     if review.top_improvement and review.top_improvement.lower() != "none":
@@ -206,6 +207,25 @@ def run_summary(ctx: RunContext) -> dict:
 
 
 # ------------------------------------------------------------------ delivery
+def suggested_slots(posts: list[dict], times: dict | None) -> dict[str, dict]:
+    """D43: a publishing slot per post that follows the brand's own schedule (decoded from its links), one post a day
+    in the order 3, 2, 1, so that post 1 ends up first in the grid. It follows the brand's habit; which slot performs
+    best is not measured (that needs Instagram Insights)."""
+    if not times:
+        return {}
+    overall = Counter(times["reel_hours"]) + Counter(times["post_hours"])
+    out = {}
+    for day, post in enumerate(reversed(posts), 1):
+        reel = post["format"] == "reel"
+        own = (times["reel_hours"] if reel else times["post_hours"]) or dict(overall)
+        top = max(own.values())
+        hour = max((h for h, n in own.items() if n == top), key=lambda h: overall[h])   # a tie goes to the main slot
+        basis = (f"{own[hour]} od {sum(own.values())} {'reelova' if reel else 'objava u feedu'} brenda u {hour}"
+                 if own[hour] > 1 else f"glavni termin brenda: {overall[hour]} od {times['posts']} objava u {hour}")
+        out[post["id"]] = {"day": day, "time": hour, "basis": basis}
+    return out
+
+
 def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     brief = read_json(ctx.path("01_brief.json"))
     plan = shared["plan"]
@@ -215,6 +235,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     out.mkdir()
     folders: dict[str, str] = {}
     status = {p["id"]: p for p in report["posts"]}
+    stats_path = ctx.path("03_stats.json")
+    slots = suggested_slots(plan["posts"], read_json(stats_path).get("posting_times") if stats_path.exists() else None)
     readme = [f"# {brief['brand_name']} — tri objave (demo)", "",
               f"Instagram: https://www.instagram.com/{brief['instagram_handle']}/ · Run: `{ctx.run_dir.name}`", "",
               "**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, "
@@ -240,6 +262,10 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
                    f"- **Files:** {', '.join(render['files'])}, caption.txt",
                    f"- **QA:** {status[post['id']]['status']}, rubric mean {status[post['id']]['rubric_mean']:.1f}",
                    f"- **Alt text:** {copy['alt_text']}"]
+        if post["id"] in slots:
+            sl = slots[post["id"]]
+            readme.append(f"- **Predloženi termin:** dan {sl['day']}, {sl['time']} ({sl['basis']}; vrijeme objava "
+                          "dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)")
         if post["format"] == "reel":
             readme.append("- **Audio:** designed for sound-off viewing (all information is on screen); add in-app "
                           "music when publishing — music licensing is out of scope.")
@@ -263,7 +289,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         ensure_ascii=False, indent=2) + "\n```\n")
     from recipe.viewer import build_viewer
 
-    viewer = build_viewer(ctx.run_dir, out, folders)
+    viewer = build_viewer(ctx.run_dir, out, folders, slots)
     return files + [viewer] + [out / n for n in ("README.md", "sources.md", "inputs.md", "qa_summary.md", "run_summary.md")]
 
 
@@ -353,7 +379,8 @@ def edit_slides(ctx: RunContext, post_id: str) -> str:
     if post["format"] == "reel":
         set_scene_durations(new)
     facts, assets = post_scope(shared, post)
-    violations = check_copy(new, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"])
+    violations = check_copy(new, post, facts, shared["claims"], assets, shared["max_tags"], shared["caption_max"],
+                            shared["lang"])
     if violations:
         raise gates.GateError("The edit breaks the copy rules, nothing was changed: " + "; ".join(violations))
     backup = post_dir.with_name(f"{post_id}.before_gate_b_edit")

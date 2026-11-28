@@ -425,3 +425,69 @@ def test_text_over_a_full_width_photo_is_not_a_collision():
     photo = {"src": "p.png", "x": 0, "y": 270, "box_w": 1080, "box_h": 1080, "is_logo": False, "is_photo": True}
     assert checks.text_image_collisions(texts, [photo], "slide_01.png") == []
     assert checks.text_image_collisions(texts, [{**photo, "is_photo": False}], "slide_01.png")
+
+
+def test_reel_words_appear_one_by_one_and_units_keep_their_case():
+    from recipe.render.engine import keyword_html, words_html
+
+    html = str(words_html("Kreatin *bez punila*?", 1.0))
+    assert html.count('class="w') == 3 and html.count('class="w pop"') == 2       # both keyword words pop in
+    assert 'animation-delay: 1.12s' in html and '<span class="kw">punila</span>?' in html
+    assert '<span class="nt">g</span>' in str(keyword_html("Najmanje *22 g* bjelančevina"))   # not "22 G"
+    assert '<span class="nt">' not in str(keyword_html("200 mesh"))
+
+
+def test_keyword_on_the_brand_colour_differs_from_the_headline():
+    from recipe.render.engine import base_vars
+
+    def tokens(on_brand):
+        return {"colors": {k: {"hex": v} for k, v in {"brand": "#FF4100", "ink": "#000000", "paper": "#FFFFFF",
+                                                        "neutral": "#E9E9E9", "on_brand": on_brand, "on_ink": "#FFFFFF"}.items()},
+                "typography": {"files": {"Inter": "templates/fonts/Inter-Variable.ttf"}, "heading_family": "Inter",
+                               "heading_weight": 800, "body_weight": 400}}
+    white, black = base_vars(tokens("#FFFFFF"), None, 1, 1)["c"], base_vars(tokens("#000000"), None, 1, 1)["c"]
+    assert (white["text_on_accent"], white["kw_on_accent"]) == ("#FFFFFF", "#000000")
+    assert (black["text_on_accent"], black["kw_on_accent"]) == ("#000000", "#FFFFFF")
+
+
+def test_language_list_runs_before_qa_in_copy_and_plan():
+    import json
+    from pathlib import Path
+
+    import yaml
+
+    from recipe.phases.plan import check_plan
+    from recipe.phases.production import check_copy
+    from recipe.schemas.plan import PlanOutput
+    from recipe.settings import RULES_DIR
+
+    lang = yaml.safe_load((RULES_DIR / "croatian_language.yaml").read_text(encoding="utf-8"))
+    copy = _copy([{"template": "T-cover_hook", "headline": "Što je u mjerici Just *Wheyja*?"}],
+                 [{"text": "Svaka serija neovisno se testira.", "refs": ["F-001"], "kind": "fact"}])
+    post = {"format": "image", "format_spec": {}, "key_messages": []}
+    v = " | ".join(check_copy(copy, post, {"F-001": {}}, {}, {}, 5, lang=lang))
+    assert "Wheyja" in v and "neovisno se testira" in v and "Croatian language list" in v
+    raw = json.loads(Path("tests/fixtures/llm/plan.generate/main.json").read_text(encoding="utf-8"))
+    raw["posts"][0]["concept_title_hr"] = "Koji okus Just Wheyja prvi isprobavate?"
+    args = (PlanOutput.model_validate(raw), {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"],
+                                             "products": []}, {}, {}, set(), {}, None)
+    assert any("P1: concept_title_hr: 'Wheyja'" in x for x in check_plan(*args, lang=lang))
+    assert not any("Wheyja" in x for x in check_plan(*args))       # without the list, no language finding
+
+
+def test_posting_times_are_decoded_from_links_and_suggest_slots():
+    from recipe.phases.analysis import posting_times
+    from recipe.phases.qa import suggested_slots
+    from recipe.util import media_time
+
+    t = media_time("https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/")
+    assert (t.year, t.month, t.day, t.hour, t.minute) == (2026, 11, 27, 18, 2)
+    posts = [{"url": "https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/", "is_collab": False},     # 18:02
+             {"url": "https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/", "is_collab": False},     # 18:01
+             {"url": "https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/", "is_collab": False},        # 09:00
+             {"url": "https://www.instagram.com/zanamari/p/DgSCuv9DD_N/", "is_collab": True}]          # partner: skipped
+    pt = posting_times(posts)
+    assert pt["posts"] == 3 and pt["reel_hours"] == {"18:00": 2} and pt["post_hours"] == {"09:00": 1}
+    slots = suggested_slots([{"id": "P1", "format": "carousel"}, {"id": "P2", "format": "reel"}], pt)
+    assert slots["P2"]["day"] == 1 and slots["P2"]["time"] == "18:00"          # posted first, so P1 leads the grid
+    assert slots["P1"] == {"day": 2, "time": "09:00", "basis": "glavni termin brenda: 1 od 3 objava u 09:00"}

@@ -242,6 +242,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T21:01:05+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.11.0 → 1.12.0",
       "evidence": [
         "SG-30",
         "SG-31",
@@ -261,7 +263,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "Keep brand and product names in the nominative: front them in headlines ('Just Whey: koji okus prvi isprobavate?') and write questions as full sentences with a verb. In running copy, link names with 'proizvoda' ('serija proizvoda 100% Kreatin') and link flavours with 's okusom' plus the genitive ('varijanta s okusom zelene jabuke'). Never place a nominative name directly after another noun.",
       "tier": null,
@@ -272,6 +274,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T21:01:05+01:00",
+      "applied_change": "prompts/production/copy.md rule added, version 1.12.0 → 1.13.0",
       "evidence": [
         "SG-33",
         "SG-01",
@@ -291,7 +295,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "validated",
+      "status": "applied",
       "target": "prompts/production/copy.md",
       "text": "When a fact applies to only one variant or one test, tie it grammatically to that variant with a relative clause ('verzija bez okusa, koja nema sladila ni aroma'). Never attach it with a dash, colon or 'i' after a list, where it could be read as covering every item.",
       "tier": null,
@@ -302,6 +306,8 @@
       ]
     },
     {
+      "applied_at": "2026-11-28T21:01:06+01:00",
+      "applied_change": "qa/ (QA-LNG-01 runner and fix-round input) check_copy and the plan check run the Croatian language list (deny and prefer forms, address form) before QA, so the copy's or plan's repair round fixes them; prefer-tier QA-LNG-01 hits also go into the QA fix round (D42 follow-up, approved by the author 2026-11-28), version —",
       "evidence": [
         "SG-30",
         "SG-38",
@@ -321,7 +327,7 @@
       "should_match": [],
       "should_not_match": [],
       "source": "AI",
-      "status": "manual",
+      "status": "applied",
       "target": "qa/ (QA-LNG-01 runner and fix-round input)",
       "text": "Run the QA-LNG-01 Croatian language list on plan fields (concept titles, key messages, headline drafts) before Gate A. Include every prefer-tier hit, with its 'use' form, in the fix-round instructions so the retry applies it rather than only logging a warning.",
       "tier": null,

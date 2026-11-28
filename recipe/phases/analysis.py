@@ -13,7 +13,7 @@ from recipe.context import RunContext
 from recipe.llm import call_llm
 from recipe.schemas.analysis import DIMENSIONS, SynthesisOutput, VisualBatch
 from recipe.settings import run_rules
-from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
+from recipe.util import media_time, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 BATCH = 6
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\U0001F000-\U0001F2FF☀-➿⬀-⯿]")
@@ -24,6 +24,28 @@ SEEDS = ("Captions sampled on 2026-11-27 used formal/plural 'vi' (3/3); hashtags
 
 
 # ------------------------------------------------------------------ step A: statistics (no AI)
+WEEKDAYS_HR = ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota", "nedjelja"]
+
+
+def posting_times(posts: list[dict]) -> dict | None:
+    """When the brand publishes (posts by the brand itself, not partners), decoded from each link's media ID, so it is
+    VERIFIED without any access to Instagram. Shows the publishing slots; it says nothing about which slot works best."""
+    times = [(p, media_time(p["url"])) for p in posts if not p["is_collab"]]
+    times = [(p, t) for p, t in times if t]
+    if not times:
+        return None
+
+    def hours(sel):
+        return dict(Counter(f"{t.hour:02d}:00" for p, t in times if sel(p)).most_common())
+
+    return {"source": "publication time decoded from each post's link (Instagram media ID); brand-owned posts only",
+            "timezone": "Europe/Zagreb", "posts": len(times),
+            "reel_hours": hours(lambda p: "/reel/" in p["url"]),
+            "post_hours": hours(lambda p: "/reel/" not in p["url"]),
+            "within_3_min_of_the_hour": sum(1 for _, t in times if t.minute <= 3 or t.minute >= 57),
+            "by_weekday": dict(Counter(WEEKDAYS_HR[t.weekday()] for _, t in times).most_common())}
+
+
 def compute_stats(posts: list[dict], lang: dict, facts: list[dict], fonts: dict, css_colors: dict) -> dict:
     vi = [re.compile(p, re.I) for p in lang["address"]["vi_markers"]]
     ti = [re.compile(p, re.I) for p in lang["address"]["ti_markers"]]
@@ -50,6 +72,7 @@ def compute_stats(posts: list[dict], lang: dict, facts: list[dict], fonts: dict,
             "cta_lines": [ln.strip() for c in caps for ln in c.splitlines()
                           if any(m in ln.lower() for m in lang["cta_markers"])][:20],
         })
+        stats["posting_times"] = posting_times(posts)
     stats["facts_usable_per_product"] = dict(Counter(f["subject"] for f in facts
                                                      if f["usable_in_copy"] and f["status"] == "VERIFIED"))
     stats["css_font_families"] = fonts.get("font_families", {})

@@ -111,6 +111,39 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 **Competitor benchmark.** A separate run adds one competitor's evidence (Polleo Sport) and shows D41 at work: the same statistics, DIM-12 findings, and every planned post saying how it differs. Details: [14_competitor_benchmark.md](14_competitor_benchmark.md).
 
+## The second independent review and D42 (2026-11-28 evening)
+
+A second cold review of the whole project, given only the code and the delivered run, scored it 6/10: "an impressive machine, average posts". Every finding was checked before acting on it. The ones that held were about the last mile, not the pipeline:
+
+| Finding (verified) | Cause | Change (D42) |
+|---|---|---|
+| Captions of 1,105 / 715 / 552 characters; the brand writes 150–500 | The analysis measured the range, but the copy step never received it | The range and up to three of the brand's own captions go into the copy prompt; code rejects a longer caption; QA-FMT-03 checks it (major) |
+| No product on carousel slides 2–5 | The fact-card asset was optional, so D33 was a wish | Code requires a product on every carousel fact card and varies the product views |
+| The posts did not look like the brand's feed | No template could set the brand's idiom: short lines in capitals with one orange word, on photos | Headlines in capitals with one marked keyword; a photo cover from the official lifestyle photo |
+| Reel 18.3 s, one packshot in five of six scenes, a scene with nothing to say | A 15–18 s target and an optional product scene | 12–15 s; a product scene must state a fact; chips for flavour names; a dark hook, distinct from an orange cover in the grid |
+| The reviewer gave brand fit 4 to every post | It never saw the brand's feed | The review gets the profile grid and the inspiration posts and scores against them |
+| The viewer's plan page showed the AI draft; a fixed caption kept its old finding | Pages built from the wrong files | The approved plan is shown; code checks re-run on an edited caption |
+
+Before (the delivered run) and after (the delivered copy with keywords marked, the photo cover and product assets chosen by hand to preview the templates, re-rendered with no AI):
+
+![Delivered posts, before D42](evolution/d42_before.jpg)
+
+![The same posts with the D42 templates](evolution/d42_after.jpg)
+
+**The first run with D42, unattended** (`runs/20261128-2038_gymbeam-hr`, real AI, no gates, 19 min, 23 calls). The model followed the new rules: a photo cover with a marked keyword, the product on every slide, captions of 372–465 characters. With the brand's feed in view, the reviewer scored brand fit 3–4 and named a reference image every time ("the closest reference is the BLACK FRIDAY tile"). It also found real problems:
+
+| Post | Score | Finding | Change |
+|---|---|---|---|
+| Carousel | 4.0 | Five identical white cards; "anti-doping test" | Every other card on the brand colour, larger product |
+| Image | 3.3 | Four options in a 3 + 1 grid, a third of the canvas empty; that run's black headline swallowed the black keyword | A 2 × 2 board for four options; the keyword colour contrasts with the headline |
+| Reel | 3.7 | Black → white → white → orange; no logo on fact scenes; "22 G"; caption and reel told different stories; "Wheyju" | One dark rhythm with an orange CTA, logos, words appearing one by one, orange wipes, units in lower case, the caption repeats the reel's facts |
+
+Two old language errors came back ("neovisno se testira", "Wheyja") although rules for them existed: the rules only reported. With the author's approval the copy and plan checks now apply the language list before QA, and two learned prompt rules went in.
+
+The dry run's own copy, re-rendered with the changed templates (no AI):
+
+![The dry run's posts with the follow-up templates](evolution/d42_dryrun_after.jpg)
+
 ---
 
 ## What this showed

@@ -64,7 +64,7 @@ In two runs, people rewrote 'Pogodno za vegane' as 'Pogodan je za vegane' becaus
 - Expected effect: The QA-LNG-01 code check catches the phrase, so it should stop reaching Gate B edits and the QA-LNG-03 proofreading.
 - Risk: A label-style neuter use with a neuter subject (e.g. 'pakiranje') could be valid, so the tier stays prefer.
 
-### L-20261128-1941-03 · prompt_rule · ✅ validated
+### L-20261128-1941-03 · prompt_rule · ✔ applied
 
 **product and flavour names inflected awkwardly or left undeclined** — target `prompts/production/copy.md` · evidence SG-30, SG-31, SG-32, SG-07, SG-39 (QA-LNG-03) · source: AI
 
@@ -74,9 +74,9 @@ People replaced 'Koji okus Just Wheya prvi?' with 'Just Whey: koji okus prvi isp
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: Fewer QA-LNG-03 failures and Gate B headline edits about product or flavour names.
 - Risk: Headlines may all fall into the 'Name: question' pattern. Nouns may sometimes be used without a full verb.
-- Apply: `uv run recipe learn apply L-20261128-1941-03`
+- Applied 2026-11-28T21:01:05+01:00: prompts/production/copy.md rule added, version 1.11.0 → 1.12.0
 
-### L-20261128-1941-04 · prompt_rule · ✅ validated
+### L-20261128-1941-04 · prompt_rule · ✔ applied
 
 **variant-specific fact readable as applying to the whole range** — target `prompts/production/copy.md` · evidence SG-33, SG-01, SG-05, SG-40 (QA-CRE-01, QA-TRU-05) · source: AI
 
@@ -86,9 +86,9 @@ People replaced 'Koji okus Just Wheya prvi?' with 'Just Whey: koji okus prvi isp
 - Validation: prompt exists, no template syntax, not a duplicate
 - Expected effect: Fewer QA-TRU-05 scope issues and Gate B rewrites of variant facts.
 - Risk: Sentences get slightly longer. That conflicts a little with short on-image text.
-- Apply: `uv run recipe learn apply L-20261128-1941-04`
+- Applied 2026-11-28T21:01:05+01:00: prompts/production/copy.md rule added, version 1.12.0 → 1.13.0
 
-### L-20261128-1941-05 · manual · 🛠 manual (developer)
+### L-20261128-1941-05 · manual · ✔ applied
 
 **language-list hits skip plan text and prefer warnings are not fixed in retries** — target `qa/ (QA-LNG-01 runner and fix-round input)` · evidence SG-30, SG-38, SG-35, SG-42, SG-20 (QA-LNG-01) · source: AI
 
@@ -98,6 +98,7 @@ People replaced 'Koji okus Just Wheya prvi?' with 'Just Whey: koji okus prvi isp
 - Validation: needs a developer (template, layout or code); the tool does not apply it
 - Expected effect: Known non-standard forms no longer reach human editors at Gate A or Gate B.
 - Risk: Retries may rewrite a few borderline prefer hits that were acceptable.
+- Applied 2026-11-28T21:01:06+01:00: qa/ (QA-LNG-01 runner and fix-round input) check_copy and the plan check run the Croatian language list (deny and prefer forms, address form) before QA, so the copy's or plan's repair round fixes them; prefer-tier QA-LNG-01 hits also go into the QA fix round (D42 follow-up, approved by the author 2026-11-28), version —
 
 ### L-20261128-1941-06 · manual · 🛠 manual (developer)
 

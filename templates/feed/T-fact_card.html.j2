@@ -9,16 +9,24 @@
 .num { font-size: 300px; font-weight: 900; color: var(--accent); letter-spacing: -0.06em; line-height: 0.82; }
 .headline { font-size: 92px; color: var(--text); max-height: 300px; }
 .with-asset .headline { font-size: 84px; max-height: 200px; }
-.with-asset .num { font-size: 240px; }
+.with-asset .num { font-size: 200px; }   /* room for the larger product stage (D42) */
 .body-t { font-size: 46px; color: #2B2B2B; max-width: 900px; max-height: 300px; }
 .with-asset .body-t { font-size: 40px; max-height: 160px; }
-.asset { left: 416px; top: 686px; width: 600px; height: 600px; }   /* product stage below the text (D33) */
+.asset { left: 376px; top: 676px; width: 640px; height: 640px; }   /* product stage below the text (D33), larger (D42) */
 .flip .asset { left: var(--m); }                                    /* even slides: stage left, logo right (L-20261127-1500-02) */
 .logo { left: var(--m); }
 .flip .logo { left: auto; right: var(--m); }
+/* D42 rhythm: every other fact slide is set on the brand colour (the reviewer found five identical white cards) */
+.alt { background: var(--accent); --kw: var(--kw-on-accent); }
+.alt .bar { display: none; }
+.alt .num { color: var(--kw-on-accent); }
+.alt .headline { color: var(--on-accent); }
+.alt .body-t { color: var(--on-accent-small); }
+.alt .counter { color: var(--on-accent-small) !important; }
+.alt .card.stage.ring { box-shadow: 0 0 0 14px var(--bg), 0 30px 70px rgba(0,0,0,0.22); }
 {% endblock %}
 {% block content %}
-<div class="{{ 'with-asset' if asset_url else '' }}{{ ' flip' if asset_url and index is even else '' }}" style="position:absolute; inset:0;">
+<div class="{{ 'with-asset' if asset_url else '' }}{{ ' flip' if asset_url and index is even else '' }}{{ ' alt' if index is odd else '' }}" style="position:absolute; inset:0;">
 <div class="bar"></div>
 <div class="logo" style="bottom: var(--m);"><img src="{{ logo_url }}"></div>
 {% if counter %}<div class="counter txt" style="color: var(--text)">{{ counter }}</div>{% endif %}
@@ -27,6 +35,6 @@
   <div class="headline h-l up txt fit" data-min="44">{{ s.headline | kw }}</div>
   {% if s.body %}<div class="body-t body txt fit" data-min="28">{{ s.body }}</div>{% endif %}
 </div>
-{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 600) }}</div>{% endif %}
+{% if asset_url %}<div class="card asset stage ring">{{ stage_img(asset_url, asset_box, 640) }}</div>{% endif %}
 </div>
 {% endblock %}
