@@ -58,7 +58,9 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 | Before the run | Instagram evidence: screenshots of the profile and the 12 latest posts + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
 | Before the run (once) | Copy the Croatian wording of the EU health claims from EUR-Lex into `rules/claims_allowlist.yaml` | EUR-Lex blocks automated requests; until verified, QA blocks all health claims |
 | Gate A | Approve or edit the plan | Strategic choice |
-| Gate B | Approve, edit a caption, or edit the text on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (an edit that breaks a copy rule changes nothing; the post is restored if rendering or the review fails) |
+| Gate B | Approve, edit a caption, or edit the text and sources on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (an edit that breaks a copy rule changes nothing; the post is restored if rendering or the review fails) |
+| Gate B (when needed) | `recipe add-fact` for a page sentence the extraction missed; `recipe approve --gate posts --rerender P<n>` after a template fix | Code verifies the fact's quote on the saved page; the manifest records both |
+| After Gate B (optional) | A short justification per post (`05_posts/P<n>/justification.md`) | Shown in the delivery as the author's "why this post" |
 
 ## Learning loop (prototype)
 
