@@ -37,7 +37,8 @@ def compute_stats(posts: list[dict], lang: dict, facts: list[dict], fonts: dict,
         tags = Counter(t.lower() for p in posts for t in p["hashtags"])
         stats.update({
             "format_from_url": dict(Counter("reel" if "/reel/" in p["url"] else "post (photo or carousel)" for p in posts)),
-            "collab_posts": sum(1 for p in posts if p["is_collab"]),
+            # posts owned by a partner account (read from the URL); co-authored posts the brand owns are not counted
+            "partner_owned_posts": sum(1 for p in posts if p["is_collab"]),
             "caption_chars": {"min": min(lengths), "median": int(statistics.median(lengths)), "max": max(lengths)},
             "emoji_per_caption": {"min": min(emojis), "median": statistics.median(emojis), "max": max(emojis)},
             "hashtags_per_post": dict(Counter(len(p["hashtags"]) for p in posts)),
@@ -185,14 +186,14 @@ def render_report(brief: dict, findings: list[dict], tokens: dict, syn: Synthesi
     lines += [f"- {s}" for s in syn.implications_for_plan]
     if stats.get("competitors"):
         lines += ["", "## Brand vs competitors (code statistics, same method)", "",
-                  "| Account | Posts | Reels | Median caption chars | Median emoji | Collab posts | Posts with 'vi' / 'ti' |",
+                  "| Account | Posts | Reels | Median caption chars | Median emoji | Owned by a partner | Posts with 'vi' / 'ti' |",
                   "|---|---|---|---|---|---|---|"]
         rows = [(f"@{brief['instagram_handle']} (brand)", stats)] + [(f"@{h}", s) for h, s in stats["competitors"].items()]
         for name, s in rows:
             if not s.get("instagram_posts_provided"):
                 continue
             lines.append(f"| {name} | {s['instagram_posts_provided']} | {s.get('format_from_url', {}).get('reel', 0)} | "
-                         f"{s['caption_chars']['median']} | {s['emoji_per_caption']['median']} | {s['collab_posts']} | "
+                         f"{s['caption_chars']['median']} | {s['emoji_per_caption']['median']} | {s.get('partner_owned_posts', s.get('collab_posts', 0))} | "
                          f"{s['posts_with_vi_form']} / {s['posts_with_ti_form']} |")
     lines += ["", "## Statistics (code)", "", "```json", json.dumps(stats, indent=2, ensure_ascii=False), "```", ""]
     return "\n".join(lines)

@@ -1,0 +1,210 @@
+{
+  "summary": "Most of the problems are Croatian language issues the generator keeps repeating. These are the English-style 'anti-doping', the neuter 'Pogodno za vegane' in running copy, and undeclined or awkwardly declined product and flavour names. Human editors fixed several of them, including one form ('neovisno se testira') that QA had flagged only as a warning. Fact-scope wording that blurs which variant a fact applies to also recurs, as do reel backgrounds that jump between colours. Packshot size, empty space and the health claim in the plan already have earlier fixes.",
+  "proposals": [
+    {
+      "kind": "language_rule",
+      "target": "rules/croatian_language.yaml",
+      "title": "English-style compound 'anti-doping'",
+      "rationale": "QA flagged 'anti-doping test' in two runs. Standard Croatian uses the adjective 'antidopinški', with the prefix written closed.",
+      "pattern": "\\banti[- ]doping\\w*",
+      "use": "antidopinški (npr. antidopinški laboratorijski test)",
+      "tier": "prefer",
+      "text": null,
+      "should_match": [
+        "anti-doping laboratorijski test",
+        "anti-doping test (Cologne List)"
+      ],
+      "should_not_match": [
+        "Neovisni laboratorijski antidopinški test iz 2026. proveden je na varijanti bez okusa.",
+        "Uvršteno na Cologne List®."
+      ],
+      "evidence": [
+        "SG-03",
+        "SG-21"
+      ],
+      "expected_effect": "Fewer QA-LNG-03 proofreading failures on the Cologne List / antidoping test slides, because the code check catches the form first.",
+      "risk": "Low. It could match a quoted English brand or list name containing 'anti-doping'; Cologne List itself is not affected."
+    },
+    {
+      "kind": "language_rule",
+      "target": "rules/croatian_language.yaml",
+      "title": "neuter 'Pogodno za vegane' / 'pogodnost za vegane' in running copy",
+      "rationale": "In two runs, people rewrote 'Pogodno za vegane' as 'Pogodan je za vegane' because it must agree with the product (masculine). In another post, QA flagged 'pogodnost za vegane' as the wrong word: it means a perk, not suitability.",
+      "pattern": "\\bpogod(no|nost) za vegane\\b",
+      "use": "Pogodan je za vegane / prikladan za vegane",
+      "tier": "prefer",
+      "text": null,
+      "should_match": [
+        "Pogodno za vegane jer kreatin nije životinjskog podrijetla.",
+        "Pogodno za vegane – kreatin nije životinjskog podrijetla.",
+        "pogodnost za vegane"
+      ],
+      "should_not_match": [
+        "Pogodan je za vegane jer kreatin nije životinjskog podrijetla. 🌱",
+        "Prikladan je za vegane – kreatin nije životinjskog podrijetla."
+      ],
+      "evidence": [
+        "SG-36",
+        "SG-37",
+        "SG-46",
+        "SG-26"
+      ],
+      "expected_effect": "The QA-LNG-01 code check catches the phrase, so it should stop reaching Gate B edits and the QA-LNG-03 proofreading.",
+      "risk": "A label-style neuter use with a neuter subject (e.g. 'pakiranje') could be valid, so the tier stays prefer."
+    },
+    {
+      "kind": "prompt_rule",
+      "target": "prompts/production/copy.md",
+      "title": "product and flavour names inflected awkwardly or left undeclined",
+      "rationale": "People replaced 'Koji okus Just Wheya prvi?' with 'Just Whey: koji okus prvi isprobavate?'. QA flagged 'Wheyja' and undeclined names after a noun ('serija 100% Kreatin – GymBeam', 'varijanti zelena jabuka'). Brand names don't decline well, and flavour names need a link word.",
+      "pattern": null,
+      "use": null,
+      "tier": null,
+      "text": "Keep brand and product names in the nominative: front them in headlines ('Just Whey: koji okus prvi isprobavate?') and write questions as full sentences with a verb. In running copy, link names with 'proizvoda' ('serija proizvoda 100% Kreatin') and link flavours with 's okusom' plus the genitive ('varijanta s okusom zelene jabuke'). Never place a nominative name directly after another noun.",
+      "should_match": [],
+      "should_not_match": [],
+      "evidence": [
+        "SG-30",
+        "SG-31",
+        "SG-32",
+        "SG-07",
+        "SG-39"
+      ],
+      "expected_effect": "Fewer QA-LNG-03 failures and Gate B headline edits about product or flavour names.",
+      "risk": "Headlines may all fall into the 'Name: question' pattern. Nouns may sometimes be used without a full verb."
+    },
+    {
+      "kind": "prompt_rule",
+      "target": "prompts/production/copy.md",
+      "title": "variant-specific fact readable as applying to the whole range",
+      "rationale": "'Osam okusa i verzija bez okusa – bez sladila i aroma' could be read as saying all flavours are sweetener-free, and a person rewrote it with a relative clause. Placing facts next to each other also blurred their scope on the HPLC/creatinine slides.",
+      "pattern": null,
+      "use": null,
+      "tier": null,
+      "text": "When a fact applies to only one variant or one test, tie it grammatically to that variant with a relative clause ('verzija bez okusa, koja nema sladila ni aroma'). Never attach it with a dash, colon or 'i' after a list, where it could be read as covering every item.",
+      "should_match": [],
+      "should_not_match": [],
+      "evidence": [
+        "SG-33",
+        "SG-01",
+        "SG-05",
+        "SG-40"
+      ],
+      "expected_effect": "Fewer QA-TRU-05 scope issues and Gate B rewrites of variant facts.",
+      "risk": "Sentences get slightly longer. That conflicts a little with short on-image text."
+    },
+    {
+      "kind": "manual",
+      "target": "qa/ (QA-LNG-01 runner and fix-round input)",
+      "title": "language-list hits skip plan text and prefer warnings are not fixed in retries",
+      "rationale": "'Wheyja' reached Gate A in a plan title even though a language rule for it exists, so the list is not applied to plan text. QA warned about 'neovisno se testira' as a prefer form, but the copy was delivered unchanged and a person had to fix it at Gate B.",
+      "pattern": null,
+      "use": null,
+      "tier": null,
+      "text": "Run the QA-LNG-01 Croatian language list on plan fields (concept titles, key messages, headline drafts) before Gate A. Include every prefer-tier hit, with its 'use' form, in the fix-round instructions so the retry applies it rather than only logging a warning.",
+      "should_match": [],
+      "should_not_match": [],
+      "evidence": [
+        "SG-30",
+        "SG-38",
+        "SG-35",
+        "SG-42",
+        "SG-20"
+      ],
+      "expected_effect": "Known non-standard forms no longer reach human editors at Gate A or Gate B.",
+      "risk": "Retries may rewrite a few borderline prefer hits that were acceptable."
+    },
+    {
+      "kind": "manual",
+      "target": "templates/ (reel scene layouts)",
+      "title": "reel backgrounds jump between colours and a scene repeats the purity packshot",
+      "rationale": "In two runs, the reviewer said the reel's backgrounds jump orange → white → black → orange, so it feels pieced together. Scene 5 repeats the AS-002 packshot with only the product name or purity message, which adds no new information.",
+      "pattern": null,
+      "use": null,
+      "tier": null,
+      "text": "Give reel templates one background rhythm (e.g. orange for opening and CTA, one neutral colour for all fact scenes) instead of choosing a colour per scene. Drop the product-name-only packshot scene, or replace it with a scene that carries a new fact (variants, flavours, mixing).",
+      "should_match": [],
+      "should_not_match": [],
+      "evidence": [
+        "SG-27",
+        "SG-28",
+        "SG-47",
+        "SG-48"
+      ],
+      "expected_effect": "Higher QA-CRE-01 coherence scores on reels.",
+      "risk": "A stricter colour system limits variety. Removing a scene shortens the reel."
+    }
+  ],
+  "not_actionable": [
+    {
+      "signals": [
+        "SG-13",
+        "SG-14",
+        "SG-15",
+        "SG-16",
+        "SG-17",
+        "SG-18",
+        "SG-19"
+      ],
+      "reason": "Removing HC-01 from the plan is already covered by L-20261128-1731-02. The other edits are leftover JSON punctuation from that same removal."
+    },
+    {
+      "signals": [
+        "SG-29"
+      ],
+      "reason": "The F-017 one-off test was removed from the plan. The way it is presented is already covered by L-20261128-1731-01."
+    },
+    {
+      "signals": [
+        "SG-34"
+      ],
+      "reason": "A single label-style agreement edit ('Uvršten' → 'Uvršteno') whose direction depends on context. It's too ambiguous to turn into a rule."
+    },
+    {
+      "signals": [
+        "SG-02"
+      ],
+      "reason": "A one-off case mix-up after 'testira se'. Humans already accepted the corrected form."
+    },
+    {
+      "signals": [
+        "SG-39"
+      ],
+      "reason": "'na linku' → 'putem poveznice' was seen only once."
+    },
+    {
+      "signals": [
+        "SG-11"
+      ],
+      "reason": "Spaced hyphen used instead of an en dash, seen in one post only."
+    },
+    {
+      "signals": [
+        "SG-04",
+        "SG-08",
+        "SG-09",
+        "SG-24",
+        "SG-44",
+        "SG-22",
+        "SG-23"
+      ],
+      "reason": "Empty space, small or repeated packshots, plain hooks, alt-text colours and certification calques are already covered by L-20261127-1426-01/02, L-20261127-1500-02 and L-20261128-1746-02/03/04."
+    },
+    {
+      "signals": [
+        "SG-12"
+      ],
+      "reason": "Comment-goal image ending on a product fact is already covered by L-20261128-1731-06."
+    },
+    {
+      "signals": [
+        "SG-06",
+        "SG-10",
+        "SG-25",
+        "SG-45",
+        "SG-49"
+      ],
+      "reason": "Retry records only. Their causes are handled by the proposals above."
+    }
+  ]
+}

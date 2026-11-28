@@ -1,0 +1,105 @@
+# Competitor evidence for the benchmark demo (D41): Polleo Sport Hrvatska, @polleosport.hr.
+# Same lawful route as the brand's own evidence (S01 §5): captured by the author in a normal browser on
+# 2026-11-28 (~20:00 CET); the recipe never accesses Instagram automatically.
+#
+# - Why this competitor: described as the largest specialised chain of sports and healthy-nutrition stores, based in
+#   Zagreb, with stores in Zagreb, Zadar and Osijek and its own brand (1st Whey, 1st Bar, Creatine).
+# - Sample: the five newest posts (5–25 Nov) plus two of the three posts pinned to the top of the grid (Mar and Apr,
+#   the "Against Easy" campaign). The newest post (27 Nov, a second "VIJESTI" reel) was captured, but without its
+#   link, so it is left out.
+# - Every link was checked against its screenshot by the post time encoded in the link. Three posts are reels and are
+#   written as <account>/reel/ links (same post ID), because the recipe reads the format from the URL.
+# - Captions were transcribed from the screenshots by Claude (caption_source: transcribed, labelled ASSUMPTION);
+#   an emoji or a line break may differ. Post 01's caption is in English, as published.
+# - Privacy: the line naming the viewer's own contact ("X follows this") is painted over in 00_grid.
+
+captured_at: 2026-11-28
+profile_url: https://www.instagram.com/polleosport.hr/
+grid_file: 00_grid.png
+posts:
+  - file: 01.png   # carousel, collab with 5 accounts, 25 Nov
+    url: https://www.instagram.com/polleosport.hr/p/DgKQcVukVDb/
+    caption_source: transcribed
+    caption: |
+      30 of our products are now officially on the Cologne List®! 🏆
+
+      What does this mean for you?
+
+      1. You know exactly what you're taking: Every listed product is independently lab-tested for prohibited substances like anabolic steroids and stimulants.
+
+      2. Safer choice for tested athletes: Even trace contamination during production can cause a failed doping test - independent screening significantly lowers that risk.
+
+      3. Batch-by-batch transparency: You don't have to take our word for it. You can look up the exact batch of your product online before you even open the tub.
+
+      Swipe through to see the certified lineup 👉
+
+      #colognelist #thirdpartytested #backedbyscience #safesupplements #polleosport
+  - file: 02.png   # carousel, 24 Nov
+    url: https://www.instagram.com/polleosport.hr/p/DgH0j1WkTju/
+    caption_source: transcribed
+    caption: |
+      Što se zapravo krije iza našeg bestsellera? 🤔
+
+      Njegovo ime nije slučajno 1st – on je prvi izbor za do 24 g čistih proteina po porciji (iz koncentrata, izolata i hidrolizata), bez dodanog šećera i glutena.
+
+      A najbolje od svega: 13 okusa - od viralnog Dubai Chocolate do klasika!
+
+      Od praktične vrećice za torbu do zalihe za cijelu sezonu , pokrili smo sve (we got you)! 🙌
+
+      #whey #protein #1stwhey #bestseller #polleosport
+  - file: 03.png   # reel, with @veno_parasilovac, labelled by Instagram as made with AI, 20 Nov
+    url: https://www.instagram.com/polleosport.hr/reel/Df91y1-M7y3/
+    caption_source: transcribed
+    caption: |
+      EKSKLUZIVNO: Otkriven pravi motiv jutrošnje drame ispred Arena Centra! 🤯
+
+      Dok su građani napuštali centar, kamere su zabilježile nepoznatog muškarca u mirnom obilasku Polleo Sport poslovnice. Prema prvim informacijama, sve je povezano s potragom za šopingom bez gužve uoči Black Fridaya.
+
+      Ostaje otvoreno pitanje kakve je to Black Friday popuste Polleo Sport pripremio kad se zbog njih poduzimaju ovakve mjere?🤔
+
+      #blackfriday #discounts #superdeals #store #polleosport
+  - file: 04.png   # carousel, 19 Nov
+    url: https://www.instagram.com/polleosport.hr/p/Df6qmWQjEpi/
+    caption_source: transcribed
+    caption: |
+      Bivši dolaze i odlaze. Proteinske čokoladice ostaju. 💪💗
+
+      #proteinbar #exboyfriend #firstchoice #healthysnack #polleosport
+  - file: 05.png   # carousel, giveaway with @cinestarcinemas_hr and @znanje.hr, 5 Nov
+    url: https://www.instagram.com/polleosport.hr/p/DfWvftQMTng/
+    caption_source: transcribed
+    caption: |
+      Priča o Rockyju nije priča o sreći - to je priča o radu, odricanju i odbijanju lakšeg puta. Upravo zato smo s ovom pričom posebno povezani: ona u svakom detalju živi naš Against Easy mindset.
+
+      U suradnji s @cinestarcinemas_hr i @znanje.hr , nagrađujemo 2 sretna dobitnika paketom koji spaja vrhunsku borbu na platnu i against easy lifestyle!
+
+      Svaki dobitnik osvaja:
+      ➡️2x ulaznica za ekskluzivnu pretpremijeru filma 'Ja sam Rocky'
+      ➡️Knjigu 'Koraci' :Autobiografija – Sylvester Stallone
+      ➡️Polleo Sport poklon paket
+
+      Kako sudjelovati?
+      1. Zaprati profile: @polleosport.hr , @cinestarcinemas_hr i @znanje.hr
+      2. U komentar označi koga vodiš na pretpremijeru.
+      3. Lajkaj ovu objavu.
+
+      Pobjednike izvlačimo u ponedjeljak, 09.11. Sretno!😊
+
+      Pravila giveawaya nalaze se u opisu profila.
+
+      #giveaway #againsteasy #rocky #polleosport
+  - file: 06.png   # reel, pinned ("Against Easy" campaign), 24 Apr
+    url: https://www.instagram.com/polleosport.hr/reel/DXhLWnfjFUI/
+    caption_source: transcribed
+    caption: |
+      Dok drugi spavaju - on je već na treningu. 6 ujutro. Prije posla. Prije svega. Ne slavimo savršenstvo. Slavimo one koji se pojave kad je najteže.💪
+
+      #againsteasy
+  - file: 07.png   # reel, pinned ("Against Easy" campaign), 20 Mar
+    url: https://www.instagram.com/polleosport.hr/reel/DWHI-aGjOVH/
+    caption_source: transcribed
+    caption: |
+      Lako je ostati u trenirci i upaliti Netflix nakon faksa. Teže se presvući i otići na trening kad te čekaju rokovi i neprospavane noći.
+      Ali ti ne tražiš lakši put. Ti znaš da se karakter gradi tamo gdje komfor prestaje. Ti biraš Against Easy.💪
+
+      #againsteasy

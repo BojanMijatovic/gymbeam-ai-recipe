@@ -119,6 +119,8 @@ def main() -> int:
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--out", type=Path, default=ROOT / "dist" / "gymbeam-ai-recipe.zip")
     ap.add_argument("--max-mb", type=float, default=20)
+    ap.add_argument("--extra-run", type=Path, action="append", default=[],
+                    help="another run folder to ship as well, e.g. the competitor benchmark (analysis + plan)")
     a = ap.parse_args()
     run = a.run.resolve()
     with tempfile.TemporaryDirectory() as tmp:
@@ -129,6 +131,8 @@ def main() -> int:
             (stage / rel).unlink(missing_ok=True)
         shrink_instagram(stage)
         copy_run(run, stage)
+        for extra in a.extra_run:
+            copy_run(extra.resolve(), stage)
         unlink_internal_docs(stage)
         pdf = ROOT / "submission" / "recipe_overview.pdf"  # git-ignored until final; shipped from the working tree
         if pdf.exists():

@@ -34,6 +34,10 @@ EVOLUTION = [
     ("typography_fixed.jpg", "Poslije: veći prored, nijedan znak nije odrezan"),
     ("final_v1_p3_reel.jpg", "Završno pokretanje, prva verzija reela: hook obećava „3 činjenice“, a ekran broji 01, 1–3, 02 — 3,0/5"),
     ("final_v2_p3_reel.jpg", "Nakon treće sesije učenja i D37: jedno numeriranje 01–03, lista s točkama — 3,7/5"),
+    ("final2_p2_before.jpg", "Isporučeno pokretanje, Gate B: AI je na slici napisao „Osam okusa i verzija bez okusa – bez sladila "
+                             "i aroma“, kao da cijeli asortiman nema sladila (okusi imaju steviju); naslov bez glagola"),
+    ("final2_p2_after.jpg", "Nakon ljudske izmjene teksta na slici (D40): točna tvrdnja, naslov riječima samog brenda; "
+                            "objava ponovno iscrtana i provjerena — 4,0/5, bez napomena"),
 ]
 LEARN_STATUS = {"validated": "✅ provjereno u kodu", "rejected": "⛔ odbijeno u kodu", "manual": "🛠 ručna promjena",
                 "applied": "✔ primijenjeno"}

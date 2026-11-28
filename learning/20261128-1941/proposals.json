@@ -1,0 +1,396 @@
+{
+  "ai": true,
+  "corpus_size": 195,
+  "created_at": "2026-11-28T19:42:04+01:00",
+  "effects": [
+    {
+      "after": "6/9 posts",
+      "before": "2/3 posts",
+      "checks": [
+        "QA-CRE-01"
+      ],
+      "id": "L-20261127-1426-01",
+      "title": "packshot too small, frames leave large empty areas"
+    },
+    {
+      "after": "4/6 posts",
+      "before": "2/3 posts",
+      "checks": [
+        "QA-CRE-01"
+      ],
+      "id": "L-20261127-1426-02",
+      "title": "cover hook is plain and doesn't name the product or the reader's payoff"
+    },
+    {
+      "after": "5/6 posts",
+      "before": "3/3 posts",
+      "checks": [
+        "QA-LNG-03"
+      ],
+      "id": "L-20261127-1500-01",
+      "title": "wrong declension of 'Whey' with an added -j-"
+    },
+    {
+      "after": "4/6 posts",
+      "before": "2/3 posts",
+      "checks": [
+        "QA-CRE-01"
+      ],
+      "id": "L-20261127-1500-02",
+      "title": "same packshot in the same position on every slide or scene"
+    },
+    {
+      "after": "0/6 posts",
+      "before": "2/6 posts",
+      "checks": [
+        "QA-TRU-05"
+      ],
+      "id": "L-20261128-1731-01",
+      "title": "one-off test presented as per-batch or as part of another test"
+    },
+    {
+      "after": "—",
+      "before": "—",
+      "checks": [],
+      "id": "L-20261128-1731-02",
+      "title": "authorised health claim attached to the plan without a request"
+    },
+    {
+      "after": "5/6 posts",
+      "before": "6/6 posts",
+      "checks": [
+        "QA-LNG-03"
+      ],
+      "id": "L-20261128-1731-04",
+      "title": "clitic 'se' placed after the adverb in 'neovisno se testira'"
+    },
+    {
+      "after": "—",
+      "before": "—",
+      "checks": [],
+      "id": "L-20261128-1731-06",
+      "title": "comment-goal image ends on a product fact instead of the comment prompt"
+    },
+    {
+      "after": "3/3 posts",
+      "before": "5/6 posts",
+      "checks": [
+        "QA-LNG-03"
+      ],
+      "id": "L-20261128-1746-02",
+      "title": "calque-like phrasing for certifications"
+    },
+    {
+      "after": "2/3 posts",
+      "before": "4/6 posts",
+      "checks": [
+        "QA-CRE-01"
+      ],
+      "id": "L-20261128-1746-03",
+      "title": "alt text names background or text colours that don't match the render"
+    },
+    {
+      "after": "2/3 posts",
+      "before": "4/6 posts",
+      "checks": [
+        "QA-CRE-01"
+      ],
+      "id": "L-20261128-1746-04",
+      "title": "reel opening frame is a topic label instead of a concrete fact"
+    }
+  ],
+  "not_actionable": [
+    {
+      "reason": "Removing HC-01 from the plan is already covered by L-20261128-1731-02. The other edits are leftover JSON punctuation from that same removal.",
+      "signals": [
+        "SG-13",
+        "SG-14",
+        "SG-15",
+        "SG-16",
+        "SG-17",
+        "SG-18",
+        "SG-19"
+      ]
+    },
+    {
+      "reason": "The F-017 one-off test was removed from the plan. The way it is presented is already covered by L-20261128-1731-01.",
+      "signals": [
+        "SG-29"
+      ]
+    },
+    {
+      "reason": "A single label-style agreement edit ('Uvršten' → 'Uvršteno') whose direction depends on context. It's too ambiguous to turn into a rule.",
+      "signals": [
+        "SG-34"
+      ]
+    },
+    {
+      "reason": "A one-off case mix-up after 'testira se'. Humans already accepted the corrected form.",
+      "signals": [
+        "SG-02"
+      ]
+    },
+    {
+      "reason": "'na linku' → 'putem poveznice' was seen only once.",
+      "signals": [
+        "SG-39"
+      ]
+    },
+    {
+      "reason": "Spaced hyphen used instead of an en dash, seen in one post only.",
+      "signals": [
+        "SG-11"
+      ]
+    },
+    {
+      "reason": "Empty space, small or repeated packshots, plain hooks, alt-text colours and certification calques are already covered by L-20261127-1426-01/02, L-20261127-1500-02 and L-20261128-1746-02/03/04.",
+      "signals": [
+        "SG-04",
+        "SG-08",
+        "SG-09",
+        "SG-24",
+        "SG-44",
+        "SG-22",
+        "SG-23"
+      ]
+    },
+    {
+      "reason": "Comment-goal image ending on a product fact is already covered by L-20261128-1731-06.",
+      "signals": [
+        "SG-12"
+      ]
+    },
+    {
+      "reason": "Retry records only. Their causes are handled by the proposals above.",
+      "signals": [
+        "SG-06",
+        "SG-10",
+        "SG-25",
+        "SG-45",
+        "SG-49"
+      ]
+    }
+  ],
+  "proposals": [
+    {
+      "evidence": [
+        "SG-03",
+        "SG-21"
+      ],
+      "evidence_checks": [
+        "QA-LNG-03"
+      ],
+      "expected_effect": "Fewer QA-LNG-03 proofreading failures on the Cologne List / antidoping test slides, because the code check catches the form first.",
+      "id": "L-20261128-1941-01",
+      "kind": "language_rule",
+      "pattern": "\\banti[- ]doping\\w*",
+      "rationale": "QA flagged 'anti-doping test' in two runs. Standard Croatian uses the adjective 'antidopinški', with the prefix written closed.",
+      "risk": "Low. It could match a quoted English brand or list name containing 'anti-doping'; Cologne List itself is not affected.",
+      "should_match": [
+        "anti-doping laboratorijski test",
+        "anti-doping test (Cologne List)"
+      ],
+      "should_not_match": [
+        "Neovisni laboratorijski antidopinški test iz 2026. proveden je na varijanti bez okusa.",
+        "Uvršteno na Cologne List®."
+      ],
+      "source": "AI",
+      "status": "rejected",
+      "target": "rules/croatian_language.yaml",
+      "text": null,
+      "tier": "prefer",
+      "title": "English-style compound 'anti-doping'",
+      "use": "antidopinški (npr. antidopinški laboratorijski test)",
+      "validation": [
+        "would block 3 approved text(s), e.g. „3️⃣ Laboratorijski je testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List)“"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-36",
+        "SG-37",
+        "SG-46",
+        "SG-26"
+      ],
+      "evidence_checks": [
+        "QA-LNG-03"
+      ],
+      "expected_effect": "The QA-LNG-01 code check catches the phrase, so it should stop reaching Gate B edits and the QA-LNG-03 proofreading.",
+      "id": "L-20261128-1941-02",
+      "kind": "language_rule",
+      "pattern": "\\bpogod(no|nost) za vegane\\b",
+      "rationale": "In two runs, people rewrote 'Pogodno za vegane' as 'Pogodan je za vegane' because it must agree with the product (masculine). In another post, QA flagged 'pogodnost za vegane' as the wrong word: it means a perk, not suitability.",
+      "risk": "A label-style neuter use with a neuter subject (e.g. 'pakiranje') could be valid, so the tier stays prefer.",
+      "should_match": [
+        "Pogodno za vegane jer kreatin nije životinjskog podrijetla.",
+        "Pogodno za vegane – kreatin nije životinjskog podrijetla.",
+        "pogodnost za vegane"
+      ],
+      "should_not_match": [
+        "Pogodan je za vegane jer kreatin nije životinjskog podrijetla. 🌱",
+        "Prikladan je za vegane – kreatin nije životinjskog podrijetla."
+      ],
+      "source": "AI",
+      "status": "rejected",
+      "target": "rules/croatian_language.yaml",
+      "text": null,
+      "tier": "prefer",
+      "title": "neuter 'Pogodno za vegane' / 'pogodnost za vegane' in running copy",
+      "use": "Pogodan je za vegane / prikladan za vegane",
+      "validation": [
+        "would block 4 approved text(s), e.g. „200 mesh · pogodno za vegane“"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-30",
+        "SG-31",
+        "SG-32",
+        "SG-07",
+        "SG-39"
+      ],
+      "evidence_checks": [
+        "QA-LNG-03"
+      ],
+      "expected_effect": "Fewer QA-LNG-03 failures and Gate B headline edits about product or flavour names.",
+      "id": "L-20261128-1941-03",
+      "kind": "prompt_rule",
+      "pattern": null,
+      "rationale": "People replaced 'Koji okus Just Wheya prvi?' with 'Just Whey: koji okus prvi isprobavate?'. QA flagged 'Wheyja' and undeclined names after a noun ('serija 100% Kreatin – GymBeam', 'varijanti zelena jabuka'). Brand names don't decline well, and flavour names need a link word.",
+      "risk": "Headlines may all fall into the 'Name: question' pattern. Nouns may sometimes be used without a full verb.",
+      "should_match": [],
+      "should_not_match": [],
+      "source": "AI",
+      "status": "validated",
+      "target": "prompts/production/copy.md",
+      "text": "Keep brand and product names in the nominative: front them in headlines ('Just Whey: koji okus prvi isprobavate?') and write questions as full sentences with a verb. In running copy, link names with 'proizvoda' ('serija proizvoda 100% Kreatin') and link flavours with 's okusom' plus the genitive ('varijanta s okusom zelene jabuke'). Never place a nominative name directly after another noun.",
+      "tier": null,
+      "title": "product and flavour names inflected awkwardly or left undeclined",
+      "use": null,
+      "validation": [
+        "prompt exists, no template syntax, not a duplicate"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-33",
+        "SG-01",
+        "SG-05",
+        "SG-40"
+      ],
+      "evidence_checks": [
+        "QA-CRE-01",
+        "QA-TRU-05"
+      ],
+      "expected_effect": "Fewer QA-TRU-05 scope issues and Gate B rewrites of variant facts.",
+      "id": "L-20261128-1941-04",
+      "kind": "prompt_rule",
+      "pattern": null,
+      "rationale": "'Osam okusa i verzija bez okusa – bez sladila i aroma' could be read as saying all flavours are sweetener-free, and a person rewrote it with a relative clause. Placing facts next to each other also blurred their scope on the HPLC/creatinine slides.",
+      "risk": "Sentences get slightly longer. That conflicts a little with short on-image text.",
+      "should_match": [],
+      "should_not_match": [],
+      "source": "AI",
+      "status": "validated",
+      "target": "prompts/production/copy.md",
+      "text": "When a fact applies to only one variant or one test, tie it grammatically to that variant with a relative clause ('verzija bez okusa, koja nema sladila ni aroma'). Never attach it with a dash, colon or 'i' after a list, where it could be read as covering every item.",
+      "tier": null,
+      "title": "variant-specific fact readable as applying to the whole range",
+      "use": null,
+      "validation": [
+        "prompt exists, no template syntax, not a duplicate"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-30",
+        "SG-38",
+        "SG-35",
+        "SG-42",
+        "SG-20"
+      ],
+      "evidence_checks": [
+        "QA-LNG-01"
+      ],
+      "expected_effect": "Known non-standard forms no longer reach human editors at Gate A or Gate B.",
+      "id": "L-20261128-1941-05",
+      "kind": "manual",
+      "pattern": null,
+      "rationale": "'Wheyja' reached Gate A in a plan title even though a language rule for it exists, so the list is not applied to plan text. QA warned about 'neovisno se testira' as a prefer form, but the copy was delivered unchanged and a person had to fix it at Gate B.",
+      "risk": "Retries may rewrite a few borderline prefer hits that were acceptable.",
+      "should_match": [],
+      "should_not_match": [],
+      "source": "AI",
+      "status": "manual",
+      "target": "qa/ (QA-LNG-01 runner and fix-round input)",
+      "text": "Run the QA-LNG-01 Croatian language list on plan fields (concept titles, key messages, headline drafts) before Gate A. Include every prefer-tier hit, with its 'use' form, in the fix-round instructions so the retry applies it rather than only logging a warning.",
+      "tier": null,
+      "title": "language-list hits skip plan text and prefer warnings are not fixed in retries",
+      "use": null,
+      "validation": [
+        "needs a developer (template, layout or code); the tool does not apply it"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-27",
+        "SG-28",
+        "SG-47",
+        "SG-48"
+      ],
+      "evidence_checks": [
+        "QA-CRE-01"
+      ],
+      "expected_effect": "Higher QA-CRE-01 coherence scores on reels.",
+      "id": "L-20261128-1941-06",
+      "kind": "manual",
+      "pattern": null,
+      "rationale": "In two runs, the reviewer said the reel's backgrounds jump orange → white → black → orange, so it feels pieced together. Scene 5 repeats the AS-002 packshot with only the product name or purity message, which adds no new information.",
+      "risk": "A stricter colour system limits variety. Removing a scene shortens the reel.",
+      "should_match": [],
+      "should_not_match": [],
+      "source": "AI",
+      "status": "manual",
+      "target": "templates/ (reel scene layouts)",
+      "text": "Give reel templates one background rhythm (e.g. orange for opening and CTA, one neutral colour for all fact scenes) instead of choosing a colour per scene. Drop the product-name-only packshot scene, or replace it with a scene that carries a new fact (variants, flavours, mixing).",
+      "tier": null,
+      "title": "reel backgrounds jump between colours and a scene repeats the purity packshot",
+      "use": null,
+      "validation": [
+        "needs a developer (template, layout or code); the tool does not apply it"
+      ]
+    },
+    {
+      "evidence": [
+        "SG-34"
+      ],
+      "evidence_checks": [],
+      "expected_effect": "the generator is warned before a human has to fix it again",
+      "id": "L-20261128-1941-07",
+      "kind": "language_rule",
+      "pattern": "\\bUvršten\\b",
+      "rationale": "A human replaced „Uvršten“ with „Uvršteno“ at Gate B; QA did not flag it.",
+      "risk": "may be a style choice, not a language rule",
+      "should_match": [
+        "Uvršten na Cologne List®"
+      ],
+      "should_not_match": [],
+      "source": "code",
+      "status": "rejected",
+      "target": "rules/croatian_language.yaml",
+      "tier": "prefer",
+      "title": "prefer „Uvršteno“",
+      "use": "Uvršteno",
+      "validation": [
+        "would block 4 approved text(s), e.g. „100% Kreatin – GymBeam uvršten je na Cologne List®.“"
+      ]
+    }
+  ],
+  "runs": [
+    "20261127-1233_gymbeam-hr",
+    "20261128-1701_gymbeam-hr",
+    "20261128-1849_gymbeam-hr"
+  ],
+  "session": "20261128-1941",
+  "summary": "Most of the problems are Croatian language issues the generator keeps repeating. These are the English-style 'anti-doping', the neuter 'Pogodno za vegane' in running copy, and undeclined or awkwardly declined product and flavour names. Human editors fixed several of them, including one form ('neovisno se testira') that QA had flagged only as a warning. Fact-scope wording that blurs which variant a fact applies to also recurs, as do reel backgrounds that jump between colours. Packshot size, empty space and the health claim in the plan already have earlier fixes."
+}
