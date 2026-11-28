@@ -50,6 +50,7 @@ _SPACED_HYPHEN = re.compile(r"(?<=\w) - (?=\w)")     # 'limun - limeta' → 'lim
 _SEP = re.compile(r" ([·•–—|]) ")                    # a separator never starts a line
 _NUM_WORD = re.compile(r"(?<![\d.,])(\d{1,3}) (?=\*?[^\W\d_])")  # a short number stays with the word it counts
 _ONE_LETTER = re.compile(r"(?<![\w.])([sSuUiIaAoOkKzZvV]) (?=\*?\w)")  # "s kokosom": a one-letter word never ends a line
+_MARK_NAME = re.compile(r"(?<=\b[A-Z][\w-]) (?=[A-Z][\w-]*[®™])|(?<=[a-z]) (?=[A-Z][\w-]*[®™])")  # "Cologne List®" stays on one line
 _NUM_LABEL = re.compile(r"^\s*\d{1,2}\s*$")
 _COUNT_WORDS = {"dva": 2, "dvije": 2, "tri": 3, "četiri": 4, "pet": 5, "šest": 6, "sedam": 7}
 _PROMISE = re.compile(r"\b(\d{1,2}|dva|dvije|tri|četiri|pet|šest|sedam)\s+"
@@ -93,6 +94,7 @@ def typeset(sd: dict) -> dict:
         s = _SEP.sub("\u00a0\\1 ", s)
         s = _NUM_WORD.sub("\\1\u00a0", s)
         s = _ONE_LETTER.sub("\\1\u00a0", s)
+        s = _MARK_NAME.sub("\u00a0", s)
         return _INTRA_HYPHEN.sub("\u2011", s)
 
     out = dict(sd)

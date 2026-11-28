@@ -110,7 +110,7 @@ def test_typeset_keeps_separators_and_counts_on_their_line():
     from recipe.phases.production import typeset
 
     out = typeset({"headline": "Cologne List® · HPLC · IFS", "sub": "Kreatin: 3 činjenice", "items": ["Limun - limeta"]})
-    assert out["headline"] == "Cologne List® · HPLC · IFS"   # no line can start with '·'
+    assert out["headline"] == "Cologne List® · HPLC · IFS"   # no line can start with '·'; the ® name stays whole
     assert out["sub"] == "Kreatin: 3 činjenice"                    # '3' can't end a line alone
     assert out["items"] == ["Limun – limeta"]                       # spaced hyphen → en dash
 
@@ -500,3 +500,35 @@ def test_caption_range_is_measured_from_the_brands_own_captions():
     posts = [{"caption": "x" * n, "is_collab": False} for n in lengths] + [{"caption": "y" * 2000, "is_collab": True}]
     assert caption_range(posts) == (150, 450)                                  # partners' captions do not count
     assert caption_range(posts[:5]) is None                                    # too few to measure: keep the analysis's
+
+
+def test_a_fact_value_cannot_claim_more_suitability_than_its_quote():
+    from recipe.phases.research import value_within_quote
+
+    assert value_within_quote("pogodno za vegane; nije životinjskog podrijetla",
+                              "Kreatin nije životinjskog podrijetla") == "Kreatin nije životinjskog podrijetla"
+    assert value_within_quote("pogodno za vegane", "Proizvod je pogodan za vegane") == "pogodno za vegane"
+    assert value_within_quote("200 mesh", "Mikronizirani 200 mesh") == "200 mesh"        # no suitability claim: unchanged
+
+
+def test_a_trademarked_name_never_breaks_across_lines():
+    from recipe.phases.production import typeset
+
+    out = typeset({"headline": "Uvršteno na *Cologne List®*", "items": ["Uvršteno na Cologne List®"]})
+    assert "Cologne List®" in out["headline"] and out["items"] == ["Uvršteno na Cologne List®"]
+    assert typeset({"headline": "Testirano metodom HPLC"})["headline"] == "Testirano metodom HPLC"
+
+
+def test_ai_caption_findings_settled_only_when_their_text_is_gone():
+    from recipe.phases.qa import settle_caption_findings
+
+    row = {"check": "QA-TRU-05", "severity": "major", "passed": False, "message": "other claim issues", "target": "copy",
+           "details": ["caption.body[3]: goes beyond F-031 ('100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane.')",
+                       "slide6.items[5]: same ('Pogodno za vegane')"]}
+    edited = "100 % mikronizirani kreatin monohidrat (200 mesh). Kreatin nije životinjskog podrijetla."
+    out = settle_caption_findings(row, edited)
+    assert out["superseded"] == [row["details"][0]] and out["details"] == [row["details"][1]] and not out["passed"]
+    lng = {"check": "QA-LNG-03", "severity": "minor", "passed": False, "message": "proofreading (minor)", "target": "copy",
+           "details": ["caption.cta: 'da vam provjera bude pri ruci' → 'kako bi vam provjera bila pri ruci' (da + present)"]}
+    assert settle_caption_findings(lng, "Spremite objavu kako bi vam provjera bila pri ruci!")["passed"] is True
+    assert settle_caption_findings(lng, "Spremite objavu da vam provjera bude pri ruci!")["passed"] is False   # still there

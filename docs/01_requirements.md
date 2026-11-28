@@ -22,7 +22,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
-| R-05 | MUST | Study Instagram posts: tone, audience, topics, style, colours, depiction of products and people. | `03_brand_analysis.md` (sections per dimension) | done (`runs/20261128-1701_gymbeam-hr/03_brand_analysis.md`, 15 posts) |
+| R-05 | MUST | Study Instagram posts: tone, audience, topics, style, colours, depiction of products and people. | `03_brand_analysis.md` (sections per dimension) | done (`runs/20261128-2123_gymbeam-hr/03_brand_analysis.md`, 15 posts) |
 | R-06 | MUST | Use official website / webshop / catalogue / other relevant sources for facts. | `02_sources/` cache + `facts.json` | done |
 | R-07 | MUST | Cite concrete links and examples that support conclusions. | Every analysis claim links to a source ID in `facts.json` / post URL | done |
 | R-08 | MUST | Clearly distinguish verified data from assumptions; list unavailable sources. | Status labels `VERIFIED / ASSUMPTION / UNAVAILABLE` on every fact; "Unavailable sources" section | done |
@@ -66,12 +66,12 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 | ID | Type | Requirement | Planned evidence | Status |
 |---|---|---|---|---|
-| R-24 | MUST | Three finished posts: media files + texts, with format, goal and short justification. | `delivery/objava_N_<format>/` + `delivery/README.md` | done (`runs/20261128-1701_gymbeam-hr`) |
+| R-24 | MUST | Three finished posts: media files + texts, with format, goal and short justification. | `delivery/objava_N_<format>/` + `delivery/README.md` | done (`runs/20261128-2123_gymbeam-hr`, final run 3) |
 | R-25 | MUST | Attach the Instagram profile, sources used, and input references needed for repetition. | `delivery/sources.md`, `inputs/` | done (15-post evidence, D35) |
 | R-26 | MUST | The recipe actually used: prompts or code (+ app link if any). State starting prompt/command, tools & models, settings, required human actions. | Repo README "Quick start", `prompts/`, `.env.example`, "Human actions" section | done |
 | R-27 | MUST | Recipe must not depend on an unsubmitted conversation or unexplained manual edits. | All prompts versioned in repo; every manual step documented; manual edits logged in `manifest.json` | done |
 | R-28 | MUST | Short PDF (~1–2 pages): how to run & configure, phase overview, key decisions, result verification, limitations. | `submission/recipe_overview.pdf` (spec: [10_specs/S08_submission.md](10_specs/S08_submission.md)) | done (final PDF, 2 pages, ≤ 1,000 words) |
-| R-29 | MUST | PDF states time spent (active work separated from generation waiting) and one concrete example of own refinement of an AI suggestion. | Time split derived from session timestamps + pipeline manifest ([S08 §1](10_specs/S08_submission.md)); refinement example = a **real edit made by the author** at Gate A/B in the demo run (stored diff); backup: health-claim correction ([05](05_health_claims_compliance.md) §4) | done (time from session logs; refinement = the author's Gate B edit of P2's on-image text) |
+| R-29 | MUST | PDF states time spent (active work separated from generation waiting) and one concrete example of own refinement of an AI suggestion. | Time split derived from session timestamps + pipeline manifest ([S08 §1](10_specs/S08_submission.md)); refinement example = a **real edit made by the author** at Gate A/B in the demo run (stored diff); backup: health-claim correction ([05](05_health_claims_compliance.md) §4) | done (time from session logs; refinement = the author's Gate A and Gate B edits in final run 3: one-off lab tests kept out of P1's per-batch claims, the reel's hook) |
 | R-30 | MUST | No API keys, passwords or secrets. For code, include an example config without keys. | `.env.example`; `.gitignore` covers `.env`; pre-submission secret scan | done |
 | R-31 | MUST | State what may vary between runs and what is needed to re-run. Expectation: comparable quality, brand identity, goals met — not identical pixels/text. | README + PDF section "Reproducibility: what varies / what's required" | done |
 

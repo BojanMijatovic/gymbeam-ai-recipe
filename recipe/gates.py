@@ -109,7 +109,8 @@ def approve_posts(ctx: RunContext, edit_post: str | None, edit_slides: str | Non
         raise GateError("The editor exited with an error, so nothing was recorded.")
     diff = _diff(original, caption)
     write_text_atomic(ctx.path("05_posts", edit_post, "caption.edits.diff"), diff or "(no changes)\n")
-    edits = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+    edits = [e for e in ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+             if not (e["post"] == edit_post and e.get("kind", "caption") == "caption")]   # the diff is cumulative
     edits.append({"post": edit_post, "diff": f"05_posts/{edit_post}/caption.edits.diff"})
     ctx.manifest.record_gate("B_posts", "edited", edits=edits)
     return "edited"

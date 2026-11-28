@@ -21,6 +21,7 @@ from recipe.render.engine import Renderer
 from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.schemas.qa import ReviewOutput
 from recipe.settings import run_rules
+from recipe.textnorm import normalise
 from recipe.util import dump_json, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
 FORMAT_WORD = {"reel": "reel", "carousel": "karusel", "image": "slika"}
@@ -515,8 +516,34 @@ def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
         fresh = [r.to_dict() for r in code_checks_on_edited_caption(ctx, shared, plan[entry["id"]])]
         for r in fresh:
             r["message"] += " (re-checked on the caption edited at Gate B)"
-        entry["results"] = fresh + [r for r in entry["results"] if r["check"] in AI_CHECKS]
-        entry["status"] = status_of([checks.CheckResult(**r) for r in entry["results"]])
+        caption = ctx.path("05_posts", entry["id"], "caption.txt").read_text(encoding="utf-8")
+        ai_rows = [settle_caption_findings(r, caption) for r in entry["results"] if r["check"] in AI_CHECKS]
+        entry["results"] = fresh + ai_rows
+        entry["status"] = status_of([checks.CheckResult(**{k: v for k, v in r.items() if k != "superseded"})
+                                     for r in entry["results"]])
+
+
+_QUOTED = (re.compile(r"\('(.+)'\)$"), re.compile(r"^[^:]+: '(.+?)' → "))   # TRU-05 text / LNG-03 span
+
+
+def settle_caption_findings(row: dict, caption: str) -> dict:
+    """An AI finding about the caption whose quoted text no longer appears in the caption edited at Gate B is settled
+    by that edit: it moves to `superseded`, and a row left with no finding passes. A finding without a quote, or whose
+    quote is still there, stays (the AI review saw the AI's caption, not the edited one)."""
+    if row["passed"] or not row.get("details"):
+        return row
+    norm = normalise(caption).lower()
+    keep, gone = [], []
+    for d in row["details"]:
+        if not d.lower().startswith("caption."):
+            keep.append(d)
+            continue
+        quote = next((m.group(1) for p in _QUOTED if (m := p.search(d))), None)
+        (gone if quote and normalise(quote).lower().rstrip(".") not in norm else keep).append(d)
+    if not gone:
+        return row
+    return {**row, "details": keep, "superseded": gone, "passed": not keep,
+            "message": row["message"] + f" — {len(gone)} caption finding(s) settled by the Gate B caption edit (diff)"}
 
 
 def deliver(ctx: RunContext, shared: dict | None = None) -> list[Path]:

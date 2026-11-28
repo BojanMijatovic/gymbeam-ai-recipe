@@ -152,4 +152,9 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-28 | 18:47–19:12 | Pre-submission fixes (D38, D39), final run 2 to Gate A, author's Gate A edits | 0:25 |
 | 2026-11-28 | 19:12–19:28 | On-image edits at Gate B (D40) and their follow-ups; Gate B edits; competitor benchmark built (D41) | 0:16 |
 | 2026-11-28 | 19:28–19:51 | Competitor evidence (author's screenshots, Polleo Sport) and benchmark run; fifth learning session; docs for the delivered run | 0:23 |
-| | | **Total wall time so far** | **9:36** |
+| 2026-11-28 | 19:51–20:15 | Second independent review (6/10), its claims verified; the author decides to rework the posts | 0:24 |
+| 2026-11-28 | 20:15–20:39 | D42: the brand's headline idiom, photo cover, product on every slide, captions within the brand's length, 12–15 s reel, reviewer with the feed; credibility fixes | 0:24 |
+| 2026-11-28 | 20:39–21:05 | Unattended dry run 1 and its fixes (keyword colour, carousel rhythm, 2 × 2 board, dark reel with motion); learning -03/-04/-05 applied with the author; D43 publishing slots | 0:26 |
+| 2026-11-28 | 21:05–21:23 | Unattended dry run 2; caption range measured from the brand's captions; plan visual direction limited to template layouts; Croatian flavour names | 0:18 |
+| 2026-11-28 | 21:23–21:55 | Final run 3 with the author at Gate A (test scope, photo cover) and Gate B (P1 on-image text and caption, the reel's hook, label agreement); delivery; fixtures; clean-room check from a fresh clone | 0:32 |
+| | | **Total wall time so far** | **11:40** |

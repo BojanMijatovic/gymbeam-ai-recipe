@@ -44,6 +44,11 @@ EVOLUTION = [
     ("d42_dryrun_after.jpg", "D42, prvo pokretanje bez ljudi: AI je sam izabrao naslovnicu sa službenom fotografijom i "
                              "označio ključne riječi; velika slova s jednom istaknutom riječju kao u feedu brenda, proizvod "
                              "na svakom slajdu, izmjenični slajdovi, tamni reel s narančastim pozivom"),
+    ("final3_gateb_before.jpg", "Završno pokretanje 3, AI prije Gate B: tekst ispod naslova vratio je jednokratne testove iz "
+                                "2026. koje je autor uklonio na Gate A (kreatinin ispod HPLC-a je QA označio kao veću grešku); "
+                                "završni naslov ne odgovara popisu; uvod reela je etiketa"),
+    ("final3_gateb_after.jpg", "Nakon autorovih izmjena na Gate B: samo naslovi na slajdovima 2 i 3, „Provjereno – ukratko“, "
+                               "jedan rod u cijelom karuselu, uvod reela je pitanje iz koncepta (ocjena uvoda 2 → 3)"),
 ]
 # enum values shown in Croatian (the page is for the brand's Croatian team; plan texts stay as written)
 GOAL_LABEL = {"education": "edukacija", "saves": "spremanja", "comments": "komentari", "reactions": "reakcije",

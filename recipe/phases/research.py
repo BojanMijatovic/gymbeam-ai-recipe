@@ -43,6 +43,19 @@ def _dedupe_key(value: str) -> str:
 
 
 # ---------------------------------------------------------------------------- registries
+# A suitability claim in a fact's value must be in its quote (final run 3: the extraction wrote „pogodno za vegane“
+# for the quote „Kreatin nije životinjskog podrijetla“; the page never says vegan). Otherwise the value is the quote.
+SUITABILITY = re.compile(r"vegan\w*|vegetarij\w*|gluten\w*|laktoz\w*|halal|košer|keto\b|bez\s+šećera|bez\s+alergen\w*",
+                         re.IGNORECASE)
+
+
+def value_within_quote(value: str, quote: str) -> str:
+    claimed = {m.group(0).lower() for m in SUITABILITY.finditer(value or "")}
+    if claimed and not all(c in (quote or "").lower() for c in claimed):
+        return normalise(quote)
+    return value
+
+
 class Registry:
     def __init__(self, run_dir: Path, attributes: dict):
         self.run_dir = run_dir
@@ -68,6 +81,7 @@ class Registry:
             self.dropped.append({"reason": "quote not found in source", "source": source_id,
                                  "attribute": attribute, "quote": quote[:200]})
             return None
+        value = value_within_quote(value, quote)
         key = (subject, attribute, _dedupe_key(value))
         if any((f.subject, f.attribute, _dedupe_key(f.value)) == key for f in self.facts):
             return None  # duplicate
