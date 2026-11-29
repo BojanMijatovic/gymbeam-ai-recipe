@@ -12,6 +12,8 @@ from datetime import UTC, date
 from pathlib import Path
 from statistics import mean
 
+from PIL import Image, ImageDraw, ImageFont
+
 from recipe import gates
 from recipe.context import RunContext
 from recipe.llm import call_llm
@@ -20,7 +22,7 @@ from recipe.qa import checks
 from recipe.render.engine import Renderer
 from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.schemas.qa import ReviewOutput
-from recipe.settings import run_rules
+from recipe.settings import TEMPLATES_DIR, run_rules
 from recipe.textnorm import normalise
 from recipe.util import dump_json, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
 
@@ -271,6 +273,33 @@ def suggested_slots(posts: list[dict], times: dict | None) -> dict[str, dict]:
     return out
 
 
+def posts_overview(rows: list[tuple[str, list[Path]]], dest: Path, height: int = 360) -> Path:
+    """Every slide and reel scene in one image, a row per post: the delivery at a glance (the README shows it)."""
+    gap, pad, label_h = 12, 24, 44
+    font = ImageFont.truetype(str(TEMPLATES_DIR / "fonts" / "Inter-Variable.ttf"), 26)
+    scaled: list[tuple[str, list[Image.Image]]] = []
+    for label, paths in rows:
+        ims = []
+        for path in paths:
+            with Image.open(path) as im:
+                rgb = im.convert("RGB")
+            ims.append(rgb.resize((round(rgb.width * height / rgb.height), height), Image.Resampling.LANCZOS))
+        scaled.append((label, ims))
+    width = max(sum(i.width for i in ims) + gap * (len(ims) - 1) for _, ims in scaled) + 2 * pad
+    sheet = Image.new("RGB", (width, pad + len(scaled) * (label_h + height + pad)), "white")
+    draw = ImageDraw.Draw(sheet)
+    y = pad
+    for label, ims in scaled:
+        draw.text((pad, y), label, fill="#222222", font=font)
+        x, y = pad, y + label_h
+        for thumb in ims:
+            sheet.paste(thumb, (x, y))
+            x += thumb.width + gap
+        y += height + pad
+    sheet.save(dest, "JPEG", quality=82, optimize=True)
+    return dest
+
+
 def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     brief = read_json(ctx.path("01_brief.json"))
     plan = shared["plan"]
@@ -292,7 +321,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
               "**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, "
               "sources" + (", a profile preview" if brief.get("instagram_grid")
                            and (ctx.run_dir / brief["instagram_grid"]).exists() else "")
-              + " and how the recipe improved over its development runs.",
+              + " and how the recipe improved over its development runs. At a glance: `pregled_objava.jpg` "
+                "(every slide and reel scene).",
               "", "The plan as approved at Gate A (concepts and rationale, written before the posts were made): "
                   "`pages/plan.html`.", ""]
     if slots:
@@ -301,6 +331,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
                    "settings → Accessibility), add in-app music to the reel, and on the comments post reply to the "
                    "first comments.", ""]
     files: list[Path] = []
+    overview: list[tuple[str, list[Path]]] = []
     for i, post in enumerate(plan["posts"], 1):
         src = ctx.path("05_posts", post["id"])
         folder = out / f"objava_{i}_{FORMAT_WORD[post['format']]}"
@@ -310,6 +341,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
         for f in render["files"] + ["caption.txt"]:
             shutil.copy2(src / f, folder / f)
             files.append(folder / f)
+        overview.append((f"Objava {i} · {FORMAT_WORD[post['format']]}", review_images(post, src, render)))
         copy = read_json(src / "copy.json")
         readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
@@ -355,6 +387,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     from recipe.viewer import build_viewer
 
     viewer = build_viewer(ctx.run_dir, out, folders, slots)
+    files.append(posts_overview(overview, out / "pregled_objava.jpg"))
     return files + [viewer] + [out / n for n in ("README.md", "sources.md", "inputs.md", "qa_summary.md", "run_summary.md")]
 
 

@@ -214,6 +214,8 @@ def test_delivered_run_replays_offline(tmp_path, monkeypatch):
         assert (folder / "caption.txt").is_file() and any(folder.glob("*.png")), folder.name
     assert len(list(delivery.glob("objava_*"))) == len(plan["posts"])
     assert '<details class="evo-list">' in (delivery / "index.html").read_text(encoding="utf-8")  # history folded
+    with Image.open(delivery / "pregled_objava.jpg") as sheet:  # every slide and reel scene, a row per post
+        assert sheet.width > 1000 and sheet.height > 3 * 360, sheet.size
 
     # 4. The command line on a run outside the repository (this temporary folder): status, and delivery rebuilt.
     runner = CliRunner()

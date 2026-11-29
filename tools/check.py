@@ -7,7 +7,8 @@
 2. mypy: the type check configured in pyproject.toml (code, tools and tests).
 3. pytest: the unit tests, the provider tests against a fake `claude`, and the end-to-end replay of the
    delivered run (tests/test_e2e.py).
-4. Secret scan: in a git checkout, of the files a commit would take (tracked, plus new files that are not ignored).
+4. Links: every relative link in the Markdown files points to a file that exists.
+5. Secret scan: in a git checkout, of the files a commit would take (tracked, plus new files that are not ignored).
    The package scans its own contents again when it is built (tools/package.py).
 
 Stops at the first step that fails; the exit code is that step's.
@@ -15,14 +16,18 @@ Stops at the first step that fails; the exit code is that step's.
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.package import secret_hits  # noqa: E402
+
+LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
 
 def step(title: str, cmd: list[str]) -> None:
@@ -42,12 +47,35 @@ def commit_candidates() -> list[Path] | None:
     return [ROOT / name for name in res.stdout.decode("utf-8").split("\0") if name]
 
 
+def broken_links(files: Iterable[Path], root: Path) -> list[str]:
+    """Relative Markdown links (and images) that point to nothing. Code blocks are skipped; web, mail and
+    in-page anchor links are not checked."""
+    bad = []
+    for md in files:
+        if md.suffix != ".md" or not md.is_file():
+            continue
+        text = re.sub(r"```.*?```", "", md.read_text(encoding="utf-8"), flags=re.S)
+        for m in LINK.finditer(text):
+            target = m.group(1)
+            path = target.split("#")[0].split("?")[0]
+            if not re.match(r"(https?:|mailto:|#)", target) and path and not (md.parent / path).exists():
+                bad.append(f"{md.relative_to(root)}: {target}")
+    return bad
+
+
 def main(pytest_args: list[str]) -> int:
     step("ruff", [sys.executable, "-m", "ruff", "check", "."])
     step("mypy", [sys.executable, "-m", "mypy"])
     step("pytest", [sys.executable, "-m", "pytest", *pytest_args])
-    print("\n== secret scan", flush=True)
     files = commit_candidates()
+    print("\n== links", flush=True)
+    markdown = files if files is not None else [p for p in ROOT.rglob("*.md") if ".venv" not in p.parts]
+    bad = broken_links(markdown, ROOT)
+    if bad:
+        print("✗ broken links:\n  " + "\n  ".join(bad))
+        return 1
+    print(f"{sum(1 for f in markdown if f.suffix == '.md')} Markdown files, no broken relative link")
+    print("\n== secret scan", flush=True)
     if files is None:
         print("not a git checkout: skipped (the package was scanned when it was built)")
     else:

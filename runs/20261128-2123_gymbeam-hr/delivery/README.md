@@ -2,7 +2,7 @@
 
 Instagram: https://www.instagram.com/gymbeamhr/ · Run: `20261128-2123_gymbeam-hr`
 
-**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, sources, a profile preview and how the recipe improved over its development runs.
+**Start here:** open `index.html` in a browser — the three posts in a phone frame, captions, QA, sources, a profile preview and how the recipe improved over its development runs. At a glance: `pregled_objava.jpg` (every slide and reel scene).
 
 The plan as approved at Gate A (concepts and rationale, written before the posts were made): `pages/plan.html`.
 
