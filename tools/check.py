@@ -48,6 +48,14 @@ def commit_candidates() -> list[Path] | None:
     return [ROOT / name for name in res.stdout.decode("utf-8").split("\0") if name]
 
 
+SKIPPED_DIRS = {".venv", "node_modules", ".next"}  # dependencies and builds, never the project's own docs
+
+
+def markdown_files(root: Path) -> list[Path]:
+    """The project's Markdown files outside a git checkout (the unpacked ZIP), without dependencies and builds."""
+    return [p for p in root.rglob("*.md") if not SKIPPED_DIRS.intersection(p.relative_to(root).parts)]
+
+
 def broken_links(files: Iterable[Path], root: Path) -> list[str]:
     """Relative Markdown links (and images) that point to nothing. Code blocks are skipped; web, mail and
     in-page anchor links are not checked."""
@@ -70,7 +78,7 @@ def main(pytest_args: list[str]) -> int:
     step("pytest", [sys.executable, "-m", "pytest", *pytest_args])
     files = commit_candidates()
     print("\n== links", flush=True)
-    markdown = files if files is not None else [p for p in ROOT.rglob("*.md") if ".venv" not in p.parts]
+    markdown = files if files is not None else markdown_files(ROOT)
     bad = broken_links(markdown, ROOT)
     if bad:
         print("✗ broken links:\n  " + "\n  ".join(bad))

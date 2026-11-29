@@ -41,6 +41,16 @@ def test_broken_relative_links_are_found(tmp_path):
     assert broken_links([page], tmp_path) == ["README.md: docs/missing.png", "README.md: docs/gone.md"]
 
 
+def test_outside_git_the_link_check_reads_the_projects_docs_not_its_dependencies(tmp_path):
+    """In the unpacked ZIP, after `pnpm install`, web/node_modules holds thousands of third-party READMEs."""
+    from tools.check import markdown_files
+
+    for name in ("README.md", "docs/a.md", "web/node_modules/pkg/README.md", ".venv/lib/x.md", "web/.next/y.md"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("# x\n", encoding="utf-8")
+    assert sorted(str(p.relative_to(tmp_path)) for p in markdown_files(tmp_path)) == ["README.md", "docs/a.md"]
+
+
 def test_gmail_blocked_file_types_are_found(tmp_path):
     """The ZIP goes by e-mail and Gmail refuses .js/.mjs (and more) even inside a ZIP (docs/15_web_app.md)."""
     from tools.package import blocked_files
