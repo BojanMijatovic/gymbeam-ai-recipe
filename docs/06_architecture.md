@@ -32,7 +32,7 @@ From [02_task_analysis.md](02_task_analysis.md) §3, applied:
 | 2 | **Research** | `01_brief.json`, IG screenshots + `posts.yaml` (human-provided) | Fetches webshop pages (respecting `robots.txt`); downloads packshots + logo; transcribes IG screenshots (no automated Instagram access); extracts palette; caches everything with timestamps; builds fact store; loads claims allow/denylists | `02_sources/` (raw snapshots), `facts.json`, `instagram_posts.json`, `assets/` (+ hashes) | Light (fact extraction, screenshot transcription) |
 | 3 | **Analysis** | `02_sources/`, `facts.json`, `instagram_posts.json`, IG screenshots | Analyses tone, audience, topics, visual style, colours, product & people depiction; labels each finding `VERIFIED / ASSUMPTION / UNAVAILABLE` with source links; derives brand tokens | `03_brand_analysis.md`, `brand_tokens.json` (colours, fonts, address form, hashtag set, CTA patterns, do/don't) | **Yes** (text + vision) |
 | 4 | **Plan** | Analysis, tokens, facts, claims lists, brief goals | Proposes 3 posts: goal, format, concept, rationale grounded in findings, products, fact/claim IDs to use, success metric | `04_plan.json` + `04_plan.md` → **Gate A** | **Yes** |
-| 5 | **Production** | Approved plan, tokens, assets, facts | Per post: writes Croatian copy (caption + on-image text) with fact/claim IDs; writes slide specs (art direction); renders PNG / MP4 from templates (image provider for backgrounds: deferred) | `05_posts/P<n>/` (media, `caption.txt`, `copy.json`, `spec.json`, `render.json`, prompts used) | **Yes** (copy, art direction) + code (render) |
+| 5 | **Production** | Approved plan, tokens, assets, facts | Per post, one AI call writes the Croatian copy (caption + on-image text) with fact/claim IDs and picks a template per slide or scene (D19); code lays out and renders PNG / MP4 from the templates (image provider for backgrounds: deferred) | `05_posts/P<n>/` (media, `caption.txt`, `copy.json`, `render.json`; the prompts in the run's `prompts/`) | **Yes** (copy, template choice) + code (layout, render) |
 | 6 | **QA & Delivery** | `05_posts/`, facts, claims lists, tokens | Runs automated checks + vision rubric; regenerates failing parts (bounded retries); compiles delivery package and report | `06_qa_report.md`, `delivery/` → **Gate B** | **Yes** (review) + code (checks) |
 
 ---
@@ -53,48 +53,57 @@ Research is split from analysis on purpose: collecting and verifying evidence (m
 
 ```
 runs/<YYYYMMDD-HHMM>_<brand-slug>/    # run ID format: S00 §1
-├── manifest.json            # run metadata: versions, providers, models, timings, gates, retries
+├── manifest.json            # versions, settings, providers; per phase the input/output hashes and every AI call (prompt version, model, tokens, cost estimate); gates, human actions
+├── inputs/, rules_snapshot/ # the brief, the screenshots and the rules exactly as this run used them
 ├── 01_brief.json
-├── 02_sources/              # raw HTML/text snapshots + fetch log
-├── assets/                  # packshots, logo (originals + sha256)
-├── facts.json
-├── instagram_posts.json     # transcribed from human-provided screenshots
-├── 03_brand_analysis.md
-├── brand_tokens.json
-├── 04_plan.json
-├── 04_plan.md
-├── 05_posts/
-│   ├── P1/  (reel.mp4, cover.png, caption.txt, copy.json, spec.json, render.json, prompts/) — frames deleted after encoding
-│   ├── P2/  (slide_01.png … slide_0N.png, caption.txt, copy.json, spec.json, render.json, prompts/)
-│   └── P3/  (image.png, caption.txt, copy.json, spec.json, render.json, prompts/)
-├── 06_qa_report.md
-└── delivery/                # final package: objava_1_<format>/ … + README (format, goal, rationale) + sources.md
+├── 02_sources/              # raw HTML/text snapshots, images, index.json (fetch log)
+├── assets/                  # packshots, lifestyle photos, logo (originals + sha256)
+├── facts.json               # facts with verbatim quotes verified on the saved pages
+├── instagram_posts.json     # from the human-provided screenshots and captions
+├── competitor_posts.json    # the competitors' evidence; empty unless the brief names competitors (D41)
+├── palette_candidates.json, font_candidates.json, 03_stats.json   # measured by code
+├── 03_analysis.json, 03_brand_analysis.md, brand_tokens.json
+├── 04_plan.json, 04_plan.md # the AI's plan; Gate A adds 04_plan.approved.json and, after an edit, 04_plan.edits.diff
+├── prompts/, llm_responses/ # every prompt exactly as sent, every structured AI response
+├── 05_posts/                # formats as in the delivered run
+│   ├── P1/  (slide_01.png … slide_06.png, caption.txt, copy.json, render.json)
+│   ├── P2/  (image.png, caption.txt, copy.json, render.json)
+│   └── P3/  (reel.mp4, cover.png, caption.txt, copy.json, render.json) — frames deleted after encoding
+│            after a Gate B edit a post also keeps the AI's versions (copy.ai.json, caption.ai.txt) and the diffs (*.edits.diff); justification.md is optional
+├── 06_qa_report.json, 06_qa_report.md
+└── delivery/                # final package (S06 §6): index.html, objava_<n>_<format>/, README.md, pregled_objava.jpg, raspored_objava.ics, sources.md …
 ```
 
-## 4. Repository layout (planned)
+## 4. Repository layout
+
+The layout as built (it was planned here before the build).
 
 ```
 .
 ├── README.md                # quick start, phases, human actions, reproducibility notes
-├── .env.example             # provider switches, empty key slots
-├── recipe.yaml              # non-secret settings: models, effort, retries, thresholds
-├── pyproject.toml
+├── RUN_IN_CLAUDE_CODE.md    # for reviewers who work inside Claude Code
+├── .env.example             # provider switch, empty key slot
+├── recipe.yaml              # non-secret settings: model, effort per task, retries, thresholds
+├── pyproject.toml, uv.lock  # dependencies; Python 3.12 pinned in .python-version
 ├── inputs/
-│   └── gymbeam-hr/          # brief.yaml (all brand-specific inputs), instagram/ screenshots + posts.yaml
-├── prompts/                 # versioned prompt templates, one per phase/task
-├── templates/               # HTML/CSS templates for image, carousel slide, reel frames
-├── rules/                   # claims allowlist/denylist, language rules, IG specs
-├── recipe/                  # Python package
-│   ├── cli.py
+│   └── gymbeam-hr/          # brief.yaml (all brand-specific inputs), instagram/ screenshots + posts.yaml, competitors/
+├── prompts/                 # versioned prompt templates, one per AI task
+├── templates/               # HTML/CSS templates for the image, carousel slides and reel scenes; Inter font
+├── rules/                   # claims allowlist/denylist, Croatian language rules, fact vocabulary
+├── recipe/                  # Python package: cli.py, pipeline.py, gates.py, learn.py, viewer.py, …
 │   ├── phases/              # brief, research, analysis, plan, production, qa
-│   ├── providers/           # llm (claude_cli, anthropic_api), image (none, gemini, openai, manual)
+│   ├── providers/           # claude_cli, stub (anthropic_api: not built, D17)
 │   ├── render/              # html→png, frames→mp4
-│   ├── qa/                  # checks
+│   ├── qa/                  # code checks
 │   └── schemas/             # pydantic models for every phase output
-├── runs/                    # runs (not in git); the delivered run ships in the ZIP
-├── tests/
-├── docs/                    # this documentation
-└── submission/              # PDF + packaging
+├── runs/                    # one folder per run; the delivered and the benchmark run are committed (the offline replay needs the delivered one, D51)
+├── learning/                # learning sessions and the ledger of applied changes (S09)
+├── tests/                   # unit tests, the provider against a fake `claude`, the offline replay; fixtures/llm/
+├── tools/                   # check.py, build_pdf.py, package.py, time_report.py, calibrate.py
+├── submission/              # the PDF and its template
+├── spike/                   # the `claude -p` spike (S07 §2)
+├── .github/workflows/       # CI: checks.yml
+└── docs/                    # this documentation
 ```
 
 ## 5. CLI
@@ -112,15 +121,15 @@ recipe run --brief … --auto-approve                   # unattended run for rev
 
 - A phase is **done** when its output exists *and* validates against its schema.
 - `manifest.json` records, per phase: input file hashes, output hashes, prompt version, model, start/end time.
-- If an upstream output changes (hash differs), downstream phases are marked **stale** and re-run on `--from`.
+- `--from <phase>` re-runs that phase and every phase after it. Detecting stale phases automatically from the hashes is deferred ([S08 §5](10_specs/S08_submission.md)).
 - Human edits at gates are saved as files (not in memory) and their diff is logged → satisfies "no unexplained manual edits" (R-27).
 
 ## 7. Providers
 
 | Interface | Implementations | Default |
 |---|---|---|
-| `LLMProvider` (text + vision, structured output) | `claude_cli` (subprocess `claude -p`); `anthropic_api` (Python SDK — experimental, untested) | `claude_cli` |
-| `ImageProvider` (backgrounds only — never product/logo/text) | `none` in MVP; deferred: `higgsfield` (first candidate, still and video backgrounds, API or MCP — D34), `gemini`, `openai`, `manual` | `none` |
+| `LLMProvider` (text + vision, structured output) | `claude_cli` (subprocess `claude -p`); `stub` (replays recorded AI responses, no AI); `anthropic_api` designed in [S07 §3](10_specs/S07_llm_provider.md), not built: no key to test it, and selecting it stops with a clear message (D17) | `claude_cli` |
+| `ImageProvider` (backgrounds only — never product/logo/text) | not built (D34); first candidate `higgsfield` (still and video backgrounds, API or MCP), also considered `gemini`, `openai`, `manual` | — |
 
 ## 8. Human actions (expected)
 

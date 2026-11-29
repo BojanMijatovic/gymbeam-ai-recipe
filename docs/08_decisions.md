@@ -15,7 +15,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 ### D2 — Text/vision AI via Claude Code headless (`claude -p`), Anthropic API as fallback
 - **Status:** Accepted (2026-11-27) — `claude -p … --output-format json` returned `OK` in a plain terminal; auth via claude.ai Max subscription
 - **Context:** No API keys, zero budget. Task names Claude Code as an acceptable environment.
-- **Decision:** `LLM_PROVIDER=claude_cli` by default; `anthropic_api` behind the same interface, labelled **experimental, untested** (no key available to test it — D17).
+- **Decision:** `LLM_PROVIDER=claude_cli` by default; `anthropic_api` behind the same interface, labelled **experimental, untested** (no key available to test it — D17). In the end it was not built: selecting it stops with a clear message.
 - **Rejected:** API-only (no key available); prompt-package-only without code (user chose code; weaker on resumability and QA).
 - **Consequences:**
   - Reviewers need Claude Code *or* an Anthropic key.
@@ -77,7 +77,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Rejected:** Remotion (adds Node toolchain + licence considerations).
 
 ### D11 — Delivery as GitHub repository and ZIP
-- **Status:** Accepted (2026-11-27)
+- **Status:** Accepted (2026-11-27); reversed by D53: the public repository is the submission, and a ZIP of the same commit goes with the e-mail
 - **Context:** Task accepts GitHub or ZIP.
 - **Decision:** ZIP attached to the e-mail is the guaranteed path (a private repo is unreadable to reviewers without an invite); GitHub repo as an optional extra; example run included in both. Details: [10_specs/S08_submission.md](10_specs/S08_submission.md).
 
@@ -499,6 +499,7 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Evidence:** the two unattended runs' QA reports are in `docs/evolution/unattended_runs/`.
   - **CI:** `RECIPE_REQUIRE_E2E` turns a skipped replay into a failure.
   - **Submission:** the public repository link replaces the ZIP. The task accepts GitHub code, and the PDF header links the repository.
+    - *Amended at submission (2026-11-29):* the e-mail also carries a ZIP of the same commit (`tools/package.py`), so a reviewer needs no git. The repository stays the reference.
   - **Authorship (README and PDF):** "Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates."
   - **P1 at Gate B (the author's edits, three AI re-reviews):**
     - The cover became „4 provjere *prije kupnje* kreatina“, with the product name as its label instead of a second "kupnju".
@@ -568,7 +569,7 @@ Architecture Decision Records in short form. Each decision states context, the c
     - P3 3.83 with one major, its look (brand fit and hook 3);
     - every review covers the published caption.
 
-### D57 — The third AI review's findings, and where re-reviewing stops
+### D57 — The seventh AI review's findings, and where re-reviewing stops
 - **Status:** Accepted (2026-11-29, after the seventh independent AI review: 7/10, posts 5)
 - **Context:**
   - The task asks for the models; neither the README nor the PDF named them.

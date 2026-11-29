@@ -69,9 +69,11 @@ Vision tasks (images on disk) additionally:
 - (d) `--restricted` and/or `--setting-sources` still work with the subscription login, and whether user-level `CLAUDE.md` still loads (measure input tokens);
 - (e) whether a child `claude -p` started with `CLAUDECODE` removed from its environment runs cleanly — only if it does is this used, and it is documented.
 
-## 3. Fallback provider — `anthropic_api` (experimental, untested)
+## 3. Fallback provider — `anthropic_api` (designed, not built)
 
-For reviewers with an Anthropic API key instead of Claude Code. Implemented with the official `anthropic` Python SDK (code written against the SDK docs at build time). **The author has no API key, so this path cannot be tested; it is built only if time allows and is labelled "experimental, untested" in the README and PDF** (D17).
+**Status: not built in this version.** The author has no API key, so this path could not be tested; `LLM_PROVIDER=anthropic_api` stops with a clear message that points to `claude_cli`, and the README and PDF say it is not built (D17). The design below is for the next version.
+
+For reviewers with an Anthropic API key instead of Claude Code: to be written with the official `anthropic` Python SDK, against the SDK docs at build time.
 
 | Concern | Setting |
 |---|---|
@@ -93,7 +95,7 @@ Default for **every** task is `claude-opus-5-5`. A cheaper model (e.g. `claude-s
 
 | Task | Phase | Vision | Effort (initial) | Why this effort |
 |---|---|---|---|---|
-| `research.extract_facts` | 2 | — | low | Extraction with verbatim quotes; verified by code anyway |
+| `research.extract_facts` | 2 | — | low; **medium** since D50 | Extraction with verbatim quotes; verified by code anyway. At low effort it missed the sentences that explain a fact (D50) |
 | `analysis.visual` | 3 | ✅ | medium | Observations per screenshot (incl. post type and visible counts) |
 | `analysis.synthesis` | 3 | — | high | Judgement across many inputs; drives everything downstream |
 | `plan.generate` | 4 | — | high | Strategic choices + grounding constraints |
@@ -102,7 +104,7 @@ Default for **every** task is `claude-opus-5-5`. A cheaper model (e.g. `claude-s
 
 Effort values are starting points. Tuning rule: lower effort only if the QA pass rate and rubric scores do not drop on the demo run; raise it where QA keeps failing.
 
-**Expected load per full run (estimate, measured in the demo run):** ≈ 15–20 LLM calls (2 fact extractions, 2–3 visual batches, 1 synthesis, 1 plan, 3 copy, 3 art direction, 3 reviews, plus retries) and ≈ 450 rendered reel frames. Reviewers on a smaller subscription can run with `--model sonnet` to use less of their plan; the README states the expected time and usage.
+**Load per full run (measured):** 21–23 AI calls in each of the three unattended runs ([unattended_runs/](../evolution/unattended_runs/)). The delivered run made 46: 2 fact extractions, 5 visual batches, 1 synthesis, 2 plan calls (one repair round), 4 copy calls (one retry) and 32 reviews, most of them re-reviews after the author's Gate B edits. There is no separate art-direction call: the copy call picks each slide's template, and code does the layout (D19). A reel of 12–15 s at 30 fps renders up to 450 frames. Reviewers on a smaller subscription can run with `--model sonnet` to use less of their plan; the README states the expected time and usage.
 
 ## 5. Cost & time reference
 

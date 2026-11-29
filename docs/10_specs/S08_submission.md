@@ -33,11 +33,11 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 | Item | Rule |
 |---|---|
 | Repo | git, small commits; `README.md` with Quick start (≤ 10 lines), phases, human actions, config, reproducibility notes |
-| Included | code, `prompts/`, `templates/`, `rules/`, `recipe.yaml`, `.env.example`, `README.md`, `RUN_IN_CLAUDE_CODE.md`, `inputs/gymbeam-hr/` (brief, logo, **normalised JPG screenshots**, `posts.yaml`), one complete example run `runs/<demo-id>/`, `delivery/`, `submission/`, `learning/` (sessions + ledger), and from `docs/`: `00_task/`, 01, 03, 04, 05, 06, 08, `10_specs/`, `11_rules/`, 13 + `evolution/` |
-| Excluded | `.env`, `.venv/`, caches, `__pycache__/`, other runs, OS files, original PNG screenshots, reel frame folders, internal planning docs (`docs/02`, `07`, `09`, `12`) |
-| ZIP | `gymbeam-ai-recipe.zip` built by a script from a clean `git archive` + the example run; the script **fails above 20 MB** and prints the largest files. Rendered media that `delivery/` holds byte for byte ship once (a `MEDIA_IN_DELIVERY.txt` note in each `05_posts/P<n>/` lists them); the final package is 15.2 MB |
-| Download link | Ready by Saturday as a fallback if the ZIP is too large for e-mail: a public GitHub repo (after the secret scan) or a cloud-storage link |
-| GitHub | **The submission (D53):** the public repository holds the code, the delivered run and the PDF; the task accepts GitHub code. The ZIP is no longer built (`tools/package.py` stays for a ZIP on request) |
+| Included | everything in the commit (`git archive HEAD`): code, `tests/` with the recorded AI responses, `tools/`, `.github/`, `prompts/`, `templates/`, `rules/`, `recipe.yaml`, `.env.example`, `README.md`, `RUN_IN_CLAUDE_CODE.md`, `inputs/gymbeam-hr/` (the briefs, **normalised JPG screenshots** with `posts.yaml`, the competitor's evidence), `submission/` (the PDF), `learning/` (sessions + ledger), `spike/`, and `docs/` without the internal notes: the index, `00_task/`, 01, 03, 04, 05, 06, 08, `10_specs/`, `11_rules/`, 13, 14 + `evolution/`. The runs come from the working tree: the delivered run with its `delivery/`, and the competitor-benchmark run (`--extra-run`) |
+| Excluded | everything git ignores (`.env`, `.venv/`, caches, `__pycache__/`, OS files), other runs, original PNG screenshots, reel frame and review-frame folders, render intermediates (`05_posts/P<n>/html/`), internal planning docs (`docs/02`, `07`, `09`, `12`; links to them become plain text) |
+| ZIP | `gymbeam-ai-recipe.zip` built by `tools/package.py`; the script runs the secret scan, **fails above 20 MB** and prints the size (and the largest files when it is too large). Rendered media that `delivery/` holds byte for byte ship once (a `MEDIA_IN_DELIVERY.txt` note in each `05_posts/P<n>/` lists them); the submitted package is ≈ 19.4 MB, 455 files |
+| Download link | The public GitHub repository (D53); `tools/check.py` runs the secret scan on every push (D52) |
+| GitHub | **The submission (D53):** the public repository holds the code, the delivered run and the PDF; the task accepts GitHub code. A ZIP of the same commit goes with the e-mail as well, so a reviewer needs no git (the author's choice at submission, 2026-11-29) |
 | `RUN_IN_CLAUDE_CODE.md` | Short instructions for a reviewer working inside Claude Code: open a normal terminal for `recipe run` (nested-session guard), or follow the documented workaround if the spike (S07 §2 item e) proves one; where the example run and prompts are to read without running anything |
 | README requirements | Claude Code (subscription login) — or an API key for the experimental path; `uv`; ffmpeg; expected run time and number of LLM calls; `--model sonnet` option for smaller plans |
 
@@ -51,7 +51,7 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 
 1. Fresh clone (or unzip) into a new temp directory.
 2. Follow the README **literally** — no knowledge from this project.
-3. `uv sync` → `uv run playwright install chromium` → `uv run tools/check.py`: ruff, the tests including the offline end-to-end replay of the delivered run (D51), and the secret scan. Then `recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` with the stub, which fetches the live pages.
+3. `uv sync` → `uv run playwright install chromium` → `uv run tools/check.py`: ruff, mypy, the tests including the offline end-to-end replay of the delivered run (D51), the link check and the secret scan (outside a git checkout, such as the unpacked ZIP, the scan is skipped: the package scans itself when it is built). Then `recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` with the stub, which fetches the live pages.
 4. Pass criteria: 3 posts produced; all QA blockers pass; delivery package complete; no undocumented step was needed.
 5. Record wall time, waiting time, and observed differences from the example run → feeds PDF §5–6.
 
@@ -74,6 +74,6 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 
 - [ ] To: the address in the task PDF · Subject: "AI recept — GymBeam HR (@gymbeamhr) — <author name>"
 - [ ] Body (≤ 10 lines): what is attached, how to run in 3 lines, where the three posts are (`delivery/`, open `index.html` first), time spent
-- [ ] Attachments: `recipe_overview.pdf` and the repository link (D53)
+- [ ] With the e-mail: `recipe_overview.pdf`, the repository link (D53) and `gymbeam-ai-recipe.zip` of the same commit
 - [ ] Secret scan passed; clean-room test passed
 - [ ] Sent before Sunday 2026-11-29 20:00 CET (internal target)

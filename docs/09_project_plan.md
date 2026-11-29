@@ -35,7 +35,7 @@ The specs describe the full design. The **MVP** is what must work by Sunday; def
 
 | Area | MVP (build now) | Deferred |
 |---|---|---|
-| Providers | `claude_cli` | `anthropic_api` (experimental, untested); all image providers (first candidate researched: Higgsfield, D34) |
+| Providers | `claude_cli` | `anthropic_api` (not built: no key to test it, D17); all image providers (first candidate researched: Higgsfield, D34) |
 | Phase 1 | `brief.yaml` validation; interactive prompts for required fields; screenshot normalisation (JPG, 1080 px) | Full 16-question flow with upload helpers |
 | Phase 2 | Webshop fetch (robots, cache), JSON-LD/og parsing, LLM fact extraction + quote verification, conflicts, image download + hashes, logo detection, Instagram records from `posts.yaml`, palette (Pillow quantise on logo, packshots, screenshots), claims snapshot | Font discovery from site CSS (MVP: font set in tokens with an open-licence fallback) |
 | Phase 3 | Code statistics, `analysis.visual` (incl. counts from screenshots), synthesis, `brand_tokens.json`, Markdown report | Automatic contrast *adjustment* (MVP: check + warn) |
@@ -93,7 +93,7 @@ Drop in this order — the core is never cut:
 |---|---|---|
 | Q1 | Budget for an image API or ~5 € API credit to test the `anthropic_api` path? | No — both stay deferred/experimental |
 | Q2 | Post 1: creatine reel or Just Whey reel? | Decide at Gate A after the full analysis |
-| Q3 | GitHub repo, ZIP, or both? | Resolved: ZIP guaranteed, GitHub optional (D11) |
+| Q3 | GitHub repo, ZIP, or both? | Resolved: both. First the ZIP was the guaranteed path (D11); since D53 the public repository is the submission, and the e-mail carries a ZIP of the same commit |
 | Q4 | Is a native Croatian speaker available for a final read-through? | No — automated language QA + author read-through |
 | Q5 | Mention in submitted docs that no native Croatian proofreader is available? | Applied: the risk is described generically (LLM drift); no personal details in submitted docs — the author may change this |
 | Q6 | Which 1–2 accounts or posts are real inspirations for the demo brief? | Author fills `inspirations` in `brief.yaml` (S01 §4) |
@@ -158,3 +158,5 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-28 | 21:05–21:23 | Unattended dry run 2; caption range measured from the brand's captions; plan visual direction limited to template layouts; Croatian flavour names | 0:18 |
 | 2026-11-28 | 21:23–21:55 | Final run 3 with the author at Gate A (test scope, photo cover) and Gate B (P1 on-image text and caption, the reel's hook, label agreement); delivery; fixtures; clean-room check from a fresh clone | 0:32 |
 | | | **Total wall time so far** | **11:40** |
+
+This hand log ends on 2026-11-28 at 21:55. The time for both days, including 2026-11-29, is measured from the Claude Code session logs by `tools/time_report.py` (the author's active time and the AI generation and waiting time; a pause counts as author time for at most 30 minutes, the rest as time away). The PDF gives the totals.

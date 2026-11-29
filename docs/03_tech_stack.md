@@ -35,15 +35,15 @@ What we will use, why, and what we rejected. Detailed per-component specs: [10_s
 
 **Default: Claude Code headless mode (`claude -p`).** The pipeline calls the `claude` CLI as a subprocess with a prompt file and structured-output instructions. It uses the author's existing Claude subscription login → **no API key, no extra cost**.
 
-**Fallback: Anthropic API** (`ANTHROPIC_API_KEY`) through the official Python SDK — for reviewers who have a key but not Claude Code. **Experimental and untested**: the author has no API key, so this path is labelled as such everywhere and is built only if time allows (D17).
+**Fallback: Anthropic API** (`ANTHROPIC_API_KEY`) through the official Python SDK — for reviewers who have a key but not Claude Code. **Not built in this version** (D17): the author has no API key to test it. Selecting it stops with a clear message that points to `claude_cli`; the design is in [S07 §3](10_specs/S07_llm_provider.md).
 
-Both sit behind one interface (`LLM_PROVIDER=claude_cli | anthropic_api`), so prompts and phase code are identical regardless of provider.
+Providers sit behind one interface (`LLM_PROVIDER=claude_cli | stub`; `anthropic_api` would plug in there), so prompts and phase code are identical regardless of provider.
 
 Used for:
+- Fact extraction from the product pages (code verifies every quote)
 - Brand analysis (text + screenshots via vision)
 - Content planning
-- Croatian copywriting (captions, on-slide text)
-- Art direction (slide specs: layout, hierarchy, which asset, which tokens)
+- Croatian copywriting (captions, on-slide text), with the template for each slide or scene (D19; the layout itself is code)
 - QA review (vision rubric on rendered images, language review)
 
 Model choice: `claude-opus-5-5` for every task, effort set per task (decision D12; table in [10_specs/S07_llm_provider.md](10_specs/S07_llm_provider.md) §4). Pinned in `recipe.yaml`, resolved ID recorded in `manifest.json`.
@@ -178,12 +178,12 @@ Libraries: `httpx` (HTTP), `beautifulsoup4` + `lxml` (parsing — widely known, 
 | Templates | `Jinja2` |
 | Packaging / env | `uv` with Python **3.12** pinned (`.python-version`) — most mature wheel coverage; the system Python 3.14 is not used |
 | Tests | `pytest` for QA checks and schema validation |
-| Versioning & delivery | git → private GitHub repo and/or ZIP |
+| Versioning & delivery | git → public GitHub repository (D53) + a ZIP of the same commit with the e-mail |
 
-### Planned `.env.example` (no secrets)
+### `.env.example` (no secrets)
 
 ```dotenv
-# Text/vision provider: claude_cli (default, uses local Claude Code login) | anthropic_api (experimental, untested)
+# Text/vision provider: claude_cli (default, uses local Claude Code login) | anthropic_api (not built, D17) | stub (replays recorded responses, no AI)
 LLM_PROVIDER=claude_cli
 ANTHROPIC_API_KEY=
 ```

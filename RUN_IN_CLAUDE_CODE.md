@@ -12,9 +12,9 @@ Claude Code can still help you **inside** its session with everything that does 
 | Task | Command (safe inside Claude Code) |
 |---|---|
 | Inspect a run | `uv run recipe status --run runs/<run-id>` |
-| Run the rule self-tests | `uv run pytest -q` |
-| Run the whole pipeline without AI (replays recorded responses) | `LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` |
-| Read the example run | `runs/<example-run>/` — `04_plan.md`, `06_qa_report.md`, `delivery/README.md`, `prompts/` (every prompt exactly as sent), `llm_responses/` |
+| Run every check offline: ruff, mypy, all tests (among them the replay of the delivered run), links, secret scan | `uv run tools/check.py` |
+| Run the whole pipeline without AI (replays recorded AI responses; fetches the live pages) | `LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` |
+| Read the delivered run | `runs/20261128-2123_gymbeam-hr/` — `04_plan.md`, `06_qa_report.md`, `delivery/README.md`, `prompts/` (every prompt exactly as sent), `llm_responses/` |
 
 ## Why not bypass the guard?
 

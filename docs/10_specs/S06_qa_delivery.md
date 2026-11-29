@@ -73,6 +73,7 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 ## 2. `qa.review` (one call per post)
 
 - **Input:** rendered media (stills; for reels the cover + one frame per scene), `copy.json` with refs, the referenced facts and claims, tokens, the post's goal, and, as reference only, the brand's feed: the profile grid and the author's inspiration posts (else the newest screenshots), up to four images (D42).
+- **The published caption (D56):** after a Gate B caption edit, the reviewer reads `caption.txt` as `caption.text`. A person's text cites no facts, so it is checked against every fact in the post's scope. The QA report stores the hash of the caption the reviewer saw (`reviewed_caption_sha`).
 - **Brand fit** is scored against that feed: would a follower recognise the post as the brand's? A post is not marked down for what the brief rules out (people). The reviewer names the closest reference image and the biggest difference.
 - **Output schema:** `{ claims: [{block, issue, severity}], language: [{span, issue, fix}], label: {legible, overlapped, wrong_variant, note}, rubric: {goal_fit, brand_fit, hook, clarity, readability, coherence, notes} }`.
 - Results map to QA-TRU-05, QA-LNG-03, QA-AST-03 and QA-CRE-01.
@@ -99,7 +100,7 @@ recipe approve --run runs/<id> --gate posts
 
 Shows each post (paths), caption and QA summary. Choices: approve all / request changes on post N (free-text feedback → production re-runs for that post) / edit a caption directly (diff stored) / waive a major check (reason required). Decision, edits and waivers are recorded in the manifest. In the demo run this gate is done **by hand**, and at least one real edit becomes the PDF's refinement example (R-29).
 
-After a caption edit, delivery re-runs the post's code checks on the edited caption and replaces those rows in the QA report; the AI review rows stay and are marked as predating the edit (D42).
+After a caption edit, delivery re-runs the post's code checks on the edited caption and replaces those rows in the QA report (D42). If the AI review read this very caption (D56), its rows stay open. Otherwise an AI caption finding whose quoted text the edit removed is settled, and the report says the AI findings about the caption predate the edit.
 
 With `--auto-approve` (D16), Gate B approves automatically **only if no blocker failed**; majors are reported, not waived. The manifest records `decision: "auto"`.
 
@@ -112,9 +113,11 @@ delivery/
 ├── profile/             # grid screenshot for the profile preview (only when Instagram evidence exists)
 ├── evolution/           # before/after images from docs/evolution/ (only when the repository has them)
 ├── README.md            # per post: label (Objava 1/2/3), format, goal, KPI, concept, short rationale, caption, file list, audio note for the reel, suggested publishing slot (D43)
-├── objava_1_reel/       # reel.mp4, cover.png, caption.txt
-├── objava_2_karusel/    # slide_01.png … slide_06.png, caption.txt
-├── objava_3_slika/      # image.png, caption.txt
+├── pregled_objava.jpg   # every slide and reel scene on one sheet, a row per post (D54)
+├── raspored_objava.ics  # one calendar event per post at its suggested slot (D48)
+├── objava_1_karusel/    # slide_01.png … slide_06.png, caption.txt  (numbering and formats as in the delivered run)
+├── objava_2_slika/      # image.png, caption.txt
+├── objava_3_reel/       # reel.mp4, cover.png, caption.txt
 ├── sources.md           # Instagram profile, every source URL with capture date, unavailable sources
 ├── inputs.md            # brief answers + list of input references needed to repeat
 ├── qa_summary.md

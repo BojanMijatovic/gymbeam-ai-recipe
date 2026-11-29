@@ -48,7 +48,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Document | Scope |
 |---|---|
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent AI review, each with its resolution |
-| [13_evolution.md](13_evolution.md) | Six development runs, the final run and four learning sessions: what the checks found, what changed, before/after images |
+| [13_evolution.md](13_evolution.md) | Six development runs, the final run, five learning sessions and seven independent AI reviews: what the checks found, what changed, before/after images |
 | [14_competitor_benchmark.md](14_competitor_benchmark.md) | The competitor benchmark (D41) demonstrated on Polleo Sport: statistics, DIM-12 findings, how the plan used them, limits |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
@@ -69,7 +69,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
 | Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D57 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 107 tests, among them an offline end-to-end replay of the delivered run and tests of the real AI provider against a fake `claude`; 83% statement coverage; ruff- and mypy-clean; `uv run tools/check.py` runs every check, locally and in CI (D51–D57) |
-| Real AI runs | ✅ six development runs; final run 1 (`20261128-1701`: palette bug caught before Gate A, learning in the loop); an independent AI review (6/10) and its fixes (D38–D40); final run 2 (`20261128-1849`); competitor benchmark run (`20261128-1940`, D41); a second independent review (6/10) → D42/D43; two unattended dry runs; **final run 3, delivered** (`20261128-2123`): carousel 4.0, image 4.5, reel 3.7, no blocker, author's edits at Gate A and Gate B; third and fourth independent reviews (6.5/10, 7/10) and their fixes (D45–D47); five learning sessions, fourteen changes applied |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 107 tests, among them an offline end-to-end replay of the delivered run and tests of the real AI provider against a fake `claude`; 84% statement coverage; ruff- and mypy-clean; `uv run tools/check.py` runs every check, locally and in CI (D51–D57) |
+| Real AI runs | ✅ six development runs; final run 1 (`20261128-1701`: palette bug caught before Gate A, learning in the loop); an independent AI review (6/10) and its fixes (D38–D40); final run 2 (`20261128-1849`); competitor benchmark run (`20261128-1940`, D41); a second independent AI review (6/10) → D42/D43; two unattended dry runs; **final run 3, delivered** (`20261128-2123`): carousel 3.8, image 4.3, reel 3.8 (AI rubric), no blocker, author's edits at Gate A and Gate B; the third to seventh independent AI reviews (6.5, 7, 7, 7 and 7/10) and their fixes (D45–D47, D53, D56, D57); a third unattended run with the code through D54 (`20261129-1123`, no blocker, D55); five learning sessions, fourteen changes applied |
 | Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
-| **Next** | ⏳ final PDF and ZIP after the author's review, clean-room check of the ZIP → e-mail |
+| **Submission** | 2026-11-29 by e-mail: the PDF (`submission/recipe_overview.pdf`), the repository link and a ZIP of the same commit ([S08 §2](10_specs/S08_submission.md)) |

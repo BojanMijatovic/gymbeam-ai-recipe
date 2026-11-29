@@ -90,7 +90,7 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ## Final run 2 (2026-11-28, delivered until final run 3)
 
-`runs/20261128-1849_gymbeam-hr` is the delivered run. Before it, an independent review by an AI agent (a fresh Claude session given only the task and the package, not the author's conclusions) read the package cold and scored it 6/10. All four reviews in this document were AI agents of this kind, not people: strong engineering, weak last mile. Its fixes went in first:
+`runs/20261128-1849_gymbeam-hr` is the delivered run. Before it, an independent review by an AI agent (a fresh Claude session given only the task and the package, not the author's conclusions) read the package cold and scored it 6/10. All seven reviews in this document were AI agents of this kind, not people: strong engineering, weak last mile. Its fixes went in first:
 - language errors in on-image text count as major (D38);
 - the brief's inspirations reach the plan;
 - the closing checklist and P2's sub line got template slots;
@@ -150,7 +150,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 
 ## Final run 3, delivered (2026-11-28 evening)
 
-`runs/20261128-2123_gymbeam-hr`, with every D42/D43 change and the three learning rules applied that evening. 20 AI calls (about $4.35 API-equivalent) up to Gate B; with every Gate B re-review, 30 calls and about $6.41. The caption range was measured from the brand's own captions (150–450), and the analysis chose white for headlines on orange, as the brand does.
+`runs/20261128-2123_gymbeam-hr`, with every D42/D43 change and the three learning rules applied that evening. 20 AI calls (about $4.35 API-equivalent) up to Gate B; with every Gate B re-review through D57, 46 calls and about $10.20. The caption range was measured from the brand's own captions (150–450), and the analysis chose white for headlines on orange, as the brand does.
 
 | Step | What happened |
 |---|---|
@@ -160,18 +160,12 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 | Third independent AI review | 6.5/10: a strong recipe, posts that are still templates. It found a white first frame and touching words in the reel, a 4-vs-6 mismatch on P1, "čista sirutka" on P2 next to added vitamins, and overstatements in the PDF (D45). The author approved the content fixes. Each edit and one re-render (`--rerender`) was re-reviewed. |
 | Flavour colours | Each flavour tile got a colour cue (D46); re-rendered with `--rerender P2` and re-reviewed: the image went from 3.8 to **4.5, no finding**. |
 | Fourth independent AI review | 7/10. It found that P1 named its checks without explaining them although the page explains each one, and that the docs claimed the page never says „Pogodno za vegane“ when it does (a search error by the assistant at Gate B). Five missed sentences became facts with `recipe add-fact`, each quote verified by code. P1's cards each got one explaining line with exact refs, and the vegan statement was corrected everywhere (D47). P1 went from 3.5 to 4.0. |
-| Fifth independent AI review (2026-11-29) | 7/10, would pass technically and stands out on engineering; posts 6/10. It found:
+| Last refinements | Each caption opens in the brand's rhythm (P1's opening was then „Nije samo kreatin. Provjeren kreatin.“; the sixth review's round replaced it). Fact extraction now catches the explaining sentences the author had added by hand: 5 of 5 in a research-only test run (D50). |
+| Fifth independent AI review (2026-11-29) | 7/10, would pass technically and stands out on engineering; posts 6/10. It found a stale PDF (71 tests) and an old ZIP; GymBeam notes and shop selectors built into the code; reviews and QA scores not labelled as AI; unattended runs that could not be checked; a weak P1 cover hook and a slide-4 grammar error. Fixes (D53): brand settings moved to the brief (the replay proves the AI input is unchanged); every review and score labelled as AI; the unattended runs' QA reports added; the repository link replaces the ZIP; an authorship line. At Gate B the author turned P1 into a buyer's checklist. The cover is „4 provjere prije kupnje kreatina“, and each card is a buyer's question answered with ✓ in the page's words. P1 now passes with no finding: 4.0, hook 3 → 4. |
 | Unattended run with the code through D54 (2026-11-29) | `runs/20261129-1123_gymbeam-hr` (not committed): brief to delivery with no human step in 17 min 43 s, 21 AI calls, $4.65. Scores 4.0 / 4.0 / 3.8, no blocker, 128 facts and none dropped. Left for a person: P1 said „certifikati“ where the page says standards, and split „100% / Kreatin“ (fixed in code, D55); P3's look scored 3. QA report and posts: [unattended_runs/](evolution/unattended_runs/). |
-| Sixth independent AI review (2026-11-29) | 7/10 again; it passes technically and stands out on process; posts 5.5. It found that P2's caption said „Devet okusa“ while the image says eight flavours and an unflavoured version, and that the AI review had never read the captions edited at Gate B. Since D56 it reads the published caption. That surfaced real caption issues, which the author fixed at Gate B: P1's opening line, P3's loose „Tri sirutke“ and a repeated „Jedna mjerica“. The review rounds also tightened three lines on P1's slides. Final: P1 4.0 and P2 4.7 with no finding; P3 3.8, whose one major is its look. |
-- a stale PDF (71 tests) and an old ZIP;
-- GymBeam notes and shop selectors built into the code;
-- reviews and QA scores not labelled as AI;
-- unattended runs that could not be checked;
-- a weak P1 cover hook and a slide-4 grammar error.
-
-Fixes (D53): brand settings moved to the brief (the replay proves the AI input is unchanged); every review and score labelled as AI; the unattended runs' QA reports added; the repository link replaces the ZIP; an authorship line. At Gate B the author turned P1 into a buyer's checklist. The cover is „4 provjere prije kupnje kreatina“, and each card is a buyer's question answered with ✓ in the page's words. P1 now passes with no finding: 4.0, hook 3 → 4. |
-| Last refinements | Each caption opens in the brand's rhythm („Nije samo kreatin. Provjeren kreatin.“). Fact extraction now catches the explaining sentences the author had added by hand: 5 of 5 in a research-only test run (D50). |
-| Delivered | Carousel 3.8 (a style note on card 4's headline; brand fit swung 4/3/4/3 over four re-reviews of the same slides) and image 4.3 with no finding, from a review of the published captions (D56); reel 3.8 with one major (the rubric below 4.0: brand fit and hook stay at 3 because the reel never shows a scoop and repeats one packshot, and no official photo or video of a scoop exists). No blocker. Re-reviews move the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
+| Sixth independent AI review (2026-11-29) | 7/10 again; it passes technically and stands out on process; posts 5.5. It found that P2's caption said „Devet okusa“ while the image says eight flavours and an unflavoured version, and that the AI review had never read the captions edited at Gate B. Since D56 it reads the published caption. That surfaced real caption issues, which the author fixed at Gate B: P1's opening line, P3's loose „Tri sirutke“ and a repeated „Jedna mjerica“. The review rounds also tightened three lines on P1's slides. After this round: P1 4.0 and P2 4.7 with no finding; P3 3.8, whose one major is its look. |
+| Seventh independent AI review (2026-11-29) | 7/10; posts 5. It found that neither the README nor the PDF named the model, that the PDF's phase table had no inputs, that the e-mail implied EU-approved health claims although the posts make none, that P1's caption promised four checks and listed five lines, and that P2's call to action left a dead corner. Fixes (D57): the model named in the README, the PDF and the e-mail; inputs in the phase table; the call to action across the full width on the flavour grid and the end slide; at Gate B, P1's caption lists exactly the four checks (suitability for vegans on its own line), and card 4 reads „Proizveden je u Njemačkoj…“. The keep rule set in advance (no new finding, a score at most 0.2 lower) failed once for P1 and P2: the new findings were old text issues noticed only now, and the scores swung on unchanged visuals (P1's brand fit 4, 3, 4, 3; P2 4.67, 4.5, 4.33). The author kept the fixes and stopped re-reviewing. |
+| Delivered | Carousel 3.8 with two majors (a style note on card 4's headline, and the rubric below 4.0 because brand fit is 3 in this sample), image 4.3 with no finding, reel 3.8 with one major (the rubric below 4.0: brand fit and hook stay at 3 because the reel never shows a scoop and repeats one packshot, and no official photo or video of a scoop exists). Every review read the captions as they will be published (D56). No blocker. Re-reviews of unchanged visuals move the rubric by up to 0.3, so iteration stopped by decision (D57), not at a perfect score. |
 
 ![The delivered posts](evolution/final3_posts.jpg)
 
@@ -181,7 +175,7 @@ Fixes (D53): brand settings moved to the brief (the replay proves the AI input i
 
 ![After the author's edits](evolution/final3_gateb_after.jpg)
 
-**Clean-room check.** A fresh `git clone` in an empty folder ran `uv sync` and the 62 self-tests, then a stub run. The stub replayed the recorded AI responses to delivery with the same QA results up to Gate B (3.7 / 4.0 / 3.5) and the same on-image text.
+**Clean-room check (2026-11-28 evening).** A fresh `git clone` in an empty folder ran `uv sync` and the 62 self-tests of that evening, then a stub run. The stub replayed the recorded AI responses to delivery with the same QA results up to Gate B (3.7 / 4.0 / 3.5) and the same on-image text. Since D52, CI repeats the check from a fresh checkout on every push: `uv sync --locked`, then `tools/check.py` with 107 tests, among them the offline replay of the delivered run (D51). The submission ZIP was checked the same way, unpacked in an empty folder without git (2026-11-29).
 
 ---
 

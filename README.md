@@ -3,14 +3,14 @@
 [![checks](https://github.com/BojanMijatovic/gymbeam-ai-recipe/actions/workflows/checks.yml/badge.svg)](https://github.com/BojanMijatovic/gymbeam-ai-recipe/actions/workflows/checks.yml)
 
 1. **What it is:** a recipe (Python and Claude) that turns a brand's website and Instagram evidence into three finished Instagram posts. Here: a carousel, an image and a reel for GymBeam Hrvatska ([@gymbeamhr](https://www.instagram.com/gymbeamhr/), [gymbeam.hr](https://gymbeam.hr/)).
-2. **The posts:** shown below. Their files and captions are in [`objava_1_karusel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_1_karusel/), [`objava_2_slika/`](runs/20261128-2123_gymbeam-hr/delivery/objava_2_slika/) and [`objava_3_reel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/) (the [reel video](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/reel.mp4)). After cloning, open `runs/20261128-2123_gymbeam-hr/delivery/index.html` in a browser for a phone-frame preview with every fact's source. GitHub shows that page as code.
+2. **The posts:** shown below. Their files and captions are in [`objava_1_karusel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_1_karusel/), [`objava_2_slika/`](runs/20261128-2123_gymbeam-hr/delivery/objava_2_slika/) and [`objava_3_reel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/) (the [reel video](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/reel.mp4)). After cloning or unpacking the ZIP, open `runs/20261128-2123_gymbeam-hr/delivery/index.html` in a browser for a phone-frame preview with every fact's source. GitHub shows that page as code.
 3. **How to run it:** with Claude Code logged in (no API key), `uv` and ffmpeg: `uv sync`, `uv run playwright install chromium`, then `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml`. It stops twice for a person: at the plan (Gate A) and at the finished posts (Gate B).
 4. **AI and code:** Claude (model `claude-opus-5-5` through Claude Code's headless `claude -p`, effort set per task in `recipe.yaml`) reads the feed, writes the analysis, the plan and the copy, and reviews the rendered images. Code checks every fact against the saved product page, applies the EU health-claim rules, renders the images and the video, and runs the checks.
 5. **Authorship:** Claude Code wrote the code to the author's requirements; the author made the decisions in every phase and at both gates.
 
 ![The three delivered posts: every carousel slide, the image and the reel's scenes](runs/20261128-2123_gymbeam-hr/delivery/pregled_objava.jpg)
 
-- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.8 (two majors: a style note on card 4's headline, and the rubric below 4.0), image 4.3 with no finding, reel 3.8 (one major: its rubric is below 4.0), no blocker. Re-reviews of unchanged visuals move a score by up to 0.3 (D57). The AI review read the captions as they will be published (D56). These are the AI reviewer's 1–5 rubric scores: the same model family scores what it wrote, not calibrated against people (D49). The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (three one-off lab tests kept out of P1's per-batch and Cologne List messages, the photo cover) and the posts at Gate B: P1's on-image text and caption (the creatinine test removed again; five page sentences the extraction had missed added as verified facts, so every card explains its check), P2's colours and P3's hook; after the fifth AI review, P1 became a buyer's checklist (each card a question answered from the page, D53). An unattended run with the code through D54 (`runs/20261129-1123_gymbeam-hr`, not committed) went from brief to delivery in 18 minutes for $4.65: 4.0 / 4.0 / 3.8, no blocker ([QA report and posts](docs/evolution/unattended_runs/)). The repository also holds the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
+- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 3.8 (two majors: a style note on card 4's headline, and the rubric below 4.0), image 4.3 with no finding, reel 3.8 (one major: its rubric is below 4.0), no blocker. Re-reviews of unchanged visuals move a score by up to 0.3 (D57). The AI review read the captions as they will be published (D56). These are the AI reviewer's 1–5 rubric scores: the same model family scores what it wrote, not calibrated against people (D49). The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (three one-off lab tests kept out of P1's per-batch and Cologne List messages, the photo cover) and the posts at Gate B: P1's on-image text and caption (the creatinine test removed again; five page sentences the extraction had missed added as verified facts, so every card explains its check), P2's colours and P3's hook; after the fifth AI review, P1 became a buyer's checklist (each card a question answered from the page, D53); after the sixth and seventh, the published captions (P1's opening line and exactly four checks, P2's „Devet opcija“, P3's „Tri oblika sirutke“; D56, D57). An unattended run with the code through D54 (`runs/20261129-1123_gymbeam-hr`, not committed) went from brief to delivery in 18 minutes for $4.65: 4.0 / 4.0 / 3.8, no blocker ([QA report and posts](docs/evolution/unattended_runs/)). The repository also holds the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
 
 ---
 
@@ -61,7 +61,7 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 
 | When | Action | Why |
 |---|---|---|
-| Before the run | Instagram evidence: screenshots of the profile and the 12 latest posts + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
+| Before the run | Instagram evidence: screenshots of the profile and at least the 12 latest posts (the demo has 15) + `posts.yaml` with URLs and **verbatim captions** — see `inputs/gymbeam-hr/instagram/posts.example.yaml` (~25 min) | `instagram.com/robots.txt` disallows automated agents; the recipe never scrapes Instagram |
 | Before the run (once) | Copy the Croatian wording of the EU health claims from EUR-Lex into `rules/claims_allowlist.yaml` | EUR-Lex blocks automated requests; until verified, QA blocks all health claims |
 | Gate A | Approve or edit the plan | Strategic choice |
 | Gate B | Approve, edit a caption, or edit the text and sources on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (an edit that breaks a copy rule changes nothing; the post is restored if rendering or the review fails) |
@@ -114,8 +114,8 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ## Development
 
 ```bash
-uv run tools/check.py                                                  # all checks: ruff, mypy, every test, secret scan (~35 s, offline)
-uv run pytest -m "not e2e"                                             # the unit tests only (under a second)
+uv run tools/check.py                                                  # all checks: ruff, mypy, every test, links, secret scan (~35 s, offline)
+uv run pytest -m "not e2e"                                             # every test except the end-to-end replay (about 3 s)
 LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI (live pages)
 uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
 ```
@@ -144,7 +144,7 @@ Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submissi
 ```bash
 uv run python tools/time_report.py                                   # author-active vs AI-generation time from session logs
 uv run python tools/build_pdf.py --run runs/<id> --author "…" --refinement "…" --clean-room "…"   # ≤ 2 pages, no TODOs
-uv run python tools/package.py --run runs/<id> --extra-run runs/20261128-1940_gymbeam-hr   # only on request: the repository link is the submission (D53)
+uv run python tools/package.py --run runs/<id> --extra-run runs/20261128-1940_gymbeam-hr   # the ZIP sent with the e-mail: this commit with both runs (D53)
 ```
 
 ## Repository
@@ -157,8 +157,12 @@ rules/         machine-readable rules (claims, Croatian, fact vocabulary)
 inputs/        brief and human-provided evidence per brand
 runs/          one folder per run = full audit trail (manifest, sources, prompts, responses, posts)
 learning/      learning sessions (signals, proposals) and the ledger of applied changes
+tests/         unit tests, the provider against a fake `claude`, the offline replay (fixtures/llm/ = recorded AI responses)
+tools/         check.py (every check), build_pdf.py, package.py, time_report.py, calibrate.py
+submission/    the PDF (recipe_overview.pdf) and its template
 docs/          task, requirements, analysis, architecture, decisions, specs (10_specs/), rules (11_rules/)
 spike/         provider spike used to verify `claude -p` behaviour
+.github/       CI: workflows/checks.yml runs tools/check.py on every push to main and every pull request
 ```
 
 Design documentation starts at [docs/README.md](docs/README.md). How six development runs and the final run found weaknesses and what changed: [docs/13_evolution.md](docs/13_evolution.md).
