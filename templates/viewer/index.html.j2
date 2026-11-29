@@ -81,7 +81,7 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
 </header>
 <main>
 <nav class="toc">
-  {% for p in posts %}<a href="#objava{{ loop.index }}">Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</a>{% endfor %}
+  {% for p in posts %}<a href="#objava{{ loop.index }}">Objava {{ loop.index }} — {{ p.title }}</a>{% endfor %}
   {% if profile %}<a href="#profil">Pregled profila</a>{% endif %}
   <a href="#postupak">Postupak</a>
   {% if evolution %}<a href="#razvoj">Razvoj recepta</a>{% endif %}
@@ -109,8 +109,8 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
     </div>
   </div>
   <div class="meta">
-    <h2>Objava {{ loop.index }} — {{ p.plan.concept_title_hr }}</h2>
-    <p class="sub">{{ p.plan.concept_title_en }}{% if not p.justification %} · {{ p.plan.concept_summary }}{% endif %}</p>
+    <h2>Objava {{ loop.index }} — {{ p.title }}</h2>
+    <p class="sub">Koncept iz plana: {{ p.plan.concept_title_hr }}{% if not p.justification %} · {{ p.plan.concept_summary }}{% endif %}</p>
     <div class="tags"><span class="tag goal">Cilj: {{ goal_label.get(p.plan.goal, p.plan.goal) }}</span><span class="tag">{{ p.format_word }}</span><span class="tag" title="{{ p.plan.primary_kpi }}">KPI iz plana (EN): {{ p.plan.primary_kpi|truncate(60) }}</span>
       <span class="tag">QA: <span class="status {{ p.qa.status }}">{{ status_label[p.qa.status] }}</span></span>
       {% if p.slot %}<span class="tag" title="{{ p.slot.basis }}; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan {{ p.slot.day }}, {{ p.slot.time }}</span>{% endif %}</div>

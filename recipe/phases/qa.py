@@ -17,7 +17,15 @@ from PIL import Image, ImageDraw, ImageFont
 from recipe import gates
 from recipe.context import RunContext
 from recipe.llm import call_llm
-from recipe.phases.production import check_copy, load_shared, post_scope, produce_post, render_post, set_scene_durations
+from recipe.phases.production import (
+    check_copy,
+    final_title,
+    load_shared,
+    post_scope,
+    produce_post,
+    render_post,
+    set_scene_durations,
+)
 from recipe.qa import checks
 from recipe.render.engine import Renderer
 from recipe.schemas.production import CATALOG, CopyOutput
@@ -213,7 +221,7 @@ def run_summary(ctx: RunContext) -> dict:
 
 # ------------------------------------------------------------------ delivery
 def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict[str, str], start: date,
-                        tz: str = "Europe/Zagreb") -> str:
+                        tz: str = "Europe/Zagreb", titles: dict[str, str] | None = None) -> str:
     """D48: the suggested slots as an iCalendar file a social team can import, day 1 = `start`. Times are converted to
     UTC (no VTIMEZONE needed); each event says which folder to post from and what to check before publishing."""
     from datetime import datetime, timedelta
@@ -236,7 +244,7 @@ def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict
             checks.append("Glazba: dodajte je u aplikaciji (licencu daje Instagram)")
         if post["goal"] == "comments":
             checks.append("Prvi sat: odgovorite na prve komentare")
-        summary = f"Objava {i} ({FORMAT_WORD[post['format']]}): {post['concept_title_hr']}"
+        summary = f"Objava {i} ({FORMAT_WORD[post['format']]}): {(titles or {}).get(post['id'], post['concept_title_hr'])}"
         description = "\n".join([f"Mapa: {folders[post['id']]}", *checks, f"Termin: {sl['basis']}"])
         lines += ["BEGIN:VEVENT", f"UID:{post['id']}-{start:%Y%m%d}@gymbeam-ai-recipe", f"DTSTAMP:{stamp}",
                   f"DTSTART:{begin:%Y%m%dT%H%M%SZ}", f"DTEND:{begin + timedelta(minutes=15):%Y%m%dT%H%M%SZ}",
@@ -332,6 +340,7 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
                    "first comments.", ""]
     files: list[Path] = []
     overview: list[tuple[str, list[Path]]] = []
+    titles: dict[str, str] = {}
     for i, post in enumerate(plan["posts"], 1):
         src = ctx.path("05_posts", post["id"])
         folder = out / f"objava_{i}_{FORMAT_WORD[post['format']]}"
@@ -343,7 +352,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
             files.append(folder / f)
         overview.append((f"Objava {i} · {FORMAT_WORD[post['format']]}", review_images(post, src, render)))
         copy = read_json(src / "copy.json")
-        readme += [f"## Objava {i} — {post['concept_title_hr']}", "",
+        titles[post["id"]] = final_title(copy)
+        readme += [f"## Objava {i} — {titles[post['id']]}", "",
                    f"- **Format:** {post['format']} · **Cilj (goal):** {post['goal']} · **KPI:** {post['primary_kpi']}",
                    # the author's justification describes the finished post; the plan's concept and rationale were
                    # written before production and partly no longer match it, so they stay on the plan page (D47)
@@ -366,7 +376,8 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     if slots:   # D48: the slots as a calendar file, day 1 = tomorrow
         from datetime import date, timedelta
         write_text_atomic(out / "raspored_objava.ics",
-                          publishing_calendar(plan["posts"], slots, folders, date.today() + timedelta(days=1)))
+                          publishing_calendar(plan["posts"], slots, folders, date.today() + timedelta(days=1),
+                                              titles=titles))
         files.append(out / "raspored_objava.ics")
     src_lines = ["# Sources", "", f"- Instagram profile: https://www.instagram.com/{brief['instagram_handle']}/ "
                  "(evidence = human-provided screenshots and caption copies; Instagram is never fetched automatically)", ""]

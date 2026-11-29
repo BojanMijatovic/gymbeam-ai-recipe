@@ -23,7 +23,7 @@ A Python CLI runs six resumable phases; each writes to `runs/<id>/`, so a run is
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min). Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new Croatian brand = a new folder if its shop has schema.org data; only GymBeam was run).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min); `recipe brief` asks a new brand's briefing questions. Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new Croatian brand = a new folder if its shop has schema.org data; only GymBeam was run).
 
 ## Key decisions
 
@@ -55,6 +55,6 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments per post); gate edits; QA failures; competitors' EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
+- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a judge calibrated on human ratings (`tools/calibrate.py`), with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach.

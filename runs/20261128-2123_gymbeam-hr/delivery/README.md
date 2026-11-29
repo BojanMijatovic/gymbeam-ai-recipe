@@ -8,7 +8,7 @@ The plan as approved at Gate A (concepts and rationale, written before the posts
 
 **Publishing:** import `raspored_objava.ics` into a calendar (the three suggested slots, post 3 first so post 1 leads the grid). Before each post: paste `caption.txt`, add the alt text (Advanced settings → Accessibility), add in-app music to the reel, and on the comments post reply to the first comments.
 
-## Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam
+## Objava 1 — 4 provjere prije kupnje kreatina
 
 - **Format:** carousel · **Cilj (goal):** saves · **KPI:** Saves (and saves per reach). Baseline is unknown because no saves data exists (A-021, A-027), so this post sets it.
 - **Why this post:** A save-worthy checklist before buying creatine: the four checks GymBeam's product page documents (Cologne List®, HPLC testing, purity checked on every batch, IFS · ISO · HACCP), one per slide and summed up on the last. The audience wants verified information, yet the feed barely shows these proofs (A-003) and is mostly promotions (A-007). It opens on GymBeam's own product photo, in the feed's text style: capitals with one word in orange (A-013).
@@ -31,7 +31,7 @@ Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kre
 #gymbeamhr #gbfit #gbnutrition #kreatin
 ```
 
-## Objava 2 — Koji okus Just Wheya prvi isprobavate?
+## Objava 2 — Just Whey: koji okus prvi isprobavate?
 
 - **Format:** image · **Cilj (goal):** comments · **KPI:** Comments, i.e. the number of replies naming a flavour number
 - **Why this post:** One question with every answer in view: nine numbered Just Whey options, each with its flavour colour, so a reply is a single number. It reuses the only comment prompt the brand has used, "Koji okus prvi isprobavate?" (A-021, A-025), on the brand orange (A-012); a single image shows every option at once, which a carousel would hide.
@@ -41,7 +41,7 @@ Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kre
 - **Predloženi termin:** dan 2, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
 ```
-Devet okusa. Jedno pitanje. 👀
+Devet opcija. Jedno pitanje. 👀
 Za sve koji biraju svoj Just Whey.
 
 Voćni okusi sadrže prah od liofiliziranog, odnosno zamrzavanjem osušenog voća. 🫐

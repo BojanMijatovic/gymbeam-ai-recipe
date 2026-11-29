@@ -16,6 +16,7 @@ from jinja2 import Environment, FileSystemLoader
 from recipe import learn
 from recipe.manifest import PHASES
 from recipe.phases.plan import render_plan_md
+from recipe.phases.production import final_title
 from recipe.settings import REPO_ROOT, TEMPLATES_DIR
 from recipe.util import now_iso, read_json, read_yaml
 
@@ -129,7 +130,8 @@ def build_viewer(run_dir: Path, delivery: Path, post_folders: dict[str, str], sl
         used = [{**facts[r], "url": sources.get(facts[r]["source_id"], {}).get("url")} for r in refs if r in facts]
         rubric = {k: v for k, v in q["rubric"].items() if k != "notes"}
         posts.append({
-            "plan": post, "format": post["format"], "format_word": FORMAT_WORD[post["format"]], "folder": folder,
+            "plan": post, "title": final_title(copy), "format": post["format"], "format_word": FORMAT_WORD[post["format"]],
+            "folder": folder,
             "files": [f for f in render["files"] if f != "cover.png"] if post["format"] != "reel" else render["files"],
             "copy": copy, "caption": (delivery / folder / "caption.txt").read_text(encoding="utf-8").strip(),
             "qa": q, "rubric": rubric, "facts": used,

@@ -23,7 +23,7 @@ A Python CLI runs six resumable phases; each writes to `runs/<id>/`, so a run is
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min). Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new Croatian brand = a new folder if its shop has schema.org data; only GymBeam was run).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min); `recipe brief` asks a new brand's briefing questions. Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new Croatian brand = a new folder if its shop has schema.org data; only GymBeam was run).
 
 ## Key decisions
 
@@ -37,11 +37,11 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 
 | Post | Format · goal | Failed checks (blocker / major / minor) | Retries | AI rubric (target ≥ 4.0) |
 |---|---|---|---|---|
-| Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 0 / 0 | 1 | 4.0 |
-| Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
+| Objava 1 — 4 provjere prije kupnje kreatina | carousel · saves | 0 / 0 / 0 | 1 | 4.0 |
+| Objava 2 — Just Whey: koji okus prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.8 |
 
-Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 104 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Three unattended real-AI runs, the last with today's code, had no blocker (`docs/evolution/unattended_runs/`).
+Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 105 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Three unattended real-AI runs, the last with today's code, had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
@@ -49,13 +49,13 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **5:35 author work**, **11:52 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 34 AI calls, 1405 s AI time, ≈ $7.42 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
+Measured from session logs: **5:43 author work**, **12:14 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 34 AI calls, 1405 s AI time, ≈ $7.42 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
 **Refinement:** At Gate A I had three one-off lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as verified facts, so every card explains its check (3.5 → 4.0). Last, I made P1 a buyer's checklist: each card asks a question and answers it from the page (AI hook 3 → 4, no finding).
 
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments per post); gate edits; QA failures; competitors' EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect: 5 sessions, 14 changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
+- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: 5 sessions, 14 changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a judge calibrated on human ratings (`tools/calibrate.py`), with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach.

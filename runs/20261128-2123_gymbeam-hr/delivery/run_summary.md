@@ -18,7 +18,7 @@
       "edits_diff": "04_plan.edits.diff"
     },
     "B_posts": {
-      "at": "2026-11-29T11:22:21+01:00",
+      "at": "2026-11-29T12:12:29+01:00",
       "decision": "edited",
       "edits": [
         {
@@ -41,10 +41,6 @@
           "post": "P1"
         },
         {
-          "diff": "05_posts/P2/caption.edits.diff",
-          "post": "P2"
-        },
-        {
           "diff": "05_posts/P1/slides.edits.diff",
           "kind": "slides",
           "post": "P1"
@@ -57,6 +53,10 @@
         {
           "diff": "05_posts/P3/caption.edits.diff",
           "post": "P3"
+        },
+        {
+          "diff": "05_posts/P2/caption.edits.diff",
+          "post": "P2"
         }
       ]
     }

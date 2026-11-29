@@ -45,9 +45,9 @@ _Generated 2026-11-28T21:41:35+01:00_
 | Check | Severity | Result | Detail |
 |---|---|---|---|
 | QA-FMT-01 | blocker | ✅ | 1 file(s) 1080×1350 (re-checked on the caption edited at Gate B) |
-| QA-FMT-03 | blocker | ✅ | caption 331 chars (re-checked on the caption edited at Gate B) |
-| QA-FMT-03 | major | ✅ | caption 331 chars (brand maximum 450) (re-checked on the caption edited at Gate B) |
-| QA-FMT-03 | major | ✅ | hook 29 chars (re-checked on the caption edited at Gate B) |
+| QA-FMT-03 | blocker | ✅ | caption 332 chars (re-checked on the caption edited at Gate B) |
+| QA-FMT-03 | major | ✅ | caption 332 chars (brand maximum 450) (re-checked on the caption edited at Gate B) |
+| QA-FMT-03 | major | ✅ | hook 30 chars (re-checked on the caption edited at Gate B) |
 | QA-FMT-04 | blocker | ✅ | 4 hashtags (platform max 5) (re-checked on the caption edited at Gate B) |
 | QA-FMT-04 | major | ✅ | range 2–5, missing always-tags: none (re-checked on the caption edited at Gate B) |
 | QA-FMT-05 | blocker | ✅ | 0 issue(s) (re-checked on the caption edited at Gate B) |
@@ -110,10 +110,10 @@ _Generated 2026-11-28T21:41:35+01:00_
 - P3: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
 - P2: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
 - P1: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P1/caption.edits.diff`)
-- P2: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P2/caption.edits.diff`)
 - P1: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
 - P3: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
 - P3: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P3/caption.edits.diff`)
+- P2: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P2/caption.edits.diff`)
 
 Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, QA-BRD-01, QA-BRD-03, QA-AST-04.
 

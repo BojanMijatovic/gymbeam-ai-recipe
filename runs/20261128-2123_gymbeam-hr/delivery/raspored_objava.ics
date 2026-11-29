@@ -4,28 +4,27 @@ PRODID:-//gymbeam-ai-recipe//publishing slots//HR
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:P1-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T102222Z
+DTSTAMP:20261129T111316Z
 DTSTART:20261202T170000Z
 DTEND:20261202T171500Z
-SUMMARY:Objava 1 (karusel): Što znači „provjereno“? 100% Kreatin – 
- GymBeam
+SUMMARY:Objava 1 (karusel): 4 provjere prije kupnje kreatina
 DESCRIPTION:Mapa: objava_1_karusel\nOpis: caption.txt\nAlt tekst: Napredne 
  postavke → Pristupačnost\nTermin: glavni termin brenda: 6 od 12 objava 
  u 18:00
 END:VEVENT
 BEGIN:VEVENT
 UID:P2-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T102222Z
+DTSTAMP:20261129T111316Z
 DTSTART:20261201T170000Z
 DTEND:20261201T171500Z
-SUMMARY:Objava 2 (slika): Koji okus Just Wheya prvi isprobavate?
+SUMMARY:Objava 2 (slika): Just Whey: koji okus prvi isprobavate?
 DESCRIPTION:Mapa: objava_2_slika\nOpis: caption.txt\nAlt tekst: Napredne po
  stavke → Pristupačnost\nPrvi sat: odgovorite na prve komentare\nTermin:
   glavni termin brenda: 6 od 12 objava u 18:00
 END:VEVENT
 BEGIN:VEVENT
 UID:P3-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T102222Z
+DTSTAMP:20261129T111316Z
 DTSTART:20261130T170000Z
 DTEND:20261130T171500Z
 SUMMARY:Objava 3 (reel): Što stane u mjericu od 30 g?

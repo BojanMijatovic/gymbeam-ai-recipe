@@ -27,6 +27,8 @@ uv run recipe approve --run runs/<run-id> --gate posts          # or --edit-post
 uv run recipe run --run runs/<run-id>                           # builds delivery/
 ```
 
+A new brand starts with the interactive briefing: `uv run recipe brief --brand-slug <slug>` asks the brief's questions (website, products, audience, goals, formats, inspirations, what to avoid) and writes `inputs/<slug>/brief.yaml`. The brand's Instagram evidence goes next to it: screenshots and `posts.yaml` with each post's link and caption (Instagram is never fetched automatically). The GymBeam answers are in `inputs/gymbeam-hr/`.
+
 Unattended (e.g. for reviewers): `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` — gates are recorded as `auto`; QA blockers still stop delivery.
 
 > Run the commands in a **normal terminal**. Claude Code refuses to start a nested session, so the recipe cannot call `claude -p` from inside a Claude Code session — see [RUN_IN_CLAUDE_CODE.md](RUN_IN_CLAUDE_CODE.md).
@@ -97,7 +99,7 @@ So far: five sessions, fourteen changes applied by the author, six proposals rej
 |---|---|
 | `.env` (from `.env.example`) | `LLM_PROVIDER=claude_cli` (default) · `stub` (replays fixtures, no AI) · `anthropic_api` (experimental, not built) |
 | `recipe.yaml` | Model and effort per task, retries, QA thresholds, fetch limits |
-| `inputs/<brand>/brief.yaml` | Everything brand-specific, including desk-research notes, how the shop's pages are read (`site`) and extra fonts (D53). A new brand is a new folder, with no code changes, if its shop publishes schema.org product data and it posts in Croatian (`hr-HR`; the language rules are Croatian). So far only GymBeam has been run. |
+| `inputs/<brand>/brief.yaml` | Everything brand-specific, including desk-research notes, how the shop's pages are read (`site`) and extra fonts (D53). A new brand is a new folder, with no code changes, if its shop publishes schema.org product data and it posts in Croatian (`hr-HR`; the language rules are Croatian). Some readings still follow this shop's conventions: variant names (size and flavour) and the flavour colours. So far only GymBeam has been run. |
 | `rules/*.yaml` | Claims allow/denylist, Croatian language rules, fact vocabulary |
 
 Precedence for the model: `--model` > `recipe.yaml` > prompt front matter.
@@ -129,7 +131,7 @@ Two differences come from changes made after delivery (D45), and the test checks
 - ten fact values that said more than their quote are now the quote;
 - without competitors in the brief, the first plan passes without the repair round.
 
-The delivered run is committed under `runs/` (and ships in the ZIP), so a fresh clone runs this test too. A manual stub run fetches the live pages, so a changed page can change a fact.
+The delivered run is committed under `runs/`, so a fresh clone (and CI) runs this test too. A manual stub run fetches the live pages, so a changed page can change a fact.
 
 The real AI provider is tested against a fake `claude` program on `PATH` (`tests/test_claude_cli.py`, D52). The fake records the command line, stdin and working folder and answers with the fields a real `claude -p` envelope has. The tests cover retries, timeouts, schema repair, refusals and the nested-session guard. No test can reach the real CLI.
 

@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+from recipe.phases.production import final_title  # noqa: E402
 from tools.time_report import analyse  # noqa: E402
 
 CSS = """
@@ -81,7 +82,8 @@ def main() -> int:
     for p in plan["posts"]:  # by ID: the report need not list the posts in plan order
         q = qa_by_id[p["id"]]
         res = q["results"]
-        posts.append({"concept": p["concept_title_hr"], "format": p["format"], "goal": p["goal"], "retries": q["retries"],
+        copy = json.loads((run / "05_posts" / p["id"] / "copy.json").read_text(encoding="utf-8"))
+        posts.append({"concept": final_title(copy), "format": p["format"], "goal": p["goal"], "retries": q["retries"],
                       "rubric_mean": q["rubric_mean"],
                       "blockers": sum(1 for r in res if not r["passed"] and r["severity"] == "blocker"),
                       "majors": sum(1 for r in res if not r["passed"] and r["severity"] == "major"),

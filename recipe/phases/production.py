@@ -35,6 +35,12 @@ def plain(text: str | None) -> str:
     return (text or "").replace("*", "")
 
 
+def final_title(copy: dict) -> str:
+    """A post's name in the delivery: its finished cover or hook line. The plan's concept title was written before
+    the post existed and may no longer match it after Gate B (D56)."""
+    return plain(copy["slides"][0].get("headline")).replace("\u00a0", " ").strip()
+
+
 def scene_words(s) -> int:
     """Words a viewer reads: tokens with letters (labels like "01", "100%" and dashes are glanced, not read).
     Chips (names such as flavours) are glanced: one unit each, whatever their length."""

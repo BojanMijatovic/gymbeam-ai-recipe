@@ -21,10 +21,6 @@
       "post": "P1"
     },
     {
-      "diff": "05_posts/P2/caption.edits.diff",
-      "post": "P2"
-    },
-    {
       "diff": "05_posts/P1/slides.edits.diff",
       "kind": "slides",
       "post": "P1"
@@ -37,6 +33,10 @@
     {
       "diff": "05_posts/P3/caption.edits.diff",
       "post": "P3"
+    },
+    {
+      "diff": "05_posts/P2/caption.edits.diff",
+      "post": "P2"
     }
   ],
   "posts": [
@@ -280,7 +280,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 331 chars (re-checked on the caption edited at Gate B)",
+          "message": "caption 332 chars (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "blocker",
           "target": "copy"
@@ -288,7 +288,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 331 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
+          "message": "caption 332 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "major",
           "target": "copy"
@@ -296,7 +296,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "hook 29 chars (re-checked on the caption edited at Gate B)",
+          "message": "hook 30 chars (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "major",
           "target": "copy"

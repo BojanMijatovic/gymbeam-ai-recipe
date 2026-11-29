@@ -627,3 +627,17 @@ def test_typeset_keeps_a_percentage_with_its_word():
     out = typeset({"body": "Samo 100% Kreatin – GymBeam: 100 % mikronizirani kreatin, 70 % više."})
     assert "100% Kreatin" in out["body"]                    # unattended run 20261129-1123 split '100% / Kreatin'
     assert "100 % mikronizirani" in out["body"] and "70 % više" in out["body"]
+
+
+def test_a_post_is_named_by_its_finished_cover_not_the_plan():
+    from datetime import date
+
+    from recipe.phases.production import final_title
+    from recipe.phases.qa import publishing_calendar
+
+    copy = {"slides": [{"headline": "Zadovoljava li standarde *IFS · ISO*?"}, {"headline": "x"}]}
+    assert final_title(copy) == "Zadovoljava li standarde IFS · ISO?"
+    post = {"id": "P1", "format": "carousel", "goal": "saves", "concept_title_hr": "Plan title"}
+    ics = publishing_calendar([post], {"P1": {"day": 1, "time": "18:00", "basis": "b"}}, {"P1": "objava_1_karusel"},
+                              date(2026, 11, 30), titles={"P1": "4 provjere prije kupnje kreatina"})
+    assert "SUMMARY:Objava 1 (karusel): 4 provjere prije kupnje kreatina" in ics and "Plan title" not in ics
