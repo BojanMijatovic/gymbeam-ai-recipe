@@ -41,15 +41,15 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 | Objava 2 — Just Whey: koji okus prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.3 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.8 |
 
-Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. 120 tests run in CI on every push. An offline test with the recorded AI answers and saved pages reproduces the delivered run's facts and analysis exactly (the model is not re-run). Four unattended real-AI runs, one from the web app, had no blocker (`docs/evolution/unattended_runs/`).
+Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. 129 tests run in CI on every push. An offline test with the recorded AI answers and saved pages reproduces the delivered run's facts and analysis exactly (the model is not re-run). Five unattended real-AI runs, two from the web app, had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0, 4.0 / 4.0 / 3.8, 4.0 / 3.7 / 4.5). The AI reviewer is the writer's model family, not calibrated against people, and moves up to 0.3 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (3.3 to 4.5 per post across all five). The AI reviewer is the writer's model family, not calibrated against people, and moves up to 0.3 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 
-Measured from session logs: **6:16 author work**, **14:45 AI generation/waiting** over two days (pauses capped at 30 min). The delivered run: 46 AI calls, 1837 s AI time, ≈ $10.20 API-equivalent. Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
+Measured from session logs: **6:29 author work**, **16:53 AI generation/waiting** over three days, 27–29 November (pauses capped at 30 min). The delivered run: 46 AI calls, 1837 s AI time, ≈ $10.20 API-equivalent. Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
 **Refinement (before → after → why):** The AI's plan backed P1's Cologne List and „every batch“ messages with three 2026 lab reports (anti-doping; microbiology and heavy metals; creatinine). At Gate A I removed them: each is a single test, one on a flavoured variant, so they cannot prove „every batch“. At Gate B I removed the creatinine test again when the copy brought it back. Later I made P1 a buyer's checklist (AI hook 3 → 4).
 

@@ -25,7 +25,7 @@ The server listens on 127.0.0.1 only. Ctrl+C stops it within about a second, als
 
 - **Real AI** calls Claude Code in headless mode (`claude -p`, model `claude-opus-5-5`). Start the app from a normal terminal: Claude Code refuses to start a session inside another one, so a server started from inside Claude Code can only run the demo. The app says so in a banner, and **Postavke** shows whether this server can run real AI.
 - **Demo bez AI** replays the delivered run: the stub returns its recorded AI answers and the research reads its saved pages, offline, in about a minute. Its Gate A applies the author's recorded plan edit, because the recorded drafts were written for that plan. The demo exists for GymBeam only.
-- A real run takes about 18 minutes from brief to delivery (the first real run from the app: 18 min 19 s, 18 AI calls, $4.51 API-equivalent). **Nove objave iz iste analize** should take about 11: the phases it reuses took 7.5 of those 18.3 minutes (an estimate, not yet measured).
+- A real run takes about 18 minutes from brief to delivery (the first real run from the app: 18 min 19 s, 18 AI calls, $4.51 API-equivalent). **Nove objave iz iste analize** took 10 min 8 s when measured (13 AI calls, $2.59); with the same brief it makes the same three topics in new wording.
 
 **Keep the computer awake and on power during a real run.** On 2026-11-29 a Mac went to sleep at 1% battery in the middle of a test run, and the paused Chromium timed out when it woke.
 
