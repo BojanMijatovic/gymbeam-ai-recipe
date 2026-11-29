@@ -24,3 +24,11 @@ Plan and status: [docs/15_web_app.md](docs/15_web_app.md).
 6. **Security:** the server binds to 127.0.0.1; run IDs and file paths are validated; no secrets reach the frontend.
 7. **Time:** each phase ends with a one-line status (done / time / next) in the plan's status table. Checkpoint 1 at 19:00 (the demo runs end to end, else cut scope as planned), checkpoint 2 at 21:30 (the real AI run passed, else ship demo-only with the limitation stated, or v1.0). **At 22:45 the author sends what passed, or v1.0** (tag `v1.0-submission`, `dist/v1.0/`).
 8. **Fallback stays intact:** never move or delete the tag `v1.0-submission` or `dist/v1.0/`.
+
+### Sprint 2 (approved 15:55): the app as a product
+
+9. **Scope** is §11 of the plan: S1 tabs, S2 Projekti, S3 Konkurencija, S4 new posts from the same analysis, S5 Postavke, S6 Dokumentacija, S7 docs. **No search for new clients** (the author's decision). The engine rule (2) still holds: S4 reuses a finished run's files in a new run folder from the app layer, it does not change the phases.
+10. **Feature freeze at 20:45.** After it only fixes, docs, the PDF, the package and the e-mail.
+11. **Milestones M1–M4:** fast-forward `main`, push, and wait for CI to be green, so `main` is always ready to submit.
+12. **The ZIP stays under 20 MB:** new docs as text; a new screenshot replaces or shrinks an existing one.
+13. **No real AI run without the author's OK** (S4's real test comes later).

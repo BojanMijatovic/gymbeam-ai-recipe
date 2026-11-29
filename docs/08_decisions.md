@@ -616,3 +616,14 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Evidence:** the demo runs through both gates to the delivery through the API, and Chromium clicks through the built UI against the real server (`tests/test_web_app.py`); CI builds the UI before every check. A real AI run started with one click in the app's automatic mode (`runs/20261129-1456_gymbeam-hr`) went from brief to delivery in 18 min 19 s: 18 AI calls, $4.51 API-equivalent, 153 facts, AI rubric 4.0 / 3.7 / 4.5, no blocker ([unattended_runs/](evolution/unattended_runs/)).
 - **Rejected:** Streamlit or NiceGUI (faster to build, but the author chose Next.js and FastAPI); a hosted app (it needs an API key and a server with Chromium and ffmpeg).
 - **Consequences:** Node.js is needed once, to build the UI; the CLI stays the main path; `tools/check.py` now takes about two minutes. Known and older than the app: in the CLI, `recipe approve --gate posts` after `--edit-post` replaces the gate record and drops the list of caption edits; the app avoids it.
+
+### D59 — The app as a product: projects, competitors, settings, docs, and new posts from the same analysis
+- **Status:** Accepted (2026-11-29, 15:55); built in sprint 2 ([15_web_app.md](15_web_app.md) §11)
+- **Context:** One brand and one flow made the app read as a demo of one run. The author asked for tabs for projects, competitors, settings and documentation, for AI where it helps, and for less time per set of posts. The real run from the app took 18 min 19 s: research 2:26, analysis 5:04, plan 1:26, production 5:21, QA 4:02.
+- **Decision:**
+  - **Tabs:** Pokretanja, Projekti, Konkurencija, Postavke, Dokumentacija.
+  - **Projekti:** every brand under `inputs/` with its runs; a new project is a new `inputs/<slug>/brief.yaml`, validated like `recipe brief`, after a brand-fit check of its website (robots.txt, schema.org product data, Croatian). The Instagram evidence is still captured by a person.
+  - **Konkurencija:** the competitor benchmark (D41) as a page: the brand's and each competitor's statistics, the DIM-12 findings, and how each planned post differs.
+  - **New posts from the same analysis:** a new run reuses a finished run's brief, research and analysis (the files and their manifest records, without their AI calls) and starts at the plan; the phases are unchanged.
+  - **Postavke** shows the settings read-only; the model can be chosen per run. **Dokumentacija** shows the app's docs in the app.
+- **Rejected:** a search for new clients (off the task, and collecting contacts is a privacy risk); parallel AI calls inside the engine (5–8 min less a run, but the engine stays frozen this sprint; roadmap).

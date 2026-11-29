@@ -129,3 +129,34 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | 14:54 | 2, 3 | Done: the five screens with W1–W4, checked screen by screen in Chromium; a browser test clicks through the demo; CI builds the UI first (118 tests, all checks green, ≈ 1:45). Next: checkpoint 1, the author clicks through the demo |
 | 15:15 | Checkpoint 1, 4 | The author started a real AI run from the app (automatic): `runs/20261129-1456_gymbeam-hr`, 18 min 19 s, 18 AI calls, $4.51, 4.0 / 3.7 / 4.5, no blocker. Fixed meanwhile: a restarted server adopts a job that still works (`app.pid`) |
 | 15:35 | 5 | Done: W6 (stretch), the delivered run's AI calls and brand DNA on the delivery screen, docs (README with images, 06, D58, S08, index, 13, RUN_IN_CLAUDE_CODE), the PDF (2 pages, ≈ 995 words), the run as evidence; 120 tests green |
+
+## 11. Sprint 2: the app as a product (2026-11-29, 15:55–22:45)
+
+The author approved this scope at 15:55. Branch `web-app`; at each milestone, once `tools/check.py` is green, `main` is fast-forwarded and pushed, and CI must be green, so `main` can be submitted at any time.
+
+| # | Item | What | AI | Time |
+|---|---|---|---|---|
+| S1 | Tabs | Pokretanja · Projekti · Konkurencija · Postavke · Dokumentacija | — | 30 min |
+| S2 | Projekti | Brands from `inputs/*/brief.yaml` with their runs; „Novi projekt“ writes `inputs/<slug>/brief.yaml`, validated like `recipe brief`; a brand-fit check of a website (robots.txt, schema.org product data, Croatian) | — | 60 min |
+| S3 | Konkurencija | The competitor benchmark (D41): competitors from the briefs, statistics of the brand against each competitor, DIM-12 findings, how each planned post differs | the analysis' own comparison | 50 min |
+| S4 | Nove objave iz iste analize | A new run reuses a finished run's brief, research and analysis and starts at the plan: about 11 min instead of 18 | the plan, copy and review calls | 60 min |
+| S5 | Postavke | Model, effort per task, QA thresholds, provider and server health, read-only; the model per run (`--model`) | — | 30 min |
+| S6 | Dokumentacija | The app's docs rendered in the app, links to the rest | — | 20 min |
+| S7 | Docs | `docs/app/`: README, running, flow, architecture, AI, roadmap; D59; the index, README, this plan; one PDF line within 1,000 words | — | 60 min |
+
+**Not in this sprint:** searching for new clients (the author's decision: off the task, and a privacy risk); parallel AI calls in the engine (−5 to −8 min a run, but the engine is frozen; roadmap); uploading Instagram evidence from the app; AI-suggested competitors and an AI draft of the brief (roadmap). **One real AI test of S4** happens later, only with the author's OK (≈ 10 min, ≈ $2.5). **If ahead at 19:55:** W5, the new posts inside the brand's profile grid.
+
+| Time | Step | Milestone |
+|---|---|---|
+| 15:55–16:05 | This plan, the rules, D59 (planned) | |
+| 16:05–16:35 | S1 tabs | |
+| 16:35–17:35 | S2 Projekti | |
+| 17:35–18:25 | S3 Konkurencija | **M1:** merge, push, CI green |
+| 18:25–19:25 | S4 new posts from the same analysis | |
+| 19:25–19:55 | S5 Postavke, S6 Dokumentacija | **M2:** merge, push, CI green |
+| 19:55–20:45 | Tests, every screen checked in Chromium, fixes | **Feature freeze 20:45 (M3)** |
+| 20:45–21:45 | S7 docs, PDF line | **M4:** merge, push, CI green |
+| 21:45–22:30 | ZIP, clean room, e-mail | |
+| **22:45** | **Hard stop** | |
+
+**Package budget:** the ZIP is 19.8 MB of its 20 MB. New docs are text; a new screenshot replaces or shrinks an existing one.

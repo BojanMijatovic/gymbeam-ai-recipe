@@ -14,7 +14,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D58) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D59) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
