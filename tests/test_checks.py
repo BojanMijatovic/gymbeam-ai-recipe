@@ -211,7 +211,7 @@ def test_typeset_keeps_numbers_units_and_hyphenated_words_together():
 def _review(mean_score: int):
     from recipe.schemas.qa import ReviewOutput
 
-    r = {k: mean_score for k in ("goal_fit", "brand_fit", "hook", "clarity", "readability", "coherence")}
+    r = dict.fromkeys(("goal_fit", "brand_fit", "hook", "clarity", "readability", "coherence"), mean_score)
     return ReviewOutput.model_validate({"claims": [], "language": [], "top_improvement": "none",
                                         "label": {"legible": True, "overlapped_or_cropped": False,
                                                   "wrong_variant_or_label": False, "note": ""},
@@ -223,6 +223,7 @@ def test_competitor_evidence_and_plan_rule():
     from pathlib import Path
 
     import yaml
+    from pydantic import ValidationError
 
     from recipe.phases.analysis import competitor_stats
     from recipe.phases.plan import check_plan
@@ -234,7 +235,7 @@ def test_competitor_evidence_and_plan_rule():
     brief["competitors"] = [{"handle": "rival", "evidence_dir": "inputs/x/competitors/rival/"}]
     assert BriefInput.model_validate(brief).competitors[0].handle == "rival"
     brief["competitors"] = brief["competitors"] * 4
-    with pytest.raises(Exception):
+    with pytest.raises(ValidationError):
         BriefInput.model_validate(brief)                       # at most three competitors
 
     lang = yaml.safe_load((RULES_DIR / "croatian_language.yaml").read_text(encoding="utf-8"))

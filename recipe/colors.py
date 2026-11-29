@@ -25,4 +25,4 @@ def contrast(a: str, b: str) -> float:
 
 def nearest(h: str, candidates: list[str]) -> str:
     r, g, b = hex_to_rgb(h)
-    return min(candidates, key=lambda c: sum((x - y) ** 2 for x, y in zip(hex_to_rgb(c), (r, g, b))))
+    return min(candidates, key=lambda c: sum((x - y) ** 2 for x, y in zip(hex_to_rgb(c), (r, g, b), strict=True)))

@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import json
 import re
-import unicodedata
 import shutil
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
@@ -447,7 +447,7 @@ def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
         with Image.open(ctx.run_dir / a.path) as im:
             im = im.convert("RGBA")
             im.thumbnail((240, 240))
-            px = [p for p in im.getdata() if p[3] > 200]
+            px = [p for p in im.get_flattened_data() if p[3] > 200]
         if not px:
             continue
         rgb = Image.new("RGB", (len(px), 1))
@@ -455,7 +455,7 @@ def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
         q = rgb.quantize(colors=6, method=Image.Quantize.MEDIANCUT)
         pal = q.getpalette()
         colours: dict[str, float] = defaultdict(float)
-        for idx, n in Counter(q.getdata()).items():
+        for idx, n in Counter(q.get_flattened_data()).items():
             r, g, b = pal[idx * 3: idx * 3 + 3]
             colours[f"#{r:02X}{g:02X}{b:02X}"] += n / len(px)
         shares[a.id] = dict(colours)

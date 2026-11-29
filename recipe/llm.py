@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any
 
 import yaml
 from jinja2 import Environment, StrictUndefined
@@ -21,7 +21,6 @@ from recipe.util import now_iso, write_text_atomic
 if TYPE_CHECKING:
     from recipe.context import RunContext
 
-T = TypeVar("T", bound=BaseModel)
 _JINJA = Environment(undefined=StrictUndefined, keep_trailing_newline=True, autoescape=False)
 
 
@@ -57,8 +56,8 @@ def load_prompt(task_id: str) -> PromptFile:
     )
 
 
-def call_llm(ctx: "RunContext", phase: str, task_id: str, variables: dict[str, Any], schema: type[T],
-             key: str = "default", images: list[Path] | None = None) -> T:
+def call_llm[T: BaseModel](ctx: RunContext, phase: str, task_id: str, variables: dict[str, Any], schema: type[T],
+                          key: str = "default", images: list[Path] | None = None) -> T:
     pf = load_prompt(task_id)
     rendered = _JINJA.from_string(pf.body).render(**variables)
     task = TaskSpec(

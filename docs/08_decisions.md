@@ -412,3 +412,38 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Extraction (prompt 1.1.0, effort medium):** it also reports explaining sentences (what a test checks, what a listing or standard means) and headings or badges. When a fact repeats, it quotes the sentence that says the most. A value may only say what its own quote says (code enforces this, D44/D45).
     - *Test* (`runs/20261128-2325_gymbeam-hr`, research only): all five page sentences the author had added are now found, each with its own verified quote. 133 facts instead of 96, none dropped.
   - **Captions (author's Gate B edits):** each caption opens in the brand's rhythm without a new claim — P1 „Nije samo kreatin. Provjeren kreatin.“, P2 „Devet okusa. Jedno pitanje.“, P3 „Jedna mjerica. Tri sirutke. Bez punila.“ — and the product name stays in the caption. The code checks were re-run on the edited captions.
+
+### D51 — An offline end-to-end replay of the delivered run, a lint configuration and one command for every check
+- **Status:** Accepted (2026-11-29)
+- **Context:**
+  - The cold assessment after the fourth review found 71 unit tests but 46% statement coverage.
+  - No test ran the pipeline, the CLI, the providers or the viewer. The stub run was a manual step, and it still fetched the live pages.
+  - There was no lint configuration: ruff found an undefined name that the tests could not catch.
+  - No single command ran every check.
+- **Decision:**
+  - **`tests/test_e2e.py`** (marker `e2e`, about 30 s) runs the whole pipeline, replaying the delivered run offline:
+    - The stub answers with the delivered run's recorded AI responses.
+    - A replay fetcher serves the pages and images that run saved, and any real HTTP request fails the test.
+    - Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
+  - **What the e2e test checks:**
+    - These are identical to the delivered run: sources, facts, assets, palette and font candidates, Instagram posts, brand tokens, statistics and analysis.
+    - The AI drafts of all three posts, on-image text and caption, are identical to the delivered ones.
+    - Every fact on a post is verified on its saved page.
+    - The media have Instagram's sizes and the reel lasts 12–15 s.
+    - QA has no failed blocker, and the delivery is complete.
+  - **Two differences found, both intended.** Both come from D45, which was made after delivery, and the test now pins them:
+    - Ten fact values that said more than their quote are now the quote itself.
+    - Without competitors in the brief, the competitor rule no longer applies, so the AI's first plan passes as it is; the delivered run needed one repair round.
+  - **`tests/test_cli.py`:** every command's `--help`, and the argument checks of `recipe run`.
+  - **ruff** is now a dev dependency, configured in `pyproject.toml`:
+    - Rules: pyflakes, pycodestyle, import order, bugbear, blind except, comprehensions, pyupgrade and ruff's own rules.
+    - Allowed on purpose: long literals, and Croatian typography characters.
+    - Fixes it led to:
+      - explicit `zip(strict=…)`;
+      - the PDF pairs QA results with posts by ID instead of by position;
+      - `Image.get_flattened_data` (Pillow ≥ 13) replaces the deprecated `getdata`, and the e2e test confirms the palette is unchanged.
+  - **`uv run tools/check.py`** runs ruff, every test, and a secret scan of the files a commit would take.
+- **Evidence:**
+  - 85 tests pass in about 30 s.
+  - Statement coverage rose from 46% to 81%. Only the real AI provider, `claude_cli.py`, is never run by a test, on purpose.
+  - The e2e test also passes in the package layout, where the Instagram screenshots are shrunk to JPG and the run is copied as the package copies it.

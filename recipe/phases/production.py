@@ -17,8 +17,8 @@ from PIL import Image
 
 from recipe.context import RunContext
 from recipe.llm import call_llm
-from recipe.render.engine import FEED, REEL, Renderer, base_vars
 from recipe.qa import checks
+from recipe.render.engine import FEED, REEL, Renderer, base_vars
 from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.settings import run_rules
 from recipe.util import now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
@@ -110,7 +110,7 @@ def set_scene_durations(copy: CopyOutput) -> None:
     need = [READ_S_BASE + READ_S_PER_WORD * scene_words(s) for s in copy.slides]
     total = sum(need)
     target = min(max(total, REEL_MIN_S), REEL_MAX_S) if total <= REEL_MAX_S else total
-    for s, n in zip(copy.slides, need):
+    for s, n in zip(copy.slides, need, strict=True):
         s.duration_s = round(n * target / total, 2)
 
 
@@ -281,7 +281,7 @@ def photo_edge(path: str, n: int = 6) -> dict:
     strip = rgb.crop((0, 0, rgb.width, max(4, rgb.height // 100))).resize((n, 1), Image.Resampling.BOX)
     cols = [strip.getpixel((i, 0)) for i in range(n)]
     luma = sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in cols) / n / 255
-    return {"top": ["#%02X%02X%02X" % c for c in cols], "dark": luma < 0.5}
+    return {"top": [f"#{r:02X}{g:02X}{b:02X}" for r, g, b in cols], "dark": luma < 0.5}
 
 
 def voice_examples(posts: list[dict], handle: str, voice: dict, denylist: dict, n: int = 3) -> list[dict]:
@@ -316,7 +316,7 @@ def render_post(ctx: RunContext, renderer: Renderer, post: dict, copy: CopyOutpu
         scenes, t, item_no, fact_no = [], 0.0, 1, 0
         sds = [typeset(s.model_dump()) for s in copy.slides]
         number_reel_scenes(sds)
-        for s, sd in zip(copy.slides, sds):
+        for s, sd in zip(copy.slides, sds, strict=True):
             dur = float(s.duration_s or 3)
             fact_no += s.template == "T-scene_fact"  # fact scenes alternate the stage side (L-20261127-1500-02)
             if s.template == "T-scene_list":  # numbering continues across list scenes: 1–3, 4–6, 7–9

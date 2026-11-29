@@ -160,8 +160,8 @@ def run(ctx: RunContext) -> None:
         if violations:  # one repair round with the violations fed back (S04)
             variables_fix = dict(variables)
             ctx.manifest.warn(f"plan check: {len(violations)} issue(s) → one repair round")
-            variables_fix["must_include"] = list(variables["must_include"]) + [
-                "Fix these plan-check findings: " + " | ".join(violations)]
+            variables_fix["must_include"] = [*variables["must_include"],
+                                             "Fix these plan-check findings: " + " | ".join(violations)]
             plan = call_llm(ctx, "plan", "plan.generate", variables_fix, PlanOutput, key="main_repair")
             violations = check_plan(plan, brief, facts, claims, finding_ids, usable_assets, dominant, competition, lang)
         data = {"schema": "plan", "schema_version": "1.0.0", "created_at": now_iso(),

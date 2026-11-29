@@ -11,7 +11,7 @@ dependencies = [
   "lxml>=5.2",
   "jinja2>=3.1",
   "pyyaml>=6.0",
-  "pillow>=10.3",
+  "pillow>=13.0",  # Image.get_flattened_data
   "playwright>=1.45",
   "fonttools>=4.53",
   "python-dotenv>=1.0",
@@ -22,7 +22,10 @@ dependencies = [
 recipe = "recipe.cli:app"
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.17.6",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -33,3 +36,20 @@ packages = ["recipe"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = ["e2e: the whole pipeline replays the delivered run offline (about 30 s; needs Chromium and ffmpeg)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+# pyflakes, pycodestyle, import order, bugbear, blind except, comprehensions, pyupgrade, ruff's own rules
+select = ["F", "E", "W", "I", "B", "BLE", "C4", "UP", "RUF"]
+ignore = [
+    "E501",                        # long literals (regexes, Croatian sample copy) stay on one line; no formatter
+    "RUF001", "RUF002", "RUF003",  # Croatian typography on purpose: „ “ – ’ × and non-breaking spaces
+    "UP042",                       # str + Enum kept: StrEnum would change str() of the members
+]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]  # typer's documented default-argument style

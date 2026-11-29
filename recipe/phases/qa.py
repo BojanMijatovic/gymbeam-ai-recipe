@@ -8,15 +8,14 @@ import re
 import shutil
 import subprocess
 from collections import Counter
-from datetime import date
+from datetime import UTC, date
 from pathlib import Path
 from statistics import mean
 
 from recipe import gates
 from recipe.context import RunContext
 from recipe.llm import call_llm
-from recipe.phases.production import (check_copy, load_shared, post_scope, produce_post, render_post,
-                                      set_scene_durations)
+from recipe.phases.production import check_copy, load_shared, post_scope, produce_post, render_post, set_scene_durations
 from recipe.qa import checks
 from recipe.render.engine import Renderer
 from recipe.schemas.production import CATALOG, CopyOutput
@@ -215,13 +214,13 @@ def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict
                         tz: str = "Europe/Zagreb") -> str:
     """D48: the suggested slots as an iCalendar file a social team can import, day 1 = `start`. Times are converted to
     UTC (no VTIMEZONE needed); each event says which folder to post from and what to check before publishing."""
-    from datetime import datetime, timedelta, timezone
+    from datetime import datetime, timedelta
     from zoneinfo import ZoneInfo
 
     def esc(text: str) -> str:   # RFC 5545 text escaping
         return text.replace("\\", "\\\\").replace(";", r"\;").replace(",", r"\,").replace("\n", r"\n")
 
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//gymbeam-ai-recipe//publishing slots//HR", "CALSCALE:GREGORIAN"]
     for i, post in enumerate(posts, 1):
         sl = slots.get(post["id"])
@@ -229,7 +228,7 @@ def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict
             continue
         hh, mm = (int(x) for x in sl["time"].split(":"))
         day = start + timedelta(days=sl["day"] - 1)
-        begin = datetime(day.year, day.month, day.day, hh, mm, tzinfo=ZoneInfo(tz)).astimezone(timezone.utc)
+        begin = datetime(day.year, day.month, day.day, hh, mm, tzinfo=ZoneInfo(tz)).astimezone(UTC)
         checks = ["Opis: caption.txt", "Alt tekst: Napredne postavke → Pristupačnost"]
         if post["format"] == "reel":
             checks.append("Glazba: dodajte je u aplikaciji (licencu daje Instagram)")
@@ -281,7 +280,10 @@ def build_delivery(ctx: RunContext, shared: dict, report: dict) -> list[Path]:
     folders: dict[str, str] = {}
     status = {p["id"]: p for p in report["posts"]}
     dim12 = {f["id"] for f in read_json(ctx.path("03_analysis.json"))["findings"] if f["dimension"] == "DIM-12"}
-    informative = (lambda r: brief.get("competitors") or not set(r["evidence"]) <= dim12)
+
+    def informative(r: dict) -> bool:
+        return bool(brief.get("competitors")) or not set(r["evidence"]) <= dim12
+
     stats_path = ctx.path("03_stats.json")
     slots = suggested_slots(plan["posts"], read_json(stats_path).get("posting_times") if stats_path.exists() else None)
     readme = [f"# {brief['brand_name']} — tri objave (demo)", "",
@@ -462,7 +464,7 @@ def edit_slides(ctx: RunContext, post_id: str, rerender_only: bool = False) -> s
             renderer.close()
         write_json_atomic(post_dir / "render.json", {**render, "rendered_at": now_iso()})
         results, review = check_post(ctx, shared, post, key=f"{post_id}_gateB")   # code checks + one AI review
-    except Exception as exc:  # noqa: BLE001 — restore the post, then report (e.g. the AI review cannot start)
+    except Exception as exc:  # restore the post, then report (e.g. the AI review cannot start)
         shutil.rmtree(post_dir)
         shutil.copytree(backup, post_dir)
         raise gates.GateError(f"Edit rolled back, the post is unchanged: {type(exc).__name__}: {exc}") from exc
@@ -544,7 +546,7 @@ def run(ctx: RunContext) -> None:
     if not gates.ensure_gate_b(ctx, blocked):
         raise WaitingAtGate("B_posts", f"review {ctx.run_dir.name}/06_qa_report.md and the posts in 05_posts/")
     outputs = deliver(ctx, shared)
-    ctx.manifest.finish("qa", [report_path, ctx.path("06_qa_report.md")] + outputs)
+    ctx.manifest.finish("qa", [report_path, ctx.path("06_qa_report.md"), *outputs])
 
 
 AI_CHECKS = {"QA-TRU-05", "QA-LNG-03", "QA-AST-03", "QA-CRE-01"}   # rows written from the AI review

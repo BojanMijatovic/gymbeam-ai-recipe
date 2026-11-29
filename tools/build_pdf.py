@@ -76,7 +76,9 @@ def main() -> int:
     analysis = json.loads((run / "03_analysis.json").read_text())
     review = analysis.get("asset_review", {})
     posts = []
-    for p, q in zip(plan["posts"], qa["posts"]):
+    qa_by_id = {q["id"]: q for q in qa["posts"]}
+    for p in plan["posts"]:  # by ID: the report need not list the posts in plan order
+        q = qa_by_id[p["id"]]
         res = q["results"]
         posts.append({"concept": p["concept_title_hr"], "format": p["format"], "goal": p["goal"], "retries": q["retries"],
                       "rubric_mean": q["rubric_mean"],

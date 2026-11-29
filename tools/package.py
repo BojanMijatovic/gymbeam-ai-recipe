@@ -19,6 +19,7 @@ import sys
 import tarfile
 import tempfile
 import zipfile
+from collections.abc import Iterable
 from pathlib import Path
 
 import yaml
@@ -116,17 +117,25 @@ def unlink_internal_docs(stage: Path) -> None:
             md.write_text(new, encoding="utf-8")
 
 
-def secret_scan(stage: Path) -> list[str]:
+SCANNED = {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".env", ".j2", ".html", ".example", ""}
+
+
+def secret_hits(files: Iterable[Path], root: Path) -> list[str]:
+    """Secret patterns in the text files among `files` (also used by tools/check.py on what git would commit)."""
     hits = []
-    for f in stage.rglob("*"):
-        if f.is_file() and f.suffix.lower() in {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".env", ".j2",
-                                                 ".html", ".example", ""}:
+    for f in files:
+        if f.is_file() and f.suffix.lower() in SCANNED:
             text = f.read_text(encoding="utf-8", errors="ignore")
             for p in SECRET_PATTERNS:
                 for m in p.finditer(text):
                     if "(`" in text[max(0, m.start() - 60):m.start()]:  # pattern quoted in documentation
                         continue
-                    hits.append(f"{f.relative_to(stage)}: {m.group(0)[:24]}…")
+                    hits.append(f"{f.relative_to(root)}: {m.group(0)[:24]}…")
+    return hits
+
+
+def secret_scan(stage: Path) -> list[str]:
+    hits = secret_hits(stage.rglob("*"), stage)
     if (stage / ".env").exists():
         hits.append(".env present")
     return hits

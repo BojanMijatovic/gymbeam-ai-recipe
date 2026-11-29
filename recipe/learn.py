@@ -257,7 +257,7 @@ def baseline_proposals(sig: dict[str, Any], cited: set[str]) -> list[dict[str, A
     for s in sig["signals"]:
         if s["type"] != "human_edit" or s["gate"] != "B_posts" or s["already_flagged_by_qa"] or s["id"] in cited:
             continue
-        for removed, added in zip(s["removed_words"], s["added_words"] + [""] * len(s["removed_words"])):
+        for removed, added in zip(s["removed_words"], s["added_words"] + [""] * len(s["removed_words"]), strict=False):  # padded on purpose
             words = removed.split()
             if not 1 <= len(words) <= 6 or len(removed) < 4:
                 continue

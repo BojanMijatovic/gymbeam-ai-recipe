@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
-from typing import Optional
 
 import typer
 import yaml
@@ -56,13 +55,13 @@ def brief(
 
 @app.command()
 def run(
-    brief: Optional[Path] = typer.Option(None, "--brief", help="inputs/<slug>/brief.yaml — starts a new run"),
-    run_dir: Optional[Path] = typer.Option(None, "--run", help="Existing run folder to resume"),
-    from_phase: Optional[str] = typer.Option(None, "--from", help=f"Re-run from phase: {', '.join(PHASES)}"),
-    until: Optional[str] = typer.Option(None, "--until", help="Stop after this phase"),
+    brief: Path | None = typer.Option(None, "--brief", help="inputs/<slug>/brief.yaml — starts a new run"),
+    run_dir: Path | None = typer.Option(None, "--run", help="Existing run folder to resume"),
+    from_phase: str | None = typer.Option(None, "--from", help=f"Re-run from phase: {', '.join(PHASES)}"),
+    until: str | None = typer.Option(None, "--until", help="Stop after this phase"),
     auto_approve: bool = typer.Option(False, "--auto-approve", help="Pass gates automatically (recorded as 'auto')"),
-    model: Optional[str] = typer.Option(None, "--model", help="Override the model for the whole run, e.g. sonnet"),
-    provider: Optional[str] = typer.Option(None, "--provider", help="Override LLM_PROVIDER (claude_cli | stub)"),
+    model: str | None = typer.Option(None, "--model", help="Override the model for the whole run, e.g. sonnet"),
+    provider: str | None = typer.Option(None, "--provider", help="Override LLM_PROVIDER (claude_cli | stub)"),
 ) -> None:
     """Run the pipeline (new run with --brief, or resume with --run)."""
     if bool(brief) == bool(run_dir):
@@ -79,7 +78,7 @@ def run(
         ctx = pipeline.open_run(run_dir.resolve(), settings, auto_approve)
     try:
         code = pipeline.execute(ctx, start=from_phase, stop_after=until)
-    except Exception as exc:  # noqa: BLE001 — top-level: report and exit non-zero
+    except Exception as exc:  # top level: report and exit non-zero
         typer.echo(f"✗ {type(exc).__name__}: {exc}", err=True)
         typer.echo(f"  Details: {ctx.run_dir.relative_to(REPO_ROOT)}/manifest.json", err=True)
         raise typer.Exit(pipeline.EXIT_ERROR) from exc
@@ -91,13 +90,13 @@ def approve(
     run_dir: Path = typer.Option(..., "--run"),
     gate: str = typer.Option(..., "--gate", help="plan (Gate A) or posts (Gate B)"),
     edit: bool = typer.Option(False, "--edit", help="Gate A: edit the plan in $EDITOR before approving"),
-    edit_post: Optional[str] = typer.Option(None, "--edit-post", help="Gate B: edit one caption, e.g. P2"),
-    edit_slides: Optional[str] = typer.Option(None, "--edit-slides",
-                                              help="Gate B: edit the text on one post's images, e.g. P2 "
-                                                   "(re-rendered, re-checked, AI review repeated)"),
-    rerender: Optional[str] = typer.Option(None, "--rerender",
-                                           help="Gate B: re-render one post with the current templates, text "
-                                                "unchanged (re-checked, AI review repeated), e.g. after a template fix"),
+    edit_post: str | None = typer.Option(None, "--edit-post", help="Gate B: edit one caption, e.g. P2"),
+    edit_slides: str | None = typer.Option(None, "--edit-slides",
+                                          help="Gate B: edit the text on one post's images, e.g. P2 "
+                                               "(re-rendered, re-checked, AI review repeated)"),
+    rerender: str | None = typer.Option(None, "--rerender",
+                                       help="Gate B: re-render one post with the current templates, text "
+                                            "unchanged (re-checked, AI review repeated), e.g. after a template fix"),
 ) -> None:
     """Record a human gate decision (edits are stored as diffs)."""
     from recipe import gates
@@ -152,8 +151,8 @@ def add_fact(
     product: str = typer.Option(..., "--product", help="product slug, e.g. kreatin1-monohidrat-gymbeam"),
     attribute: str = typer.Option(..., "--attribute", help="a fact attribute from rules/fact_attributes.yaml"),
     quote: str = typer.Option(..., "--quote", help="the exact sentence on the product page"),
-    value: Optional[str] = typer.Option(None, "--value", help="short value (may only say what the quote says)"),
-    source: Optional[str] = typer.Option(None, "--source", help="source ID (default: the product's page)"),
+    value: str | None = typer.Option(None, "--value", help="short value (may only say what the quote says)"),
+    source: str | None = typer.Option(None, "--source", help="source ID (default: the product's page)"),
 ) -> None:
     """Add a fact the extraction missed (human research correction, D47). Code verifies the quote on the saved page."""
     from recipe.phases.research import add_human_fact
@@ -175,11 +174,11 @@ app.add_typer(learn_app, name="learn")
 
 @learn_app.command("propose")
 def learn_propose(
-    runs: Optional[list[Path]] = typer.Option(None, "--run", help="Run folders to learn from (default: all real runs)"),
+    runs: list[Path] | None = typer.Option(None, "--run", help="Run folders to learn from (default: all real runs)"),
     include_stub: bool = typer.Option(False, "--include-stub", help="Also use stub runs (development)"),
     no_ai: bool = typer.Option(False, "--no-ai", help="Signals and code-only proposals, no AI call"),
-    model: Optional[str] = typer.Option(None, "--model"),
-    provider: Optional[str] = typer.Option(None, "--provider", help="Override LLM_PROVIDER (claude_cli | stub)"),
+    model: str | None = typer.Option(None, "--model"),
+    provider: str | None = typer.Option(None, "--provider", help="Override LLM_PROVIDER (claude_cli | stub)"),
 ) -> None:
     """Collect signals, ask for at most six proposals, validate them in code → learning/<session>/proposals.md."""
     from recipe import learn
@@ -199,7 +198,7 @@ def learn_propose(
 @learn_app.command("apply")
 def learn_apply(
     proposal_id: str = typer.Argument(..., help="e.g. L-20261127-1530-02"),
-    done: Optional[str] = typer.Option(None, "--done", help="Manual proposals: what the developer changed"),
+    done: str | None = typer.Option(None, "--done", help="Manual proposals: what the developer changed"),
 ) -> None:
     """Apply one validated proposal to rules/ or prompts/, verify it through QA, record it in learning/ledger.yaml."""
     from recipe import learn

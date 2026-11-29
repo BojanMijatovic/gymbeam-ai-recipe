@@ -108,12 +108,26 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ## Development
 
 ```bash
-uv run pytest -q                                                       # rule-engine self-tests
-LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI
+uv run tools/check.py                                                  # all checks: ruff, 85 tests, secret scan (~30 s, offline)
+uv run pytest -m "not e2e"                                             # the unit tests only (under a second)
+LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI (live pages)
 uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
 ```
 
-Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub. The fixtures come from the delivered run, so the stub run replays its AI responses and reproduces its QA results up to Gate B; the author's Gate A and Gate B edits are not replayed, and research still fetches the live product pages, so a changed page can change a fact.
+The end-to-end test (`tests/test_e2e.py`, D51) replays the delivered run offline:
+- the stub answers with its recorded AI responses (`tests/fixtures/llm/`);
+- the pages and images come from its `02_sources/`, and any real HTTP request fails the test;
+- Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
+
+It checks that research and analysis reproduce the delivered run exactly, and that the AI drafts of all three posts are identical to the delivered ones. It also checks that every fact on a post is verified on its saved page, and that rendering, QA and delivery are complete.
+
+Two differences come from changes made after delivery (D45), and the test checks them too:
+- ten fact values that said more than their quote are now the quote;
+- without competitors in the brief, the first plan passes without the repair round.
+
+The test needs the delivered run, which ships in the ZIP; `runs/` is not in git. A manual stub run fetches the live pages, so a changed page can change a fact.
+
+Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub.
 
 Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submission.md)):
 

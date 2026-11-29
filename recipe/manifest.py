@@ -5,9 +5,10 @@ from __future__ import annotations
 import platform
 import shutil
 import subprocess
+from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from recipe import __version__
 from recipe.settings import REPO_ROOT
@@ -47,7 +48,7 @@ class Manifest:
 
     # ---------- lifecycle ----------
     @classmethod
-    def create(cls, run_dir: Path, run_id: str, brief_path: str, llm_provider: str) -> "Manifest":
+    def create(cls, run_dir: Path, run_id: str, brief_path: str, llm_provider: str) -> Manifest:
         data = {
             "schema": "manifest",
             "schema_version": SCHEMA_VERSION,
@@ -73,7 +74,7 @@ class Manifest:
         return m
 
     @classmethod
-    def load(cls, run_dir: Path) -> "Manifest":
+    def load(cls, run_dir: Path) -> Manifest:
         return cls(run_dir, read_json(run_dir / "manifest.json"))
 
     def save(self) -> None:

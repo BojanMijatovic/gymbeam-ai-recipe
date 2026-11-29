@@ -210,7 +210,7 @@ class Renderer:
         try:
             page.goto(file_url(html_path))
             page.evaluate("() => window.__ready")
-            n = int(round(duration_s * FPS))
+            n = round(duration_s * FPS)
             measure_frames = {int(t * FPS) for t in measure_at}
             for i in range(n):
                 page.evaluate(f"() => window.__seek({i * 1000 / FPS:.3f})")
