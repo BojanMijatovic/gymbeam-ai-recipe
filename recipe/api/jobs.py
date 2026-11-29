@@ -52,8 +52,12 @@ def alive(pid: int, run_dir: Path) -> bool:
         os.kill(pid, 0)
     except (ProcessLookupError, PermissionError):
         return False
-    command = subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True,
-                             check=False).stdout
+    proc_cmdline = Path(f"/proc/{pid}/cmdline")  # Linux: the whole command line (empty for a finished process)
+    if proc_cmdline.exists():
+        command = proc_cmdline.read_bytes().replace(b"\0", b" ").decode("utf-8", errors="replace")
+    else:  # macOS: -ww, because ps cuts a long command line to the screen width otherwise
+        command = subprocess.run(["ps", "-ww", "-p", str(pid), "-o", "command="], capture_output=True, text=True,
+                                 check=False).stdout
     return "recipe.cli" in command and run_dir.name in command
 
 
