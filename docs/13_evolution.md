@@ -1,6 +1,6 @@
-# 13 — How the recipe improved itself: six development runs and two final runs
+# 13 — How the recipe improved itself: six development runs and three final runs
 
-The recipe was first built and tested on recorded (stub) responses. Then it was run five times end-to-end with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D31), and the next run resumed from the earliest affected phase.
+The recipe was first built and tested on recorded (stub) responses. Then it was run six times with the real model (`claude-opus-5-5`) on live GymBeam data, without Instagram evidence. Each run's QA report and the vision reviewer's notes pointed to a concrete weakness. The fix went into code, templates, rules or prompts, was recorded as a decision (D24–D33), and the next run resumed from the earliest affected phase.
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
@@ -71,7 +71,7 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ## Final run 1 (2026-11-28): learning in the loop
 
-`runs/20261128-1701_gymbeam-hr` is the first run with the author's Instagram evidence (15 posts from 18–28 Nov, D35). The author made both gate decisions. It is kept as history; the delivered run is final run 2.
+`runs/20261128-1701_gymbeam-hr` is the first run with the author's Instagram evidence (15 posts from 18–28 Nov, D35). The author made both gate decisions. It is kept as history; the delivered run is final run 3.
 
 | Step | What happened |
 |---|---|
@@ -90,7 +90,7 @@ The learning loop ([S09](10_specs/S09_learning.md)) ran once on run 5's results.
 
 ## Final run 2 (2026-11-28, delivered until final run 3)
 
-`runs/20261128-1849_gymbeam-hr` is the delivered run. Before it, an independent review by an AI agent (a fresh Claude session given only the task and the package, not the author's conclusions) read the package cold and scored it 6/10. All seven reviews in this document were AI agents of this kind, not people: strong engineering, weak last mile. Its fixes went in first:
+`runs/20261128-1849_gymbeam-hr` was the delivered run until final run 3. Before it, an independent review by an AI agent (a fresh Claude session given only the task and the package, not the author's conclusions) read the package cold and scored it 6/10. All seven reviews in this document were AI agents of this kind, not people: strong engineering, weak last mile. Its fixes went in first:
 - language errors in on-image text count as major (D38);
 - the brief's inspirations reach the plan;
 - the closing checklist and P2's sub line got template slots;
