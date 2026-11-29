@@ -39,6 +39,8 @@ INPUTS = REPO_ROOT / "inputs"
 DEMO_PLAN = REPO_ROOT / DEMO_SOURCE / "04_plan.approved.json"  # the author's Gate A edit in the delivered run
 # `next dev` runs on port 3000 and calls the API directly (a static export has no rewrites).
 DEV_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
+# Raised when the API changes; the UI compares it with its own, so a server older than the UI is reported.
+API_VERSION = 2  # 1: the run screens (D58) · 2: the tabs, reuse, schedule (D59)
 
 
 def build_ui() -> str | None:
@@ -145,6 +147,7 @@ def create_app() -> FastAPI:
     @app.get("/api/health")
     def health() -> dict[str, Any]:
         return {
+            "api_version": API_VERSION,
             "provider": load_settings().llm_provider,
             "claude_on_path": shutil.which("claude") is not None,
             # Claude Code refuses nested sessions: started from inside one, real AI runs stop at the first call.

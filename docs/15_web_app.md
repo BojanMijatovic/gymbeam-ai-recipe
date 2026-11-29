@@ -166,3 +166,4 @@ The author approved this scope at 15:55. Branch `web-app`; at each milestone, on
 | 16:30 | S1–S6 done and on `main` (M1 and M2 together, CI running): 126 tests green. A Mac sleeping at 1% battery (16:05–16:25) stalled one test run; on power it passed |
 | 16:36 | S7: `docs/app/` (README, running, flow, architecture, ai, roadmap), README, index, D59 |
 | 16:45 | M1/M2 green in CI (9f22674). W5 built (ahead of time): the new posts above the profile grid on the delivery |
+| 16:55 | Fixes from the author's look at the tabs. A server started before the change served the new UI with its old routes, so the tabs looked empty: the health answer now carries the API version, the UI names an older server, and a failed load shows as an error, not as an empty tab. The calendar was not empty (three slots from 30.11, 18:00): the delivery screen now lists them, and the link downloads the file. 128 tests green |

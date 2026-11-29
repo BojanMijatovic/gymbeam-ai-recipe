@@ -40,14 +40,14 @@ The app is a thin layer over the recipe: it adds no step to the pipeline. The en
 
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/health` | Provider, `claude` on PATH, nested session, UI built, demo available, active run |
+| GET | `/api/health` | The API version (the UI reports a server older than itself), provider, `claude` on PATH, nested session, UI built, demo available, active run |
 | GET | `/api/brands` · `/api/projects` | Briefs under `inputs/` · projects with evidence and runs |
 | POST | `/api/projects` · `/api/projects/check` | A new project's brief · the brand-fit check |
 | GET / POST | `/api/runs` | List · start (brand, mode, demo, model) |
 | GET | `/api/runs/{id}` · `/api/runs/{id}/events` | Status · server-sent events |
 | POST | `/api/runs/{id}/cancel` · `/resume` · `/reuse` | Stop · continue · new posts from the same analysis |
 | GET / POST | `/api/runs/{id}/plan` · `/gate-a` | The plan · approve it |
-| GET / POST | `/api/runs/{id}/posts` · `/gate-b` | The posts · edit a caption or approve |
+| GET / POST | `/api/runs/{id}/posts` · `/gate-b` | The posts, the profile grid and the calendar's slots · edit a caption or approve |
 | GET | `/api/runs/{id}/insights` · `/proof/{fact}` · `/edits` | W1 and W2 · W3 · W6 |
 | GET | `/api/runs/{id}/files/{path}` · `/delivery.zip` | A file inside the run folder · the delivery |
 | GET | `/api/competitors` · `/api/settings` | The benchmark · settings, read-only |

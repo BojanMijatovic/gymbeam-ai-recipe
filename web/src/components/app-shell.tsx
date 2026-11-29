@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { TriangleAlertIcon } from "lucide-react";
 
-import { getJSON, type Health } from "@/lib/api";
+import { EXPECTED_API_VERSION, getJSON, type Health } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const TABS = [
@@ -38,6 +38,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     getJSON<Health>("/api/health").then(setHealth).catch(() => setHealth(null));
   }, []);
   const warn = health && (health.nested_session || !health.claude_on_path);
+  const stale = health && health.api_version !== EXPECTED_API_VERSION;
   return (
     <div className="flex min-h-full flex-1 flex-col">
       <header className="sticky top-0 z-20 border-b border-border bg-paper/90 backdrop-blur">
@@ -58,6 +59,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
         <Tabs />
       </header>
+      {stale && (
+        <div className="border-b border-bad/30 bg-bad/10">
+          <div className="mx-auto flex max-w-6xl items-start gap-2 px-6 py-2 text-xs text-bad">
+            <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
+            Poslužitelj radi sa starijim kodom od sučelja, pa neke kartice ne mogu učitati podatke. Zaustavite ga
+            (Ctrl+C u njegovom Terminalu) i ponovno pokrenite <code>uv run recipe app</code>.
+          </div>
+        </div>
+      )}
       {warn && (
         <div className="border-b border-warn/30 bg-warn/10">
           <div className="mx-auto flex max-w-6xl items-start gap-2 px-6 py-2 text-xs text-warn">

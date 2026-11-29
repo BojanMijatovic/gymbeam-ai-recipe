@@ -78,6 +78,20 @@ def test_the_competitor_tab_compares_the_brand_with_its_competitor_from_the_benc
     assert all(p["differs"] for p in b["plan"])
 
 
+def test_the_delivery_schedule_is_read_from_its_calendar_file_in_croatian_time():
+    """The calendar is not empty: three slots at 18:00 from the day after delivery, published 3, 2, 1 (D48)."""
+    from recipe.api.views import schedule
+
+    slots = schedule(DELIVERED)
+    assert [s["post"] for s in slots] == ["P3", "P2", "P1"]
+    assert all(s["start"].endswith("T18:00:00+01:00") for s in slots)
+    assert slots[0]["title"].startswith("Objava 3 (reel)") and any(n.startswith("Glazba:") for n in slots[0]["notes"])
+
+
+def test_the_health_answer_names_the_api_version_the_ui_expects(client):
+    assert client.get("/api/health").json()["api_version"] == 2
+
+
 def test_the_docs_tab_renders_the_app_docs_and_serves_nothing_else(client):
     names = [d["name"] for d in client.get("/api/documents").json()]
     assert names[0] == "README"

@@ -6,6 +6,7 @@ import { ArrowRightIcon, CheckIcon, FolderPlusIcon, Loader2Icon, SearchCheckIcon
 import { toast } from "sonner";
 
 import { BrandHeadline } from "@/components/brand-headline";
+import { LoadError } from "@/components/load-error";
 import { STEP_LABELS } from "@/components/home";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
@@ -144,7 +145,14 @@ function NewProject({ onCreated }: { onCreated: () => void }) {
 
 export function ProjectsView() {
   const [projects, setProjects] = useState<Project[] | null>(null);
-  const load = () => getJSON<Project[]>("/api/projects").then(setProjects).catch(() => setProjects([]));
+  const [error, setError] = useState<string | null>(null);
+  const load = () =>
+    getJSON<Project[]>("/api/projects")
+      .then((p) => {
+        setProjects(p);
+        setError(null);
+      })
+      .catch((e) => setError((e as Error).message));
   useEffect(() => {
     load();
   }, []);
@@ -157,7 +165,8 @@ export function ProjectsView() {
           koda, ako njegova trgovina objavljuje schema.org podatke proizvoda i ako objavljuje na hrvatskom.
         </p>
       </div>
-      {projects === null && <p className="text-sm text-muted-foreground">Učitavanje…</p>}
+      {error && <LoadError message={error} />}
+      {projects === null && !error && <p className="text-sm text-muted-foreground">Učitavanje…</p>}
       {projects?.map((p) => (
         <section key={p.slug} className="flex flex-col gap-4 rounded-2xl border border-border bg-paper p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">

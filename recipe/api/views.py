@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from zoneinfo import ZoneInfo
 
 from recipe.manifest import PHASES
 from recipe.phases.production import final_title
@@ -141,6 +143,40 @@ def plan(run_dir: Path) -> dict[str, Any]:
     return {"approved": approved.is_file(), "posts": posts, "raw": data}
 
 
+ZAGREB = ZoneInfo("Europe/Zagreb")
+
+
+def _ics_text(value: str) -> str:
+    """An iCalendar TEXT value without its escapes (RFC 5545 §3.3.11)."""
+    return value.replace("\\,", ",").replace("\\;", ";")
+
+
+def schedule(run_dir: Path) -> list[dict[str, Any]]:
+    """The publishing slots of the delivery's calendar file (raspored_objava.ics, D48), in Croatian time, in order."""
+    ics = run_dir / "delivery" / "raspored_objava.ics"
+    if not ics.is_file():
+        return []
+    text = ics.read_text(encoding="utf-8").replace("\r\n ", "").replace("\n ", "")  # unfold (RFC 5545 §3.1)
+    events: list[dict[str, str]] = []
+    current: dict[str, str] | None = None
+    for line in text.splitlines():
+        if line == "BEGIN:VEVENT":
+            current = {}
+        elif line == "END:VEVENT" and current is not None:
+            events.append(current)
+            current = None
+        elif current is not None and ":" in line:
+            key, value = line.split(":", 1)
+            current[key.split(";")[0]] = value
+    out = []
+    for e in events:
+        start = datetime.strptime(e["DTSTART"], "%Y%m%dT%H%M%SZ").replace(tzinfo=UTC).astimezone(ZAGREB)
+        out.append({"post": e.get("UID", "").split("-")[0], "title": _ics_text(e.get("SUMMARY", "")),
+                    "start": start.isoformat(),
+                    "notes": [_ics_text(n) for n in e.get("DESCRIPTION", "").split("\\n") if n]})
+    return sorted(out, key=lambda s: s["start"])
+
+
 MEDIA_ORDER = ("cover.png", "image.png", "reel.mp4")
 
 
@@ -179,5 +215,5 @@ def posts(run_dir: Path) -> dict[str, Any]:
             "reference": reference_image(run_dir, review),
         })
     grid = run_dir / "inputs" / "instagram" / "00_grid.jpg"  # W5: the brand's profile grid, as a person captured it
-    return {"posts": out, "delivered": (run_dir / "delivery" / "index.html").is_file(),
+    return {"posts": out, "delivered": (run_dir / "delivery" / "index.html").is_file(), "schedule": schedule(run_dir),
             "grid": url(run_dir, "inputs/instagram/00_grid.jpg") if grid.is_file() else None}

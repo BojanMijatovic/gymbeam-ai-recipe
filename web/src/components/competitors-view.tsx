@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { SwordsIcon } from "lucide-react";
 
 import { EvidenceBadge } from "@/components/badges";
+import { LoadError } from "@/components/load-error";
 import { BrandHeadline } from "@/components/brand-headline";
 import { FORMAT_LABELS, GOAL_LABELS, getJSON, type Benchmark, type FeedMetrics } from "@/lib/api";
 
@@ -23,8 +24,9 @@ const ROWS: { label: string; value: (m: FeedMetrics) => string }[] = [
  * how each planned post differs. */
 export function CompetitorsView() {
   const [b, setB] = useState<Benchmark | null | undefined>(undefined);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    getJSON<Benchmark | null>("/api/competitors").then(setB).catch(() => setB(null));
+    getJSON<Benchmark | null>("/api/competitors").then(setB).catch((e) => setError((e as Error).message));
   }, []);
   const intro = (
     <div className="flex flex-col gap-2">
@@ -40,6 +42,13 @@ export function CompetitorsView() {
       </p>
     </div>
   );
+  if (error)
+    return (
+      <div className="flex flex-col gap-4">
+        {intro}
+        <LoadError message={error} />
+      </div>
+    );
   if (b === undefined) return <p className="text-sm text-muted-foreground">Učitavanje…</p>;
   if (b === null)
     return (

@@ -21,7 +21,7 @@ import { Stepper } from "@/components/stepper";
 import { Button } from "@/components/ui/button";
 import {
   fileUrl, getJSON, postJSON, useRunEvents, type BrandDNA, type FeedItem, type Phase, type PlanPost, type PostView,
-  type RunStatus,
+  type RunStatus, type Slot,
 } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -121,18 +121,20 @@ function ProgressView({ status, feed, dna }: { status: RunStatus; feed: FeedItem
   );
 }
 
-function DeliveryView({ status, posts, feed, dna, grid }: {
+function DeliveryView({ status, posts, feed, dna, grid, slots }: {
   status: RunStatus;
   posts: PostView[];
   feed: FeedItem[];
   dna: BrandDNA | null;
   grid: string | null;
+  slots: Slot[];
 }) {
   const base = `/api/runs/${status.id}`;
   const links = [
     { href: `${base}/files/delivery/index.html`, icon: ExternalLinkIcon, label: "Otvori isporuku", primary: true },
     { href: `${base}/delivery.zip`, icon: DownloadIcon, label: "Preuzmi paket (ZIP)" },
-    { href: `${base}/files/delivery/raspored_objava.ics`, icon: CalendarIcon, label: "Kalendar objava" },
+    { href: `${base}/files/delivery/raspored_objava.ics`, icon: CalendarIcon, label: "Kalendar objava (.ics)",
+      download: "raspored_objava.ics" },
     { href: `${base}/files/delivery/pregled_objava.jpg`, icon: ImageIcon, label: "Pregled svih slajdova" },
   ];
   return (
@@ -163,11 +165,13 @@ function DeliveryView({ status, posts, feed, dna, grid }: {
       <div className="flex flex-wrap gap-3">
         {links.map((l) => (
           <Button key={l.label} asChild size="lg" variant={l.primary ? "default" : "secondary"} className="rounded-full font-bold">
-            <a href={fileUrl(l.href)} target="_blank" rel="noreferrer"><l.icon /> {l.label}</a>
+            <a href={fileUrl(l.href)} target="_blank" rel="noreferrer" download={"download" in l ? l.download : undefined}>
+              <l.icon /> {l.label}
+            </a>
           </Button>
         ))}
       </div>
-      <ProfileGrid posts={posts} grid={grid} />
+      <ProfileGrid posts={posts} grid={grid} slots={slots} />
       <ReuseAction status={status} />
       <HumanEdits runId={status.id} />
       {feed.length > 0 && (
@@ -192,15 +196,17 @@ export function RunView() {
   const [posts, setPosts] = useState<PostView[] | null>(null);
   const [dna, setDna] = useState<BrandDNA | null>(null);
   const [grid, setGrid] = useState<string | null>(null);
+  const [slots, setSlots] = useState<Slot[]>([]);
   const status = data?.status;
   const step = status?.step;
   const analysisDone = status?.phases.find((p) => p.name === "analysis")?.status === "done";
 
   const loadPosts = useCallback(() => {
-    if (id) getJSON<{ posts: PostView[]; grid: string | null }>(`/api/runs/${id}/posts`)
+    if (id) getJSON<{ posts: PostView[]; grid: string | null; schedule?: Slot[] }>(`/api/runs/${id}/posts`)
         .then((r) => {
           setPosts(r.posts);
           setGrid(r.grid ?? null);
+          setSlots(r.schedule ?? []);
         })
         .catch(() => {});
   }, [id]);
@@ -232,7 +238,7 @@ export function RunView() {
       ) : step === "gate_b" && posts ? (
         <PostsView runId={status.id} posts={posts} status={status} onDone={() => setPosts(null)} onSaved={loadPosts} />
       ) : step === "done" && posts ? (
-        <DeliveryView status={status} posts={posts} feed={data?.feed ?? []} dna={dna} grid={grid} />
+        <DeliveryView status={status} posts={posts} feed={data?.feed ?? []} dna={dna} grid={grid} slots={slots} />
       ) : (
         <ProgressView status={status} feed={data?.feed ?? []} dna={dna} />
       )}

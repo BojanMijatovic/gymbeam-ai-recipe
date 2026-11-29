@@ -136,7 +136,18 @@ export interface Brand {
   demo: boolean;
 }
 
+// The API this UI was built for (recipe/api/app.py API_VERSION); an older server is reported, not shown as empty.
+export const EXPECTED_API_VERSION = 2;
+
+export interface Slot {
+  post: string;
+  title: string;
+  start: string;
+  notes: string[];
+}
+
 export interface Health {
+  api_version?: number;
   provider: string;
   claude_on_path: boolean;
   nested_session: boolean;

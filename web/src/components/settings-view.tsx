@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { CheckIcon, XIcon } from "lucide-react";
 
 import { BrandHeadline } from "@/components/brand-headline";
+import { LoadError } from "@/components/load-error";
 import { TASK_NAMES } from "@/components/settings-labels";
 import { getJSON, type Health } from "@/lib/api";
 
@@ -40,8 +41,9 @@ function Flag({ ok, yes, no }: { ok: boolean; yes: string; no: string }) {
 export function SettingsView() {
   const [s, setS] = useState<SettingsInfo | null>(null);
   const [h, setH] = useState<Health | null>(null);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    getJSON<SettingsInfo>("/api/settings").then(setS).catch(() => setS(null));
+    getJSON<SettingsInfo>("/api/settings").then(setS).catch((e) => setError((e as Error).message));
     getJSON<Health>("/api/health").then(setH).catch(() => setH(null));
   }, []);
   const y = s?.recipe_yaml ?? {};
@@ -54,6 +56,7 @@ export function SettingsView() {
           postavke dio predaje i ponovljive. Model za jedno pokretanje bira se na kartici Pokretanja (<code>--model</code>).
         </p>
       </div>
+      {error && <LoadError message={error} />}
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-2xl border border-border bg-paper p-5">
           <h2 className="mb-2 text-sm font-extrabold uppercase">AI: model i napor po zadatku</h2>

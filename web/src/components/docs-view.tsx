@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { BookOpenIcon, ExternalLinkIcon } from "lucide-react";
 
 import { BrandHeadline } from "@/components/brand-headline";
+import { LoadError } from "@/components/load-error";
 import { getJSON, type DocItem } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
@@ -16,9 +17,10 @@ export function DocsView() {
   const wanted = useSearchParams().get("doc");
   const [list, setList] = useState<DocItem[]>([]);
   const [page, setPage] = useState<{ name: string; title: string; html: string } | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const current = wanted ?? list[0]?.name;
   useEffect(() => {
-    getJSON<DocItem[]>("/api/documents").then(setList).catch(() => setList([]));
+    getJSON<DocItem[]>("/api/documents").then(setList).catch((e) => setError((e as Error).message));
   }, []);
   useEffect(() => {
     if (current) getJSON<{ name: string; title: string; html: string }>(`/api/documents/${current}`).then(setPage).catch(() => setPage(null));
@@ -26,6 +28,7 @@ export function DocsView() {
   return (
     <div className="flex flex-col gap-6">
       <BrandHeadline text="Dokumentacija" className="text-4xl" />
+      {error && <LoadError message={error} />}
       <div className="grid gap-6 lg:grid-cols-[16rem_1fr]">
         <nav className="flex flex-col gap-1 self-start rounded-2xl border border-border bg-paper p-3">
           <p className="px-2 pb-1 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">Aplikacija</p>

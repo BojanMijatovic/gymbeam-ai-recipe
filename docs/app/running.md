@@ -56,9 +56,11 @@ A static export has no rewrites, so in development the UI calls the API by its a
 | What you see | Why | What to do |
 |---|---|---|
 | „ugniježđena sesija“ banner | The server was started from inside Claude Code | Start `uv run recipe app` in a normal terminal |
+| „Poslužitelj radi sa starijim kodom od sučelja“, or a tab that cannot load its data | The server was started before the code was updated: it serves the new UI with its old routes | Stop it (Ctrl+C in its terminal) and start `uv run recipe app` again |
 | „Claude Code (`claude`) nije pronađen“ | `claude` is not on PATH | Install Claude Code and log in, or use the demo |
 | The UI does not load, the API does | `web/out` was not built (no Node.js) | Install Node.js 20.9+ and pnpm, then `cd web && pnpm install && pnpm build` |
 | `address already in use` | Port 8000 is taken | `uv run recipe app --port 8001` |
 | „Another run is working“ | One job runs at a time | Wait, or stop it with „Prekini“ |
 | A real run stops in production with a screenshot timeout | The computer slept | Keep it awake and on power, then „Nastavi“ |
+| The calendar file seems empty | Its three slots are on the days after the delivery, at 18:00 Croatian time (D48), not today | Look on those days; the delivery screen lists the slots |
 | Gmail refuses the ZIP | A `.js`/`.mjs` file in the package | `tools/check.py` and `tools/package.py` refuse these; config files are `.ts`/`.json` |
