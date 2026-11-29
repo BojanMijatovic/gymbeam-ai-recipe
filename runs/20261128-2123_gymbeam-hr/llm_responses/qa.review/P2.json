@@ -1,0 +1,20 @@
+{
+  "claims": [],
+  "language": [],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The pack top right shows a clearly readable JUST WHEY wordmark on a white card. It is not cropped or covered. The pack is the chocolate variant, which is fine because the post covers the whole range and doesn't single out one flavour."
+  },
+  "rubric": {
+    "goal_fit": 5,
+    "brand_fit": 3,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 5,
+    "notes": "Goal fit is strong. One question, nine numbered options and a 'reply with a number' CTA make commenting very easy, and the image and caption CTA match. The on-image headline is a strong hook. The caption hook 'Jedno pitanje za sve koji biraju svoj Just Whey. 👀' is generic and only points to the question instead of asking it. Hierarchy is clear: headline, sub, grid, CTA button. On mobile, the tile labels and headline read well. Each tile has a lot of empty white space between the number and the label, and the space to the right of the CTA button is unused, so the bottom feels unbalanced. The two caption facts (freeze-dried fruit, baking with the unflavoured version) are correct but don't do much for the comment goal. Brand fit: the closest reference is the 'BLACK FRIDAY' tile in 00_grid.jpg (bold uppercase sans headline, white with an orange accent word, GymBeam orange). Colour, logo and type style match. The biggest difference is that the brand feed is almost all photo- or video-led scenes with products in real settings, while this is a flat text-and-tile template with a small packshot. It reads as GymBeam but looks more like a web banner than the feed. The tone of the caption fits the brand."
+  },
+  "top_improvement": "Give each flavour tile a visual cue, such as a flavour colour swatch or a small ingredient icon (cocoa, vanilla pod, coconut, caramel, cookie, banana, blueberry). Then the empty tile space has a purpose, the grid looks less like a flat banner and more like the product-led feed, and choosing a flavour becomes more inviting."
+}

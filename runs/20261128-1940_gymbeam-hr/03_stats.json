@@ -1,0 +1,121 @@
+{
+  "address_ti_hits": 3,
+  "address_vi_hits": 13,
+  "caption_chars": {
+    "max": 639,
+    "median": 230,
+    "min": 76
+  },
+  "collab_posts": 3,
+  "competitors": {
+    "polleosport.hr": {
+      "address_ti_hits": 4,
+      "address_vi_hits": 0,
+      "caption_chars": {
+        "max": 817,
+        "median": 419,
+        "min": 121
+      },
+      "collab_posts": 0,
+      "cta_lines": [
+        "2. U komentar označi koga vodiš na pretpremijeru."
+      ],
+      "emoji_per_caption": {
+        "max": 4,
+        "median": 2,
+        "min": 1
+      },
+      "format_from_url": {
+        "post (photo or carousel)": 4,
+        "reel": 3
+      },
+      "hashtag_frequency": {
+        "#1stwhey": 1,
+        "#againsteasy": 3,
+        "#backedbyscience": 1,
+        "#bestseller": 1,
+        "#blackfriday": 1,
+        "#colognelist": 1,
+        "#discounts": 1,
+        "#polleosport": 5,
+        "#protein": 1,
+        "#proteinbar": 1,
+        "#safesupplements": 1,
+        "#store": 1,
+        "#superdeals": 1,
+        "#thirdpartytested": 1,
+        "#whey": 1
+      },
+      "hashtags_per_post": {
+        "1": 2,
+        "4": 1,
+        "5": 4
+      },
+      "instagram_posts_provided": 7,
+      "posts_with_ti_form": 2,
+      "posts_with_vi_form": 0
+    }
+  },
+  "css_font_families": {
+    "Inter": 8
+  },
+  "css_top_colors": {
+    "#575757": 7,
+    "#757779": 9,
+    "#959595": 19,
+    "#A8A69F": 21,
+    "#DB3700": 8,
+    "#E8A806": 8,
+    "#E9E9E9": 24,
+    "#EF4A2B": 10,
+    "#F2F2F2": 7,
+    "#FF4100": 28
+  },
+  "cta_lines": [
+    "Povodom @gymbeamhr Black Friday-a podijelit ću s vama nove GymBeam proizvode koji su me oduševili 🤩",
+    "Koji okus prvi isprobavate? Napišite nam u komentarima! 👇",
+    "🔗Klinite na link u opisu profila",
+    "Ne čekajte zadnji trenutak, jer kad vaši favoriti nestanu, nema ih do sljedećeg Black Fridaya! Kliknite na link u opisu profila! 🛒"
+  ],
+  "emoji_per_caption": {
+    "max": 10,
+    "median": 4,
+    "min": 1
+  },
+  "facts_usable_per_product": {
+    "kreatin1-monohidrat-gymbeam": 28,
+    "protein-just-whey-gymbeam": 45
+  },
+  "format_from_url": {
+    "post (photo or carousel)": 5,
+    "reel": 10
+  },
+  "hashtag_frequency": {
+    "#adventcalendar": 2,
+    "#blackfriday": 7,
+    "#boxnow": 1,
+    "#christmas": 2,
+    "#christmasflavors": 1,
+    "#gbfit": 6,
+    "#gbig": 6,
+    "#gbmen": 1,
+    "#gbmotivation": 1,
+    "#gbnutrition": 2,
+    "#gbwomen": 4,
+    "#gta": 1,
+    "#gymbeam": 1,
+    "#gymbeamhr": 8,
+    "#suplementi": 1
+  },
+  "hashtags_per_post": {
+    "0": 2,
+    "2": 4,
+    "3": 1,
+    "4": 4,
+    "5": 3,
+    "6": 1
+  },
+  "instagram_posts_provided": 15,
+  "posts_with_ti_form": 1,
+  "posts_with_vi_form": 9
+}

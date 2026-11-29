@@ -1,0 +1,63 @@
+{
+  "caption": {
+    "hook": "Jedno pitanje za sve koji biraju svoj Just Whey. 👀",
+    "body": [
+      {
+        "text": "Voćni okusi sadrže prah od liofiliziranog, odnosno zamrzavanjem osušenog voća. 🍓",
+        "refs": [
+          "F-078"
+        ],
+        "kind": "fact"
+      },
+      {
+        "text": "Verziju bez okusa, koja je čista sirutka, možete upotrijebiti i za pečenje ili u slanim receptima. 🧁",
+        "refs": [
+          "F-085",
+          "F-087"
+        ],
+        "kind": "fact"
+      }
+    ],
+    "cta": "Koji okus prvi isprobavate? Napišite broj okusa u komentarima! 👇",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#gbnutrition",
+      "#protein"
+    ]
+  },
+  "slides": [
+    {
+      "template": "T-flavour_grid",
+      "label": null,
+      "headline": "Just Whey: *koji okus* prvi isprobavate?",
+      "sub": "Osam okusa i verzija bez okusa, koja je čista sirutka",
+      "body": null,
+      "items": [
+        "Čokoladni frape",
+        "Gurmanska vanilija",
+        "Sladoled od vanilije",
+        "Bijela čokolada s kokosom",
+        "Slani karamel",
+        "Keksi & krema",
+        "Banana",
+        "Jogurt od borovnice",
+        "Bez okusa"
+      ],
+      "cta": "Napišite broj u komentarima",
+      "refs": [
+        "F-084",
+        "F-085"
+      ],
+      "asset": "AS-010",
+      "duration_s": null
+    }
+  ],
+  "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu.",
+  "gaps": [
+    "AS-010 shows one flavour only. Neither the caption nor the alt text names that flavour, so the post doesn't suggest that this tub is the one being asked about.",
+    "The tiles use the F-084 flavour names consistently. The shop variant names (F-043–F-050, e.g. 'čokoladni milkshake', 'gourmet vanilla') are deliberately not used.",
+    "F-078 doesn't list which flavours count as fruit flavours, so the caption doesn't name them.",
+    "Comment volume depends on the brand replying to the first comments after the 18:00 publish. There is no reply plan in the inputs."
+  ]
+}

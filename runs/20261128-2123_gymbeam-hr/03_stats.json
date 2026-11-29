@@ -1,0 +1,96 @@
+{
+  "address_ti_hits": 3,
+  "address_vi_hits": 13,
+  "caption_chars": {
+    "max": 639,
+    "median": 230,
+    "min": 76
+  },
+  "css_font_families": {
+    "Inter": 8
+  },
+  "css_top_colors": {
+    "#575757": 7,
+    "#757779": 9,
+    "#959595": 19,
+    "#A8A69F": 21,
+    "#DB3700": 8,
+    "#E8A806": 8,
+    "#E9E9E9": 24,
+    "#EF4A2B": 10,
+    "#F2F2F2": 7,
+    "#FF4100": 28
+  },
+  "cta_lines": [
+    "Povodom @gymbeamhr Black Friday-a podijelit ću s vama nove GymBeam proizvode koji su me oduševili 🤩",
+    "Koji okus prvi isprobavate? Napišite nam u komentarima! 👇",
+    "🔗Klinite na link u opisu profila",
+    "Ne čekajte zadnji trenutak, jer kad vaši favoriti nestanu, nema ih do sljedećeg Black Fridaya! Kliknite na link u opisu profila! 🛒"
+  ],
+  "emoji_per_caption": {
+    "max": 10,
+    "median": 4,
+    "min": 1
+  },
+  "facts_usable_per_product": {
+    "kreatin1-monohidrat-gymbeam": 25,
+    "protein-just-whey-gymbeam": 47
+  },
+  "format_from_url": {
+    "post (photo or carousel)": 5,
+    "reel": 10
+  },
+  "hashtag_frequency": {
+    "#adventcalendar": 2,
+    "#blackfriday": 7,
+    "#boxnow": 1,
+    "#christmas": 2,
+    "#christmasflavors": 1,
+    "#gbfit": 6,
+    "#gbig": 6,
+    "#gbmen": 1,
+    "#gbmotivation": 1,
+    "#gbnutrition": 2,
+    "#gbwomen": 4,
+    "#gta": 1,
+    "#gymbeam": 1,
+    "#gymbeamhr": 8,
+    "#suplementi": 1
+  },
+  "hashtags_per_post": {
+    "0": 2,
+    "2": 4,
+    "3": 1,
+    "4": 4,
+    "5": 3,
+    "6": 1
+  },
+  "instagram_posts_provided": 15,
+  "partner_owned_posts": 3,
+  "posting_times": {
+    "by_weekday": {
+      "petak": 2,
+      "ponedjeljak": 2,
+      "srijeda": 2,
+      "subota": 1,
+      "utorak": 1,
+      "četvrtak": 4
+    },
+    "post_hours": {
+      "09:00": 1,
+      "11:00": 1,
+      "18:00": 1
+    },
+    "posts": 12,
+    "reel_hours": {
+      "09:00": 3,
+      "12:00": 1,
+      "18:00": 5
+    },
+    "source": "publication time decoded from each post's link (Instagram media ID); brand-owned posts only",
+    "timezone": "Europe/Zagreb",
+    "within_3_min_of_the_hour": 12
+  },
+  "posts_with_ti_form": 1,
+  "posts_with_vi_form": 9
+}

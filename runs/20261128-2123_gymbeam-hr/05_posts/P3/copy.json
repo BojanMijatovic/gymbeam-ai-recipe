@@ -1,0 +1,110 @@
+{
+  "alt_text": "Reel u 4 scene, pakiranje Just Whey u krugu. Natpisi: „Što stane u mjericu od 30 g?“, „Najmanje 22 g bjelančevina“, „Bez punila i zgušnjivača“ s čipovima WPC, WPI, WPH, „Saznajte više“.",
+  "caption": {
+    "body": [
+      {
+        "kind": "fact",
+        "refs": [
+          "F-067",
+          "F-068"
+        ],
+        "text": "Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina."
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-066",
+          "F-077"
+        ],
+        "text": "Objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača."
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-064",
+          "F-065"
+        ],
+        "text": "Proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱"
+      }
+    ],
+    "cta": "Saznajte više na linku u opisu profila! 🛒",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#gbnutrition",
+      "#whey"
+    ],
+    "hook": "Just Whey: što stane u jednu mjericu od 30 g? 🥄"
+  },
+  "check_violations": [],
+  "gaps": [
+    "Only one asset (AS-010) is listed, so the scenes can't alternate assets. AS-010 appears on all three scenes that carry an image (the CTA template takes no asset). A second Just Whey packshot or flavour shot would fix this.",
+    "The hook doesn't use the plan's question 'Što stane u mjericu od 30 g?' because of L-20261128-1731-04 (the first scene must show a concrete fact or number, not a generic question) and L-20261127-1426-02 (the hook must name the product). It reads 'Just Whey: mjerica od 30 g' (F-067). The question moved to the caption hook.",
+    "The caption carries one supporting fact (made in Germany from the milk of grass-fed cows, F-064/F-065), per the task's 'at most one supporting fact' and the 450-character limit. These caption key messages were left out: BCAA 6,5 g (F-069), the DigeZyme® enzymes (F-070/F-071), mixing in 200–300 ml (F-086/F-088), and the independent lab tests and CoA documents (F-081/F-082). They could go in a follow-up post or a pinned comment.",
+    "The fact scene has no separate number label: '22 g' is 4 characters and the label slot allows 3. The number is set in the accent colour inside the headline ('Najmanje *22 g bjelančevina*'), so 'najmanje' stays next to it."
+  ],
+  "post_id": "P3",
+  "slides": [
+    {
+      "asset": "AS-010",
+      "body": null,
+      "cta": null,
+      "duration_s": 3.9,
+      "headline": "Što stane u *mjericu od 30 g*?",
+      "items": [],
+      "label": null,
+      "refs": [
+        "F-037",
+        "F-067"
+      ],
+      "sub": "Just Whey",
+      "template": "T-scene_hook"
+    },
+    {
+      "asset": "AS-010",
+      "body": null,
+      "cta": null,
+      "duration_s": 3.6,
+      "headline": "Najmanje *22 g bjelančevina*",
+      "items": [],
+      "label": null,
+      "refs": [
+        "F-067",
+        "F-068"
+      ],
+      "sub": "u mjerici od 30 g",
+      "template": "T-scene_fact"
+    },
+    {
+      "asset": "AS-010",
+      "body": null,
+      "cta": null,
+      "duration_s": 3.6,
+      "headline": "*Bez punila* i zgušnjivača",
+      "items": [
+        "Koncentrat WPC",
+        "Izolat WPI",
+        "Hidrolizat WPH"
+      ],
+      "label": null,
+      "refs": [
+        "F-066",
+        "F-077"
+      ],
+      "sub": null,
+      "template": "T-scene_chips"
+    },
+    {
+      "asset": null,
+      "body": null,
+      "cta": "Link u opisu profila",
+      "duration_s": 3.3,
+      "headline": "*Saznajte više*",
+      "items": [],
+      "label": null,
+      "refs": [],
+      "sub": null,
+      "template": "T-scene_cta"
+    }
+  ]
+}

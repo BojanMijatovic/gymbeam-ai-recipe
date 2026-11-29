@@ -1,0 +1,160 @@
+{
+  "assets": [
+    {
+      "has_alpha": true,
+      "height": 228,
+      "id": "AS-001",
+      "kind": "logo",
+      "path": "assets/logo/logo.png",
+      "product": null,
+      "sha256": "sha256:e10e88d7a904746f3959b2ce3a35b1dd53cd6bd24e1612cf7eee29521e7e1919",
+      "source_url": "https://gymbeam.hr/ (inline SVG in header)",
+      "width": 1170
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-002",
+      "kind": "packshot",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:a632782722ba0ab5b8b381ca3e3b06762c8c489af0f1cc05cb3e03fc8672bd19",
+      "source_url": "https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-003",
+      "kind": "packshot",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:a2c0a08e35414b46941d3eecea2857f1af4294135bfa5df129526b101c1f163c",
+      "source_url": "https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-004",
+      "kind": "lifestyle",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-lifestyle_14.png",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:7c4f7c322121eb0b839aa32f748b8956b3696a32a2c16bdba136bbe60950adb1",
+      "source_url": "https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-lifestyle_14.png",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1080,
+      "id": "AS-005",
+      "kind": "other",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-01_6.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:3e9b0e624d4eb672e322c927e268dd7a3684a6967c6d629bdb82aa18e53b61b9",
+      "source_url": "https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-01_6.jpg",
+      "width": 1080
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-006",
+      "kind": "other",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/fdjdsj.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:247648e496383cbd08b58e4726ba4bca4cbec18cfa65fa1ed299fad2fd96cb0b",
+      "source_url": "https://gymbeam.hr/media/catalog/product/f/d/fdjdsj.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-007",
+      "kind": "packshot",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/km1500g.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:f0da4e08178e8a358f767d18bf07c2ae9d1a2ff1b1862929e778419b4575d5fb",
+      "source_url": "https://gymbeam.hr/media/catalog/product/k/m/km1500g.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-008",
+      "kind": "packshot",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/km750g.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:8cfc48bcc28c2e68d80e909f60c68a4e7bd3af744c7937fdc0be8be1e3e9b5b4",
+      "source_url": "https://gymbeam.hr/media/catalog/product/k/m/km750g.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-009",
+      "kind": "packshot",
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/km1000g.jpg",
+      "product": "kreatin1-monohidrat-gymbeam",
+      "sha256": "sha256:dd37feb5553cd3bd09d1b7413f807420dd43ac42e91616b1ff4be1e25afc8e9d",
+      "source_url": "https://gymbeam.hr/media/catalog/product/k/m/km1000g.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-010",
+      "kind": "packshot",
+      "path": "assets/products/protein-just-whey-gymbeam/just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+      "product": "protein-just-whey-gymbeam",
+      "sha256": "sha256:a4ce0502632af8ce4da50feead95310e526d1f9e7a27154259e3eb072f665933",
+      "source_url": "https://gymbeam.hr/media/catalog/product/j/u/just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-011",
+      "kind": "other",
+      "path": "assets/products/protein-just-whey-gymbeam/bzet.jpg",
+      "product": "protein-just-whey-gymbeam",
+      "sha256": "sha256:88488c2367bf837baf712a4a0287ad7297dab0d31ad83e7b76546c4011aace60",
+      "source_url": "https://gymbeam.hr/media/catalog/product/b/z/bzet.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-012",
+      "kind": "other",
+      "path": "assets/products/protein-just-whey-gymbeam/evg.jpg",
+      "product": "protein-just-whey-gymbeam",
+      "sha256": "sha256:78dc83c483fb023b46bc718635d3400ca083bdcf19117a2895442c3a1263d355",
+      "source_url": "https://gymbeam.hr/media/catalog/product/e/v/evg.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-013",
+      "kind": "other",
+      "path": "assets/products/protein-just-whey-gymbeam/ghbe.jpg",
+      "product": "protein-just-whey-gymbeam",
+      "sha256": "sha256:b7789bb765c0377e09d1bc89721566c56d7202037c15fda627b35b2ce1c54035",
+      "source_url": "https://gymbeam.hr/media/catalog/product/g/h/ghbe.jpg",
+      "width": 1200
+    },
+    {
+      "has_alpha": false,
+      "height": 1200,
+      "id": "AS-014",
+      "kind": "other",
+      "path": "assets/products/protein-just-whey-gymbeam/tzm.jpg",
+      "product": "protein-just-whey-gymbeam",
+      "sha256": "sha256:5b13642d2fa0f9d75d45b8b02901e89306f8860a71440940d7cba2a461b8695c",
+      "source_url": "https://gymbeam.hr/media/catalog/product/t/z/tzm.jpg",
+      "width": 1200
+    }
+  ],
+  "schema": "assets",
+  "schema_version": "1.0.0"
+}

@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GymBeam Hrvatska — tri objave (AI recept, demo)</title>
+<style>
+:root { --accent: #FF4100; --ink: #111; --muted: #6b6b6b; --line: #e6e6e6; --bg: #f6f6f4; --card: #fff;
+        --ok: #1f8a4c; --warn: #b26a00; --bad: #c0392b; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+       color: var(--ink); background: var(--bg); }
+a { color: inherit; }
+header.top { background: var(--ink); color: #fff; padding: 36px 48px 28px; }
+header.top h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+header.top p { margin: 0; color: #cfcfcf; }
+.strip { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font-size: 13px;
+        background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); }
+main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+nav.toc { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+nav.toc a { text-decoration: none; padding: 8px 14px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: 14px; }
+nav.toc a:hover { border-color: var(--accent); }
+section.post { display: grid; grid-template-columns: 380px 1fr; gap: 36px; background: var(--card); border: 1px solid var(--line);
+               border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+@media (max-width: 960px) { section.post { grid-template-columns: 1fr; } }
+.phone { width: 360px; border-radius: 38px; background: #0d0d0d; padding: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.18); position: relative; }
+.phone .screen { border-radius: 26px; overflow: hidden; background: #000; }
+.phone .handle { color: #fff; font-size: 13px; font-weight: 600; padding: 10px 12px 8px; display: flex; align-items: center; gap: 8px; background: #0d0d0d; }
+.phone .handle .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); }
+.media-feed { aspect-ratio: 4 / 5; width: 100%; display: block; object-fit: cover; }
+.media-reel { aspect-ratio: 9 / 16; width: 100%; display: block; background: #000; }
+.carousel { position: relative; }
+.carousel .track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.carousel .track::-webkit-scrollbar { display: none; }
+.carousel .track img { flex: 0 0 100%; scroll-snap-align: start; }
+.carousel button { position: absolute; bottom: 12px; border: 0; width: 34px; height: 34px; border-radius: 50%; opacity: .85;
+                   background: rgba(255,255,255,.9); cursor: pointer; font-size: 18px; line-height: 34px; padding: 0; }
+.carousel .prev { right: 50px; } .carousel .next { right: 10px; }
+.dots { display: flex; justify-content: center; gap: 6px; padding: 10px 0 4px; background: #0d0d0d; }
+.dots span { width: 6px; height: 6px; border-radius: 50%; background: #555; } .dots span.on { background: #fff; }
+.meta h2 { margin: 0 0 4px; font-size: 24px; letter-spacing: -0.02em; }
+.meta .sub { color: var(--muted); margin: 0 0 14px; }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: 6px; background: #f0f0ee; }
+.tag.goal { background: var(--accent); color: #000; }
+.status { font-weight: 700; } .status.passed { color: var(--ok); } .status.passed_with_majors { color: var(--warn); } .status.blocked { color: var(--bad); }
+h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 22px 0 8px; }
+.caption { white-space: pre-wrap; background: #fafaf8; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; position: relative; }
+.copy { position: absolute; top: 10px; right: 10px; font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+ul.rationale { margin: 0; padding-left: 18px; } ul.rationale li { margin-bottom: 4px; }
+.ids { color: var(--muted); font-size: 12px; }
+.rubric { display: grid; grid-template-columns: 110px 1fr 28px; gap: 6px 10px; align-items: center; font-size: 13px; max-width: 460px; }
+.bar { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; } .bar i { display: block; height: 100%; background: var(--accent); }
+details { border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; margin-top: 8px; background: #fff; }
+details summary { cursor: pointer; font-weight: 600; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.pass { color: var(--ok); } .fail { color: var(--bad); }
+.facts li { margin-bottom: 6px; } .facts q { color: var(--muted); }
+section.block { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 28px; margin-bottom: 28px; }
+section.block h2 { margin-top: 0; letter-spacing: -0.02em; }
+.grid-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+@media (max-width: 960px) { .grid-compare { grid-template-columns: 1fr; } }
+.ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 420px; }
+.ig-grid img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.ig-grid .new { outline: 3px solid var(--accent); outline-offset: -3px; }
+.evo img { max-width: 100%; max-height: 520px; border-radius: 10px; border: 1px solid var(--line); margin: 6px 0 14px; }
+footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>GymBeam Hrvatska — tri objave</h1>
+  <p>Demo AI recepta · Instagram <a href="https://www.instagram.com/gymbeamhr/">@gymbeamhr</a> · run <code>20261128-2123_gymbeam-hr</code> · 2026-11-28 23:25</p>
+  <div class="strip">
+    <span class="chip">Objava 1 · karusel · <span class="status passed_with_majors">prošla uz napomene</span></span><span class="chip">Objava 2 · slika · <span class="status passed">prošla</span></span><span class="chip">Objava 3 · reel · <span class="status passed_with_majors">prošla uz napomene</span></span>
+    <span class="chip">30 AI poziva · 21 min AI vremena</span>
+    <span class="chip">Gate A: odobreno uz izmjene · Gate B: odobreno uz izmjene</span>
+  </div>
+</header>
+<main>
+<nav class="toc">
+  <a href="#objava1">Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam</a><a href="#objava2">Objava 2 — Koji okus Just Wheya prvi isprobavate?</a><a href="#objava3">Objava 3 — Što stane u mjericu od 30 g?</a>
+  <a href="#profil">Pregled profila</a>
+  <a href="#postupak">Postupak</a>
+  <a href="#razvoj">Razvoj recepta</a>
+  <a href="#ucenje">Učenje</a>
+</nav>
+
+
+<section class="post" id="objava1">
+  <div>
+    <div class="phone">
+      <div class="handle"><span class="dot"></span>gymbeamhr</div>
+      <div class="screen">
+      
+        <div class="carousel" data-n="6">
+          <div class="track"><img class="media-feed" src="objava_1_karusel/slide_01.png" alt=""><img class="media-feed" src="objava_1_karusel/slide_02.png" alt=""><img class="media-feed" src="objava_1_karusel/slide_03.png" alt=""><img class="media-feed" src="objava_1_karusel/slide_04.png" alt=""><img class="media-feed" src="objava_1_karusel/slide_05.png" alt=""><img class="media-feed" src="objava_1_karusel/slide_06.png" alt=""></div>
+          <button class="prev" aria-label="Prethodni">‹</button><button class="next" aria-label="Sljedeći">›</button>
+        </div>
+      
+      </div>
+      <div class="dots"><span class="on"></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span><span class=""></span></div>
+    </div>
+  </div>
+  <div class="meta">
+    <h2>Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam</h2>
+    <p class="sub">What does &#39;verified&#39; mean? 100% Creatine – GymBeam</p>
+    <div class="tags"><span class="tag goal">Cilj: spremanja</span><span class="tag">karusel</span><span class="tag" title="Saves (and saves per reach). Baseline is unknown because no saves data exists (A-021, A-027), so this post sets it.">KPI iz plana (EN): Saves (and saves per reach). Baseline is unknown because...</span>
+      <span class="tag">QA: <span class="status passed_with_majors">prošla uz napomene</span></span>
+      <span class="tag" title="glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan 3, 18:00</span></div>
+    <h3>Zašto ova objava</h3>
+    <p>A save-worthy checklist before buying creatine: the four checks GymBeam&#39;s product page documents (Cologne List®, HPLC testing, purity checked on every batch, IFS · ISO · HACCP), one per slide and summed up on the last. The audience wants verified information, yet the feed barely shows these proofs (A-003) and is mostly promotions (A-007). It opens on GymBeam&#39;s own product photo, in the feed&#39;s text style: capitals with one word in orange (A-013).</p>
+    <p class="sub">Koncept i obrazloženje iz plana (napisano prije izrade): <a href="pages/plan.html">odobreni plan</a></p>
+    
+    <h3>Caption</h3>
+    <div class="caption" id="cap1">Nije samo kreatin. Provjeren kreatin. 🔍
+
+100% Kreatin – GymBeam uvršten je na Cologne List®.
+Laboratorijski testirano metodom HPLC.
+Provjerena čistoća svake serije.
+Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.
+Pogodno za vegane: kreatin nije životinjskog podrijetla. 🌱
+
+Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kreatin!
+
+#gymbeamhr #gbfit #gbnutrition #kreatin<button class="copy" data-target="cap1">Kopiraj</button></div>
+    <h3>Provjera (QA)</h3>
+    <div class="rubric"><span>Brend</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Jasnoća</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Povezanost</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Cilj</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Prvi dojam</span><span class="bar"><i style="width: 60%"></i></span><span>3</span><span>Čitljivost</span><span class="bar"><i style="width: 100%"></i></span><span>5</span></div>
+    <details><summary>Prošlo je 24 od 25 provjera · zadržana verzija: izmijenjena na Gate B</summary>
+      <table><tr><th>Provjera</th><th>Težina</th><th>Rezultat</th><th>Detalj</th></tr>
+      <tr><td>QA-FMT-01</td><td>blokira</td><td class="pass">✓</td><td>6 file(s) 1080×1350 (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>blokira</td><td class="pass">✓</td><td>caption 409 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>caption 409 chars (brand maximum 450) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>hook 39 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>blokira</td><td class="pass">✓</td><td>4 hashtags (platform max 5) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>veća</td><td class="pass">✓</td><td>range 2–5, missing always-tags: none (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-05</td><td>blokira</td><td class="pass">✓</td><td>0 issue(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-06</td><td>blokira</td><td class="pass">✓</td><td>6 slides, first=T-photo_cover (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-01</td><td>blokira</td><td class="pass">✓</td><td>0 statement(s) without refs (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-02</td><td>blokira</td><td class="pass">✓</td><td>13 refs checked (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-03</td><td>blokira</td><td class="pass">✓</td><td>0 denylist hit(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-04</td><td>blokira</td><td class="pass">✓</td><td>claim wording/placement (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>blokira</td><td class="pass">✓</td><td>0 non-standard form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>manja</td><td class="pass">✓</td><td>0 &#39;prefer&#39; form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-02</td><td>blokira</td><td class="pass">✓</td><td>address form vi (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-02</td><td>blokira</td><td class="pass">✓</td><td>64 distinct characters, missing glyphs: [] (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-04</td><td>veća</td><td class="pass">✓</td><td>logo on every feed slide (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-01</td><td>blokira</td><td class="pass">✓</td><td>3 source asset(s) unchanged (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-02</td><td>veća</td><td class="pass">✓</td><td>no upscaling (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-05</td><td>blokira</td><td class="pass">✓</td><td>unsupported effect/health statements</td></tr><tr><td>QA-TRU-05</td><td>veća</td><td class="pass">✓</td><td>other claim issues</td></tr><tr><td>QA-LNG-03</td><td>veća</td><td class="fail">✗</td><td>proofreading: slide4.body: &#39;Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.&#39; → &#39;Neovisno testiranje u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.&#39; (The list after the colon has no case link to &#34;testiranje&#34;, so it reads as clipped. The source says &#34;na sadržaj aktivne tvari, teške metale i mikrobiologiju&#34;.)</td></tr><tr><td>QA-LNG-03</td><td>manja</td><td class="pass">✓</td><td>proofreading (minor) — 1 caption finding(s) settled by the Gate B caption edit (diff)</td></tr><tr><td>QA-AST-03</td><td>blokira</td><td class="pass">✓</td><td>The GymBeam wordmark and &#34;Creatine Monohydrate&#34; are clearly readable on every slide, including the smaller pack on slide 6. The full pack is shown on every slide, and no text or graphics cover it. The unflavoured creatine monohydrate pack matches &#34;100% Kreatin – GymBeam&#34;. One small layout issue: on slide 4 the last body line &#34;i mikrobiologija.&#34; almost touches the top of the orange circle ring. This does not affect the pack.</td></tr><tr><td>QA-CRE-01</td><td>veća</td><td class="pass">✓</td><td>rubric {&#39;goal_fit&#39;: 4, &#39;brand_fit&#39;: 4, &#39;hook&#39;: 3, &#39;clarity&#39;: 4, &#39;readability&#39;: 5, &#39;coherence&#39;: 4} mean 4.0 — Goal fit: the numbered proof cards and the recap checklist on slide 6 are easy to save. The &#39;Spremite za sljedeću kupnju&#39; CTA on the cover, on slide 6 and in the caption backs up the saves goal. However, every card is a claim about this one product, not a buyer&#39;s checklist, so there is less reason to save it for later. The plan&#39;s &#39;checklist of what is in the tub&#39; became a recap of the four checks instead (vegan, 200 mesh and 100% monohydrate appear only in the caption). Hook: &#39;4 provjere&#39; gives a reason to swipe, but it is not curiosity-driven. Readability: large bold type, strong contrast and one idea per slide work well at feed size. Coherence: the white/orange alternation and the 1–4 numbering are consistent. The body text on slide 4 almost collides with the circle, and slide 5 has a large empty gap. Brand fit: the closest reference is the &#39;BLACK FRIDAY&#39; tile in 00_grid.jpg, with its heavy uppercase sans-serif and GymBeam orange accent words. The biggest difference is that the brand feed is mostly people-led reels with lively, emoji-rich captions. This post is a clean studio-product infographic carousel. That gap comes from the brief&#39;s no-people rule, so it was not marked down. The caption tone is drier than the brand&#39;s usual voice.</td></tr></table>
+      <p><b>Prijedlog recenzenta:</b> Make the post more worth saving: on slide 6 and in the hook, change the closing recap into a &#39;what to check on a creatine label&#39; checklist. Use the same four points, adding 100% monohydrate / 200 mesh / vegan from F-022/F-029/F-031 as the plan intended. A follower then gets a reusable shopping checklist, not just a summary of the product&#39;s credentials.</p>
+    </details>
+    <details><summary>Činjenice i izvori (13)</summary>
+      <ul class="facts"><li><b>F-003</b> 100% Kreatin - GymBeam — <q>100% Kreatin - GymBeam</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-022</b> 100 % mikronizirani kreatin monohidrat — <q>100 % Mikronizirani kreatin monohidrat od GymBeam</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-023</b> Proizvedeno u Njemačkoj — <q>Proizvedeno u Njemačkoj</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-025</b> IFS, ISO, HACCP — <q>IFS · ISO · HACCP</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-026</b> uvršten na Cologne List® — <q>Proizvod je uvršten na Cologne List®</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-027</b> laboratorijski testirano metodom HPLC — <q>Laboratorijski testirano metodom HPLC</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-028</b> provjerena čistoća svake serije — <q>Provjerena čistoća svake serije</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-029</b> mikronizirani, 200 mesh — <q>Mikronizirani 200 mesh</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-031</b> pogodno za vegane; nije životinjskog podrijetla — <q>Kreatin nije životinjskog podrijetla</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-097</b> neovisna provjera metodom HPLC u njemačkim laboratorijima: u pakiranju je samo čisti kreatin, bez punila i nepotrebnih primjesa — <q>Finalni proizvod dodatno dajemo neovisno provjeriti metodom HPLC u njemačkim laboratorijima, tako da imate potvrdu da se u pakiranju nalazi samo čisti kreatin, bez punila i nepotrebnih primjesa.</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-098</b> Svaku seriju neovisno testiramo u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju — <q>Svaku seriju neovisno testiramo u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-099</b> Cologne List®: popis dodataka prehrani s minimaliziranim dopinškim rizikom — <q>Proizvod je uvršten na Cologne List® , popis dodataka prehrani s minimaliziranim dopinškim rizikom</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li><li><b>F-100</b> proizvod zadovoljava standarde IFS, ISO i HACCP — <q>Upravo zato proizvod zadovoljava standarde IFS, ISO i HACCP.</q> <a href="https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html">izvor</a></li></ul>
+    </details>
+  </div>
+</section>
+
+<section class="post" id="objava2">
+  <div>
+    <div class="phone">
+      <div class="handle"><span class="dot"></span>gymbeamhr</div>
+      <div class="screen">
+      
+        <img class="media-feed" src="objava_2_slika/image.png" alt="">
+      
+      </div>
+      
+    </div>
+  </div>
+  <div class="meta">
+    <h2>Objava 2 — Koji okus Just Wheya prvi isprobavate?</h2>
+    <p class="sub">Which Just Whey flavour would you try first?</p>
+    <div class="tags"><span class="tag goal">Cilj: komentari</span><span class="tag">slika</span><span class="tag" title="Comments, i.e. the number of replies naming a flavour number">KPI iz plana (EN): Comments, i.e. the number of replies naming a flavour number</span>
+      <span class="tag">QA: <span class="status passed">prošla</span></span>
+      <span class="tag" title="glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan 2, 18:00</span></div>
+    <h3>Zašto ova objava</h3>
+    <p>One question with every answer in view: nine numbered Just Whey options, each with its flavour colour, so a reply is a single number. It reuses the only comment prompt the brand has used, &#34;Koji okus prvi isprobavate?&#34; (A-021, A-025), on the brand orange (A-012); a single image shows every option at once, which a carousel would hide.</p>
+    <p class="sub">Koncept i obrazloženje iz plana (napisano prije izrade): <a href="pages/plan.html">odobreni plan</a></p>
+    
+    <h3>Caption</h3>
+    <div class="caption" id="cap2">Devet okusa. Jedno pitanje. 👀
+Za sve koji biraju svoj Just Whey.
+
+Voćni okusi sadrže prah od liofiliziranog, odnosno zamrzavanjem osušenog voća. 🫐
+Verziju bez okusa možete upotrijebiti i za pečenje ili u slanim receptima. 🧁
+
+Koji okus prvi isprobavate? Napišite broj okusa u komentarima! 👇
+
+#gymbeamhr #gbfit #gbnutrition #protein<button class="copy" data-target="cap2">Kopiraj</button></div>
+    <h3>Provjera (QA)</h3>
+    <div class="rubric"><span>Brend</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Jasnoća</span><span class="bar"><i style="width: 100%"></i></span><span>5</span><span>Povezanost</span><span class="bar"><i style="width: 100%"></i></span><span>5</span><span>Cilj</span><span class="bar"><i style="width: 100%"></i></span><span>5</span><span>Prvi dojam</span><span class="bar"><i style="width: 60%"></i></span><span>3</span><span>Čitljivost</span><span class="bar"><i style="width: 100%"></i></span><span>5</span></div>
+    <details><summary>Prošlo je 24 od 24 provjera · zadržana verzija: izmijenjena na Gate B</summary>
+      <table><tr><th>Provjera</th><th>Težina</th><th>Rezultat</th><th>Detalj</th></tr>
+      <tr><td>QA-FMT-01</td><td>blokira</td><td class="pass">✓</td><td>1 file(s) 1080×1350 (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>blokira</td><td class="pass">✓</td><td>caption 331 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>caption 331 chars (brand maximum 450) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>hook 29 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>blokira</td><td class="pass">✓</td><td>4 hashtags (platform max 5) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>veća</td><td class="pass">✓</td><td>range 2–5, missing always-tags: none (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-05</td><td>blokira</td><td class="pass">✓</td><td>0 issue(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-01</td><td>blokira</td><td class="pass">✓</td><td>0 statement(s) without refs (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-02</td><td>blokira</td><td class="pass">✓</td><td>4 refs checked (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-03</td><td>blokira</td><td class="pass">✓</td><td>0 denylist hit(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-04</td><td>blokira</td><td class="pass">✓</td><td>claim wording/placement (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>blokira</td><td class="pass">✓</td><td>0 non-standard form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>manja</td><td class="pass">✓</td><td>0 &#39;prefer&#39; form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-02</td><td>blokira</td><td class="pass">✓</td><td>address form vi (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-02</td><td>blokira</td><td class="pass">✓</td><td>54 distinct characters, missing glyphs: [] (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-04</td><td>veća</td><td class="pass">✓</td><td>logo on every feed slide (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-01</td><td>blokira</td><td class="pass">✓</td><td>1 source asset(s) unchanged (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-02</td><td>veća</td><td class="pass">✓</td><td>no upscaling (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-05</td><td>blokira</td><td class="pass">✓</td><td>unsupported effect/health statements</td></tr><tr><td>QA-TRU-05</td><td>veća</td><td class="pass">✓</td><td>other claim issues</td></tr><tr><td>QA-LNG-03</td><td>veća</td><td class="pass">✓</td><td>proofreading</td></tr><tr><td>QA-LNG-03</td><td>manja</td><td class="pass">✓</td><td>proofreading (minor)</td></tr><tr><td>QA-AST-03</td><td>blokira</td><td class="pass">✓</td><td>The &#39;JUST WHEY&#39; name on the white label is readable at feed size, though the pack thumbnail is fairly small. The pack is whole and has no text over it. The fine print appears to read Chocolate Milkshake, which matches option 1 and is fine for a post about the whole range.</td></tr><tr><td>QA-CRE-01</td><td>veća</td><td class="pass">✓</td><td>rubric {&#39;goal_fit&#39;: 5, &#39;brand_fit&#39;: 4, &#39;hook&#39;: 3, &#39;clarity&#39;: 5, &#39;readability&#39;: 5, &#39;coherence&#39;: 5} mean 4.5 — This fits a comments goal very well: one question, nine numbered options, and replying only takes a number. The tile names match F-084/F-085 exactly, and both caption facts match their sources. Hierarchy is clear, with a big white/black uppercase headline over a short sub and the tiles, and everything is readable on mobile. Each tile has a colour-coded underline, which is a nice touch. The bottom band is a bit unbalanced: the CTA pill takes about two-thirds of the width and leaves empty orange space to the right and below. The caption hook (&#39;Jedno pitanje za sve koji biraju svoj Just Whey. 👀&#39;) is generic and doesn&#39;t add tension or a reason to answer, so it scores lowest. Closest reference: the &#39;BLACK FRIDAY&#39; tile in 00_grid.jpg (GymBeam orange with bold white/black uppercase type). Biggest difference: the feed is almost all creator photo or video with the product in hand, while this is a flat graphic template with a small packshot.</td></tr></table>
+      <p><b>Prijedlog recenzenta:</b> Replace the generic caption hook with one that starts the comment game straight away, e.g. &#39;Devet opcija, jedan broj – koji je vaš? 👀&#39;. Also consider making the CTA pill full width, or a larger packshot, so the empty space at the bottom right is used.</p>
+    </details>
+    <details><summary>Činjenice i izvori (4)</summary>
+      <ul class="facts"><li><b>F-078</b> voćni okusi sadrže prah liofiliziranog voća — <q>Voćni okusi sadrže prah od liofiliziranog , odnosno zamrzavanjem osušenog voća.</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-084</b> čokoladni frape, gurmanska vanilija, sladoled od vanilije, bijela čokolada s kokosom, slani karamel, keksi &amp; krema, banana, jogurt od borovnice — <q>Dostupni su okusi čokoladni frape, gurmanska vanilija, sladoled od vanilije, bijela čokolada s kokosom, slani karamel, keksi &amp; krema, banana i jogurt od borovnice.</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-085</b> bez okusa – čista sirutka — <q>odaberite verziju bez okusa – to je čista sirutka i ništa drugo</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-087</b> verzija bez okusa za pečenje ili slane recepte — <q>Možete je upotrijebiti i za pečenje ili u slanim receptima.</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li></ul>
+    </details>
+  </div>
+</section>
+
+<section class="post" id="objava3">
+  <div>
+    <div class="phone">
+      <div class="handle"><span class="dot"></span>gymbeamhr</div>
+      <div class="screen">
+      
+        <video class="media-reel" src="objava_3_reel/reel.mp4" poster="objava_3_reel/cover.png" controls autoplay muted loop playsinline></video>
+      
+      </div>
+      
+    </div>
+  </div>
+  <div class="meta">
+    <h2>Objava 3 — Što stane u mjericu od 30 g?</h2>
+    <p class="sub">What fits in a 30 g scoop?</p>
+    <div class="tags"><span class="tag goal">Cilj: interes za kupnju</span><span class="tag">reel</span><span class="tag" title="Link-in-bio taps / profile visits from the reel (secondary: reel shares)">KPI iz plana (EN): Link-in-bio taps / profile visits from the reel...</span>
+      <span class="tag">QA: <span class="status passed_with_majors">prošla uz napomene</span></span>
+      <span class="tag" title="5 od 9 reelova brenda u 18:00; vrijeme objava dekodirano iz linkova, učinak termina nije izmjeren">Termin: dan 1, 18:00</span></div>
+    <h3>Zašto ova objava</h3>
+    <p>Reels are the brand&#39;s main format (9 of its 12 own posts, A-010). This one asks what fits in a 30 g scoop and answers with label facts: at least 22 g of protein; concentrate, isolate and hydrolysate; no fillers or thickeners (A-026). It closes on the brand&#39;s usual link-in-bio call to action (A-023), with no prices or promotions.</p>
+    <p class="sub">Koncept i obrazloženje iz plana (napisano prije izrade): <a href="pages/plan.html">odobreni plan</a></p>
+    
+    <h3>Caption</h3>
+    <div class="caption" id="cap3">Jedna mjerica. Tri sirutke. Bez punila. 🥄
+
+Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.
+Just Whey objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača.
+Proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱
+
+Saznajte više na linku u opisu profila! 🛒
+
+#gymbeamhr #gbfit #gbnutrition #whey<button class="copy" data-target="cap3">Kopiraj</button></div>
+    <h3>Provjera (QA)</h3>
+    <div class="rubric"><span>Brend</span><span class="bar"><i style="width: 60%"></i></span><span>3</span><span>Jasnoća</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Povezanost</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Cilj</span><span class="bar"><i style="width: 80%"></i></span><span>4</span><span>Prvi dojam</span><span class="bar"><i style="width: 60%"></i></span><span>3</span><span>Čitljivost</span><span class="bar"><i style="width: 80%"></i></span><span>4</span></div>
+    <details><summary>Prošlo je 25 od 26 provjera · zadržana verzija: izmijenjena na Gate B</summary>
+      <table><tr><th>Provjera</th><th>Težina</th><th>Rezultat</th><th>Detalj</th></tr>
+      <tr><td>QA-FMT-01</td><td>blokira</td><td class="pass">✓</td><td>reel 1080×1920 (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-02</td><td>blokira</td><td class="pass">✓</td><td>h264 yuv420p 30/1 audio=True 14.4s (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-01</td><td>blokira</td><td class="pass">✓</td><td>cover (1080, 1920) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>blokira</td><td class="pass">✓</td><td>caption 384 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>caption 384 chars (brand maximum 450) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-03</td><td>veća</td><td class="pass">✓</td><td>hook 41 chars (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>blokira</td><td class="pass">✓</td><td>4 hashtags (platform max 5) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-04</td><td>veća</td><td class="pass">✓</td><td>range 2–5, missing always-tags: none (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-FMT-05</td><td>blokira</td><td class="pass">✓</td><td>0 issue(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-01</td><td>blokira</td><td class="pass">✓</td><td>0 statement(s) without refs (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-02</td><td>blokira</td><td class="pass">✓</td><td>7 refs checked (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-03</td><td>blokira</td><td class="pass">✓</td><td>0 denylist hit(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-04</td><td>blokira</td><td class="pass">✓</td><td>claim wording/placement (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>blokira</td><td class="pass">✓</td><td>0 non-standard form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-01</td><td>manja</td><td class="pass">✓</td><td>0 &#39;prefer&#39; form(s) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-LNG-02</td><td>blokira</td><td class="pass">✓</td><td>address form vi (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-02</td><td>blokira</td><td class="pass">✓</td><td>49 distinct characters, missing glyphs: [] (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-BRD-04</td><td>veća</td><td class="pass">✓</td><td>reel: the hook and CTA templates carry the logo (not measured per scene) (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-01</td><td>blokira</td><td class="pass">✓</td><td>1 source asset(s) unchanged (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-AST-02</td><td>veća</td><td class="pass">✓</td><td>no upscaling (re-checked on the caption edited at Gate B)</td></tr><tr><td>QA-TRU-05</td><td>blokira</td><td class="pass">✓</td><td>unsupported effect/health statements</td></tr><tr><td>QA-TRU-05</td><td>veća</td><td class="pass">✓</td><td>other claim issues</td></tr><tr><td>QA-LNG-03</td><td>veća</td><td class="pass">✓</td><td>proofreading</td></tr><tr><td>QA-LNG-03</td><td>manja</td><td class="pass">✓</td><td>proofreading (minor) — 1 caption finding(s) settled by the Gate B caption edit (diff)</td></tr><tr><td>QA-AST-03</td><td>blokira</td><td class="pass">✓</td><td>The GymBeam / JUST WHEY pack is fully visible inside the white circle in all four scenes, and the name is clearly readable. The jar shows the Chocolate Milkshake flavour, but the copy never names a flavour, so this is fine.</td></tr><tr><td>QA-CRE-01</td><td>veća</td><td class="fail">✗</td><td>rubric {&#39;goal_fit&#39;: 4, &#39;brand_fit&#39;: 3, &#39;hook&#39;: 3, &#39;clarity&#39;: 4, &#39;readability&#39;: 4, &#39;coherence&#39;: 4} mean 3.7 — Every claim is backed by F-064 to F-077, and there is no price, promo or health-effect language. The structure works for purchase interest: question, one hard number (22 g), formula and no fillers, then the CTA. Mobile type is large and has strong contrast. The orange accent keyword and the chips are clear.
+
+Weaknesses:
+- The hook asks what fits in a scoop, but the visuals never show a scoop or powder. Scenes 1–3 reuse the same static pack render (AS-010), so the reveal the concept promises never happens and the frames feel near-identical.
+- Scene 2 has a large dead black gap between the sub line and the product circle.
+
+Closest reference: 11.jpg (product-focused reel with a bold uppercase white caption and an orange-accent keyword, &#39;APSOLUTNO NIŠTA,&#39;). The headline treatment and orange accent match it well. The biggest difference is that the GymBeam feed is filmed, real-scene footage with products on a kitchen table and a casual tone. This post is a flat black template with a cut-out render in a circle, so it reads more like an ad than native GymBeam HR content.</td></tr></table>
+      <p><b>Prijedlog recenzenta:</b> Replace the static pack render in scenes 1–3 with a real product shot that pays off the hook: a 30 g scoop of powder lifted out of or beside the Just Whey jar, filmed on a table without people. That would deliver the &#39;što stane u mjericu&#39; reveal and bring the look closer to the feed&#39;s real-footage style.</p>
+    </details>
+    <details><summary>Činjenice i izvori (7)</summary>
+      <ul class="facts"><li><b>F-037</b> Just Whey Grass-Fed Protein – GymBeam — <q>Just Whey Grass-Fed Protein – GymBeam</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-064</b> proizveden u Njemačkoj — <q>proizveden u Njemačkoj</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-065</b> mlijeko krava koje slobodno pasu travu — <q>Mlijeko krava koje slobodno pasu travu.</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-066</b> koncentrat (WPC), izolat (WPI) i hidrolizat (WPH) — <q>Objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH)</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-067</b> mjerica 30 g — <q>Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-068</b> najmanje 22 g — <q>Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li><li><b>F-077</b> bez punila i zgušnjivača — <q>bez punila i zgušnjivača</q> <a href="https://gymbeam.hr/protein-just-whey-gymbeam.html">izvor</a></li></ul>
+    </details>
+  </div>
+</section>
+
+
+
+<section class="block" id="profil">
+  <h2>Pregled profila</h2>
+  <p>Nove objave (označene) iznad postojeće mreže profila — screenshot od 2026-11-28. Redoslijed objave: 3, 2, 1, tako da Objava 1 bude prva u mreži.</p>
+  <div style="max-width: 480px;">
+    <div class="ig-grid" style="max-width: 480px;"><img class="new" src="objava_1_karusel/slide_01.png" alt="Nova objava"><img class="new" src="objava_2_slika/image.png" alt="Nova objava"><img class="new" src="objava_3_reel/cover.png" alt="Nova objava"></div>
+    <img src="profile/00_grid.jpg" alt="Postojeća mreža profila" style="width: 100%; margin-top: 3px; border-radius: 0 0 8px 8px; border: 1px solid var(--line);">
+  </div>
+</section>
+
+
+<section class="block" id="postupak">
+  <h2>Postupak</h2>
+  <table><tr><th>Faza</th><th>Status</th><th>AI poziva</th><th>Trajanje</th></tr>
+  <tr><td>brief</td><td>gotovo</td><td>0</td><td>0 min 0 s</td></tr><tr><td>istraživanje</td><td>gotovo</td><td>2</td><td>0 min 52 s</td></tr><tr><td>analiza</td><td>gotovo</td><td>6</td><td>5 min 26 s</td></tr><tr><td>plan</td><td>gotovo</td><td>2</td><td>2 min 49 s</td></tr><tr><td>izrada</td><td>gotovo</td><td>4</td><td>3 min 8 s</td></tr><tr><td>provjera i isporuka</td><td>gotovo</td><td>16</td><td>11 min 26 s</td></tr></table>
+  <p>Detalji: <a href="pages/plan.html">odobreni plan (Gate A)</a> · <a href="raspored_objava.ics">raspored objava (.ics)</a> · <a href="pages/analysis.html">analiza brenda</a> · <a href="pages/qa.html">QA izvještaj</a> · <a href="sources.md">izvori</a> · <a href="run_summary.md">sažetak pokretanja</a></p>
+</section>
+
+
+<section class="block evo" id="razvoj">
+  <h2>Razvoj recepta: stvarna pokretanja</h2>
+  <p>Svako pokretanje otkrilo je slabost (provjere i AI recenzent), ispravak je ušao u kod, predloške ili pravila, a sljedeće pokretanje pokazalo je je li pomogao. Cijela priča: <code>docs/13_evolution.md</code>.</p>
+  <p><b>1. pokretanje: sive naslovnice, bez fotografije proizvoda, tema doziranja — blokirano</b></p><img src="evolution/run1_p1_carousel.jpg" alt="1. pokretanje: sive naslovnice, bez fotografije proizvoda, tema doziranja — blokirano"><p><b>5. pokretanje: boje brenda, prave fotografije, bez preklapanja — prošlo</b></p><img src="evolution/run5_p1_carousel.jpg" alt="5. pokretanje: boje brenda, prave fotografije, bez preklapanja — prošlo"><p><b>1. pokretanje: reel s okusima, brojevi i okusi pomiješani — 2,8/5</b></p><img src="evolution/run1_p3_reel.jpg" alt="1. pokretanje: reel s okusima, brojevi i okusi pomiješani — 2,8/5"><p><b>5. pokretanje: jedna slika, svih devet okusa vidljivo odjednom — 4,0/5</b></p><img src="evolution/run5_p3_image.jpg" alt="5. pokretanje: jedna slika, svih devet okusa vidljivo odjednom — 4,0/5"><p><b>Reel, 5. pokretanje: prazan blok na dnu, mali proizvod — učenje (recipe learn) to je prepoznalo u sve tri objave</b></p><img src="evolution/run5_p2_reel.jpg" alt="Reel, 5. pokretanje: prazan blok na dnu, mali proizvod — učenje (recipe learn) to je prepoznalo u sve tri objave"><p><b>Nakon D33: jedna boja po sceni, proizvod je sidro svake scene, i na CTA</b></p><img src="evolution/learn1_p2_reel.jpg" alt="Nakon D33: jedna boja po sceni, proizvod je sidro svake scene, i na CTA"><p><b>Karusel nakon D33 i druge sesije učenja: proizvod dvostruko veći, strane se izmjenjuju</b></p><img src="evolution/learn1_p1_carousel.jpg" alt="Karusel nakon D33 i druge sesije učenja: proizvod dvostruko veći, strane se izmjenjuju"><p><b>Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad</b></p><img src="evolution/typography_collision.jpg" alt="Prije: kvačice na velikim slovima (Š, Č, Ć, Ž) sudaraju se s retkom iznad"><p><b>Poslije: veći prored, nijedan znak nije odrezan</b></p><img src="evolution/typography_fixed.jpg" alt="Poslije: veći prored, nijedan znak nije odrezan"><p><b>Završno pokretanje, prva verzija reela: hook obećava „3 činjenice“, a ekran broji 01, 1–3, 02 — 3,0/5</b></p><img src="evolution/final_v1_p3_reel.jpg" alt="Završno pokretanje, prva verzija reela: hook obećava „3 činjenice“, a ekran broji 01, 1–3, 02 — 3,0/5"><p><b>Nakon treće sesije učenja i D37: jedno numeriranje 01–03, lista s točkama — 3,7/5</b></p><img src="evolution/final_v2_p3_reel.jpg" alt="Nakon treće sesije učenja i D37: jedno numeriranje 01–03, lista s točkama — 3,7/5"><p><b>Isporučeno pokretanje, Gate B: AI je na slici napisao „Osam okusa i verzija bez okusa – bez sladila i aroma“, kao da cijeli asortiman nema sladila (okusi imaju steviju); naslov bez glagola</b></p><img src="evolution/final2_p2_before.jpg" alt="Isporučeno pokretanje, Gate B: AI je na slici napisao „Osam okusa i verzija bez okusa – bez sladila i aroma“, kao da cijeli asortiman nema sladila (okusi imaju steviju); naslov bez glagola"><p><b>Nakon ljudske izmjene teksta na slici (D40): točna tvrdnja, naslov riječima samog brenda; objava ponovno iscrtana i provjerena — 4,0/5, bez napomena</b></p><img src="evolution/final2_p2_after.jpg" alt="Nakon ljudske izmjene teksta na slici (D40): točna tvrdnja, naslov riječima samog brenda; objava ponovno iscrtana i provjerena — 4,0/5, bez napomena"><p><b>Druga neovisna recenzija: objave ne izgledaju kao feed brenda, proizvoda nema na slajdovima 2–5, opisi su 552–1.105 znakova (brend piše do 500)</b></p><img src="evolution/d42_before.jpg" alt="Druga neovisna recenzija: objave ne izgledaju kao feed brenda, proizvoda nema na slajdovima 2–5, opisi su 552–1.105 znakova (brend piše do 500)"><p><b>D42, prvo pokretanje bez ljudi: AI je sam izabrao naslovnicu sa službenom fotografijom i označio ključne riječi; velika slova s jednom istaknutom riječju kao u feedu brenda, proizvod na svakom slajdu, izmjenični slajdovi, tamni reel s narančastim pozivom</b></p><img src="evolution/d42_dryrun_after.jpg" alt="D42, prvo pokretanje bez ljudi: AI je sam izabrao naslovnicu sa službenom fotografijom i označio ključne riječi; velika slova s jednom istaknutom riječju kao u feedu brenda, proizvod na svakom slajdu, izmjenični slajdovi, tamni reel s narančastim pozivom"><p><b>Završno pokretanje 3, AI prije Gate B: tekst ispod naslova vratio je jednokratne testove iz 2026. koje je autor uklonio na Gate A (kreatinin ispod HPLC-a je QA označio kao veću grešku); završni naslov ne odgovara popisu; uvod reela je etiketa</b></p><img src="evolution/final3_gateb_before.jpg" alt="Završno pokretanje 3, AI prije Gate B: tekst ispod naslova vratio je jednokratne testove iz 2026. koje je autor uklonio na Gate A (kreatinin ispod HPLC-a je QA označio kao veću grešku); završni naslov ne odgovara popisu; uvod reela je etiketa"><p><b>Nakon autorovih izmjena na Gate B: samo naslovi na slajdovima 2 i 3, „Provjereno – ukratko“, jedan rod u cijelom karuselu, uvod reela je pitanje iz koncepta (ocjena uvoda 2 → 3)</b></p><img src="evolution/final3_gateb_after.jpg" alt="Nakon autorovih izmjena na Gate B: samo naslovi na slajdovima 2 i 3, „Provjereno – ukratko“, jedan rod u cijelom karuselu, uvod reela je pitanje iz koncepta (ocjena uvoda 2 → 3)">
+</section>
+
+
+<section class="block" id="ucenje">
+  <h2>Učenje iz rezultata</h2>
+  <p><code>recipe learn</code>: kod skuplja signale iz pokretanja (izmjene na Gate A/B, neuspjele provjere, bilješke recenzenta), jedan AI poziv predlaže promjene pravila i promptova, kod svaki prijedlog provjerava (uzorak mora uhvatiti svoj primjer i ne smije blokirati odobren tekst), a čovjek odlučuje što se primjenjuje. Svaka primjena se bilježi s početnim stanjem, a sljedeća pokretanja mjere učinak. </p>
+  <p><b>Sesije učenja:</b> 5 · <b>primijenjene promjene:</b> 14</p>
+  
+  <table><tr><th>Promjena</th><th>Vrsta</th><th>Gdje</th><th>Verzija</th><th>Mjeri se na</th><th>Prije</th><th>Poslije</th></tr>
+  <tr><td><b>L-20261127-1426-01</b><br>packshot too small, frames leave large empty areas</td><td>predložak / kod</td><td><code>templates/ (carousel and reel scene layouts)</code></td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">QA-CRE-01</td><td style="white-space:nowrap">2/3 objave</td><td>10/18 objave</td></tr><tr><td><b>L-20261127-1426-02</b><br>cover hook is plain and doesn&#39;t name the product or the reader&#39;s payoff</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.3.0 → 1.4.0</td><td style="white-space:nowrap">QA-CRE-01</td><td style="white-space:nowrap">2/3 objave</td><td>8/15 objave</td></tr><tr><td><b>L-20261127-1500-01</b><br>wrong declension of &#39;Whey&#39; with an added -j-</td><td>jezično pravilo</td><td><code>rules/croatian_language.yaml</code></td><td style="white-space:nowrap">1.0.0 → 1.1.0</td><td style="white-space:nowrap">QA-LNG-03</td><td style="white-space:nowrap">3/3 objave</td><td>12/15 objave</td></tr><tr><td><b>L-20261127-1500-02</b><br>same packshot in the same position on every slide or scene</td><td>predložak / kod</td><td><code>templates/ (carousel and reel scene layouts)</code></td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">QA-CRE-01</td><td style="white-space:nowrap">2/3 objave</td><td>8/15 objave</td></tr><tr><td><b>L-20261128-1731-01</b><br>one-off test presented as per-batch or as part of another test</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.4.0 → 1.5.0</td><td style="white-space:nowrap">QA-TRU-05</td><td style="white-space:nowrap">2/6 objave</td><td>2/15 objave</td></tr><tr><td><b>L-20261128-1731-02</b><br>authorised health claim attached to the plan without a request</td><td>pravilo u promptu</td><td><code>prompts/plan/generate.md</code></td><td style="white-space:nowrap">1.4.0 → 1.5.0</td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">—</td><td>—</td></tr><tr><td><b>L-20261128-1731-04</b><br>clitic &#39;se&#39; placed after the adverb in &#39;neovisno se testira&#39;</td><td>jezično pravilo</td><td><code>rules/croatian_language.yaml</code></td><td style="white-space:nowrap">1.1.0 → 1.2.0</td><td style="white-space:nowrap">QA-LNG-03</td><td style="white-space:nowrap">6/6 objave</td><td>12/15 objave</td></tr><tr><td><b>L-20261128-1731-06</b><br>comment-goal image ends on a product fact instead of the comment prompt</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.5.0 → 1.6.0</td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">—</td><td>—</td></tr><tr><td><b>L-20261128-1746-02</b><br>calque-like phrasing for certifications</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.6.0 → 1.7.0</td><td style="white-space:nowrap">QA-LNG-03</td><td style="white-space:nowrap">5/6 objave</td><td>10/12 objave</td></tr><tr><td><b>L-20261128-1746-03</b><br>alt text names background or text colours that don&#39;t match the render</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.7.0 → 1.8.0</td><td style="white-space:nowrap">QA-CRE-01</td><td style="white-space:nowrap">4/6 objave</td><td>6/12 objave</td></tr><tr><td><b>L-20261128-1746-04</b><br>reel opening frame is a topic label instead of a concrete fact</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.8.0 → 1.9.0</td><td style="white-space:nowrap">QA-CRE-01</td><td style="white-space:nowrap">4/6 objave</td><td>6/12 objave</td></tr><tr><td><b>L-20261128-1941-03</b><br>product and flavour names inflected awkwardly or left undeclined</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.11.0 → 1.12.0</td><td style="white-space:nowrap">QA-LNG-03</td><td style="white-space:nowrap">11/12 objave</td><td>4/6 objave</td></tr><tr><td><b>L-20261128-1941-04</b><br>variant-specific fact readable as applying to the whole range</td><td>pravilo u promptu</td><td><code>prompts/production/copy.md</code></td><td style="white-space:nowrap">1.12.0 → 1.13.0</td><td style="white-space:nowrap">QA-CRE-01, QA-TRU-05</td><td style="white-space:nowrap">8/12 objave</td><td>3/6 objave</td></tr><tr><td><b>L-20261128-1941-05</b><br>language-list hits skip plan text and prefer warnings are not fixed in retries</td><td>predložak / kod</td><td><code>qa/ (QA-LNG-01 runner and fix-round input)</code></td><td style="white-space:nowrap">—</td><td style="white-space:nowrap">QA-LNG-01</td><td style="white-space:nowrap">3/12 objave</td><td>0/6 objave</td></tr></table>
+  <p class="ids">Prije = objave koje su pale na toj provjeri u trenutku primjene · Poslije = QA izvještaji nastali nakon primjene.</p>
+  
+  
+  <h3>Zadnja sesija · 20261128-1941</h3>
+  <p>Most of the problems are Croatian language issues the generator keeps repeating. These are the English-style &#39;anti-doping&#39;, the neuter &#39;Pogodno za vegane&#39; in running copy, and undeclined or awkwardly declined product and flavour names. Human editors fixed several of them, including one form (&#39;neovisno se testira&#39;) that QA had flagged only as a warning. Fact-scope wording that blurs which variant a fact applies to also recurs, as do reel backgrounds that jump between colours. Packshot size, empty space and the health claim in the plan already have earlier fixes.</p>
+  <ul class="rationale"><li>⛔ odbijeno u kodu · <b>English-style compound &#39;anti-doping&#39;</b> <span class="ids">L-20261128-1941-01 · jezično pravilo · would block 3 approved text(s), e.g. „3️⃣ Laboratorijski je testiran metodom HPLC i u neovisnom anti-doping testu (Cologne List)“</span></li><li>⛔ odbijeno u kodu · <b>neuter &#39;Pogodno za vegane&#39; / &#39;pogodnost za vegane&#39; in running copy</b> <span class="ids">L-20261128-1941-02 · jezično pravilo · would block 4 approved text(s), e.g. „200 mesh · pogodno za vegane“</span></li><li>✔ primijenjeno · <b>product and flavour names inflected awkwardly or left undeclined</b> <span class="ids">L-20261128-1941-03 · pravilo u promptu · prompt exists, no template syntax, not a duplicate</span></li><li>✔ primijenjeno · <b>variant-specific fact readable as applying to the whole range</b> <span class="ids">L-20261128-1941-04 · pravilo u promptu · prompt exists, no template syntax, not a duplicate</span></li><li>✔ primijenjeno · <b>language-list hits skip plan text and prefer warnings are not fixed in retries</b> <span class="ids">L-20261128-1941-05 · predložak / kod · needs a developer (template, layout or code); the tool does not apply it</span></li><li>🛠 ručna promjena · <b>reel backgrounds jump between colours and a scene repeats the purity packshot</b> <span class="ids">L-20261128-1941-06 · predložak / kod · needs a developer (template, layout or code); the tool does not apply it</span></li><li>⛔ odbijeno u kodu · <b>prefer „Uvršteno“</b> <span class="ids">L-20261128-1941-07 · jezično pravilo · would block 4 approved text(s), e.g. „100% Kreatin – GymBeam uvršten je na Cologne List®.“</span></li></ul>
+  <p><a href="pages/learning.html">Cijeli izvještaj sesije</a> · <code>learning/ledger.yaml</code></p>
+  
+</section>
+
+</main>
+<footer>Generirano receptom · sve tvrdnje imaju izvor · proizvodne fotografije i logotip korišteni su nepromijenjeni, samo za ovu demonstraciju.</footer>
+<script>
+document.querySelectorAll('.carousel').forEach(c => {
+  const track = c.querySelector('.track'), dots = c.parentElement.parentElement.querySelectorAll('.dots span');
+  const go = d => track.scrollBy({left: d * track.clientWidth, behavior: 'smooth'});
+  c.querySelector('.prev').onclick = () => go(-1); c.querySelector('.next').onclick = () => go(1);
+  track.addEventListener('scroll', () => { const i = Math.round(track.scrollLeft / track.clientWidth); dots.forEach((d, j) => d.classList.toggle('on', i === j)); });
+});
+document.querySelectorAll('.copy').forEach(b => b.onclick = () => {
+  const el = document.getElementById(b.dataset.target); const text = el.childNodes[0].textContent;
+  navigator.clipboard.writeText(text).then(() => { b.textContent = 'Kopirano'; setTimeout(() => b.textContent = 'Kopiraj', 1500); });
+});
+</script>
+</body>
+</html>

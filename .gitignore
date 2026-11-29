@@ -10,9 +10,13 @@ __pycache__/
 # runs: only the committed example run is kept (see docs/10_specs/S08_submission.md)
 runs/*
 !runs/.gitkeep
+!runs/20261128-2123_gymbeam-hr/
+!runs/20261128-1940_gymbeam-hr/
 
-# render scratch
+# render scratch (also left out of the ZIP, tools/package.py)
 **/frames/
+**/review_frames/
+runs/*/05_posts/*/html/
 
 # packaging output
 dist/

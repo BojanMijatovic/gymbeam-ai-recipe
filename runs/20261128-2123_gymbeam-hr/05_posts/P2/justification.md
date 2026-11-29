@@ -1,0 +1,1 @@
+One question with every answer in view: nine numbered Just Whey options, each with its flavour colour, so a reply is a single number. It reuses the only comment prompt the brand has used, "Koji okus prvi isprobavate?" (A-021, A-025), on the brand orange (A-012); a single image shows every option at once, which a carousel would hide.

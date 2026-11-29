@@ -1,0 +1,166 @@
+{
+  "colors": {
+    "brand": {
+      "evidence": [
+        "stats.css_top_colors",
+        "S-002",
+        "VIS-16",
+        "VIS-31",
+        "VIS-15"
+      ],
+      "hex": "#FF4100",
+      "rationale": "The most frequent CSS colour (28 hits) and the orange used on packaging, highlights and full-bleed backgrounds across the feed and assets.",
+      "status": "VERIFIED"
+    },
+    "ink": {
+      "evidence": [
+        "VIS-05",
+        "VIS-11",
+        "VIS-12",
+        "VIS-16"
+      ],
+      "hex": "#000000",
+      "rationale": "Palette candidate used for dark backgrounds and text in Black Friday and headline visuals.",
+      "status": "ASSUMPTION"
+    },
+    "neutral": {
+      "evidence": [
+        "VIS-06",
+        "VIS-25",
+        "VIS-02",
+        "stats.css_top_colors"
+      ],
+      "hex": "#EEEFEF",
+      "rationale": "Light-grey studio background used in reels and product-claim assets; a quiet secondary surface.",
+      "status": "VERIFIED"
+    },
+    "on_brand": {
+      "evidence": [
+        "VIS-15",
+        "VIS-31",
+        "VIS-05"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "The brand convention is white on orange. The contrast is about 3.5:1, so use it only for large bold headlines and labels (≥24 px), not small body text.",
+      "status": "ASSUMPTION"
+    },
+    "on_ink": {
+      "evidence": [
+        "VIS-11",
+        "VIS-05"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "White text on black is used in headline visuals; maximum contrast.",
+      "status": "ASSUMPTION"
+    },
+    "paper": {
+      "evidence": [
+        "VIS-22",
+        "VIS-30",
+        "S-006",
+        "S-015"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "The highest-scoring palette candidate; the background of official packshots.",
+      "status": "ASSUMPTION"
+    }
+  },
+  "contrast": {
+    "ink_on_neutral": 18.23,
+    "ink_on_paper": 21.0,
+    "on_brand": 3.5,
+    "on_ink": 21.0
+  },
+  "contrast_ok": {
+    "ink_on_neutral": true,
+    "ink_on_paper": true,
+    "on_brand": false,
+    "on_ink": true
+  },
+  "created_at": "2026-11-28T19:47:26+01:00",
+  "locale": "hr-HR",
+  "logo": {
+    "asset_id": "AS-001",
+    "min_width_px": 120,
+    "placement": "bottom-left"
+  },
+  "schema": "brand_tokens",
+  "schema_version": "1.0.0",
+  "typography": {
+    "body_family": "Inter",
+    "body_weight": 400,
+    "evidence": [
+      "stats.css_font_families",
+      "S-002",
+      "S-003",
+      "VIS-05",
+      "VIS-11"
+    ],
+    "files": {
+      "Inter": "templates/fonts/Inter-Variable.ttf"
+    },
+    "heading_family": "Inter",
+    "heading_weight": 800
+  },
+  "visual": {
+    "do": [
+      "Use the current orange creatine pouch (VIS-22, VIS-23, VIS-24) and the Just Whey jar packshot (VIS-30)",
+      "State verified facts as plain numbers or attributes (Cologne List, per-batch testing, ≥22 g protein per 30 g, flavours)",
+      "Keep text on orange large and bold; use black or white surfaces for smaller copy",
+      "Use formal 'vi' address and a question or save prompt in each caption",
+      "Keep the logo small at bottom-left only where packaging is not visible"
+    ],
+    "dont": [
+      "No people, faces or hands on visuals",
+      "No prices, discounts, codes, Black Friday or deadline urgency; no #blackfriday",
+      "No health or performance claims (avoid the 'Rapid effect' badge asset VIS-25)",
+      "Don't use gift-bundle assets with socks or T-shirts (VIS-26 to VIS-34) or the old white pouch (VIS-27, VIS-28)",
+      "Don't exceed 5 hashtags or copy competitor wording or claims"
+    ],
+    "layout_patterns": [
+      "Bold uppercase Inter headline at top, single packshot centred on white or light grey (#EEEFEF)",
+      "Full-bleed #FF4100 background, product left, supporting element right, white headline",
+      "White headline with one orange-highlighted keyword or white text on an orange label box",
+      "Carousel fact slides: one fact per slide, emoji-style bullet list rhythm as in IG-03"
+    ],
+    "logo_placement": "bottom-left",
+    "photo_style": "Clean studio e-commerce packshots and product-only stills (white or light-grey background, wet or ice lifestyle look for creatine), high contrast with signature orange. No people or hands."
+  },
+  "voice": {
+    "address_form": "vi",
+    "caption_chars_max": 500,
+    "caption_chars_min": 120,
+    "cta_patterns": [
+      "Koji okus prvi isprobavate? Napišite nam u komentarima! 👇",
+      "Saznajte više na linku u opisu profila.",
+      "Kliknite na link u opisu profila! 🛒",
+      "Spremite objavu za sljedeći trening. 📌"
+    ],
+    "emoji_max": 6,
+    "emoji_min": 2,
+    "evidence": [
+      "stats.posts_with_vi_form",
+      "stats.address_vi_hits",
+      "stats.emoji_per_caption",
+      "stats.caption_chars",
+      "stats.cta_lines",
+      "stats.hashtag_frequency",
+      "stats.hashtags_per_post",
+      "IG-03",
+      "IG-07"
+    ],
+    "hashtags": {
+      "always": [
+        "#gymbeamhr"
+      ],
+      "audience": [
+        "#gbfit",
+        "#gbmen",
+        "#gbwomen"
+      ],
+      "topical_max": 2,
+      "total_max": 5,
+      "total_min": 3
+    }
+  }
+}

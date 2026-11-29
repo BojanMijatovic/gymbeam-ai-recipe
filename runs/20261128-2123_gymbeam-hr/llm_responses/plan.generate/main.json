@@ -1,0 +1,351 @@
+{
+  "posts": [
+    {
+      "goal": "saves",
+      "primary_kpi": "Saves per reach (no historical saves baseline exists, so this post sets one; A-027)",
+      "format": "carousel",
+      "format_spec": {
+        "aspect": "4:5",
+        "slides": 6,
+        "scenes": null,
+        "duration_s": null
+      },
+      "product": "kreatin1-monohidrat-gymbeam",
+      "concept_title_hr": "Što znači „provjereno“? 100% Kreatin u 6 slajdova",
+      "concept_title_en": "What does 'verified' mean? 100% Creatine in 6 slides",
+      "concept_summary": "A saveable explainer that turns the vague word 'provjereno' into concrete proof, one slide per check: Cologne List®, HPLC lab testing, purity checks on every batch, and IFS/ISO/HACCP production in Germany. A closing checklist sums up what is in the tub.",
+      "key_messages": [
+        {
+          "text_en": "Listed on the Cologne List®, with an independent lab anti-doping test",
+          "refs": [
+            "F-026",
+            "F-014"
+          ],
+          "placement": "both"
+        },
+        {
+          "text_en": "Lab-tested by HPLC, with active ingredient and creatinine checked by an independent lab",
+          "refs": [
+            "F-027",
+            "F-015",
+            "F-017"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "Purity checked in every batch, and microbiology and heavy metals tested independently",
+          "refs": [
+            "F-028",
+            "F-016"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "Made in Germany to IFS, ISO and HACCP standards",
+          "refs": [
+            "F-023",
+            "F-025"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "100% micronised creatine monohydrate (200 mesh), suitable for vegans",
+          "refs": [
+            "F-022",
+            "F-029",
+            "F-031"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "Available unflavoured and in lemon-lime, mango-passion fruit and green apple",
+          "refs": [
+            "F-006",
+            "F-010",
+            "F-011",
+            "F-013"
+          ],
+          "placement": "caption"
+        }
+      ],
+      "rationale": [
+        {
+          "reason": "The brief's audience wants 'clear, verified information'. The product pages back this with independent lab tests, the Cologne List, HPLC and batch purity checks, but the feed mentions it only once in passing. This post shows that proof on the slides themselves.",
+          "evidence": [
+            "A-003",
+            "A-024"
+          ]
+        },
+        {
+          "reason": "Education is the thinnest pillar in the feed, and no post has focused on creatine. The 25 usable creatine facts fill that gap with content people keep for later, which suits a carousel built for saves.",
+          "evidence": [
+            "A-009",
+            "A-024"
+          ]
+        },
+        {
+          "reason": "The two main devices, promotions and people, are banned, and people-free brand posts have drawn few likes. So the post is built for practical value and measured on saves, not likes.",
+          "evidence": [
+            "A-007",
+            "A-018",
+            "A-019",
+            "A-028"
+          ]
+        },
+        {
+          "reason": "Inspiration borrowed: from the @zanamari illustration post (Df7kb_8Cg5L) the carousel takes only 'one bold visual idea instead of a catalogue view'. The cover is a single provocative question on orange, not a product listing. No illustration, person or content from that post is copied.",
+          "evidence": [
+            "A-020",
+            "A-012"
+          ]
+        },
+        {
+          "reason": "No competitor evidence exists, so the 'stand out' angle rests only on the brand's own verified differentiators: lab tests, the Cologne List and production in Germany.",
+          "evidence": [
+            "A-031"
+          ]
+        }
+      ],
+      "visual_direction": "Slide 1 T-cover_hook: orange #FF4100 background, large headline 'ŠTO ZNAČI „PROVJERENO“?', sub line '100% Kreatin – GymBeam u 4 provjere', AS-002 packshot in the white circle bottom right. Slides 2–5 T-fact_card on a light background: the large brand-colour number is the step number 1–4, the headline and body carry one check each (2: Cologne List® + anti-doping lab test; 3: HPLC + active ingredient/creatinine tests; 4: purity of every batch + microbiology and heavy metals; 5: Made in Germany, IFS · ISO · HACCP). The product circle alternates sides, using AS-003 and AS-002 in turn. Slide 6 T-cta_end on a dark background: headline 'UKRATKO', a checklist on the left (100 % mikronizirani kreatin monohidrat · 200 mesh · pogodno za vegane · Cologne List® · Proizvedeno u Njemačkoj), AS-002 in the circle on the right, CTA pill 'Spremite za kasnije 🔖'. Do not use the website badge layout and its 'rapid effect' badge (A-016). No people and no bundle visuals.",
+      "assets": [
+        "AS-002",
+        "AS-003"
+      ],
+      "cta_hr": "Spremite objavu da vam bude pri ruci kad birate kreatin! 🔖 Saznajte više na linku u opisu profila.",
+      "risks": [
+        "Cologne List® must be described as a listing plus an independent lab test, never as a guarantee or a 'doping-free' promise.",
+        "No dose: leave out the label's 5 g usage statement (F-032) and any health or effect claim (no HC refs, under L-20261128-1731-02 and rule 9).",
+        "People-free brand posts have drawn few likes historically (A-019), so judge the post on saves only.",
+        "Proofread the Croatian copy carefully. Past captions contained typos, and this audience values credibility (A-006).",
+        "There is no saves baseline (A-027), so the first result is a benchmark, not a pass/fail."
+      ],
+      "alternative": {
+        "concept_title_hr": "Od praha do potvrde: put jedne serije kreatina",
+        "concept_summary": "A step-by-step carousel following one batch through its checks: production in Germany under IFS/ISO/HACCP, HPLC testing, the purity check and independent lab tests, ending with the Cologne List® listing.",
+        "why_not_primary": "A process framing suggests a production timeline and sequence that the facts don't document. The 'what verified means' angle stays strictly within the listed checks and is easier to save as a reference."
+      }
+    },
+    {
+      "goal": "comments",
+      "primary_kpi": "Comments per post (benchmark: brand posts have drawn 1–12 visible comments; A-021)",
+      "format": "image",
+      "format_spec": {
+        "aspect": "4:5",
+        "slides": 1,
+        "scenes": null,
+        "duration_s": null
+      },
+      "product": "protein-just-whey-gymbeam",
+      "concept_title_hr": "Koji okus prvi isprobavate? Odaberite broj od 1 do 9",
+      "concept_title_en": "Which flavour would you try first? Pick a number from 1 to 9",
+      "concept_summary": "A single image with all nine Just Whey options (eight flavours plus unflavoured) as numbered tiles, so followers can reply with one number. Everything needed to answer is visible at once.",
+      "key_messages": [
+        {
+          "text_en": "Which flavour would you try first? Eight Just Whey flavours plus unflavoured, numbered 1–9",
+          "refs": [
+            "F-084",
+            "F-085"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "The unflavoured version is pure whey, also for baking or savoury recipes",
+          "refs": [
+            "F-085",
+            "F-087"
+          ],
+          "placement": "caption"
+        },
+        {
+          "text_en": "The fruit flavours contain freeze-dried fruit powder",
+          "refs": [
+            "F-078"
+          ],
+          "placement": "caption"
+        },
+        {
+          "text_en": "Mixes well with a smooth texture, in a shaker with 200–300 ml of liquid",
+          "refs": [
+            "F-088",
+            "F-086"
+          ],
+          "placement": "caption"
+        }
+      ],
+      "rationale": [
+        {
+          "reason": "The analysis names the flavour question as a proven comments device. It is the only brand caption that asks a question ('Koji okus prvi isprobavate?'), and Just Whey's flavour range gives enough options to fill it.",
+          "evidence": [
+            "A-025",
+            "A-021"
+          ]
+        },
+        {
+          "reason": "Replying with a number takes little effort, and the question and every option are visible at once. That fits a mixed audience, including recreational users, not only hard-core lifters.",
+          "evidence": [
+            "A-002",
+            "A-001"
+          ]
+        },
+        {
+          "reason": "The CTA reuses the brand's own question pattern and its formal 'vi' address, so the post sounds familiar even without people or promotions.",
+          "evidence": [
+            "A-004",
+            "A-023",
+            "A-028"
+          ]
+        },
+        {
+          "reason": "Signature orange background and bold uppercase type keep brand recognition when people can't appear on the visual.",
+          "evidence": [
+            "A-012",
+            "A-013",
+            "A-018"
+          ]
+        },
+        {
+          "reason": "Inspiration borrowed: from the @zanamari reel (DgQK3B4AZ1p) the image takes only the text style. One short sentence carries the headline, and the brand-colour CTA pill is the single orange highlight. No people or content are copied.",
+          "evidence": [
+            "A-013",
+            "A-020"
+          ]
+        }
+      ],
+      "visual_direction": "T-flavour_grid: orange #FF4100 background, headline top left 'KOJI OKUS PRVI ISPROBAVATE?', AS-010 Just Whey packshot in the product card top right. Nine numbered light tiles in a 3×3 grid: 1 čokoladni frape, 2 gurmanska vanilija, 3 sladoled od vanilije, 4 bijela čokolada s kokosom, 5 slani karamel, 6 keksi & krema, 7 banana, 8 jogurt od borovnice, 9 bez okusa – čista sirutka. CTA pill at the bottom: 'Napišite broj u komentarima 👇'. Text only on the tiles: no flavour illustrations, no people, no bundles. Publish at 09:00 on the hour.",
+      "assets": [
+        "AS-010"
+      ],
+      "cta_hr": "Koji okus prvi isprobavate? Napišite nam broj u komentarima! 👇",
+      "risks": [
+        "Flavour names differ between facts (F-043–F-050 vs F-084, e.g. 'čokoladni milkshake' vs 'čokoladni frape', 'cookies & cream' vs 'keksi & krema'). Production should use the F-084 set consistently and check it against the current shop listing.",
+        "Some flavours may not be available in Croatia when the post goes out. Check this before publishing so the question doesn't promise something out of stock.",
+        "Don't describe the flavours as 'najbolji' or 'omiljeni', and don't imply a ranking (no superlatives or ratings).",
+        "Comments are generally low, so the brand should reply quickly to keep the thread going."
+      ],
+      "alternative": {
+        "concept_title_hr": "Slatko ili bez okusa? Šejker ili pečenje?",
+        "concept_summary": "A two-option image: 'flavoured in a shaker' vs 'unflavoured for baking and savoury recipes' (F-084, F-085, F-086, F-087), asking followers which camp they're in.",
+        "why_not_primary": "A binary question gives less to talk about than nine numbered options, and it uses less of the flavour range that the analysis flags as the comments opportunity."
+      }
+    },
+    {
+      "goal": "purchase_interest",
+      "primary_kpi": "Link-in-bio clicks / profile visits from the reel (shop sessions to the Just Whey page where tracking allows)",
+      "format": "reel",
+      "format_spec": {
+        "aspect": "9:16",
+        "slides": null,
+        "scenes": 4,
+        "duration_s": 13
+      },
+      "product": "protein-just-whey-gymbeam",
+      "concept_title_hr": "Što dobivate u 30 g Just Wheya?",
+      "concept_title_en": "What do you get in 30 g of Just Whey?",
+      "concept_summary": "A fast, people-free reel that unpacks a 30 g serving of Just Whey in three quick cuts: protein and BCAA, the WPC/WPI/WPH blend without fillers, then link in bio. It builds purchase interest through what's inside, with no prices.",
+      "key_messages": [
+        {
+          "text_en": "What do you get in one 30 g serving?",
+          "refs": [
+            "F-067"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "At least 22 g protein and 6.5 g BCAA per 30 g serving",
+          "refs": [
+            "F-068",
+            "F-069"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "Three forms of whey (WPC, WPI, WPH) and no fillers or thickeners",
+          "refs": [
+            "F-066",
+            "F-077"
+          ],
+          "placement": "on_screen"
+        },
+        {
+          "text_en": "Six digestive enzymes: five in Sabinsa's DigeZyme® complex plus bromelain",
+          "refs": [
+            "F-070",
+            "F-071"
+          ],
+          "placement": "caption"
+        },
+        {
+          "text_en": "Made in Germany from the milk of grass-grazing cows; lab-tested for protein content, amino acid profile and allergens, with CoA documents available",
+          "refs": [
+            "F-064",
+            "F-065",
+            "F-056",
+            "F-054",
+            "F-057",
+            "F-082"
+          ],
+          "placement": "caption"
+        },
+        {
+          "text_en": "Mixes well with a smooth texture, in a shaker with 200–300 ml of liquid",
+          "refs": [
+            "F-086",
+            "F-088"
+          ],
+          "placement": "caption"
+        }
+      ],
+      "rationale": [
+        {
+          "reason": "Reels are the profile's dominant format (9 of 12 brand posts), so the dominant format goes to the post it fits best, purchase interest.",
+          "evidence": [
+            "A-010"
+          ]
+        },
+        {
+          "reason": "The analysis names a per-serving breakdown of Just Whey as the way to build purchase interest without prices. Its usual promotional purchase drivers (Black Friday, discounts, deadlines) are banned by the brief.",
+          "evidence": [
+            "A-026",
+            "A-007"
+          ]
+        },
+        {
+          "reason": "The default link-in-bio CTA is the brand's proven route to purchase. The urgency wording tied to promotions is dropped.",
+          "evidence": [
+            "A-023"
+          ]
+        },
+        {
+          "reason": "Inspirations borrowed: from the @zanamari reel (DgQK3B4AZ1p) one short sentence per scene, with orange as the single emphasis (brand-colour chips and the orange CTA scene). From the Black Friday reel (DgAt967iNVi) only direct 'vi' address and fast cuts, with no prices, discounts or deadlines.",
+          "evidence": [
+            "A-013",
+            "A-004",
+            "A-020"
+          ]
+        },
+        {
+          "reason": "Posted on the hour at 18:00, the brand's most-used slot for scheduled posts.",
+          "evidence": [
+            "A-011"
+          ]
+        }
+      ],
+      "visual_direction": "Scene 1 (0–3 s) T-scene_hook: dark background, headline 'ŠTO DOBIVATE U 30 G?', AS-010 in the large circle. Scene 2 (3–6.5 s) T-scene_fact: number '22 g', headline 'PROTEINA NAJMANJE · 6,5 G BCAA', AS-010 in the ringed circle at the bottom. Scene 3 (6.5–10 s) T-scene_chips: headline 'BEZ PUNILA I ZGUŠNJIVAČA', brand-colour chips 'WPC' · 'WPI' · 'WPH', AS-010 in the circle below. Scene 4 (10–13 s) T-scene_cta: orange #FF4100 background, headline 'SAZNAJTE VIŠE', CTA pill 'Link u opisu profila', AS-010 in the circle. Hard cuts between scenes and only one short sentence per scene. Enzymes, origin, lab tests and mixing go in the caption. No people, hands, bundles or price elements.",
+      "assets": [
+        "AS-010"
+      ],
+      "cta_hr": "Saznajte više na linku u opisu profila! 🛒",
+      "risks": [
+        "The 30 g serving must read as nutrition per serving, not as advice on how much to take. Avoid wording like 'uzmite' or 'dnevno' (rule 9).",
+        "No health claims: leave out HC-03/HC-04 and any 'za mišiće' wording (L-20261128-1731-02). Keep '≥22 g' as 'najmanje 22 g', not 'više proteina' or other comparative or superlative wording.",
+        "Without promotions or people, early reach may be lower than for past Black Friday or creator reels (A-028), so judge it on link clicks, not likes.",
+        "Confirm that the enzyme and DigeZyme® trademark wording matches the product page exactly."
+      ],
+      "alternative": {
+        "concept_title_hr": "Kreatin u 3 rezа: čist, mikroniziran, proizveden u Njemačkoj",
+        "concept_summary": "A 4-scene creatine reel: hook, '100 % mikronizirani kreatin monohidrat' (F-022, F-029), 'Proizvedeno u Njemačkoj · IFS, ISO, HACCP' (F-023, F-025), then a link-in-bio CTA, using AS-002.",
+        "why_not_primary": "Creatine's proof points already carry the saves carousel, so a creatine reel would repeat that content. The Just Whey serving breakdown gives a distinct, purchase-focused angle that the analysis recommends (A-026)."
+      }
+    }
+  ]
+}

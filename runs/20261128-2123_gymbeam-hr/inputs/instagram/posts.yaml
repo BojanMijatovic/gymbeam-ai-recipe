@@ -1,0 +1,183 @@
+# Instagram evidence for the demo run (docs/10_specs/S01_brief.md §5).
+# The recipe never accesses Instagram automatically (instagram.com/robots.txt disallows all agents).
+#
+# Captured by the author on 2026-11-28 (~16:30 CET) in a normal browser: every post from
+# 18 Nov to 28 Nov 2026 (15 posts, newest = 01). The Instagram interface was in Serbian
+# (dates such as "Пре 2 дана" = "2 days ago"); the captions themselves are Croatian.
+#
+# How the list was checked:
+# - Each URL encodes its post time (Instagram media ID). The decoded times match the date shown
+#   on every screenshot, the format (reel / post) and the account.
+# - The first two grid rows match posts 01-10 in this order. Older posts come from the link list.
+# - Posts 01, 02, 04, 07, 09 and 13 are collaborations; 01, 04 and 09 are owned by the partner account.
+# - Posts 02 and 04 are reels that Instagram's "copy link" gave as /p/ links without the account.
+#   They are written as <account>/reel/ links (same post ID): the recipe reads format and account from the URL.
+#
+# Captions: 03 and 11 were copied from Instagram by the author (exact input, VERIFIED). The others were
+# transcribed from the screenshots by Claude (caption_source: transcribed, labelled ASSUMPTION);
+# an emoji or a line break may differ slightly.
+# Privacy: lines naming the viewer's own contacts ("X follows this", "liked by X and others")
+# are painted over in 00_grid, 01, 04 and 09. Public comments are left as they are.
+
+captured_at: 2026-11-28
+profile_url: https://www.instagram.com/gymbeamhr/
+grid_file: 00_grid.png
+posts:
+  - file: 01.png   # carousel, @zanamari with @gymbeamhr, 28 Nov
+    url: https://www.instagram.com/zanamari/p/DgSCuv9DD_N/
+    caption_source: transcribed
+    caption: |
+      Povodom @gymbeamhr Black Friday-a podijelit ću s vama nove GymBeam proizvode koji su me oduševili 🤩
+
+      Na sve vrijedi moj kod za popust: ZANAMARI5
+  - file: 02.png   # reel, @gymbeamhr with @zanamari, 27 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/
+    caption_source: transcribed
+    caption: |
+      Još niste iskoristili naš Black Friday? Pa što čekate?! 👀 Više od 150 pomno odabranih proizvoda čeka vas s popustima do -80%! 🖤
+
+      #gymbeamhr #blackfriday #gbfit #gbwomen
+  - file: 03.png   # reel, 26 Nov (caption copied by the author)
+    url: https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/
+    caption: |
+      Volite božićne okuse? 🎄 Onda ste spremni za našu blagdansku kolekciju! ✨
+
+      🥜 Kikiriki maslac s okusom medenjaka
+      🌰 Maslac od indijskih oraščića s okusom eggnoga
+      🍫 Maslac od badema s okusom marcipana i tamne čokolade
+      🥣 Visokoproteinska granola s medenjakom, medom i cimetom
+      🍊 Ginger shot s narančom i zimskim začinima
+
+      A za sve koji se još uvijek vesele adventskim kalendarima, tu je i GymBeam MERRY FITMAS kalendar s 24 mala iznenađenja do Božića. 🎁
+      Koji okus prvi isprobavate? Napišite nam u komentarima! 👇
+
+      🔗Klinite na link u opisu profila
+
+      #gymbeamhr #gbfit #gbwomen #adventcalendar #christmas
+  - file: 04.png   # reel, @dinohrenar_fitness with @gymbeamhr, 26 Nov
+    url: https://www.instagram.com/dinohrenar_fitness/reel/DgNIw8Nx7DD/
+    caption_source: transcribed
+    caption: |
+      BLACK FRIDAY na @gymbeamhr😍❗
+
+      Akcija traje do 30.11. tako da navali na svoje najdraže proizvode ☑️
+
+      Ja sam se dobro opremio i za trening i za sve ostalo 🔥
+
+      Ako nešto što želiš/voliš nije na popustu
+      iskoristi moj kod: dino5
+
+      #gymbeam #gymbeamhr #blackfriday #suplementi
+  - file: 05.png   # carousel, 26 Nov
+    url: https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/
+    caption_source: transcribed
+    caption: |
+      Ne propustite Black Friday u GymBeamu! 😉💪
+
+      #gymbeamhr #blackfriday #gbfit #gbig
+  - file: 06.png   # reel, 25 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/DgLBSBVv_sl/
+    caption_source: transcribed
+    caption: |
+      Kome trebaju bučice kad imate ulov s Black Fridaya? 🛍️💪
+
+      Vaša omiljena sportska odjeća, sada na popustu do 80 % 🖤🔥
+
+      🛒 Napunite svoju košaricu odmah, poveznica u opisu profila.
+
+      #blackfriday #gbig
+  - file: 07.png   # reel, @gymbeamhr with @petra_vrankovic, 24 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/DgIca_GmRTG/
+    caption_source: transcribed
+    caption: |
+      Tražite idealan poklon? 🎁 Iznenadite svoju dragu osobu s 24 mala iznenađenja, po jedno za svako jutro do Badnje večeri. ✨
+      Proteinske pločice, grickalice, vitamini, shotovi i poneko iznenađenje koje ne biste očekivali u GymBeam MERRY FITMAS kalendaru. 👀
+
+      Psssttt... Imamo samo ograničen broj, stoga ne čekajte posljednji trenutak! Saznajte više na linku u opisu profila! 🎄
+
+      #gymbeamhr #gbfit #gbwomen #adventcalendar #christmas
+  - file: 08.png   # post, 23 Nov
+    url: https://www.instagram.com/gymbeamhr/p/DgFHg-toTLK/
+    caption_source: transcribed
+    caption: |
+      BESPLATNA DOSTAVA UZ BOX NOW! 🚚📦
+
+      Vaše narudžbe vam stižu uz dostavu od 0 € putem BOX NOW paketomata! 🤫 Bez minimalnog iznosa narudžbe, naš mali dar vama. ✨ Blagdani su pred vratima stogs ne čekajte, opremite se na vrijeme! 🎄
+
+      #gymbeamhr #boxnow #gbfit #gbwomen
+  - file: 09.png   # carousel, @zanamari with @gymbeamhr, 23 Nov
+    url: https://www.instagram.com/zanamari/p/DgFAtt2DDc2/
+    caption_source: transcribed
+    caption: |
+      Somewhere I belong 📍Gym, Apfel Arena.
+
+      Outfit je @gymbeamhr | Webshop: gymbeam.hr
+      👉 KOD za popust: ZANAMARI5 👈
+
+      🚨Ne propustite GymBeam BLACK FRIDAY s popustima do 80%
+  - file: 10.png   # reel, 23 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/DgE5xBrHI5Z/
+    caption_source: transcribed
+    caption: |
+      Uvedite vitamine u svoju rutinu ove sezone 💪
+
+      Podržite svoj imunološki sustav 🛡️
+
+      Vitamin C, D3, cink i još mnogo toga, sada na popustu do 80 % 🔥
+
+      🛒 Obnovite zalihe ovog Black Fridaya, poveznica u opisu profila
+
+      #blackfriday #gbig
+  - file: 11.png   # reel, 21 Nov (caption copied by the author)
+    url: https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/
+    caption: |
+      Black Friday i dalje traje! 🖤 Popusti do -80% još su aktivni, a naši bestselleri nestaju brže nego ikad. 🏃‍♀️💨
+
+      Od vrhunskih proteina i provjerenog kvalitetnog kreatina, preko učinkovitih suplemenata i ukusnih snackova, do fit hrane i umaka bez grižnje savjesti. Tu su i udobna odjeća za trening, top oprema za vježbanje i moćni masažni pištolji za brži oporavak. 💪
+
+       Sve što vam treba za trening i zdrav život, na jednom mjestu i po najnižim cijenama ove godine.
+      Ne čekajte zadnji trenutak, jer kad vaši favoriti nestanu, nema ih do sljedećeg Black Fridaya! Kliknite na link u opisu profila! 🛒
+
+      #gymbeamhr #blackfriday #gbfit #gbmen #gbig
+  - file: 12.png   # reel, 20 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/Df9LXUSkZR7/
+    caption_source: transcribed
+    caption: |
+      🎃 Pumpkin spice, bilo je zabavno. Ali Božić je upravo preuzeo glavnu riječ. 🎄👀
+
+      Upoznajte svoje nove sezonske opsesije: medenjaci, liker od jaja (ili: eggnog) te marcipan i tamna čokolada. 🤎✨
+
+      🥄 Tri blagdanska maslaca od orašastih plodova. Jedna preukusna sezona.
+
+      Spremni za promjenu? 🧑‍🎄
+
+      #christmasflavors #gbnutrition
+  - file: 13.png   # image, @gymbeamhr with @zanamari, 19 Nov
+    url: https://www.instagram.com/gymbeamhr/p/Df7kb_8Cg5L/
+    caption_source: transcribed
+    caption: |
+      Sretan produženi vikend! 😎
+
+      #gymbeamhr #gbmotivation #gbig #gta #gtavi #gta6
+  - file: 14.png   # reel, 19 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/Df67H0Sn600/
+    caption_source: transcribed
+    caption: |
+      🍯 Nije samo med. Nešto izvanredno.
+
+      Izravno s Novog Zelanda, manuka med ističe se svojim jedinstvenim udjelom MGO-a i prirodnim antibakterijskim djelovanjem. 🌿✨
+
+      100 % novozelandski med. Ništa drugo.
+
+      ✨ Otkrijte što ga čini tako posebnim!
+
+      #gbnutrition #mgo #manukahoney
+  - file: 15.png   # reel, 18 Nov
+    url: https://www.instagram.com/gymbeamhr/reel/Df4CBYcFQRt/
+    caption_source: transcribed
+    caption: |
+      Unaprijedite svoju rutinu ovim suplementima 💓✨
+      Samo ovog Black Fridaya, do 80 % popusta 🔥
+      Počastite se, link je u opisu profila 🛒
+
+      #blackfriday #gbig

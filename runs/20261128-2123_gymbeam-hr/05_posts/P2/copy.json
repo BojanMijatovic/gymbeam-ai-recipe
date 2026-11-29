@@ -1,0 +1,65 @@
+{
+  "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu.",
+  "caption": {
+    "body": [
+      {
+        "kind": "fact",
+        "refs": [
+          "F-078"
+        ],
+        "text": "Voćni okusi sadrže prah od liofiliziranog, odnosno zamrzavanjem osušenog voća. 🍓"
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-085",
+          "F-087"
+        ],
+        "text": "Verziju bez okusa, koja je čista sirutka, možete upotrijebiti i za pečenje ili u slanim receptima. 🧁"
+      }
+    ],
+    "cta": "Koji okus prvi isprobavate? Napišite broj okusa u komentarima! 👇",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#gbnutrition",
+      "#protein"
+    ],
+    "hook": "Jedno pitanje za sve koji biraju svoj Just Whey. 👀"
+  },
+  "check_violations": [],
+  "gaps": [
+    "AS-010 shows one flavour only. Neither the caption nor the alt text names that flavour, so the post doesn't suggest that this tub is the one being asked about.",
+    "The tiles use the F-084 flavour names consistently. The shop variant names (F-043–F-050, e.g. 'čokoladni milkshake', 'gourmet vanilla') are deliberately not used.",
+    "F-078 doesn't list which flavours count as fruit flavours, so the caption doesn't name them.",
+    "Comment volume depends on the brand replying to the first comments after the 18:00 publish. There is no reply plan in the inputs."
+  ],
+  "post_id": "P2",
+  "slides": [
+    {
+      "asset": "AS-010",
+      "body": null,
+      "cta": "Napišite broj u komentarima",
+      "duration_s": null,
+      "headline": "Just Whey: *koji okus* prvi isprobavate?",
+      "items": [
+        "Čokoladni frape",
+        "Gurmanska vanilija",
+        "Sladoled od vanilije",
+        "Bijela čokolada s kokosom",
+        "Slani karamel",
+        "Keksi & krema",
+        "Banana",
+        "Jogurt od borovnice",
+        "Bez okusa"
+      ],
+      "label": null,
+      "refs": [
+        "F-084",
+        "F-085"
+      ],
+      "sub": "Osam okusa i verzija bez okusa",
+      "template": "T-flavour_grid"
+    }
+  ]
+}

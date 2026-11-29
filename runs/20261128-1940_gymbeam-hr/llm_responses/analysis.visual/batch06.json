@@ -1,0 +1,243 @@
+{
+  "observations": [
+    {
+      "image": "km1000g.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging text only; vertical GymBeam wordmark",
+      "layout_pattern": "Creatine pouch left, four branded T-shirts right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Creatine 1000 g pouch plus four gift T-shirts",
+      "people_presence": false,
+      "logo_presence": "on packaging, left vertical",
+      "mood": "clean, e-commerce bundle",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#B7482E",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging label only, condensed bold display type",
+      "layout_pattern": "Single centered jar",
+      "photo_or_graphic": "graphic",
+      "product_presence": "Just Whey 2000 g jar, centered, full frame",
+      "people_presence": false,
+      "logo_presence": "on label, center",
+      "mood": "clean, neutral packshot",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "claim_badges": false
+    },
+    {
+      "image": "bzet.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "accent"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging text only; plus gift marker",
+      "layout_pattern": "Jar left, gift socks right with plus circle",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Just Whey 2000 g jar plus three pairs socks",
+      "people_presence": false,
+      "logo_presence": "on label; large faint G mark background",
+      "mood": "bold, promotional",
+      "asset_kind": "other",
+      "transparent_or_plain_background": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "evg.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "accent"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging text only; plus gift marker",
+      "layout_pattern": "Jar left, two gift T-shirts right with plus",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Just Whey 1000 g jar plus white and black T-shirts",
+      "people_presence": false,
+      "logo_presence": "on label; large faint G mark background",
+      "mood": "bold, promotional",
+      "asset_kind": "other",
+      "transparent_or_plain_background": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "ghbe.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "accent"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging text only; plus gift marker",
+      "layout_pattern": "Jar left, two gift T-shirts right with plus",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Smaller Just Whey jar plus white and black T-shirts",
+      "people_presence": false,
+      "logo_presence": "on label; large faint G mark background",
+      "mood": "bold, promotional",
+      "asset_kind": "other",
+      "transparent_or_plain_background": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "tzm.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "accent"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Packaging text only; plus gift marker",
+      "layout_pattern": "Jar left, two black gift T-shirts right with plus",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Just Whey 1000 g jar plus two black T-shirts",
+      "people_presence": false,
+      "logo_presence": "on label; large faint G mark background",
+      "mood": "bold, promotional",
+      "asset_kind": "other",
+      "transparent_or_plain_background": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    }
+  ],
+  "profile": null
+}

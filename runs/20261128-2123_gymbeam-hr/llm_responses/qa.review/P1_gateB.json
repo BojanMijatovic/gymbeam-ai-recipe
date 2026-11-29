@@ -1,0 +1,35 @@
+{
+  "claims": [],
+  "language": [
+    {
+      "where": "caption.cta",
+      "span": "da vam provjera bude pri ruci",
+      "issue": "The singular \"provjera\" is vague here, because the post presents four checks. The purpose clause with \"da\" is acceptable, but \"kako bi\" is the more standard Croatian form.",
+      "fix": "Spremite objavu 📌 kako bi vam sve četiri provjere bile pri ruci pri sljedećoj kupnji kreatina!",
+      "severity": "minor"
+    },
+    {
+      "where": "slide4.body",
+      "span": "Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.",
+      "issue": "The list after the colon has no case link to \"testiranje\", so it reads as clipped. The source says \"na sadržaj aktivne tvari, teške metale i mikrobiologiju\".",
+      "fix": "Neovisno testiranje u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The GymBeam wordmark and \"Creatine Monohydrate\" are clearly readable on every slide, including the smaller pack on slide 6. The full pack is shown on every slide, and no text or graphics cover it. The unflavoured creatine monohydrate pack matches \"100% Kreatin – GymBeam\". One small layout issue: on slide 4 the last body line \"i mikrobiologija.\" almost touches the top of the orange circle ring. This does not affect the pack."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 5,
+    "coherence": 4,
+    "notes": "Goal fit: the numbered proof cards and the recap checklist on slide 6 are easy to save. The 'Spremite za sljedeću kupnju' CTA on the cover, on slide 6 and in the caption backs up the saves goal. However, every card is a claim about this one product, not a buyer's checklist, so there is less reason to save it for later. The plan's 'checklist of what is in the tub' became a recap of the four checks instead (vegan, 200 mesh and 100% monohydrate appear only in the caption). Hook: '4 provjere' gives a reason to swipe, but it is not curiosity-driven. Readability: large bold type, strong contrast and one idea per slide work well at feed size. Coherence: the white/orange alternation and the 1–4 numbering are consistent. The body text on slide 4 almost collides with the circle, and slide 5 has a large empty gap. Brand fit: the closest reference is the 'BLACK FRIDAY' tile in 00_grid.jpg, with its heavy uppercase sans-serif and GymBeam orange accent words. The biggest difference is that the brand feed is mostly people-led reels with lively, emoji-rich captions. This post is a clean studio-product infographic carousel. That gap comes from the brief's no-people rule, so it was not marked down. The caption tone is drier than the brand's usual voice."
+  },
+  "top_improvement": "Make the post more worth saving: on slide 6 and in the hook, change the closing recap into a 'what to check on a creatine label' checklist. Use the same four points, adding 100% monohydrate / 200 mesh / vegan from F-022/F-029/F-031 as the plan intended. A follower then gets a reusable shopping checklist, not just a summary of the product's credentials."
+}

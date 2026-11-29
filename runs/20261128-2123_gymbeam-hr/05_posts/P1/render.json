@@ -1,0 +1,532 @@
+{
+  "assets_used": {
+    "AS-002": {
+      "height": 1200,
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+      "sha256": "sha256:a632782722ba0ab5b8b381ca3e3b06762c8c489af0f1cc05cb3e03fc8672bd19",
+      "width": 1200
+    },
+    "AS-003": {
+      "height": 1200,
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+      "sha256": "sha256:a2c0a08e35414b46941d3eecea2857f1af4294135bfa5df129526b101c1f163c",
+      "width": 1200
+    },
+    "AS-004": {
+      "height": 1200,
+      "path": "assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-lifestyle_14.png",
+      "sha256": "sha256:7c4f7c322121eb0b839aa32f748b8956b3696a32a2c16bdba136bbe60950adb1",
+      "width": 1200
+    }
+  },
+  "files": [
+    "slide_01.png",
+    "slide_02.png",
+    "slide_03.png",
+    "slide_04.png",
+    "slide_05.png",
+    "slide_06.png"
+  ],
+  "format": "carousel",
+  "post_id": "P1",
+  "rendered_at": "2026-11-28T22:50:58+01:00",
+  "slides": [
+    {
+      "file": "slide_01.png",
+      "images": [
+        {
+          "box_h": 1080,
+          "box_w": 1080,
+          "h": 1080,
+          "is_logo": false,
+          "is_photo": true,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-lifestyle_14.png",
+          "w": 1080,
+          "x": 0,
+          "y": 270
+        },
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 64,
+          "y": 64
+        }
+      ],
+      "slide": 1,
+      "template": "T-photo_cover",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 80,
+          "h": 226,
+          "overflow": false,
+          "scene": null,
+          "text": "100% KREATIN – GYMBEAM: 4 PROVJERE",
+          "w": 952,
+          "x": 64,
+          "y": 131.609375
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 26,
+          "h": 59,
+          "overflow": false,
+          "scene": null,
+          "text": "SPREMITE ZA SLJEDEĆU KUPNJU",
+          "w": 501.890625,
+          "x": 514.109375,
+          "y": 64
+        }
+      ]
+    },
+    {
+      "file": "slide_02.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 810.75,
+          "y": 1246
+        },
+        {
+          "box_h": 640,
+          "box_w": 640,
+          "h": 641,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+          "w": 641,
+          "x": 64,
+          "y": 676
+        }
+      ],
+      "slide": 2,
+      "template": "T-fact_card",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 36,
+          "overflow": false,
+          "scene": null,
+          "text": "2/6",
+          "w": 51.28125,
+          "x": 964.71875,
+          "y": 64
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 200,
+          "h": 164,
+          "overflow": false,
+          "scene": null,
+          "text": "1",
+          "w": 952,
+          "x": 64,
+          "y": 110
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 84,
+          "h": 196.546875,
+          "overflow": false,
+          "scene": null,
+          "text": "UVRŠTENO NA COLOGNE LIST®",
+          "w": 952,
+          "x": 64,
+          "y": 286.890625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 112.78125,
+          "overflow": false,
+          "scene": null,
+          "text": "Popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
+          "w": 900,
+          "x": 64,
+          "y": 504.25
+        }
+      ]
+    },
+    {
+      "file": "slide_03.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 64,
+          "y": 1246
+        },
+        {
+          "box_h": 640,
+          "box_w": 640,
+          "h": 611,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+          "w": 611,
+          "x": 376,
+          "y": 676
+        }
+      ],
+      "slide": 3,
+      "template": "T-fact_card",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 36,
+          "overflow": false,
+          "scene": null,
+          "text": "3/6",
+          "w": 51.90625,
+          "x": 964.09375,
+          "y": 64
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 200,
+          "h": 164,
+          "overflow": false,
+          "scene": null,
+          "text": "2",
+          "w": 952,
+          "x": 64,
+          "y": 110
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 84,
+          "h": 196.546875,
+          "overflow": false,
+          "scene": null,
+          "text": "TESTIRANO METODOM HPLC",
+          "w": 952,
+          "x": 64,
+          "y": 286.890625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 160,
+          "overflow": false,
+          "scene": null,
+          "text": "Neovisna provjera u njemačkim laboratorijima: u pakiranju je samo čisti kreatin monohidrat, bez punila.",
+          "w": 900,
+          "x": 64,
+          "y": 504.25
+        }
+      ]
+    },
+    {
+      "file": "slide_04.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 810.75,
+          "y": 1246
+        },
+        {
+          "box_h": 640,
+          "box_w": 640,
+          "h": 641,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+          "w": 641,
+          "x": 64,
+          "y": 676
+        }
+      ],
+      "slide": 4,
+      "template": "T-fact_card",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 36,
+          "overflow": false,
+          "scene": null,
+          "text": "4/6",
+          "w": 53,
+          "x": 963,
+          "y": 64
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 200,
+          "h": 164,
+          "overflow": false,
+          "scene": null,
+          "text": "3",
+          "w": 952,
+          "x": 64,
+          "y": 110
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 84,
+          "h": 196.546875,
+          "overflow": false,
+          "scene": null,
+          "text": "PROVJERENA ČISTOĆA SVAKE SERIJE",
+          "w": 952,
+          "x": 64,
+          "y": 286.890625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 160,
+          "overflow": false,
+          "scene": null,
+          "text": "Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.",
+          "w": 900,
+          "x": 64,
+          "y": 504.25
+        }
+      ]
+    },
+    {
+      "file": "slide_05.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 64,
+          "y": 1246
+        },
+        {
+          "box_h": 640,
+          "box_w": 640,
+          "h": 611,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+          "w": 611,
+          "x": 376,
+          "y": 676
+        }
+      ],
+      "slide": 5,
+      "template": "T-fact_card",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 36,
+          "overflow": false,
+          "scene": null,
+          "text": "5/6",
+          "w": 51.296875,
+          "x": 964.703125,
+          "y": 64
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 200,
+          "h": 164,
+          "overflow": false,
+          "scene": null,
+          "text": "4",
+          "w": 952,
+          "x": 64,
+          "y": 110
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 84,
+          "h": 105.828125,
+          "overflow": false,
+          "scene": null,
+          "text": "IFS · ISO · HACCP",
+          "w": 952,
+          "x": 64,
+          "y": 286.890625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 112.78125,
+          "overflow": false,
+          "scene": null,
+          "text": "Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
+          "w": 900,
+          "x": 64,
+          "y": 413.53125
+        }
+      ]
+    },
+    {
+      "file": "slide_06.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 64,
+          "y": 64
+        },
+        {
+          "box_h": 380,
+          "box_w": 380,
+          "h": 381,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/kreatin1-monohidrat-gymbeam/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+          "w": 381,
+          "x": 650,
+          "y": 590
+        }
+      ],
+      "slide": 6,
+      "template": "T-cta_end",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 36,
+          "overflow": false,
+          "scene": null,
+          "text": "6/6",
+          "w": 51.84375,
+          "x": 964.15625,
+          "y": 64
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 100,
+          "h": 260,
+          "overflow": false,
+          "scene": null,
+          "text": "PROVJERENO – UKRATKO",
+          "w": 952,
+          "x": 64,
+          "y": 152
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 93.5625,
+          "overflow": false,
+          "scene": null,
+          "text": "Uvršteno na Cologne List®",
+          "w": 486,
+          "x": 138,
+          "y": 589.4375
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 50.375,
+          "overflow": false,
+          "scene": null,
+          "text": "Testirano metodom HPLC",
+          "w": 469.75,
+          "x": 138,
+          "y": 703.21875
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 93.5625,
+          "overflow": false,
+          "scene": null,
+          "text": "Provjerena čistoća svake serije",
+          "w": 486,
+          "x": 138,
+          "y": 773.8125
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 40,
+          "h": 50.375,
+          "overflow": false,
+          "scene": null,
+          "text": "IFS · ISO · HACCP",
+          "w": 311.109375,
+          "x": 138,
+          "y": 887.59375
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 44,
+          "h": 106,
+          "overflow": false,
+          "scene": null,
+          "text": "Spremite za sljedeću kupnju",
+          "w": 662.3125,
+          "x": 64,
+          "y": 1134
+        }
+      ]
+    }
+  ]
+}

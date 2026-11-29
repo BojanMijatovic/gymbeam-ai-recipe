@@ -1,0 +1,1 @@
+Reels are the brand's main format (9 of its 12 own posts, A-010). This one asks what fits in a 30 g scoop and answers with label facts: at least 22 g of protein; concentrate, isolate and hydrolysate; no fillers or thickeners (A-026). It closes on the brand's usual link-in-bio call to action (A-023), with no prices or promotions.

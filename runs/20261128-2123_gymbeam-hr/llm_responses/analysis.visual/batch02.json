@@ -1,0 +1,239 @@
+{
+  "observations": [
+    {
+      "image": "07.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 90,
+      "comments_visible": 0,
+      "date_visible": "Пре 3 дана",
+      "collab_author": "petra_vrankovic",
+      "colors": [
+        {
+          "hex": "#EEEEEE",
+          "role": "background"
+        },
+        {
+          "hex": "#B7482E",
+          "role": "product"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold caption subtitles, white with orange highlighted word",
+      "layout_pattern": "Talking head beside product at left edge",
+      "photo_or_graphic": "video_frame",
+      "product_presence": "Red-pink Merry Fitmas advent calendar, left foreground",
+      "people_presence": true,
+      "logo_presence": "on product packaging only",
+      "mood": "Festive, conversational gift recommendation",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "08.jpg",
+      "image_type": "instagram_post",
+      "post_type": "photo",
+      "likes_visible": 25,
+      "comments_visible": 0,
+      "date_visible": "Пре 5 дана",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#E8E7E6",
+          "role": "background"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#807164",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Large white sans-serif headline, bottom-left",
+      "layout_pattern": "Lifestyle photo with headline and co-brand lockup bottom",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Protein bars on table and in hand",
+      "people_presence": true,
+      "logo_presence": "bottom-left (GymBeam x BOX NOW)",
+      "mood": "Cozy, playful home lifestyle",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "09.jpg",
+      "image_type": "instagram_post",
+      "post_type": "carousel",
+      "likes_visible": null,
+      "comments_visible": 38,
+      "date_visible": "5 д",
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#CAB7B1",
+          "role": "product"
+        },
+        {
+          "hex": "#807265",
+          "role": "background"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Influencer posed portrait in gym",
+      "photo_or_graphic": "photo",
+      "product_presence": "GymBeam apparel and pink tumbler worn/held",
+      "people_presence": true,
+      "logo_presence": "on t-shirt and tumbler",
+      "mood": "Glamorous, confident fitness influencer",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "10.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 29,
+      "comments_visible": 1,
+      "date_visible": "Пре 5 дана",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold white sans-serif caption, top-center",
+      "layout_pattern": "Tabletop product lineup with hand action",
+      "photo_or_graphic": "video_frame",
+      "product_presence": "Three supplement jars mid-frame, orange pill box",
+      "people_presence": true,
+      "logo_presence": "on product labels",
+      "mood": "Clean, everyday wellness routine",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "11.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 207,
+      "comments_visible": null,
+      "date_visible": "Пре 6 дана",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#000000",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold uppercase subtitles, white with orange word",
+      "layout_pattern": "Talking head holding product, products in foreground",
+      "photo_or_graphic": "video_frame",
+      "product_presence": "Orange shaker in hand; peanut butter, bar, drink",
+      "people_presence": true,
+      "logo_presence": "on shaker and sweater",
+      "mood": "Energetic, salesy Black Friday pitch",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "12.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 15,
+      "comments_visible": 0,
+      "date_visible": "20. новембар",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "White bold text, orange highlight box on word",
+      "layout_pattern": "Close-up stylized 3D render, centered caption",
+      "photo_or_graphic": "graphic",
+      "product_presence": "none visible; gingerbread leg render",
+      "people_presence": false,
+      "logo_presence": "none",
+      "mood": "Playful, seasonal Halloween-to-Christmas humor",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    }
+  ],
+  "profile": null
+}

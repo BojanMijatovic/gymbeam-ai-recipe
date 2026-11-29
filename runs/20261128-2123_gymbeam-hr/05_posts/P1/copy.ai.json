@@ -1,0 +1,157 @@
+{
+  "alt_text": "Karusel od 6 slajdova: fotografija 100% Kreatin – GymBeam s naslovom o 4 provjere, četiri numerirane kartice s pakiranjem proizvoda i završni popis provjera s gumbom za spremanje.",
+  "caption": {
+    "body": [
+      {
+        "kind": "fact",
+        "refs": [
+          "F-026"
+        ],
+        "text": "Proizvod je uvršten na Cologne List®."
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-028"
+        ],
+        "text": "Provjerena čistoća svake serije."
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-023",
+          "F-025"
+        ],
+        "text": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP."
+      },
+      {
+        "kind": "fact",
+        "refs": [
+          "F-022",
+          "F-029",
+          "F-031"
+        ],
+        "text": "100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane."
+      }
+    ],
+    "cta": "Spremite objavu 📌 da vam provjera bude pri ruci kod sljedeće kupnje kreatina!",
+    "hashtags": [
+      "#gymbeamhr",
+      "#gbfit",
+      "#gbnutrition",
+      "#kreatin"
+    ],
+    "hook": "Što znači „provjereno“ za 100% Kreatin – GymBeam? 🔍"
+  },
+  "check_violations": [],
+  "gaps": [
+    "F-015 (active ingredients test) dropped from the slides: it covers only the green apple variant, and no green apple asset is available. This leaves the second key message partly uncovered. Slide 3 now pairs HPLC with the 2026 creatinine test on the unflavoured variant (F-017), which is explicitly marked as a separate test.",
+    "IFS · ISO · HACCP is not in the slide 6 checklist (6-item limit). It stays on slide 5 and in the caption.",
+    "There are no facts explaining what the Cologne List or HPLC is, so the slide bodies add scoped, related facts instead of definitions."
+  ],
+  "post_id": "P1",
+  "slides": [
+    {
+      "asset": "AS-004",
+      "body": null,
+      "cta": null,
+      "duration_s": null,
+      "headline": "100% Kreatin – GymBeam: 4 *provjere*",
+      "items": [],
+      "label": null,
+      "refs": [
+        "F-003"
+      ],
+      "sub": "Spremite za kupnju",
+      "template": "T-photo_cover"
+    },
+    {
+      "asset": "AS-003",
+      "body": "Neovisni laboratorijski test (Cologne List) iz 2026. proveden je na varijanti bez okusa.",
+      "cta": null,
+      "duration_s": null,
+      "headline": "Uvršten na *Cologne List®*",
+      "items": [],
+      "label": "1",
+      "refs": [
+        "F-026",
+        "F-014"
+      ],
+      "sub": null,
+      "template": "T-fact_card"
+    },
+    {
+      "asset": "AS-002",
+      "body": "Zaseban neovisni test na kreatinin iz 2026. proveden je na varijanti bez okusa.",
+      "cta": null,
+      "duration_s": null,
+      "headline": "Testirano metodom *HPLC*",
+      "items": [],
+      "label": "2",
+      "refs": [
+        "F-027",
+        "F-017"
+      ],
+      "sub": null,
+      "template": "T-fact_card"
+    },
+    {
+      "asset": "AS-003",
+      "body": "Sastav: 100 % mikronizirani kreatin monohidrat, 200 mesh.",
+      "cta": null,
+      "duration_s": null,
+      "headline": "Provjerena *čistoća* svake serije",
+      "items": [],
+      "label": "3",
+      "refs": [
+        "F-028",
+        "F-022",
+        "F-029"
+      ],
+      "sub": null,
+      "template": "T-fact_card"
+    },
+    {
+      "asset": "AS-002",
+      "body": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.",
+      "cta": null,
+      "duration_s": null,
+      "headline": "*IFS · ISO · HACCP*",
+      "items": [],
+      "label": "4",
+      "refs": [
+        "F-025",
+        "F-023"
+      ],
+      "sub": null,
+      "template": "T-fact_card"
+    },
+    {
+      "asset": "AS-003",
+      "body": null,
+      "cta": "Spremite za sljedeću kupnju",
+      "duration_s": null,
+      "headline": "Što je u *pakiranju*?",
+      "items": [
+        "Uvršteno na Cologne List®",
+        "Testirano metodom HPLC",
+        "Provjerena čistoća svake serije",
+        "Proizvedeno u Njemačkoj",
+        "100 % kreatin monohidrat, 200 mesh",
+        "Pogodno za vegane"
+      ],
+      "label": null,
+      "refs": [
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-023",
+        "F-022",
+        "F-029",
+        "F-031"
+      ],
+      "sub": null,
+      "template": "T-cta_end"
+    }
+  ]
+}

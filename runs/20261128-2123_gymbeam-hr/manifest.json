@@ -1,0 +1,820 @@
+{
+  "brief": "inputs/gymbeam-hr/brief.yaml",
+  "created_at": "2026-11-28T21:23:21+01:00",
+  "environment": {
+    "claude_cli_version": "2.1.332 (Claude Code)",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "python": "3.12.16"
+  },
+  "gates": {
+    "A_plan": {
+      "at": "2026-11-28T21:33:58+01:00",
+      "changed_lines": 18,
+      "decision": "edited",
+      "edits_diff": "04_plan.edits.diff"
+    },
+    "B_posts": {
+      "at": "2026-11-28T23:25:03+01:00",
+      "decision": "edited",
+      "edits": [
+        {
+          "diff": "05_posts/P2/slides.edits.diff",
+          "kind": "slides",
+          "post": "P2"
+        },
+        {
+          "diff": "05_posts/P3/slides.edits.diff",
+          "kind": "slides",
+          "post": "P3"
+        },
+        {
+          "diff": "05_posts/P3/slides.edits.diff",
+          "kind": "rerender",
+          "post": "P3"
+        },
+        {
+          "diff": "05_posts/P2/slides.edits.diff",
+          "kind": "rerender",
+          "post": "P2"
+        },
+        {
+          "diff": "05_posts/P1/slides.edits.diff",
+          "kind": "slides",
+          "post": "P1"
+        },
+        {
+          "diff": "05_posts/P1/caption.edits.diff",
+          "post": "P1"
+        },
+        {
+          "diff": "05_posts/P2/caption.edits.diff",
+          "post": "P2"
+        },
+        {
+          "diff": "05_posts/P3/caption.edits.diff",
+          "post": "P3"
+        }
+      ]
+    }
+  },
+  "human_actions": [
+    {
+      "action": "instagram_evidence",
+      "at": "2026-11-28T21:23:21+01:00",
+      "captured_at": "2026-11-28",
+      "posts": 15
+    },
+    {
+      "action": "justification",
+      "at": "2026-11-28T22:31:25+01:00",
+      "files": [
+        "05_posts/P1/justification.md",
+        "05_posts/P2/justification.md",
+        "05_posts/P3/justification.md"
+      ],
+      "note": "written with the assistant from the posts and the analysis findings, approved by the author after Gate B",
+      "posts": [
+        "P1",
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "action": "add_fact",
+      "at": "2026-11-28T22:48:57+01:00",
+      "attribute": "testing",
+      "fact": "F-097",
+      "quote": "Finalni proizvod dodatno dajemo neovisno provjeriti metodom HPLC u njemačkim laboratorijima, tako da imate potvrdu da se u pakiranju nalazi samo čisti kreatin, bez punila i nepotrebnih primjesa."
+    },
+    {
+      "action": "add_fact",
+      "at": "2026-11-28T22:48:58+01:00",
+      "attribute": "testing",
+      "fact": "F-098",
+      "quote": "Svaku seriju neovisno testiramo u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju"
+    },
+    {
+      "action": "add_fact",
+      "at": "2026-11-28T22:48:58+01:00",
+      "attribute": "certification",
+      "fact": "F-099",
+      "quote": "Proizvod je uvršten na Cologne List® , popis dodataka prehrani s minimaliziranim dopinškim rizikom"
+    },
+    {
+      "action": "add_fact",
+      "at": "2026-11-28T22:48:58+01:00",
+      "attribute": "certification",
+      "fact": "F-100",
+      "quote": "Upravo zato proizvod zadovoljava standarde IFS, ISO i HACCP."
+    },
+    {
+      "action": "add_fact",
+      "at": "2026-11-28T22:48:58+01:00",
+      "attribute": "diet",
+      "fact": "F-101",
+      "quote": "Pogodno za vegane"
+    }
+  ],
+  "phases": {
+    "analysis": {
+      "ended_at": "2026-11-28T21:29:39+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:2b2ca8880e422a2deccedc547698ce9a84e821f70b4f4fd1200cc1d38a2be5f9",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "facts.json": "sha256:34d1e3d602d4b97cb5d81a2c1626ff6d43030a9bdfd0a46c0f957b3e262e4f07",
+        "font_candidates.json": "sha256:ac20e6008bc935df3efca04ad633de9f043b96e394da6e133537140c7c3dea2b",
+        "instagram_posts.json": "sha256:558f5b2db9408990922f34e65289753a75d72e24714e21f6d4d8d4f37aeac6d1",
+        "palette_candidates.json": "sha256:79dd6c1c43f8905bfe2a5662efb24dbaa6b23456b07d75fc9cf15068bd6fc776"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.11701980000000001,
+          "duration_api_ms": 23408,
+          "duration_ms": 23618,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 15463,
+          "key": "batch01",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2833,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:24:13+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.114998,
+          "duration_api_ms": 26452,
+          "duration_ms": 26681,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 14604,
+          "key": "batch02",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 3072,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:24:37+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.1333534,
+          "duration_api_ms": 22408,
+          "duration_ms": 22751,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 17804,
+          "key": "batch03",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2771,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:25:05+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.17192780000000002,
+          "duration_api_ms": 22244,
+          "duration_ms": 22464,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 22414,
+          "key": "batch04",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2876,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:25:28+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.1396426,
+          "duration_api_ms": 15693,
+          "duration_ms": 16045,
+          "effort": "medium",
+          "images": 5,
+          "input_tokens": 20342,
+          "key": "batch05",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2018,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:25:51+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.8630984,
+          "duration_api_ms": 211258,
+          "duration_ms": 211560,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 67933,
+          "key": "main",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 26837,
+          "prompt": "analysis.synthesis@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:26:07+01:00",
+          "task": "analysis.synthesis"
+        }
+      ],
+      "outputs": {
+        "03_analysis.json": "sha256:1c28885e1aac16a5c42c875983bb262da22070a4373b0e50e3d29affb01f10c6",
+        "03_brand_analysis.md": "sha256:d2f297dce009635487195982659d6fb8b6b11d11864bb30c7b184307bc53b0aa",
+        "03_stats.json": "sha256:e04290514d0fa20dbd8def3fd9b1069b67960662b7d0d05c437c84e269fd952f",
+        "brand_tokens.json": "sha256:0817da8234efcd868074b1a8e7aa6d823db1deedb6923afde779ef3a7bea80a2"
+      },
+      "started_at": "2026-11-28T21:24:13+01:00",
+      "status": "done"
+    },
+    "brief": {
+      "ended_at": "2026-11-28T21:23:21+01:00",
+      "error": null,
+      "inputs": {
+        "inputs/gymbeam-hr/brief.yaml": "sha256:115bc8eca8181a898c9a90b52371c9a718aa169a2d1246f0a17b650278fae246"
+      },
+      "llm_calls": [],
+      "outputs": {
+        "01_brief.json": "sha256:2b2ca8880e422a2deccedc547698ce9a84e821f70b4f4fd1200cc1d38a2be5f9"
+      },
+      "started_at": "2026-11-28T21:23:21+01:00",
+      "status": "done"
+    },
+    "plan": {
+      "ended_at": "2026-11-28T21:32:28+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:2b2ca8880e422a2deccedc547698ce9a84e821f70b4f4fd1200cc1d38a2be5f9",
+        "03_analysis.json": "sha256:1c28885e1aac16a5c42c875983bb262da22070a4373b0e50e3d29affb01f10c6",
+        "03_stats.json": "sha256:e04290514d0fa20dbd8def3fd9b1069b67960662b7d0d05c437c84e269fd952f",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "brand_tokens.json": "sha256:0817da8234efcd868074b1a8e7aa6d823db1deedb6923afde779ef3a7bea80a2",
+        "facts.json": "sha256:34d1e3d602d4b97cb5d81a2c1626ff6d43030a9bdfd0a46c0f957b3e262e4f07"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2791806,
+          "duration_api_ms": 82017,
+          "duration_ms": 82209,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 13318,
+          "key": "main",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 9429,
+          "prompt": "plan.generate@1.9.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:29:39+01:00",
+          "task": "plan.generate"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2845446,
+          "duration_api_ms": 84456,
+          "duration_ms": 84643,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 13391,
+          "key": "main_repair",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 9668,
+          "prompt": "plan.generate@1.9.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:31:02+01:00",
+          "task": "plan.generate"
+        }
+      ],
+      "outputs": {
+        "04_plan.json": "sha256:50e8ba122513590b8a0ccf0a73d65c562b0036fb07a1efd402fb223b2c5f83f8",
+        "04_plan.md": "sha256:d4914ec450c4aa1d74772071003d2da66644c827d59f5c68b7fc6c5506aeffd9"
+      },
+      "started_at": "2026-11-28T21:29:39+01:00",
+      "status": "done"
+    },
+    "production": {
+      "ended_at": "2026-11-28T21:38:08+01:00",
+      "error": null,
+      "inputs": {
+        "03_analysis.json": "sha256:1c28885e1aac16a5c42c875983bb262da22070a4373b0e50e3d29affb01f10c6",
+        "04_plan.approved.json": "sha256:9acff19eee7ae325e934ea544aeaa1f5201b2020bf650e01209fabe548dd498f",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "brand_tokens.json": "sha256:0817da8234efcd868074b1a8e7aa6d823db1deedb6923afde779ef3a7bea80a2",
+        "facts.json": "sha256:34d1e3d602d4b97cb5d81a2c1626ff6d43030a9bdfd0a46c0f957b3e262e4f07"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2474922,
+          "duration_api_ms": 77935,
+          "duration_ms": 78233,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 9787,
+          "key": "P1",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 9108,
+          "prompt": "production.copy@1.14.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:35:00+01:00",
+          "task": "production.copy"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.1257402,
+          "duration_api_ms": 23802,
+          "duration_ms": 24105,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 10708,
+          "key": "P2",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2652,
+          "prompt": "production.copy@1.14.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:36:20+01:00",
+          "task": "production.copy"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2097562,
+          "duration_api_ms": 58237,
+          "duration_ms": 58446,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 11705,
+          "key": "P3",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 6454,
+          "prompt": "production.copy@1.14.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:36:45+01:00",
+          "task": "production.copy"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.23177620000000002,
+          "duration_api_ms": 69824,
+          "duration_ms": 70047,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 10800,
+          "key": "P1_qa1",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 7917,
+          "prompt": "production.copy@1.14.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:38:48+01:00",
+          "task": "production.copy"
+        }
+      ],
+      "outputs": {
+        "05_posts/P1/caption.txt": "sha256:649f7ebb53dfcf47a9ff32d947c61fa91b399b97485f0aff7ad333a58afd5ab2",
+        "05_posts/P1/copy.json": "sha256:d0022a299fe51366e6aa843c1b005f7095379c9f171167acbefe6c7fa533af74",
+        "05_posts/P1/render.json": "sha256:3cd7486f7fc84cddeaa84ce7a6ad54ce20e76f350aba43ed4adde4f71730edb8",
+        "05_posts/P1/slide_01.png": "sha256:ca014329a5ecce19634596a3ba6f1b7159547f1cbd6044a09a7617f2882e8d4c",
+        "05_posts/P1/slide_02.png": "sha256:9398b421d34e320bbea830f80a834f6a8a4454f11097ec6d75086edf9fd537aa",
+        "05_posts/P1/slide_03.png": "sha256:1cafd37dceffa78c50a2e4490214dfa6bbca732e8803e3a4ff7c5aa1da97090e",
+        "05_posts/P1/slide_04.png": "sha256:292ce06c30fa985e0f12532b69f07c0e066eca29c42da538536d6bd5a4191737",
+        "05_posts/P1/slide_05.png": "sha256:bd1be868c52255091ecae6caffad5ad3a51bddfd1686f98df5e0b673a9abd89d",
+        "05_posts/P1/slide_06.png": "sha256:62a74d2436d80527941043bfbd023f9fa6f584fb3505413e3a483d7274d08b72",
+        "05_posts/P2/caption.txt": "sha256:46abaf401f0680802d7934cc945520bbe7d5e3392fcdddb65a9ba349504647b5",
+        "05_posts/P2/copy.json": "sha256:efa6e9c5f5d536f27d8ec3e302c63588fcdc4d262eb0c1bfdaab371e6377da01",
+        "05_posts/P2/image.png": "sha256:42201478ecdede44a24a67d5b49dbb90590cff9b9a9cdba1673712124c770c1c",
+        "05_posts/P2/render.json": "sha256:46d2db28c7232a6536619022950b795991b199f2d6ac20e6d58288c2ce5b5c67",
+        "05_posts/P3/caption.txt": "sha256:8ee59d4020d75b16eafa9cdd1691dfd6b40160671648dd11fd0c5b4dae3e99d6",
+        "05_posts/P3/copy.json": "sha256:3064a708b84de4cc1ff33f94168b4a5426c9ef1c9809e3ee25ab561ffb087fd2",
+        "05_posts/P3/cover.png": "sha256:8be6a94703d11b4c90b77f0d67114ebf834533a5d5ced746af7b52fec879f9c3",
+        "05_posts/P3/reel.mp4": "sha256:ed02e18e4f9d0ff75ed901124d400356a64597711bde8862d5a979e66e41227d",
+        "05_posts/P3/render.json": "sha256:27eca2a8a422a56ffe9ddd63fa7dbe353106dfe8ae1be0cf8161b41a293c4596"
+      },
+      "started_at": "2026-11-28T21:35:00+01:00",
+      "status": "done"
+    },
+    "qa": {
+      "ended_at": "2026-11-28T21:49:34+01:00",
+      "error": null,
+      "inputs": {
+        "04_plan.approved.json": "sha256:9acff19eee7ae325e934ea544aeaa1f5201b2020bf650e01209fabe548dd498f"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2474818,
+          "duration_api_ms": 38545,
+          "duration_ms": 38770,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29306,
+          "key": "P1",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4283,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:38:08+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.26520299999999997,
+          "duration_api_ms": 47129,
+          "duration_ms": 47342,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29438,
+          "key": "P1_retry1",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 5142,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:40:00+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.11204,
+          "duration_api_ms": 22082,
+          "duration_ms": 22422,
+          "effort": "medium",
+          "images": 5,
+          "input_tokens": 16260,
+          "key": "P2",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2172,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:40:48+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.22161560000000002,
+          "duration_api_ms": 23464,
+          "duration_ms": 23798,
+          "effort": "medium",
+          "images": 9,
+          "input_tokens": 29809,
+          "key": "P3",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2519,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:41:11+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2604434,
+          "duration_api_ms": 44331,
+          "duration_ms": 44650,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29282,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4936,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:43:30+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2292166,
+          "duration_api_ms": 26703,
+          "duration_ms": 26925,
+          "effort": "medium",
+          "images": 9,
+          "input_tokens": 29819,
+          "key": "P3_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2897,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:44:42+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.23131980000000002,
+          "duration_api_ms": 31891,
+          "duration_ms": 32250,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29286,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 3479,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:53:30+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2409926,
+          "duration_api_ms": 34679,
+          "duration_ms": 35020,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29294,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 3961,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:55:44+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2410936,
+          "duration_api_ms": 36526,
+          "duration_ms": 36726,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29304,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 3964,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:57:40+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2437586,
+          "duration_api_ms": 38626,
+          "duration_ms": 38694,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29154,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4128,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:18:49+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.108898,
+          "duration_api_ms": 19325,
+          "duration_ms": 19680,
+          "effort": "medium",
+          "images": 5,
+          "input_tokens": 16240,
+          "key": "P2_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2019,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:19:29+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.218831,
+          "duration_api_ms": 22136,
+          "duration_ms": 22468,
+          "effort": "medium",
+          "images": 9,
+          "input_tokens": 29803,
+          "key": "P3_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2381,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:20:14+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2008268,
+          "duration_api_ms": 27131,
+          "duration_ms": 27347,
+          "effort": "medium",
+          "images": 9,
+          "input_tokens": 29803,
+          "key": "P3_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2978,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:22:49+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.08368479999999999,
+          "duration_api_ms": 19216,
+          "duration_ms": 19545,
+          "effort": "medium",
+          "images": 5,
+          "input_tokens": 16240,
+          "key": "P2_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 1965,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:30:37+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.253016,
+          "duration_api_ms": 39005,
+          "duration_ms": 39218,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29968,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4424,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:49:54+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2419816,
+          "duration_api_ms": 35892,
+          "duration_ms": 36101,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29984,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 3869,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T22:50:58+01:00",
+          "task": "qa.review"
+        }
+      ],
+      "outputs": {
+        "06_qa_report.json": "sha256:d02febc672b9dfd11835acb4401b322afa8e39fc30f32c33274e90acd6d16428",
+        "06_qa_report.md": "sha256:3446c0c925bf5430bf3103284342f9d9d41e91ef317f8232d91fe8815f308f45",
+        "delivery/README.md": "sha256:7a5962bd12f752e26260b868a9328c3bf44266c55844910981367b6e6dabf8cf",
+        "delivery/index.html": "sha256:fd6528b35c1e7ae52fd4be6070ebbbbe6e49030266228b6b88e19d8afc857f1d",
+        "delivery/inputs.md": "sha256:5755b4db9e3739cadb268e46126bbc1b80d67a72f5a58e3acc0eb79fbccc9621",
+        "delivery/objava_1_karusel/caption.txt": "sha256:ce6f25027d8ca648c841bc6b3ab9769a6b0235df4abb5fb3ebfc8873b79612af",
+        "delivery/objava_1_karusel/slide_01.png": "sha256:a82bedda5c22548f451a14df8c31633f02a55ad9a61f2159054694a03beb004c",
+        "delivery/objava_1_karusel/slide_02.png": "sha256:48beb66918d1eb39e3341fd073a7965f6ce4f6d6875960b54e2f40609ce7c18d",
+        "delivery/objava_1_karusel/slide_03.png": "sha256:ae03c6ca22630ed2bf0315282373aaf8b0cb5321610679a9d947fb23f75f6383",
+        "delivery/objava_1_karusel/slide_04.png": "sha256:a6e122215a8a312393fa3342fd2d51c7690c8e26e233b09a8cdddcc5a246ee5f",
+        "delivery/objava_1_karusel/slide_05.png": "sha256:ad26541734eaafd42c921199a6a4add1a9f852e02322e2fcc32927ebee8b8b6b",
+        "delivery/objava_1_karusel/slide_06.png": "sha256:fb98b995e891e98393354e04c6c0a999dbfa4c9b152f7472fcde79177103754c",
+        "delivery/objava_2_slika/caption.txt": "sha256:46abaf401f0680802d7934cc945520bbe7d5e3392fcdddb65a9ba349504647b5",
+        "delivery/objava_2_slika/image.png": "sha256:42201478ecdede44a24a67d5b49dbb90590cff9b9a9cdba1673712124c770c1c",
+        "delivery/objava_3_reel/caption.txt": "sha256:8ee59d4020d75b16eafa9cdd1691dfd6b40160671648dd11fd0c5b4dae3e99d6",
+        "delivery/objava_3_reel/cover.png": "sha256:1459179e8343520ad1ccd6664b4bfe7e6e36591e4e3223207800b2692d6f79cd",
+        "delivery/objava_3_reel/reel.mp4": "sha256:c38f463b6de9beaf600e7485a9025059418dcf7aeb1e3f9db8fdf68894f799af",
+        "delivery/qa_summary.md": "sha256:3446c0c925bf5430bf3103284342f9d9d41e91ef317f8232d91fe8815f308f45",
+        "delivery/run_summary.md": "sha256:cd35a30307538847c5e4db633f8e6abf670b2434fcab6a86ce03f1e566385588",
+        "delivery/sources.md": "sha256:14fba3a7f9162e61a219d79709a8a297fced11a8d0581246f688fc5db86d5f06"
+      },
+      "started_at": "2026-11-28T21:38:08+01:00",
+      "status": "done"
+    },
+    "research": {
+      "css_colors": {
+        "#0C0C0D": 4,
+        "#1A1A1A": 5,
+        "#1E3A8A": 6,
+        "#282828": 6,
+        "#575757": 7,
+        "#5A5A5A": 4,
+        "#6F4400": 7,
+        "#757779": 9,
+        "#8BC34A": 4,
+        "#919191": 4,
+        "#959595": 19,
+        "#A8A69F": 21,
+        "#DB3700": 8,
+        "#E02B27": 5,
+        "#E8A806": 8,
+        "#E9E9E9": 24,
+        "#EF4A2B": 10,
+        "#F2F2F2": 7,
+        "#F3F4F6": 4,
+        "#FF4100": 28
+      },
+      "ended_at": "2026-11-28T21:24:13+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:2b2ca8880e422a2deccedc547698ce9a84e821f70b4f4fd1200cc1d38a2be5f9"
+      },
+      "instagram_source": "S-020",
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.0393912,
+          "duration_api_ms": 14285,
+          "duration_ms": 14598,
+          "effort": "low",
+          "images": 0,
+          "input_tokens": 8612,
+          "key": "kreatin1-monohidrat-gymbeam",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 1745,
+          "prompt": "research.extract_facts@1.0.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:23:26+01:00",
+          "task": "research.extract_facts"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.05655160000000001,
+          "duration_api_ms": 18881,
+          "duration_ms": 19190,
+          "effort": "low",
+          "images": 0,
+          "input_tokens": 6914,
+          "key": "protein-just-whey-gymbeam",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2620,
+          "prompt": "research.extract_facts@1.0.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T21:23:49+01:00",
+          "task": "research.extract_facts"
+        }
+      ],
+      "outputs": {
+        "02_sources/index.json": "sha256:adc6b2a9711090d7c046b22a1ded5a63f9c048cbf16c986a5093bfd03b51871e",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "competitor_posts.json": "sha256:1d7d283334bc264a2892079a0a6b6aafbbac0be0b5d4393193a09e5a55411bb9",
+        "facts.json": "sha256:34d1e3d602d4b97cb5d81a2c1626ff6d43030a9bdfd0a46c0f957b3e262e4f07",
+        "font_candidates.json": "sha256:ac20e6008bc935df3efca04ad633de9f043b96e394da6e133537140c7c3dea2b",
+        "instagram_posts.json": "sha256:558f5b2db9408990922f34e65289753a75d72e24714e21f6d4d8d4f37aeac6d1",
+        "palette_candidates.json": "sha256:79dd6c1c43f8905bfe2a5662efb24dbaa6b23456b07d75fc9cf15068bd6fc776"
+      },
+      "started_at": "2026-11-28T21:23:21+01:00",
+      "status": "done"
+    }
+  },
+  "providers": {
+    "image": "none",
+    "llm": "claude_cli"
+  },
+  "recipe_version": "0.1.0",
+  "rules_version": {
+    "claims_allowlist": "1.0.0",
+    "claims_denylist": "1.0.0",
+    "croatian_language": "1.2.0"
+  },
+  "run_id": "20261128-2123_gymbeam-hr",
+  "schema": "manifest",
+  "schema_version": "1.0.0",
+  "settings": "recipe.yaml",
+  "warnings": [
+    {
+      "at": "2026-11-28T21:29:39+01:00",
+      "message": "contrast on_brand = 3.5 < 4.5 — use only for large text (≥ 48 px bold)"
+    },
+    {
+      "at": "2026-11-28T21:31:02+01:00",
+      "message": "plan check: 2 issue(s) → one repair round"
+    }
+  ]
+}

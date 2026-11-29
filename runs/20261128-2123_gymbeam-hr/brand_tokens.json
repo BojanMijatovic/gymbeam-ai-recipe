@@ -1,0 +1,169 @@
+{
+  "colors": {
+    "brand": {
+      "evidence": [
+        "stats.css_top_colors",
+        "VIS-02",
+        "VIS-05",
+        "VIS-11",
+        "VIS-17",
+        "VIS-26"
+      ],
+      "hex": "#FF4100",
+      "rationale": "The most frequent CSS colour and the orange on packaging, highlight words and bundle backgrounds. It is the colour people recognise the brand by.",
+      "status": "VERIFIED"
+    },
+    "ink": {
+      "evidence": [
+        "VIS-11",
+        "VIS-19",
+        "VIS-22",
+        "S-004"
+      ],
+      "hex": "#000000",
+      "rationale": "The darkest candidate. It is used for pack text and the black background of the strongest brand-only reel.",
+      "status": "ASSUMPTION"
+    },
+    "neutral": {
+      "evidence": [
+        "stats.css_top_colors",
+        "VIS-19"
+      ],
+      "hex": "#E9E9E9",
+      "rationale": "The second most frequent CSS colour, a quiet light grey that matches the light-grey studio backgrounds in the feed.",
+      "status": "VERIFIED"
+    },
+    "on_brand": {
+      "evidence": [
+        "VIS-15",
+        "VIS-12",
+        "VIS-26",
+        "VIS-27",
+        "VIS-05"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "The brand sets white text and UI on orange boxes and orange backgrounds.",
+      "status": "ASSUMPTION"
+    },
+    "on_ink": {
+      "evidence": [
+        "VIS-11"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "White subtitles on a black background in the brand's own reel.",
+      "status": "ASSUMPTION"
+    },
+    "paper": {
+      "evidence": [
+        "VIS-17",
+        "VIS-18",
+        "VIS-25",
+        "VIS-22"
+      ],
+      "hex": "#FFFFFF",
+      "rationale": "The background of the website packshots and the highest-scoring palette candidate.",
+      "status": "ASSUMPTION"
+    }
+  },
+  "contrast": {
+    "ink_on_neutral": 17.3,
+    "ink_on_paper": 21.0,
+    "on_brand": 3.5,
+    "on_ink": 21.0
+  },
+  "contrast_ok": {
+    "ink_on_neutral": true,
+    "ink_on_paper": true,
+    "on_brand": false,
+    "on_ink": true
+  },
+  "created_at": "2026-11-28T21:29:39+01:00",
+  "locale": "hr-HR",
+  "logo": {
+    "asset_id": "AS-001",
+    "min_width_px": 120,
+    "placement": "bottom-left"
+  },
+  "schema": "brand_tokens",
+  "schema_version": "1.0.0",
+  "typography": {
+    "body_family": "Inter",
+    "body_weight": 400,
+    "evidence": [
+      "stats.css_font_families",
+      "S-002",
+      "S-003",
+      "VIS-02",
+      "VIS-11"
+    ],
+    "files": {
+      "Inter": "templates/fonts/Inter-Variable.ttf"
+    },
+    "heading_family": "Inter",
+    "heading_weight": 800
+  },
+  "visual": {
+    "do": [
+      "Use #FF4100 as the recognisable accent and for cover blocks",
+      "Use website packshots (creatine front/angled, Just Whey tub) and the creatine-and-shaker scene",
+      "One verified fact per slide or badge, with a fact ID behind each",
+      "Address followers with 'vi' and keep the playful, question-led tone",
+      "Proofread Croatian copy before publishing"
+    ],
+    "dont": [
+      "No people, faces or hands in any visual",
+      "No prices, percentages, 'akcija', Black Friday or deadline/urgency wording",
+      "No promotional bundle assets with free socks or T-shirts",
+      "No 'rapid effect', immune, antibacterial or other health claims beyond verified facts",
+      "No more than 5 hashtags, and no off-topic trend tags"
+    ],
+    "layout_patterns": [
+      "Bold uppercase Inter headline in white or ink, with one key word in #FF4100 or on a #FF4100 highlight box",
+      "Packshot centred on a plain white or light-grey background, label legible",
+      "Pack on the left with 3–4 circular fact badges stacked on the right (verified facts only)",
+      "Product and shaker scene on a cool, clean studio surface",
+      "Full #FF4100 cover slide with white headline for carousel openers"
+    ],
+    "logo_placement": "bottom-left",
+    "photo_style": "Clean, bright studio packshots on white or light grey with legible GymBeam labels. Optional cool ice/wet-surface product scene. No people or hands."
+  },
+  "voice": {
+    "address_form": "vi",
+    "caption_chars_max": 450,
+    "caption_chars_min": 150,
+    "caption_chars_source": "code: P20–P80 of the brand's own captions (n=12)",
+    "cta_patterns": [
+      "Saznajte više na linku u opisu profila!",
+      "Kliknite na link u opisu profila!",
+      "Koji okus prvi isprobavate? Napišite nam u komentarima! 👇",
+      "🛒 Poveznica u opisu profila"
+    ],
+    "emoji_max": 6,
+    "emoji_min": 1,
+    "evidence": [
+      "stats.posts_with_vi_form",
+      "stats.emoji_per_caption",
+      "stats.caption_chars",
+      "stats.cta_lines",
+      "stats.hashtag_frequency",
+      "stats.hashtags_per_post",
+      "IG-03",
+      "IG-07",
+      "IG-11"
+    ],
+    "hashtags": {
+      "always": [
+        "#gymbeamhr"
+      ],
+      "audience": [
+        "#gbfit",
+        "#gbnutrition",
+        "#gbwomen",
+        "#gbmen"
+      ],
+      "topical_max": 1,
+      "total_max": 5,
+      "total_min": 2
+    }
+  }
+}

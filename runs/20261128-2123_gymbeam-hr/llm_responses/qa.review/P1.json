@@ -1,0 +1,42 @@
+{
+  "claims": [
+    {
+      "where": "slide3.body + slide3.headline",
+      "text": "Laboratorijski testirano metodom HPLC / Neovisni test aktivnih sastojaka iz 2026. proveden je na varijanti s okusom zelene jabuke.",
+      "issue": "Putting the headline and body together suggests the independent 2026 test was an HPLC test and that it proves the product. F-015 does not name a method, and it covers the green apple variant. The slide shows the Unflavoured pack. Nothing in the facts links that test to the unflavoured product being promoted, so the proof point applies to a different variant than the one pictured.",
+      "severity": "major"
+    }
+  ],
+  "language": [
+    {
+      "where": "slide6.items[0] vs items[1]/[3]/[5]",
+      "span": "Uvršten na Cologne List®",
+      "issue": "The checklist mixes genders. 'Uvršten' is masculine, while the other items ('Testirano', 'Proizvedeno', 'pogodno') are neuter, so the list reads unevenly.",
+      "fix": "Uvršteno na Cologne List®",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.body[2] vs slide6.items[5]",
+      "span": "pogodan za vegane",
+      "issue": "The caption agrees with 'kreatin monohidrat' ('pogodan'), but slide 6 uses 'pogodno'. The same claim appears in two forms.",
+      "fix": "Use one form in both places, e.g. 'pogodno za vegane' in the caption too, to match the checklist.",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": true,
+    "note": "The GymBeam / Creatine Monohydrate name is readable on every slide, and no pack is cut off or covered. Every slide shows the 'Unflavoured' pack. Slide 3's text explicitly names the green apple variant ('na varijanti s okusom zelene jabuke'), so the pictured flavour doesn't match the variant the text names."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 3,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "The numbered proof cards and the checklist on the last slide make the post worth saving. However, slides 2, 4 and 5 just repeat their headlines in the body (e.g. 'Provjerena čistoća svake serije' twice on slide 4), so the promised explanation of what 'provjereno' means never comes. The hook relies on the question alone; it has no tension or benefit. Readability on mobile is good: large bold uppercase type and strong contrast. Closest reference: 00_grid.jpg, the 'BLACK FRIDAY' tile, which also uses bold uppercase type with an orange accent word. The GymBeam orange, black, logo and type style match the brand. The biggest difference is that the brand's feed is almost entirely lifestyle photos and reels with product in a real setting. These flat cutout template cards on white or orange backgrounds look more like a generic infographic. The cover (wet pouch, shaker, ice) is the slide that feels most on-brand."
+  },
+  "top_improvement": "Replace the repeated body lines on slides 2–5 with one factual sentence each that explains what the proof point means for the buyer (what the Cologne List is, what HPLC checks, what an IFS/ISO/HACCP-certified German facility guarantees). Base each sentence on a supported fact. On slide 3, drop the green apple test line or match it with a fact about the unflavoured variant."
+}

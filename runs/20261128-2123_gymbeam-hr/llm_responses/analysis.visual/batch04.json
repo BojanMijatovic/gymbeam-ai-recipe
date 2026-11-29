@@ -1,0 +1,255 @@
+{
+  "observations": [
+    {
+      "image": "creatine-monohydrate-unflavoured-lifestyle_14.png",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#E9E9E9",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Pouch and shaker side by side on wet surface",
+      "photo_or_graphic": "photo",
+      "product_presence": "Orange creatine pouch beside clear GymBeam shaker, centered",
+      "people_presence": false,
+      "logo_presence": "GymBeam logo on pouch and shaker",
+      "mood": "Fresh, clean, cool studio scene with ice",
+      "asset_kind": "lifestyle",
+      "transparent_or_plain_background": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "claim_badges": false
+    },
+    {
+      "image": "creatine-monohydrate-unflavoured-01_6.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Circular badges: lab tested, IFS, rapid effect, HPLC",
+      "layout_pattern": "Pouch left, four large claim circles stacked right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Orange creatine pouch, centered-left, full frame",
+      "people_presence": false,
+      "logo_presence": "GymBeam logo on pouch",
+      "mood": "Clean, informative, quality-focused",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "claim_badges": true
+    },
+    {
+      "image": "fdjdsj.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Pouch left, white socks bundle overlapping right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Orange creatine pouch with three pairs GymBeam socks",
+      "people_presence": false,
+      "logo_presence": "GymBeam logo on pouch and socks",
+      "mood": "Clean promotional bundle",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "km1500g.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "White/orange 1500 g creatine pouch with four T-shirts",
+      "people_presence": false,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "km750g.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "White/orange 750 g creatine pouch with four T-shirts",
+      "people_presence": false,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    },
+    {
+      "image": "km1000g.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "photo_or_graphic": "mixed",
+      "product_presence": "White/orange 1000 g creatine pouch with four T-shirts",
+      "people_presence": false,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "claim_badges": false
+    }
+  ],
+  "profile": null
+}

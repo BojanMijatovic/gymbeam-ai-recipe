@@ -1,0 +1,48 @@
+--- 04_plan.json
++++ 04_plan.edit.json
+@@ -16,6 +16,7 @@
+         "why_not_primary": "It is more technical and answers the audience's 'verified information' need less directly than the testing explainer, which builds on the brand's strongest verified differentiators (A-003, A-024)."
+       },
+       "assets": [
++        "AS-004",
+         "AS-002",
+         "AS-003"
+       ],
+@@ -36,10 +37,9 @@
+         {
+           "placement": "on_screen",
+           "refs": [
+-            "F-026",
+-            "F-014"
+-          ],
+-          "text_en": "Listed on the Cologne List®, with an independent anti-doping lab test"
++            "F-026"
++          ],
++          "text_en": "Listed on the Cologne List®"
+         },
+         {
+           "placement": "on_screen",
+@@ -52,11 +52,9 @@
+         {
+           "placement": "both",
+           "refs": [
+-            "F-028",
+-            "F-016",
+-            "F-017"
+-          ],
+-          "text_en": "Purity checked on every batch; independent tests for microbiology, heavy metals and creatinine"
++            "F-028"
++          ],
++          "text_en": "Purity checked on every batch"
+         },
+         {
+           "placement": "both",
+@@ -121,7 +119,7 @@
+         "There is no saves baseline, so success can only be judged against later posts.",
+         "People-free design may get fewer likes in the first hours (A-019, A-028)."
+       ],
+-      "visual_direction": "Slide 1: T-cover_hook. Brand-orange background, headline 'ŠTO ZNAČI PROVJERENO?' top left, sub line '100% Kreatin – GymBeam', packshot AS-002 in the white circle bottom right. Slides 2–5: T-fact_card on a light background, with the large orange number used as the step number 01–04 and product circles alternating sides. Slide 2: 01, COLOGNE LIST®, packshot AS-003. Slide 3: 02, HPLC TESTIRANJE, AS-002. Slide 4: 03, ČISTOĆA SVAKE SERIJE, AS-003. Slide 5: 04, IFS · ISO · HACCP, body 'Proizvedeno u Njemačkoj', AS-002. Slide 6: T-cta_end. Dark background, headline 'ŠTO JE U PAKIRANJU', checklist on the left (100 % mikronizirani kreatin monohidrat / 200 mesh / pogodno za vegane), AS-003 in the circle on the right, CTA pill 'Spremite za sljedeću kupnju'. No people, no badge layout, no bundle assets. Caption in the 'vi' form, 120–450 characters, 1–6 emoji, hashtags #gymbeamhr #gbfit #gbnutrition #kreatin. Publish at 09:00."
++      "visual_direction": "Slide 1: T-photo_cover with the official lifestyle photo AS-004, headline 'ŠTO ZNAČI PROVJERENO?' above the photo, a short save label top right. Slides 2–5: T-fact_card on a light background, with the large orange number used as the step number 01–04 and product circles alternating sides. Slide 2: 01, COLOGNE LIST®, packshot AS-003. Slide 3: 02, HPLC TESTIRANJE, AS-002. Slide 4: 03, ČISTOĆA SVAKE SERIJE, AS-003. Slide 5: 04, IFS · ISO · HACCP, body 'Proizvedeno u Njemačkoj', AS-002. Slide 6: T-cta_end. Dark background, headline 'ŠTO JE U PAKIRANJU', checklist on the left (100 % mikronizirani kreatin monohidrat / 200 mesh / pogodno za vegane), AS-003 in the circle on the right, CTA pill 'Spremite za sljedeću kupnju'. No people, no badge layout, no bundle assets. Caption in the 'vi' form, 120–450 characters, 1–6 emoji, hashtags #gymbeamhr #gbfit #gbnutrition #kreatin. Publish at 09:00."
+     },
+     {
+       "alternative": {

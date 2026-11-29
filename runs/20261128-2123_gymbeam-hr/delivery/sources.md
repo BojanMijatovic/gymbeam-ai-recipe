@@ -1,0 +1,39 @@
+# Sources
+
+- Instagram profile: https://www.instagram.com/gymbeamhr/ (evidence = human-provided screenshots and caption copies; Instagram is never fetched automatically)
+
+- S-001 · web · https://gymbeam.hr/ · 2026-11-28T21:23:23+01:00 · VERIFIED
+- S-002 · web · https://gymbeam.hr/api/v1/fe-assets/_astro/_slug_.Cur_Or4a.css · 2026-11-28T21:23:24+01:00 · VERIFIED · stylesheet
+- S-003 · web · https://gymbeam.hr/api/v1/fe-assets/_astro/_slug_.xTh2hX-w.css · 2026-11-28T21:23:24+01:00 · VERIFIED · stylesheet
+- S-004 · logo · https://gymbeam.hr/ (inline SVG in header) · 2026-11-28T21:23:25+01:00 · VERIFIED
+- S-005 · web · https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html · 2026-11-28T21:23:26+01:00 · VERIFIED
+- S-006 · image · https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg · 2026-11-28T21:23:41+01:00 · VERIFIED
+- S-007 · image · https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg · 2026-11-28T21:23:42+01:00 · VERIFIED
+- S-008 · image · https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-lifestyle_14.png · 2026-11-28T21:23:43+01:00 · VERIFIED
+- S-009 · image · https://gymbeam.hr/media/catalog/product/c/r/creatine-monohydrate-unflavoured-01_6.jpg · 2026-11-28T21:23:44+01:00 · VERIFIED
+- S-010 · image · https://gymbeam.hr/media/catalog/product/f/d/fdjdsj.jpg · 2026-11-28T21:23:45+01:00 · VERIFIED
+- S-011 · image · https://gymbeam.hr/media/catalog/product/k/m/km1500g.jpg · 2026-11-28T21:23:46+01:00 · VERIFIED
+- S-012 · image · https://gymbeam.hr/media/catalog/product/k/m/km750g.jpg · 2026-11-28T21:23:47+01:00 · VERIFIED
+- S-013 · image · https://gymbeam.hr/media/catalog/product/k/m/km1000g.jpg · 2026-11-28T21:23:48+01:00 · VERIFIED
+- S-014 · web · https://gymbeam.hr/protein-just-whey-gymbeam.html · 2026-11-28T21:23:49+01:00 · VERIFIED
+- S-015 · image · https://gymbeam.hr/media/catalog/product/j/u/just_whey_chocolate_milkshake_2_kg_gymbeam_4.png · 2026-11-28T21:24:09+01:00 · VERIFIED
+- S-016 · image · https://gymbeam.hr/media/catalog/product/b/z/bzet.jpg · 2026-11-28T21:24:10+01:00 · VERIFIED
+- S-017 · image · https://gymbeam.hr/media/catalog/product/e/v/evg.jpg · 2026-11-28T21:24:11+01:00 · VERIFIED
+- S-018 · image · https://gymbeam.hr/media/catalog/product/g/h/ghbe.jpg · 2026-11-28T21:24:12+01:00 · VERIFIED
+- S-019 · image · https://gymbeam.hr/media/catalog/product/t/z/tzm.jpg · 2026-11-28T21:24:13+01:00 · VERIFIED
+- S-020 · posts_yaml · https://www.instagram.com/gymbeamhr/ · 2026-11-28T21:24:13+01:00 · VERIFIED · human-provided, captured 2026-11-28
+- S-021 · screenshot · https://www.instagram.com/zanamari/p/DgSCuv9DD_N/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-022 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-023 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-024 · screenshot · https://www.instagram.com/dinohrenar_fitness/reel/DgNIw8Nx7DD/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-025 · screenshot · https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-026 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgLBSBVv_sl/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-027 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgIca_GmRTG/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-028 · screenshot · https://www.instagram.com/gymbeamhr/p/DgFHg-toTLK/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-029 · screenshot · https://www.instagram.com/zanamari/p/DgFAtt2DDc2/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-030 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgE5xBrHI5Z/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-031 · screenshot · https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-032 · screenshot · https://www.instagram.com/gymbeamhr/reel/Df9LXUSkZR7/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-033 · screenshot · https://www.instagram.com/gymbeamhr/p/Df7kb_8Cg5L/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-034 · screenshot · https://www.instagram.com/gymbeamhr/reel/Df67H0Sn600/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28
+- S-035 · screenshot · https://www.instagram.com/gymbeamhr/reel/Df4CBYcFQRt/ · 2026-11-28T21:24:13+01:00 · VERIFIED · screenshot captured 2026-11-28

@@ -1,0 +1,20 @@
+{
+  "claims": [],
+  "language": [],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The GymBeam / JUST WHEY wordmark is clearly readable in every scene. The pack sits fully inside the white circle, and no text or graphics cover it. The pack shows the Chocolate Milkshake flavour, but the copy names no flavour, so this is fine."
+  },
+  "rubric": {
+    "goal_fit": 3,
+    "brand_fit": 3,
+    "hook": 2,
+    "clarity": 4,
+    "readability": 5,
+    "coherence": 4,
+    "notes": "Every claim is backed by F-064–F-068, F-066, F-077 and F-037. The Croatian is clean and uses the formal 'vi' throughout. Hook: the plan's concept is the question 'Što stane u mjericu od 30 g?', but scene 1 shows only the flat label 'Just Whey: mjerica od 30 g' over a static pack render. That creates no curiosity, and no scoop or powder is ever shown, so the 'opening one scoop' idea doesn't come across. All four scenes reuse the same AS-010 render, so the reel feels like a slideshow (repetitive, but consistent). Scene 2 leaves a large empty black gap between the subline and the circle, and the circle drifts right. Scene 3's WPC/WPI/WPH chips sit under 'Bez punila i zgušnjivača' with no 'tri izvora sirutke' line, so the meaning of the chips depends on the caption. Readability is strong: big bold caps, high contrast and orange accent words. Brand fit: the closest reference is 11.jpg (orange GymBeam shaker, bold white caps subtitle with an orange accent word, and the same 'Kliknite na link u opisu profila' CTA phrasing). The biggest difference is that the brand feed is warm, real-life kitchen footage of products on a counter, while this is a sterile studio render on flat black/orange. That reads more like an e-shop banner than a GymBeam HR reel."
+  },
+  "top_improvement": "Change the scene 1 headline to the concept's question, 'Što stane u *mjericu od 30 g*?', and show a real scoop of powder (or a scoop-reveal shot) instead of reusing the same pack render. Scenes 2–3 then work as the answers, which gives the reel a hook and makes it feel less like a static slideshow."
+}

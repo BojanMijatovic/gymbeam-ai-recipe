@@ -148,6 +148,9 @@ def main() -> int:
         for rel in EXCLUDE_DOCS:
             (stage / rel).unlink(missing_ok=True)
         shrink_instagram(stage)
+        for committed in (stage / "runs").glob("*"):  # runs in git come in via copy_run, which ships media once
+            if committed.is_dir():
+                shutil.rmtree(committed)
         shipped = copy_run(run, stage)
         for extra in a.extra_run:
             copy_run(extra.resolve(), stage, shipped)

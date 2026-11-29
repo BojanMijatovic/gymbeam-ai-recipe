@@ -1,0 +1,328 @@
+{
+  "brief": "inputs/gymbeam-hr/brief_benchmark.yaml",
+  "created_at": "2026-11-28T19:40:47+01:00",
+  "environment": {
+    "claude_cli_version": "2.1.332 (Claude Code)",
+    "ffmpeg": "ffmpeg version 9.1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "python": "3.12.16"
+  },
+  "gates": {
+    "A_plan": {
+      "decision": null
+    },
+    "B_posts": {
+      "decision": null
+    }
+  },
+  "human_actions": [
+    {
+      "action": "instagram_evidence",
+      "at": "2026-11-28T19:40:48+01:00",
+      "captured_at": "2026-11-28",
+      "posts": 15
+    },
+    {
+      "action": "competitor_evidence",
+      "at": "2026-11-28T19:40:48+01:00",
+      "captured_at": "2026-11-28",
+      "handle": "polleosport.hr",
+      "posts": 7
+    }
+  ],
+  "phases": {
+    "analysis": {
+      "ended_at": "2026-11-28T19:47:26+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:4baa0d12ce732a95d8a8370e158e5ae3f6eb38aaacdab1588437b7649bca2b29",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "facts.json": "sha256:e39959290acdb2301f37eb01fa5ecf00e994b8490eb81c6d63e5548cd501b172",
+        "font_candidates.json": "sha256:ac20e6008bc935df3efca04ad633de9f043b96e394da6e133537140c7c3dea2b",
+        "instagram_posts.json": "sha256:558f5b2db9408990922f34e65289753a75d72e24714e21f6d4d8d4f37aeac6d1",
+        "palette_candidates.json": "sha256:79dd6c1c43f8905bfe2a5662efb24dbaa6b23456b07d75fc9cf15068bd6fc776"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.1409864,
+          "duration_api_ms": 23170,
+          "duration_ms": 23521,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 15463,
+          "key": "batch01",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2882,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:41:40+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.108558,
+          "duration_api_ms": 21666,
+          "duration_ms": 21924,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 14604,
+          "key": "batch02",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2750,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:42:04+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.106571,
+          "duration_api_ms": 18232,
+          "duration_ms": 18572,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 15723,
+          "key": "batch03",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2205,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:42:27+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.1391194,
+          "duration_api_ms": 21093,
+          "duration_ms": 21351,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 19152,
+          "key": "batch04",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2524,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:42:46+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.16533020000000004,
+          "duration_api_ms": 19075,
+          "duration_ms": 19297,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 22582,
+          "key": "batch05",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2507,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:43:08+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.16652619999999999,
+          "duration_api_ms": 19114,
+          "duration_ms": 19478,
+          "effort": "medium",
+          "images": 6,
+          "input_tokens": 22570,
+          "key": "batch06",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2517,
+          "prompt": "analysis.visual@1.3.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:43:27+01:00",
+          "task": "analysis.visual"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.9238550000000001,
+          "duration_api_ms": 218254,
+          "duration_ms": 218448,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 75708,
+          "key": "main",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 27117,
+          "prompt": "analysis.synthesis@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:43:47+01:00",
+          "task": "analysis.synthesis"
+        }
+      ],
+      "outputs": {
+        "03_analysis.json": "sha256:c088bbfbba491014d26739049e3ee95fb49b48d8aa8dad2410bcd3ebac2e60ee",
+        "03_brand_analysis.md": "sha256:97a09718d2e1a424a4b9d6e78a0f50f953235d217d65121ee463afa963fe7c65",
+        "03_stats.json": "sha256:545a278b17e0a8787b27834f8aa556e968933783f0f23aea0dbb56fd52c44e17",
+        "brand_tokens.json": "sha256:028ab9b5411c46cad47de7b959d9c26e7a973677ac705a28ae511b71dc4a24ad"
+      },
+      "started_at": "2026-11-28T19:41:40+01:00",
+      "status": "done"
+    },
+    "brief": {
+      "ended_at": "2026-11-28T19:40:48+01:00",
+      "error": null,
+      "inputs": {
+        "inputs/gymbeam-hr/brief_benchmark.yaml": "sha256:2dc78add2129749c635171b198f56f5d04b3e110602eb3dc235661aa0cf606d3"
+      },
+      "llm_calls": [],
+      "outputs": {
+        "01_brief.json": "sha256:4baa0d12ce732a95d8a8370e158e5ae3f6eb38aaacdab1588437b7649bca2b29"
+      },
+      "started_at": "2026-11-28T19:40:47+01:00",
+      "status": "done"
+    },
+    "plan": {
+      "ended_at": "2026-11-28T19:49:12+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:4baa0d12ce732a95d8a8370e158e5ae3f6eb38aaacdab1588437b7649bca2b29",
+        "03_analysis.json": "sha256:c088bbfbba491014d26739049e3ee95fb49b48d8aa8dad2410bcd3ebac2e60ee",
+        "03_stats.json": "sha256:545a278b17e0a8787b27834f8aa556e968933783f0f23aea0dbb56fd52c44e17",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "brand_tokens.json": "sha256:028ab9b5411c46cad47de7b959d9c26e7a973677ac705a28ae511b71dc4a24ad",
+        "facts.json": "sha256:e39959290acdb2301f37eb01fa5ecf00e994b8490eb81c6d63e5548cd501b172"
+      },
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.3150486,
+          "duration_api_ms": 105038,
+          "duration_ms": 105227,
+          "effort": "high",
+          "images": 0,
+          "input_tokens": 12469,
+          "key": "main",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 11562,
+          "prompt": "plan.generate@1.7.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:47:26+01:00",
+          "task": "plan.generate"
+        }
+      ],
+      "outputs": {
+        "04_plan.json": "sha256:6b0d8d320a7c9fa226fc7b78627db55be06b380f676999d0c7091c16c0d087b4",
+        "04_plan.md": "sha256:0725410b656f3e080e2f8342ef45eb9826d48057b245cb63da667f8d56858d59"
+      },
+      "started_at": "2026-11-28T19:47:26+01:00",
+      "status": "done"
+    },
+    "production": {
+      "status": "pending"
+    },
+    "qa": {
+      "status": "pending"
+    },
+    "research": {
+      "css_colors": {
+        "#0C0C0D": 4,
+        "#1A1A1A": 5,
+        "#1E3A8A": 6,
+        "#282828": 6,
+        "#575757": 7,
+        "#5A5A5A": 4,
+        "#6F4400": 7,
+        "#757779": 9,
+        "#8BC34A": 4,
+        "#919191": 4,
+        "#959595": 19,
+        "#A8A69F": 21,
+        "#DB3700": 8,
+        "#E02B27": 5,
+        "#E8A806": 8,
+        "#E9E9E9": 24,
+        "#EF4A2B": 10,
+        "#F2F2F2": 7,
+        "#F3F4F6": 4,
+        "#FF4100": 28
+      },
+      "ended_at": "2026-11-28T19:41:40+01:00",
+      "error": null,
+      "inputs": {
+        "01_brief.json": "sha256:4baa0d12ce732a95d8a8370e158e5ae3f6eb38aaacdab1588437b7649bca2b29"
+      },
+      "instagram_source": "S-020",
+      "llm_calls": [
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.0374912,
+          "duration_api_ms": 12688,
+          "duration_ms": 12876,
+          "effort": "low",
+          "images": 0,
+          "input_tokens": 8612,
+          "key": "kreatin1-monohidrat-gymbeam",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 1650,
+          "prompt": "research.extract_facts@1.0.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:40:52+01:00",
+          "task": "research.extract_facts"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.054731600000000005,
+          "duration_api_ms": 20714,
+          "duration_ms": 20934,
+          "effort": "low",
+          "images": 0,
+          "input_tokens": 6914,
+          "key": "protein-just-whey-gymbeam",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 2529,
+          "prompt": "research.extract_facts@1.0.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-28T19:41:14+01:00",
+          "task": "research.extract_facts"
+        }
+      ],
+      "outputs": {
+        "02_sources/index.json": "sha256:a59af399249dd4ce0c25ea4748ef502e0f22cbcc517c6862ae07d2ee6202bbe7",
+        "assets/index.json": "sha256:174b8ba5a694740b3569054e3fed9734b103280e208dfe1a5b92e35bbbebc33d",
+        "competitor_posts.json": "sha256:34b02fc276d5649b3d7adb53f7749c32a0368288cd16243ef9aa6ff43e6163a7",
+        "facts.json": "sha256:e39959290acdb2301f37eb01fa5ecf00e994b8490eb81c6d63e5548cd501b172",
+        "font_candidates.json": "sha256:ac20e6008bc935df3efca04ad633de9f043b96e394da6e133537140c7c3dea2b",
+        "instagram_posts.json": "sha256:558f5b2db9408990922f34e65289753a75d72e24714e21f6d4d8d4f37aeac6d1",
+        "palette_candidates.json": "sha256:79dd6c1c43f8905bfe2a5662efb24dbaa6b23456b07d75fc9cf15068bd6fc776"
+      },
+      "started_at": "2026-11-28T19:40:48+01:00",
+      "status": "done"
+    }
+  },
+  "providers": {
+    "image": "none",
+    "llm": "claude_cli"
+  },
+  "recipe_version": "0.1.0",
+  "rules_version": {
+    "claims_allowlist": "1.0.0",
+    "claims_denylist": "1.0.0",
+    "croatian_language": "1.2.0"
+  },
+  "run_id": "20261128-1940_gymbeam-hr",
+  "schema": "manifest",
+  "schema_version": "1.0.0",
+  "settings": "recipe.yaml",
+  "warnings": [
+    {
+      "at": "2026-11-28T19:47:26+01:00",
+      "message": "contrast on_brand = 3.5 < 4.5 — use only for large text (≥ 48 px bold)"
+    }
+  ]
+}

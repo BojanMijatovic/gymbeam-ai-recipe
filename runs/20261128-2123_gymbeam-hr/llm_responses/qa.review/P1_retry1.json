@@ -1,0 +1,56 @@
+{
+  "claims": [
+    {
+      "where": "slide3.body",
+      "text": "Zaseban neovisni test na kreatinin iz 2026. proveden je na varijanti bez okusa.",
+      "issue": "The headline is \"Testirano metodom HPLC\" (F-027), and the body under it cites a different source (F-017, creatinine test). Read together, they say the HPLC testing was an independent 2026 test of the unflavoured variant. F-027 says nothing about it being independent, the year or the variant. Readers may also take \"kreatinin\" for a typo of \"kreatin\". Either explain what HPLC checks (from F-027 only) or label clearly that the creatinine test is a separate proof.",
+      "severity": "major"
+    }
+  ],
+  "language": [
+    {
+      "where": "caption.cta",
+      "span": "da vam provjera bude pri ruci",
+      "issue": "A purpose clause built as \"da + prezent\". Standard Croatian prefers \"kako bi\" + kondicional.",
+      "fix": "kako bi vam provjera bila pri ruci",
+      "severity": "minor"
+    },
+    {
+      "where": "caption.cta",
+      "span": "kod sljedeće kupnje kreatina",
+      "issue": "\"kod\" used for time or occasion is a colloquial calque. The standard form is \"pri\" + locative.",
+      "fix": "pri sljedećoj kupnji kreatina",
+      "severity": "minor"
+    },
+    {
+      "where": "slide6.headline",
+      "span": "Što je u pakiranju?",
+      "issue": "The phrase promises the pack contents, but the list covers certifications, tests and the place of production (Cologne List, HPLC, Njemačka), none of which is \"u pakiranju\". The wording is semantically wrong.",
+      "fix": "Provjereno – ukratko / Što smo provjerili?",
+      "severity": "minor"
+    },
+    {
+      "where": "slide2.headline vs slide6.items[0]",
+      "span": "Uvršten na Cologne List® / Uvršteno na Cologne List®",
+      "issue": "The participle changes gender for the same claim (masculine on slide 2, neuter in the checklist and on the other cards: Testirano, Proizvedeno).",
+      "fix": "Uvršteno na Cologne List® (on slide 2 as well)",
+      "severity": "minor"
+    }
+  ],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "Every slide shows the unflavoured GymBeam Creatine Monohydrate pouch, which matches the 'varijanta bez okusa' wording. GymBeam and Creatine Monohydrate are readable at feed size, and the pack is fully visible with no text over it. On slide 6 the pack is small but the brand still reads. Slides 2–5 reuse the identical packshot."
+  },
+  "rubric": {
+    "goal_fit": 4,
+    "brand_fit": 4,
+    "hook": 3,
+    "clarity": 4,
+    "readability": 4,
+    "coherence": 3,
+    "notes": "The numbered proof cards and the closing checklist work well for saves. The cover headline is heavy with the product name; '4 provjere' carries the hook, and a question or benefit angle would pull harder. Coherence suffers because slides 2–5 repeat the same packshot, the slide 3 body doesn't explain its HPLC headline, and the slide 6 headline ('u pakiranju') doesn't match its list. Brand fit: the orange/black palette, bold uppercase sans and orange keyword highlight match the feed. The closest reference is the 'BLACK FRIDAY' tile in 00_grid.jpg (bold uppercase with an orange accent word). The biggest difference is that the feed is built on people and lifestyle reels with a product in hand (11.jpg), while this post is clean studio packshots on flat cards. The brief rules out people, so this is acceptable."
+  },
+  "top_improvement": "Rework the slide 6 headline (the save target) from 'Što je u pakiranju?' to something that matches the list, e.g. 'Što smo provjerili?'. In the same pass, rewrite the slide 3 body so it explains the HPLC headline and doesn't fold in the separate creatinine test."
+}

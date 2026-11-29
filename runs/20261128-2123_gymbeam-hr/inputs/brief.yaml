@@ -1,0 +1,49 @@
+# Demo brief — GymBeam Hrvatska (docs/10_specs/S01_brief.md §4)
+# The only place for brand-specific inputs. Answers below are the author's brief for the demo.
+
+brand_name: GymBeam Hrvatska
+instagram_handle: gymbeamhr
+website_url: https://gymbeam.hr/
+locale: hr-HR
+
+products:
+  - https://gymbeam.hr/kreatin1-monohidrat-gymbeam.html
+  - https://gymbeam.hr/protein-just-whey-gymbeam.html
+
+audience: >
+  Rekreativni i napredni vježbači u Hrvatskoj (približno 18–40 godina) koji kupuju
+  dodatke prehrani online; žele jasne, provjerene informacije i dobar omjer cijene i kvalitete.
+
+goals: [purchase_interest, saves, comments]
+formats_allowed: [reel, carousel, image]
+post_count: 3
+
+# The brand's own best posts in the author's 15-post evidence (likes as seen on 2026-11-28; sample median 29).
+# Each note names what to borrow ('posudi'); the brief's must-avoid list still applies (no people, no prices).
+inspirations:
+  - ref: https://www.instagram.com/gymbeamhr/p/Df7kb_8Cg5L/
+    note: "ilustracija sa @zanamari, najviše sviđanja u uzorku (2.149) — posudi: jedna smjela vizualna ideja umjesto katalognog prikaza"
+  - ref: https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/
+    note: "reel sa @zanamari (222 sviđanja, 10 komentara) — posudi: kratka rečenica po kadru, jedna riječ istaknuta narančastom bojom"
+  - ref: https://www.instagram.com/gymbeamhr/reel/DgAt967iNVi/
+    note: "Black Friday reel (207 sviđanja) — posudi: izravno obraćanje i brzi rezovi; bez cijena i popusta"
+
+# Optional competitor benchmark (D41): same evidence format as ours, in inputs/gymbeam-hr/competitors/<account>/
+# competitors:
+#   - handle: <account>
+#     evidence_dir: inputs/gymbeam-hr/competitors/<account>/
+#     note: "why this competitor"
+competitors: []
+
+must_include: []
+must_avoid:
+  - cijene, popusti i rokovi akcija
+  - zdravstvene tvrdnje izvan EU popisa odobrenih tvrdnji
+  - osobe na vizualima
+
+assets:
+  logo: null                                  # taken from the gymbeam.hr header (inline SVG) in Phase 2; a file path here would override it
+  product_images: []                          # auto-downloaded from the product pages in Phase 2
+  instagram_screenshots_dir: inputs/gymbeam-hr/instagram/
+
+tone_override: null

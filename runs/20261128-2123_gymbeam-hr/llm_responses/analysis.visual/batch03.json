@@ -1,0 +1,223 @@
+{
+  "observations": [
+    {
+      "image": "13.jpg",
+      "image_type": "instagram_post",
+      "post_type": "photo",
+      "likes_visible": 2149,
+      "comments_visible": 12,
+      "date_visible": "19. новембар",
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": "Full-bleed illustration, woman lunging on sunset boulevard",
+      "photo_or_graphic": "graphic",
+      "product_presence": "none",
+      "people_presence": true,
+      "logo_presence": "none",
+      "mood": "Playful retro GTA-style neon sunset",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "14.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 9,
+      "comments_visible": 1,
+      "date_visible": "19. новембар",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold uppercase sans caption, white plus orange word",
+      "layout_pattern": "Full-frame nature shot, caption lower-left",
+      "photo_or_graphic": "video_frame",
+      "product_presence": "none",
+      "people_presence": false,
+      "logo_presence": "none",
+      "mood": "Natural, fresh, educational",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "15.jpg",
+      "image_type": "instagram_post",
+      "post_type": "reel",
+      "likes_visible": 92,
+      "comments_visible": 0,
+      "date_visible": "18. новембар",
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#CAB7B1",
+          "role": "product"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold sans; white on orange label box, white subline",
+      "layout_pattern": "Hand holds jar to camera, headline top-left",
+      "photo_or_graphic": "video_frame",
+      "product_presence": "Glowy Hair jar held toward camera, centre",
+      "people_presence": true,
+      "logo_presence": "none",
+      "mood": "Soft, warm, wellness lifestyle",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "00_grid.jpg",
+      "image_type": "instagram_grid",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "text_on_image": true,
+      "text_style": "Bold uppercase headlines, orange and white",
+      "layout_pattern": "Creator-led video tiles, Black Friday graphic overlays",
+      "photo_or_graphic": "mixed",
+      "product_presence": "Products in hand and on tables",
+      "people_presence": true,
+      "logo_presence": "Orange G avatar; logo on apparel",
+      "mood": "Energetic, promotional, creator-driven",
+      "asset_kind": null,
+      "transparent_or_plain_background": null,
+      "label_legible": null,
+      "people_in_asset": null,
+      "promo_or_gift_items": null,
+      "claim_badges": null
+    },
+    {
+      "image": "creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#A8A69F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": null,
+      "photo_or_graphic": "photo",
+      "product_presence": "Front-facing creatine pouch, centred",
+      "people_presence": false,
+      "logo_presence": "GymBeam wordmark on pack",
+      "mood": null,
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "claim_badges": false
+    },
+    {
+      "image": "creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+      "image_type": "product_asset",
+      "post_type": null,
+      "likes_visible": null,
+      "comments_visible": null,
+      "date_visible": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#A8A69F",
+          "role": "product"
+        }
+      ],
+      "text_on_image": false,
+      "text_style": null,
+      "layout_pattern": null,
+      "photo_or_graphic": "photo",
+      "product_presence": "Three-quarter angled creatine pouch, centred",
+      "people_presence": false,
+      "logo_presence": "GymBeam wordmark front and side",
+      "mood": null,
+      "asset_kind": "packshot",
+      "transparent_or_plain_background": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "claim_badges": false
+    }
+  ],
+  "profile": {
+    "bio": "GymBeam - Fitness, lifestyle i prehrana. Najveći europski one-stop shop za svaki sport. Više od 10.000 proizvoda na zalihi. Prehrana • Oprema • Odjeća. Pratite... (truncated) linkin.bio/gymbeamhr",
+    "followers": "42,2 хиљ.",
+    "highlights": [
+      "Zajednica",
+      "Novosti",
+      "Članci",
+      "Recepti",
+      "Outfiti",
+      "GymBeam A...",
+      "YouTube"
+    ]
+  }
+}

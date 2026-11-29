@@ -1,0 +1,286 @@
+{
+  "assets_used": {
+    "AS-010": {
+      "height": 1200,
+      "path": "assets/products/protein-just-whey-gymbeam/just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+      "sha256": "sha256:a4ce0502632af8ce4da50feead95310e526d1f9e7a27154259e3eb072f665933",
+      "width": 1200
+    }
+  },
+  "files": [
+    "image.png"
+  ],
+  "format": "image",
+  "post_id": "P2",
+  "rendered_at": "2026-11-28T22:30:37+01:00",
+  "slides": [
+    {
+      "file": "image.png",
+      "images": [
+        {
+          "box_h": 40,
+          "box_w": 205.25,
+          "h": 40,
+          "is_logo": true,
+          "is_photo": false,
+          "natural_h": 228,
+          "natural_w": 1170,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/logo/logo.png",
+          "w": 205.25,
+          "x": 64,
+          "y": 64
+        },
+        {
+          "box_h": 330,
+          "box_w": 330,
+          "h": 290,
+          "is_logo": false,
+          "is_photo": false,
+          "natural_h": 1200,
+          "natural_w": 1200,
+          "scene": null,
+          "src": "file:///Users/bojanmijatovic/Projects/job/runs/20261128-2123_gymbeam-hr/assets/products/protein-just-whey-gymbeam/just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+          "w": 290,
+          "x": 686,
+          "y": 120
+        }
+      ],
+      "slide": 1,
+      "template": "T-flavour_grid",
+      "texts": [
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 68,
+          "h": 220,
+          "overflow": false,
+          "scene": null,
+          "text": "JUST WHEY: KOJI OKUS PRVI ISPROBAVATE?",
+          "w": 600,
+          "x": 64,
+          "y": 137.765625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 34,
+          "h": 84,
+          "overflow": false,
+          "scene": null,
+          "text": "Osam okusa i verzija bez okusa",
+          "w": 600,
+          "x": 64,
+          "y": 379.890625
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "1",
+          "w": 58,
+          "x": 84,
+          "y": 508
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Čokoladni frape",
+          "w": 264,
+          "x": 84,
+          "y": 586
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "2",
+          "w": 58,
+          "x": 408,
+          "y": 508
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Gurmanska vanilija",
+          "w": 264,
+          "x": 408,
+          "y": 586
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "3",
+          "w": 58,
+          "x": 732,
+          "y": 508
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Sladoled od vanilije",
+          "w": 264,
+          "x": 732,
+          "y": 586
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "4",
+          "w": 58,
+          "x": 84,
+          "y": 720
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Bijela čokolada s kokosom",
+          "w": 264,
+          "x": 84,
+          "y": 798
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "5",
+          "w": 58,
+          "x": 408,
+          "y": 720
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Slani karamel",
+          "w": 264,
+          "x": 408,
+          "y": 798
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "6",
+          "w": 58,
+          "x": 732,
+          "y": 720
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Keksi & krema",
+          "w": 264,
+          "x": 732,
+          "y": 798
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "7",
+          "w": 58,
+          "x": 84,
+          "y": 932
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Banana",
+          "w": 264,
+          "x": 84,
+          "y": 1010
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "8",
+          "w": 58,
+          "x": 408,
+          "y": 932
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Jogurt od borovnice",
+          "w": 264,
+          "x": 408,
+          "y": 1010
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 32,
+          "h": 58,
+          "overflow": false,
+          "scene": null,
+          "text": "9",
+          "w": 58,
+          "x": 732,
+          "y": 932
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 30,
+          "h": 66,
+          "overflow": false,
+          "scene": null,
+          "text": "Bez okusa",
+          "w": 264,
+          "x": 732,
+          "y": 1010
+        },
+        {
+          "font_family": "BrandSans, sans-serif",
+          "font_size": 42,
+          "h": 95,
+          "overflow": false,
+          "scene": null,
+          "text": "Napišite broj u komentarima",
+          "w": 628.140625,
+          "x": 64,
+          "y": 1191
+        }
+      ]
+    }
+  ]
+}

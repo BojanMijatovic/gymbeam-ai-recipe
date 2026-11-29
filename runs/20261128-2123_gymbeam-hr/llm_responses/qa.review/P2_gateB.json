@@ -1,0 +1,20 @@
+{
+  "claims": [],
+  "language": [],
+  "label": {
+    "legible": true,
+    "overlapped_or_cropped": false,
+    "wrong_variant_or_label": false,
+    "note": "The 'JUST WHEY' name on the white label is readable at feed size, though the pack thumbnail is fairly small. The pack is whole and has no text over it. The fine print appears to read Chocolate Milkshake, which matches option 1 and is fine for a post about the whole range."
+  },
+  "rubric": {
+    "goal_fit": 5,
+    "brand_fit": 4,
+    "hook": 3,
+    "clarity": 5,
+    "readability": 5,
+    "coherence": 5,
+    "notes": "This fits a comments goal very well: one question, nine numbered options, and replying only takes a number. The tile names match F-084/F-085 exactly, and both caption facts match their sources. Hierarchy is clear, with a big white/black uppercase headline over a short sub and the tiles, and everything is readable on mobile. Each tile has a colour-coded underline, which is a nice touch. The bottom band is a bit unbalanced: the CTA pill takes about two-thirds of the width and leaves empty orange space to the right and below. The caption hook ('Jedno pitanje za sve koji biraju svoj Just Whey. 👀') is generic and doesn't add tension or a reason to answer, so it scores lowest. Closest reference: the 'BLACK FRIDAY' tile in 00_grid.jpg (GymBeam orange with bold white/black uppercase type). Biggest difference: the feed is almost all creator photo or video with the product in hand, while this is a flat graphic template with a small packshot."
+  },
+  "top_improvement": "Replace the generic caption hook with one that starts the comment game straight away, e.g. 'Devet opcija, jedan broj – koji je vaš? 👀'. Also consider making the CTA pill full width, or a larger packshot, so the empty space at the bottom right is used."
+}

@@ -1,0 +1,258 @@
+{
+  "colors": [
+    {
+      "hex": "#FFFFFF",
+      "neutral": true,
+      "score": 2.953,
+      "sources": {
+        "AS-002": 0.448,
+        "AS-003": 0.379,
+        "AS-007": 0.488,
+        "AS-008": 0.483,
+        "AS-009": 0.488,
+        "AS-010": 0.667
+      }
+    },
+    {
+      "hex": "#000000",
+      "neutral": true,
+      "score": 1.0,
+      "sources": {
+        "AS-001": 1.0
+      }
+    },
+    {
+      "hex": "#FEFEFE",
+      "neutral": true,
+      "score": 0.556,
+      "sources": {
+        "AS-002": 0.219,
+        "AS-003": 0.337
+      }
+    },
+    {
+      "hex": "#EEEFEF",
+      "neutral": true,
+      "score": 0.274,
+      "sources": {
+        "AS-009": 0.274
+      }
+    },
+    {
+      "hex": "#EFEFEF",
+      "neutral": true,
+      "score": 0.267,
+      "sources": {
+        "AS-007": 0.267
+      }
+    },
+    {
+      "hex": "#EEEEEE",
+      "neutral": true,
+      "score": 0.262,
+      "sources": {
+        "AS-008": 0.262
+      }
+    },
+    {
+      "hex": "#B7482E",
+      "neutral": false,
+      "score": 0.246,
+      "sources": {
+        "AS-002": 0.246
+      }
+    },
+    {
+      "hex": "#BF4327",
+      "neutral": false,
+      "score": 0.202,
+      "sources": {
+        "AS-003": 0.202
+      }
+    },
+    {
+      "hex": "#807164",
+      "neutral": false,
+      "score": 0.196,
+      "sources": {
+        "AS-008": 0.196
+      }
+    },
+    {
+      "hex": "#807265",
+      "neutral": false,
+      "score": 0.196,
+      "sources": {
+        "AS-009": 0.196
+      }
+    },
+    {
+      "hex": "#7F7164",
+      "neutral": false,
+      "score": 0.194,
+      "sources": {
+        "AS-007": 0.194
+      }
+    },
+    {
+      "hex": "#B19E8F",
+      "neutral": false,
+      "score": 0.153,
+      "sources": {
+        "AS-010": 0.153
+      }
+    },
+    {
+      "hex": "#FF4100",
+      "neutral": false,
+      "score": 0.147,
+      "sources": {
+        "css": 0.147
+      }
+    },
+    {
+      "hex": "#E9E9E9",
+      "neutral": false,
+      "score": 0.126,
+      "sources": {
+        "css": 0.126
+      }
+    },
+    {
+      "hex": "#A8A69F",
+      "neutral": false,
+      "score": 0.111,
+      "sources": {
+        "css": 0.111
+      }
+    },
+    {
+      "hex": "#959595",
+      "neutral": false,
+      "score": 0.1,
+      "sources": {
+        "css": 0.1
+      }
+    },
+    {
+      "hex": "#D7D1CF",
+      "neutral": false,
+      "score": 0.087,
+      "sources": {
+        "AS-002": 0.087
+      }
+    },
+    {
+      "hex": "#FAFAFA",
+      "neutral": true,
+      "score": 0.086,
+      "sources": {
+        "AS-007": 0.048,
+        "AS-009": 0.039
+      }
+    },
+    {
+      "hex": "#E8E7E6",
+      "neutral": false,
+      "score": 0.084,
+      "sources": {
+        "AS-010": 0.084
+      }
+    },
+    {
+      "hex": "#CAB7B1",
+      "neutral": false,
+      "score": 0.081,
+      "sources": {
+        "AS-003": 0.081
+      }
+    },
+    {
+      "hex": "#FBFBFA",
+      "neutral": true,
+      "score": 0.061,
+      "sources": {
+        "AS-010": 0.061
+      }
+    },
+    {
+      "hex": "#F9FAFA",
+      "neutral": true,
+      "score": 0.054,
+      "sources": {
+        "AS-008": 0.054
+      }
+    },
+    {
+      "hex": "#EF4A2B",
+      "neutral": false,
+      "score": 0.053,
+      "sources": {
+        "css": 0.053
+      }
+    },
+    {
+      "hex": "#757779",
+      "neutral": false,
+      "score": 0.047,
+      "sources": {
+        "css": 0.047
+      }
+    },
+    {
+      "hex": "#DB3700",
+      "neutral": false,
+      "score": 0.042,
+      "sources": {
+        "css": 0.042
+      }
+    },
+    {
+      "hex": "#E8A806",
+      "neutral": false,
+      "score": 0.042,
+      "sources": {
+        "css": 0.042
+      }
+    },
+    {
+      "hex": "#FFFFFE",
+      "neutral": true,
+      "score": 0.041,
+      "sources": {
+        "AS-002": 0.0,
+        "AS-003": 0.001,
+        "AS-007": 0.002,
+        "AS-008": 0.001,
+        "AS-009": 0.003,
+        "AS-010": 0.035
+      }
+    },
+    {
+      "hex": "#F2F2F2",
+      "neutral": true,
+      "score": 0.037,
+      "sources": {
+        "css": 0.037
+      }
+    },
+    {
+      "hex": "#575757",
+      "neutral": false,
+      "score": 0.037,
+      "sources": {
+        "css": 0.037
+      }
+    },
+    {
+      "hex": "#6F4400",
+      "neutral": false,
+      "score": 0.037,
+      "sources": {
+        "css": 0.037
+      }
+    }
+  ],
+  "schema": "palette_candidates",
+  "schema_version": "1.0.0"
+}

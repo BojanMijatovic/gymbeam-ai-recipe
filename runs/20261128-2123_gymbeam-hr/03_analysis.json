@@ -1,0 +1,1856 @@
+{
+  "asset_review": {
+    "AS-002": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": true
+    },
+    "AS-003": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": true
+    },
+    "AS-004": {
+      "asset_kind": "lifestyle",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "transparent_or_plain_background": false,
+      "usable_in_posts": true
+    },
+    "AS-005": {
+      "asset_kind": "packshot",
+      "claim_badges": true,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": false
+    },
+    "AS-006": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": false
+    },
+    "AS-007": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": false
+    },
+    "AS-008": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": false
+    },
+    "AS-009": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": false
+    },
+    "AS-010": {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": false,
+      "transparent_or_plain_background": true,
+      "usable_in_posts": true
+    },
+    "AS-011": {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": false,
+      "usable_in_posts": false
+    },
+    "AS-012": {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": false,
+      "usable_in_posts": false
+    },
+    "AS-013": {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": false,
+      "usable_in_posts": false
+    },
+    "AS-014": {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "label_legible": true,
+      "people_in_asset": false,
+      "promo_or_gift_items": true,
+      "transparent_or_plain_background": false,
+      "usable_in_posts": false
+    }
+  },
+  "created_at": "2026-11-28T21:29:39+01:00",
+  "findings": [
+    {
+      "confidence_note": "Inferred from the content mix of 12 brand posts. There are no follower analytics, so the age range stays an assumption from the brief.",
+      "dimension": "DIM-01",
+      "evidence": [
+        "IG-03",
+        "IG-06",
+        "IG-07",
+        "IG-08",
+        "IG-11"
+      ],
+      "id": "A-001",
+      "statement": "The brief's audience (18–40, recreational and advanced, buying online) cannot be checked: no demographic or insight data was provided. The feed actually speaks to a broader fitness-lifestyle shopper. Supplements sit alongside apparel, holiday nut butters, an advent-calendar gift and delivery offers.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "Hashtag counts (n=15) and creator identity only. This is a weak proxy for audience gender.",
+      "dimension": "DIM-01",
+      "evidence": [
+        "stats.hashtag_frequency",
+        "IG-01",
+        "IG-09",
+        "VIS-07"
+      ],
+      "id": "A-002",
+      "statement": "There is a women-leaning signal. #gbwomen is used 4 times and #gbmen once, and the visible creators include zanamari and petra_vrankovic. This suggests the audience is not only hard-core lifters, so supplement content should be clear to recreational users too.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "The facts are verified from S-005 and S-014. 'Underused' is based on 12 brand captions.",
+      "dimension": "DIM-01",
+      "evidence": [
+        "F-014",
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-081",
+        "F-082",
+        "IG-11"
+      ],
+      "id": "A-003",
+      "statement": "The brief says the audience wants 'clear, verified information'. The product pages back this with independent lab tests, Cologne List entries, HPLC testing, purity checks on every batch and available CoA documents. The feed only touches on it once, a passing mention of 'provjerenog kvalitetnog kreatina'.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "9 vi-form posts vs 1 ti-form post (partner). Strong within this sample.",
+      "dimension": "DIM-02",
+      "evidence": [
+        "stats.posts_with_vi_form",
+        "stats.posts_with_ti_form",
+        "stats.address_vi_hits",
+        "IG-02",
+        "IG-03",
+        "IG-04"
+      ],
+      "id": "A-004",
+      "statement": "The brand addresses followers in the formal/plural 'vi' (e.g. 'Pa što čekate?!', 'Napišite nam u komentarima'). The only 'ti' post is a partner creator's ('navali', 'želiš'). This confirms the seed.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "Based on 15 captions. Transcribed captions may differ by an emoji.",
+      "dimension": "DIM-02",
+      "evidence": [
+        "IG-06",
+        "IG-12",
+        "IG-11",
+        "IG-07",
+        "stats.emoji_per_caption"
+      ],
+      "id": "A-005",
+      "statement": "The tone is energetic and playful. Captions use rhetorical questions, light humour and exclamations ('Kome trebaju bučice…', 'Pumpkin spice, bilo je zabavno'), emoji throughout (median 4, range 1–10) and some English loanwords ('bestselleri', 'eggnog', 'MERRY FITMAS').",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "2 of 12 brand captions. The text may be transcribed, but both errors look original.",
+      "dimension": "DIM-02",
+      "evidence": [
+        "IG-03",
+        "IG-08"
+      ],
+      "id": "A-006",
+      "statement": "Brand captions contain typos ('Klinite' for 'Kliknite', 'stogs' for 'stoga'). The new posts need proofreading, especially as the audience values credibility.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "A full count over the provided sample. The Black Friday period inflates this pillar, so it may not represent the rest of the year.",
+      "dimension": "DIM-03",
+      "evidence": [
+        "IG-02",
+        "IG-05",
+        "IG-06",
+        "IG-10",
+        "IG-11",
+        "IG-15",
+        "IG-08",
+        "IG-01",
+        "IG-04",
+        "IG-09",
+        "stats.hashtag_frequency"
+      ],
+      "id": "A-007",
+      "statement": "The main content pillar is promotion. Black Friday drives 6 of 12 brand posts and all 3 partner posts (#blackfriday used 7 times), and another brand post promotes free delivery. None of this can be reused because the brief bans prices, discounts and promotion deadlines.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "3 of 12 brand posts. This is a seasonal pillar.",
+      "dimension": "DIM-03",
+      "evidence": [
+        "IG-03",
+        "IG-07",
+        "IG-12",
+        "VIS-03"
+      ],
+      "id": "A-008",
+      "statement": "The second pillar is seasonal product launches and gifting: holiday-flavoured nut butters, granola, a ginger shot and the MERRY FITMAS advent calendar.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "Based on 12 brand captions. Older posts outside the sample may differ.",
+      "dimension": "DIM-03",
+      "evidence": [
+        "IG-14",
+        "IG-13",
+        "IG-11",
+        "stats.facts_usable_per_product"
+      ],
+      "id": "A-009",
+      "statement": "Education and entertainment are thin: one ingredient explainer (manuka honey) and one meme post (GTA). No post focuses on protein or creatine, even though the website supplies 47 usable Just Whey facts and 25 usable creatine facts.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "The format is decoded from URLs (n=15). The URL cannot tell a photo from a carousel.",
+      "dimension": "DIM-04",
+      "evidence": [
+        "stats.format_from_url",
+        "stats.posting_times",
+        "VIS-05"
+      ],
+      "id": "A-010",
+      "statement": "Reels are the main format: 9 of 12 brand-owned posts (10 of 15 overall). That is slightly more than the seed's 'about 2/3'. Photos and carousels are a minority (3 brand posts).",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "Times are decoded from media IDs (12 posts). Visible dates are machine-read and partly relative.",
+      "dimension": "DIM-04",
+      "evidence": [
+        "stats.posting_times",
+        "VIS-15",
+        "VIS-02"
+      ],
+      "id": "A-011",
+      "statement": "Posts are scheduled. All 12 brand posts were published within 3 minutes of the hour, most often at 18:00 (6) and 09:00 (4), on every weekday except Sunday (Thursday was most frequent, 4 posts). Visible dates run from 18 November to hours before capture, which suggests a near-daily cadence.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "The CSS counts are verified. The colour readings from images are ASSUMPTION (machine-read).",
+      "dimension": "DIM-05",
+      "evidence": [
+        "stats.css_top_colors",
+        "VIS-02",
+        "VIS-05",
+        "VIS-11",
+        "VIS-16",
+        "VIS-17",
+        "VIS-26"
+      ],
+      "id": "A-012",
+      "statement": "#FF4100 orange is the signature colour. It is the most frequent CSS colour (28 occurrences), appears in 13 of 15 post observations, and is the main colour on product packaging and the bundle graphic backgrounds.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "Seen in 8 visual observations (ASSUMPTION). The font comes from CSS (verified).",
+      "dimension": "DIM-05",
+      "evidence": [
+        "VIS-02",
+        "VIS-07",
+        "VIS-11",
+        "VIS-12",
+        "VIS-14",
+        "VIS-15",
+        "VIS-05",
+        "stats.css_font_families",
+        "S-002"
+      ],
+      "id": "A-013",
+      "statement": "The recurring text-on-image style is bold uppercase sans-serif, in white with one key word in orange or on an orange highlight box. Inter is the only font the website CSS declares. The on-image typeface cannot be identified, and VIS-05 looks like a heavier condensed display face.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "15 post observations, all machine-read (ASSUMPTION).",
+      "dimension": "DIM-05",
+      "evidence": [
+        "VIS-06",
+        "VIS-08",
+        "VIS-10",
+        "VIS-11",
+        "VIS-12",
+        "VIS-13"
+      ],
+      "id": "A-014",
+      "statement": "Scenes are mostly video frames and photos on warm neutral or light grey backgrounds (#E8E7E6, #EEEFEF, #B19E8F, #807164), with an occasional black background. Pure graphics are rare (a 3D render and an illustration).",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "5 observations, machine-read (ASSUMPTION).",
+      "dimension": "DIM-06",
+      "evidence": [
+        "VIS-03",
+        "VIS-04",
+        "VIS-10",
+        "VIS-11",
+        "VIS-15"
+      ],
+      "id": "A-015",
+      "statement": "In the feed, products are held, used or lined up on tables (shakers, jars, nut butters, the advent calendar). Branding comes from the packaging rather than a logo overlay.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "The image sources are verified. The descriptions are machine-read (ASSUMPTION).",
+      "dimension": "DIM-06",
+      "evidence": [
+        "VIS-17",
+        "VIS-18",
+        "VIS-19",
+        "VIS-20",
+        "VIS-25",
+        "S-006",
+        "S-008",
+        "S-009",
+        "S-015",
+        "F-025",
+        "F-027"
+      ],
+      "id": "A-016",
+      "statement": "The website has people-free product assets suitable for the new posts. These are packshots on white with legible labels (creatine front and angled; Just Whey 2 kg), a creatine-and-shaker scene on ice, and a pack-left layout with four claim circles on the right (lab tested, IFS, HPLC, 'rapid effect'). The 'rapid effect' badge reads as an effect claim and should not be reused.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "9 assets flagged with promo/gift items (ASSUMPTION).",
+      "dimension": "DIM-06",
+      "evidence": [
+        "VIS-21",
+        "VIS-22",
+        "VIS-23",
+        "VIS-24",
+        "VIS-26",
+        "VIS-27",
+        "VIS-28",
+        "VIS-29"
+      ],
+      "id": "A-017",
+      "statement": "Several website assets are promotional bundles: creatine or Just Whey shown with free socks or T-shirts, on white or orange backgrounds with a plus marker. They suggest a promotion or gift, so they clash with the brief's ban on promotions.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "13/15 observations (machine-read, ASSUMPTION). A strong pattern.",
+      "dimension": "DIM-07",
+      "evidence": [
+        "VIS-01",
+        "VIS-02",
+        "VIS-04",
+        "VIS-06",
+        "VIS-09",
+        "VIS-11",
+        "VIS-13",
+        "VIS-16"
+      ],
+      "id": "A-018",
+      "statement": "People are the feed's main visual device: they appear in 13 of 15 post observations (creators talking to camera, models, influencer portraits, an illustrated woman). The brief bans people, so the three posts must rely on product, type and colour instead.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "Only 2 people-free examples, so the engagement comparison is anecdotal.",
+      "dimension": "DIM-07",
+      "evidence": [
+        "VIS-10",
+        "VIS-15",
+        "VIS-12",
+        "VIS-14"
+      ],
+      "id": "A-019",
+      "statement": "Even the product-focused posts show hands. Only two people-free posts exist (a 3D render and a nature reel), which shows the brand does publish without people, but those two had some of the lowest visible likes (15 and 9).",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "Like counts are machine-read from screenshots (ASSUMPTION) and missing for 3 partner posts. 12 data points, with one extreme outlier.",
+      "dimension": "DIM-08",
+      "evidence": [
+        "VIS-13",
+        "VIS-02",
+        "VIS-11",
+        "VIS-15",
+        "VIS-07",
+        "VIS-03",
+        "VIS-05",
+        "VIS-06",
+        "VIS-08",
+        "VIS-10",
+        "VIS-12",
+        "VIS-14"
+      ],
+      "id": "A-020",
+      "statement": "Visible likes vary widely. Creator collaborations and creator-led reels lead: 2,149 (GTA illustration, collab with zanamari), 222 (collab with zanamari), 207, 92 and 90. Most brand-only posts sit between 9 and 29 likes.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "Comment counts are visible on only 6 screenshots (machine-read). Saves and reach are unavailable.",
+      "dimension": "DIM-08",
+      "evidence": [
+        "VIS-02",
+        "VIS-10",
+        "VIS-13",
+        "VIS-14",
+        "VIS-09",
+        "IG-03",
+        "stats.cta_lines"
+      ],
+      "id": "A-021",
+      "statement": "Comments are low and only partly visible: 1–12 on brand posts, up to 38 on a partner post. Only one brand caption asks a question ('Koji okus prvi isprobavate?'). This partly contradicts the seed's '0 comments on 3 sampled posts'. No saves data exists.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "n=15. The meaning of #gbig is not documented.",
+      "dimension": "DIM-09",
+      "evidence": [
+        "stats.hashtag_frequency",
+        "stats.hashtags_per_post",
+        "IG-13",
+        "IG-12",
+        "IG-14"
+      ],
+      "id": "A-022",
+      "statement": "Hashtag habits: #gymbeamhr appears on 7 of 12 brand posts (8 uses in total), mixed with audience tags (#gbfit 6, #gbig 6, #gbwomen 4, #gbnutrition 2, #gbmen 1) and topical tags. Most posts use 2–5 hashtags. One post used 6, including off-topic #gta tags, which breaks the 5-tag rule. The seed pattern is only loosely confirmed.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "CTAs appear in about 8 of 12 brand captions. The patterns are consistent.",
+      "dimension": "DIM-09",
+      "evidence": [
+        "stats.cta_lines",
+        "IG-06",
+        "IG-07",
+        "IG-10",
+        "IG-11",
+        "IG-03"
+      ],
+      "id": "A-023",
+      "statement": "The default CTA is link-in-bio, in several wordings: 'poveznica u opisu profila', 'Kliknite na link u opisu profila!', 'Saznajte više na linku u opisu profila'. A comment prompt was used once. Urgency CTAs ('Ne čekajte zadnji trenutak', 'ograničen broj') are tied to promotions and cannot be used.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "The facts are verified. The engagement effect is a hypothesis, since there is no saves data.",
+      "dimension": "DIM-10",
+      "evidence": [
+        "F-014",
+        "F-016",
+        "F-023",
+        "F-025",
+        "F-026",
+        "F-027",
+        "F-028",
+        "F-056",
+        "F-054",
+        "F-057",
+        "F-082",
+        "stats.facts_usable_per_product"
+      ],
+      "id": "A-024",
+      "statement": "Opportunity: a saveable 'how we test it' carousel. Creatine has independent lab tests, a Cologne List entry, HPLC testing, purity checks on every batch, IFS/ISO/HACCP and is made in Germany. Just Whey has lab tests for protein content, amino acids, allergens and heavy metals, plus CoA documents. This matches the brief's 'verified information' need and fills a gap in the feed.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "The mechanic is taken from 1 post. Its comment performance is not visible.",
+      "dimension": "DIM-10",
+      "evidence": [
+        "IG-03",
+        "F-084",
+        "F-085",
+        "F-006",
+        "F-010",
+        "F-011",
+        "F-013"
+      ],
+      "id": "A-025",
+      "statement": "Opportunity: reuse the flavour question from the holiday post to drive comments. Just Whey comes in 9 flavours plus unflavoured, and creatine comes unflavoured, lemon-lime, mango-passion fruit and green apple.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "All are verified label facts. Keep them as composition or usage statements, not health claims.",
+      "dimension": "DIM-10",
+      "evidence": [
+        "F-067",
+        "F-068",
+        "F-069",
+        "F-066",
+        "F-070",
+        "F-071",
+        "F-077",
+        "F-086",
+        "F-087",
+        "F-032"
+      ],
+      "id": "A-026",
+      "statement": "Opportunity: a per-serving breakdown and how-to for Just Whey, aimed at purchase interest without prices. It would cover the 30 g scoop, at least 22 g protein, 6.5 g BCAA, the WPC/WPI/WPH blend, six digestive enzymes (DigeZyme®), no fillers or thickeners, mixing in 200–300 ml, and baking with the unflavoured version. Creatine usage (5 g in 250–300 ml) fits a parallel how-to.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "This lists the gaps. The conclusions on engagement and audience are therefore provisional.",
+      "dimension": "DIM-11",
+      "evidence": [
+        "stats.instagram_posts_provided",
+        "VIS-01",
+        "VIS-04",
+        "VIS-09",
+        "S-020"
+      ],
+      "id": "A-027",
+      "statement": "Unavailable data: competitor evidence; saves, reach, shares and other insights; audience demographics; like counts for 3 partner posts and comment counts for most posts. All visual observations have ASSUMPTION status (machine-read).",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "A direct comparison of the brief with the full sample.",
+      "dimension": "DIM-11",
+      "evidence": [
+        "IG-02",
+        "IG-04",
+        "IG-11",
+        "VIS-16",
+        "VIS-07"
+      ],
+      "id": "A-028",
+      "statement": "Conflict between the brief and the feed: the brand's two strongest devices are banned by the brief. Promotions with discount percentages and deadlines ('do -80%', 'Akcija traje do 30.11.') and people in almost every visual will be missing from the new posts, which may cost familiarity and early engagement.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "This is a regulatory judgement and needs a compliance check. It is not verified against the EU register here.",
+      "dimension": "DIM-11",
+      "evidence": [
+        "IG-14",
+        "IG-10",
+        "VIS-20"
+      ],
+      "id": "A-029",
+      "statement": "Claims risk: past captions contain health wording that should not be reused. 'Prirodnim antibakterijskim djelovanjem' (manuka) does not appear to be an EU-authorised health claim. 'Podržite svoj imunološki sustav' is loose phrasing rather than authorised claim wording. The creatine asset's 'rapid effect' badge is also an effect claim. The new copy should stick to the verified facts.",
+      "status": "ASSUMPTION"
+    },
+    {
+      "confidence_note": "The seed is unverified desk research. The VIS readings are ASSUMPTION.",
+      "dimension": "DIM-11",
+      "evidence": [
+        "VIS-02",
+        "VIS-13",
+        "stats.format_from_url",
+        "stats.css_font_families",
+        "VIS-05"
+      ],
+      "id": "A-030",
+      "statement": "Seed conflicts and unverified readings. The seed's '0 comments' is contradicted by visible counts of 10 and 12. The seed's 'reels ≈2/3' is 9/12 in the evidence. The GTA post is machine-read as a zanamari collab although it was posted by @gymbeamhr. The on-image typeface does not match the CSS font with certainty.",
+      "status": "VERIFIED"
+    },
+    {
+      "confidence_note": "There is no competitor data. This dimension is unassessed.",
+      "dimension": "DIM-12",
+      "evidence": [
+        "S-020",
+        "stats.instagram_posts_provided",
+        "F-026",
+        "F-082",
+        "F-023"
+      ],
+      "id": "A-031",
+      "statement": "No competitor evidence was provided, so the brand's posting cannot be compared with competitors' formats, hooks, CTAs or engagement. Any 'stand out' angle has to rest on the brand's own verified differentiators (independent lab tests, Cologne List, CoA documents, made in Germany), not on a competitive gap analysis.",
+      "status": "VERIFIED"
+    }
+  ],
+  "implications_for_plan": [
+    "Post 1 (carousel, goal: saves): an 'Što znači provjereno?' explainer for 100% Kreatin – GymBeam. Cover: Cologne List, HPLC testing, purity checks on every batch, IFS/ISO/HACCP, made in Germany, vegan (F-026, F-027, F-028, F-025, F-023, F-031). Build on the creatine packshot or the badge layout (VIS-17/VIS-20) but leave out the 'rapid effect' badge.",
+    "Post 2 (reel, goal: comments): a people-free Just Whey flavour lineup or flavour-by-flavour reveal (F-084, F-085) using the packshot (VIS-25) and orange highlight-word text. End on the proven question CTA 'Koji okus prvi isprobavate? Napišite nam u komentarima! 👇' (IG-03).",
+    "Post 3 (image or carousel, goal: purchase interest without prices): a Just Whey 'what's in one 30 g scoop' breakdown: ≥22 g protein, 6.5 g BCAA, WPC/WPI/WPH, DigeZyme® enzymes, no fillers or thickeners, mixing in 200–300 ml (F-067, F-068, F-069, F-066, F-070, F-077, F-086). CTA: 'Saznajte više na linku u opisu profila!'.",
+    "Across all three posts: use 'vi', 1–6 emoji, 120–450 characters, #gymbeamhr + #gbfit/#gbnutrition + at most 1 topical tag (5 tags max). Use no prices, promotions, deadlines, bundle assets (VIS-21–29) or people, and make no health claims beyond the verified facts. Have compliance review any function claim.",
+    "Schedule on the hour at the brand's usual slots, 18:00 (reels) or 09:00 (stats.posting_times). Brand-only, people-free posts have historically drawn few likes (VIS-12, VIS-14), so measure saves and comments rather than likes and give the content practical value people want to keep."
+  ],
+  "profile": {
+    "bio": "GymBeam - Fitness, lifestyle i prehrana. Najveći europski one-stop shop za svaki sport. Više od 10.000 proizvoda na zalihi. Prehrana • Oprema • Odjeća. Pratite... (truncated) linkin.bio/gymbeamhr",
+    "followers": "42,2 хиљ.",
+    "highlights": [
+      "Zajednica",
+      "Novosti",
+      "Članci",
+      "Recepti",
+      "Outfiti",
+      "GymBeam A...",
+      "YouTube"
+    ]
+  },
+  "schema": "analysis",
+  "schema_version": "1.0.0",
+  "summary": [
+    "The feed is mostly promotion and people. 6 of 12 brand posts and all 3 partner posts push Black Friday, and 13 of 15 posts show people. The brief bans both, so the three new posts have to break from the feed's usual look and hooks.",
+    "The voice is consistent: formal/plural 'vi' (9 posts vs 1, and that one is a partner post), playful questions and exclamations, a median of 4 emoji and a median caption of 230 characters, with link-in-bio CTAs.",
+    "#FF4100 orange is the signature colour (top CSS colour, present in 13 of 15 post observations). The usual text style is bold uppercase sans in white with one word in orange or on an orange box. Inter is the only font the website declares.",
+    "Reels make up 9 of 12 brand posts, and all 12 brand posts go out within 3 minutes of the hour, mostly at 18:00 or 09:00. Visible engagement is low (about 9–29 likes) except on creator collabs. There are no saves or reach data.",
+    "The biggest gap is quality and transparency content. The website gives 25 usable creatine facts and 47 Just Whey facts (lab tests, Cologne List, CoA, composition), yet no feed post goes into either product."
+  ],
+  "visual_observations": [
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#807164",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "product"
+        }
+      ],
+      "comments_visible": 19,
+      "date_visible": "Пре 5 сати",
+      "id": "VIS-01",
+      "image": "01.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Vertical influencer portrait in home kitchen",
+      "likes_visible": null,
+      "logo_presence": "none overlaid; GymBeam on t-shirt and shaker",
+      "mood": "Glamorous, casual influencer at home",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "photo",
+      "post_type": "carousel",
+      "product_presence": "Orange GymBeam shaker and bars, lower frame",
+      "promo_or_gift_items": null,
+      "ref": "IG-01",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#E8E7E6",
+          "role": "background"
+        }
+      ],
+      "comments_visible": 10,
+      "date_visible": "Пре 22 сати",
+      "id": "VIS-02",
+      "image": "02.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Influencer holding shaker to camera, caption bottom-left",
+      "likes_visible": 222,
+      "logo_presence": "none overlaid; GymBeam on shaker and t-shirt",
+      "mood": "Playful, energetic Black Friday promo",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Orange GymBeam shaker held up, supplement jar below",
+      "promo_or_gift_items": null,
+      "ref": "IG-02",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold sans caps, white plus orange word 'FRIDAY NAPOKON'",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#EEEEEE",
+          "role": "product"
+        },
+        {
+          "hex": "#807164",
+          "role": "background"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": "Пре 1 дана",
+      "id": "VIS-03",
+      "image": "03.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Presenter behind table of Christmas products",
+      "likes_visible": 18,
+      "logo_presence": "none overlaid; GymBeam on packaging",
+      "mood": "Festive, cosy holiday product showcase",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Advent calendars, granola, nut butter jars, ginger shots",
+      "promo_or_gift_items": null,
+      "ref": "IG-03",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold yellow-orange caps subtitle 'KRENUTI OD'",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "dinohrenar_fitness",
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "product"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": "Пре 2 дана",
+      "id": "VIS-04",
+      "image": "04.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Talking-head creator behind product lineup",
+      "likes_visible": null,
+      "logo_presence": "none overlaid; GymBeam on packaging",
+      "mood": "Calm, informative creator recommendation",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "GymBeam creatine pouch, jars, nut butter foreground",
+      "promo_or_gift_items": null,
+      "ref": "IG-04",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "White sans subtitle on dark translucent box",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "background"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": "Пре 2 дана",
+      "id": "VIS-05",
+      "image": "05.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Gym photo, big headline top, products bottom-right",
+      "likes_visible": 21,
+      "logo_presence": "none overlaid; GymBeam on products",
+      "mood": "Intense, joyful gym energy",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "mixed",
+      "post_type": "carousel",
+      "product_presence": "Thor tubs, protein bars, shaker in shopping cart",
+      "promo_or_gift_items": null,
+      "ref": "IG-05",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Heavy condensed caps, orange 'BLACK' white 'FRIDAY'",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "text"
+        },
+        {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
+          "hex": "#D7D1CF",
+          "role": "product"
+        },
+        {
+          "hex": "#B7482E",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": "Пре 2 дана",
+      "id": "VIS-06",
+      "image": "06.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Full-body model centered, headline top on plain backdrop",
+      "likes_visible": 29,
+      "logo_presence": "none",
+      "mood": "Light, playful fashion humour",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "GymBeam apparel worn and held on hangers",
+      "promo_or_gift_items": null,
+      "ref": "IG-06",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold orange-red caps, centered two lines",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "petra_vrankovic",
+      "colors": [
+        {
+          "hex": "#EEEEEE",
+          "role": "background"
+        },
+        {
+          "hex": "#B7482E",
+          "role": "product"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": 0,
+      "date_visible": "Пре 3 дана",
+      "id": "VIS-07",
+      "image": "07.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Talking head beside product at left edge",
+      "likes_visible": 90,
+      "logo_presence": "on product packaging only",
+      "mood": "Festive, conversational gift recommendation",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Red-pink Merry Fitmas advent calendar, left foreground",
+      "promo_or_gift_items": null,
+      "ref": "IG-07",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold caption subtitles, white with orange highlighted word",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#E8E7E6",
+          "role": "background"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#807164",
+          "role": "product"
+        }
+      ],
+      "comments_visible": 0,
+      "date_visible": "Пре 5 дана",
+      "id": "VIS-08",
+      "image": "08.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Lifestyle photo with headline and co-brand lockup bottom",
+      "likes_visible": 25,
+      "logo_presence": "bottom-left (GymBeam x BOX NOW)",
+      "mood": "Cozy, playful home lifestyle",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "mixed",
+      "post_type": "photo",
+      "product_presence": "Protein bars on table and in hand",
+      "promo_or_gift_items": null,
+      "ref": "IG-08",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Large white sans-serif headline, bottom-left",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#000000",
+          "role": "product"
+        },
+        {
+          "hex": "#CAB7B1",
+          "role": "product"
+        },
+        {
+          "hex": "#807265",
+          "role": "background"
+        }
+      ],
+      "comments_visible": 38,
+      "date_visible": "5 д",
+      "id": "VIS-09",
+      "image": "09.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Influencer posed portrait in gym",
+      "likes_visible": null,
+      "logo_presence": "on t-shirt and tumbler",
+      "mood": "Glamorous, confident fitness influencer",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "photo",
+      "post_type": "carousel",
+      "product_presence": "GymBeam apparel and pink tumbler worn/held",
+      "promo_or_gift_items": null,
+      "ref": "IG-09",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#B19E8F",
+          "role": "background"
+        },
+        {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": 1,
+      "date_visible": "Пре 5 дана",
+      "id": "VIS-10",
+      "image": "10.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Tabletop product lineup with hand action",
+      "likes_visible": 29,
+      "logo_presence": "on product labels",
+      "mood": "Clean, everyday wellness routine",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Three supplement jars mid-frame, orange pill box",
+      "promo_or_gift_items": null,
+      "ref": "IG-10",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold white sans-serif caption, top-center",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#000000",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": "Пре 6 дана",
+      "id": "VIS-11",
+      "image": "11.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Talking head holding product, products in foreground",
+      "likes_visible": 207,
+      "logo_presence": "on shaker and sweater",
+      "mood": "Energetic, salesy Black Friday pitch",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Orange shaker in hand; peanut butter, bar, drink",
+      "promo_or_gift_items": null,
+      "ref": "IG-11",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold uppercase subtitles, white with orange word",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": 0,
+      "date_visible": "20. новембар",
+      "id": "VIS-12",
+      "image": "12.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Close-up stylized 3D render, centered caption",
+      "likes_visible": 15,
+      "logo_presence": "none",
+      "mood": "Playful, seasonal Halloween-to-Christmas humor",
+      "people_in_asset": null,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": "reel",
+      "product_presence": "none visible; gingerbread leg render",
+      "promo_or_gift_items": null,
+      "ref": "IG-12",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "White bold text, orange highlight box on word",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": "zanamari",
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        }
+      ],
+      "comments_visible": 12,
+      "date_visible": "19. новембар",
+      "id": "VIS-13",
+      "image": "13.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Full-bleed illustration, woman lunging on sunset boulevard",
+      "likes_visible": 2149,
+      "logo_presence": "none",
+      "mood": "Playful retro GTA-style neon sunset",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "graphic",
+      "post_type": "photo",
+      "product_presence": "none",
+      "promo_or_gift_items": null,
+      "ref": "IG-13",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        }
+      ],
+      "comments_visible": 1,
+      "date_visible": "19. новембар",
+      "id": "VIS-14",
+      "image": "14.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Full-frame nature shot, caption lower-left",
+      "likes_visible": 9,
+      "logo_presence": "none",
+      "mood": "Natural, fresh, educational",
+      "people_in_asset": null,
+      "people_presence": false,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "none",
+      "promo_or_gift_items": null,
+      "ref": "IG-14",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold uppercase sans caption, white plus orange word",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        },
+        {
+          "hex": "#CAB7B1",
+          "role": "product"
+        }
+      ],
+      "comments_visible": 0,
+      "date_visible": "18. новембар",
+      "id": "VIS-15",
+      "image": "15.jpg",
+      "image_type": "instagram_post",
+      "label_legible": null,
+      "layout_pattern": "Hand holds jar to camera, headline top-left",
+      "likes_visible": 92,
+      "logo_presence": "none",
+      "mood": "Soft, warm, wellness lifestyle",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "video_frame",
+      "post_type": "reel",
+      "product_presence": "Glowy Hair jar held toward camera, centre",
+      "promo_or_gift_items": null,
+      "ref": "IG-15",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold sans; white on orange label box, white subline",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": null,
+      "claim_badges": null,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "accent"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-16",
+      "image": "00_grid.jpg",
+      "image_type": "instagram_grid",
+      "label_legible": null,
+      "layout_pattern": "Creator-led video tiles, Black Friday graphic overlays",
+      "likes_visible": null,
+      "logo_presence": "Orange G avatar; logo on apparel",
+      "mood": "Energetic, promotional, creator-driven",
+      "people_in_asset": null,
+      "people_presence": true,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "Products in hand and on tables",
+      "promo_or_gift_items": null,
+      "ref": "grid",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Bold uppercase headlines, orange and white",
+      "transparent_or_plain_background": null
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#A8A69F",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-17",
+      "image": "creatine-monohydrate-unflavoured-mockup-250-500-view1_9.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": null,
+      "likes_visible": null,
+      "logo_presence": "GymBeam wordmark on pack",
+      "mood": null,
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "photo",
+      "post_type": null,
+      "product_presence": "Front-facing creatine pouch, centred",
+      "promo_or_gift_items": false,
+      "ref": "AS-002",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#A8A69F",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-18",
+      "image": "creatine-monohydrate-unflavoured-mockup-250-500-view2_9.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": null,
+      "likes_visible": null,
+      "logo_presence": "GymBeam wordmark front and side",
+      "mood": null,
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "photo",
+      "post_type": null,
+      "product_presence": "Three-quarter angled creatine pouch, centred",
+      "promo_or_gift_items": false,
+      "ref": "AS-003",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "lifestyle",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#E9E9E9",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-19",
+      "image": "creatine-monohydrate-unflavoured-lifestyle_14.png",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch and shaker side by side on wet surface",
+      "likes_visible": null,
+      "logo_presence": "GymBeam logo on pouch and shaker",
+      "mood": "Fresh, clean, cool studio scene with ice",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "photo",
+      "post_type": null,
+      "product_presence": "Orange creatine pouch beside clear GymBeam shaker, centered",
+      "promo_or_gift_items": false,
+      "ref": "AS-004",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": false
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": true,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#EEEFEF",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-20",
+      "image": "creatine-monohydrate-unflavoured-01_6.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch left, four large claim circles stacked right",
+      "likes_visible": null,
+      "logo_presence": "GymBeam logo on pouch",
+      "mood": "Clean, informative, quality-focused",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "Orange creatine pouch, centered-left, full frame",
+      "promo_or_gift_items": false,
+      "ref": "AS-005",
+      "status": "ASSUMPTION",
+      "text_on_image": true,
+      "text_style": "Circular badges: lab tested, IFS, rapid effect, HPLC",
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#BF4327",
+          "role": "product"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-21",
+      "image": "fdjdsj.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch left, white socks bundle overlapping right",
+      "likes_visible": null,
+      "logo_presence": "GymBeam logo on pouch and socks",
+      "mood": "Clean promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "Orange creatine pouch with three pairs GymBeam socks",
+      "promo_or_gift_items": true,
+      "ref": "AS-006",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-22",
+      "image": "km1500g.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "likes_visible": null,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "White/orange 1500 g creatine pouch with four T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-007",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-23",
+      "image": "km750g.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "likes_visible": null,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "White/orange 750 g creatine pouch with four T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-008",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#FF4100",
+          "role": "product"
+        },
+        {
+          "hex": "#959595",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-24",
+      "image": "km1000g.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Pouch left, T-shirt bundle overlapping right",
+      "likes_visible": null,
+      "logo_presence": "Vertical GymBeam logo on pouch; small logos on shirts",
+      "mood": "Clean promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "mixed",
+      "post_type": null,
+      "product_presence": "White/orange 1000 g creatine pouch with four T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-009",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "packshot",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FFFFFF",
+          "role": "background"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#B7482E",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "text"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-25",
+      "image": "just_whey_chocolate_milkshake_2_kg_gymbeam_4.png",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": null,
+      "likes_visible": null,
+      "logo_presence": "on-pack label only",
+      "mood": "clean, neutral studio packshot",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": null,
+      "product_presence": "Just Whey 2 kg tub, centred, full frame",
+      "promo_or_gift_items": false,
+      "ref": "AS-010",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": true
+    },
+    {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-26",
+      "image": "bzet.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Tub left, gift socks right with plus marker",
+      "likes_visible": null,
+      "logo_presence": "large faded brand mark in background",
+      "mood": "bold promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": null,
+      "product_presence": "Just Whey 2 kg tub plus three pairs of socks",
+      "promo_or_gift_items": true,
+      "ref": "AS-011",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": false
+    },
+    {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-27",
+      "image": "evg.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Tub left, gift T-shirts right with plus marker",
+      "likes_visible": null,
+      "logo_presence": "large faded brand mark in background",
+      "mood": "bold promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": null,
+      "product_presence": "Just Whey 1 kg tub plus white and black T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-012",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": false
+    },
+    {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#807164",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-28",
+      "image": "ghbe.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Jar left, gift T-shirts right with plus marker",
+      "likes_visible": null,
+      "logo_presence": "large faded brand mark in background",
+      "mood": "bold promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": null,
+      "product_presence": "Just Whey smaller jar plus white and black T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-013",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": false
+    },
+    {
+      "asset_kind": "other",
+      "claim_badges": false,
+      "collab_author": null,
+      "colors": [
+        {
+          "hex": "#FF4100",
+          "role": "background"
+        },
+        {
+          "hex": "#FFFFFF",
+          "role": "ui"
+        },
+        {
+          "hex": "#B19E8F",
+          "role": "product"
+        },
+        {
+          "hex": "#000000",
+          "role": "product"
+        }
+      ],
+      "comments_visible": null,
+      "date_visible": null,
+      "id": "VIS-29",
+      "image": "tzm.jpg",
+      "image_type": "product_asset",
+      "label_legible": true,
+      "layout_pattern": "Tub left, two black gift T-shirts right, plus marker",
+      "likes_visible": null,
+      "logo_presence": "large faded brand mark in background",
+      "mood": "bold promotional bundle",
+      "people_in_asset": false,
+      "people_presence": false,
+      "photo_or_graphic": "graphic",
+      "post_type": null,
+      "product_presence": "Just Whey 1 kg tub plus two black T-shirts",
+      "promo_or_gift_items": true,
+      "ref": "AS-014",
+      "status": "ASSUMPTION",
+      "text_on_image": false,
+      "text_style": null,
+      "transparent_or_plain_background": false
+    }
+  ]
+}

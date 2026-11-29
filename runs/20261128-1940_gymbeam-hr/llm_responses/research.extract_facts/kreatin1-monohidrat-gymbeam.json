@@ -1,0 +1,150 @@
+{
+  "facts": [
+    {
+      "attribute": "name",
+      "value": "100% Mikronizirani kreatin monohidrat",
+      "unit": null,
+      "quote": "100 % Mikronizirani kreatin monohidrat od GymBeam"
+    },
+    {
+      "attribute": "category",
+      "value": "kreatin monohidrat, dodatak prehrani",
+      "unit": null,
+      "quote": "100% Kreatin monohidrat učinkovit je dodatak za povećanje fizičke izvedbe."
+    },
+    {
+      "attribute": "composition",
+      "value": "čisti kreatin, bez punila i nepotrebnih primjesa",
+      "unit": null,
+      "quote": "samo čisti kreatin, bez punila i\nnepotrebnih primjesa"
+    },
+    {
+      "attribute": "origin",
+      "value": "proizvedeno u Njemačkoj",
+      "unit": null,
+      "quote": "Proizvedeno u Njemačkoj"
+    },
+    {
+      "attribute": "manufacturer",
+      "value": "vlastiti njemački pogon u blizini Düsseldorfa",
+      "unit": null,
+      "quote": "Proizvodimo u vlastitom njemačkom pogonu u blizini\nDüsseldorfa"
+    },
+    {
+      "attribute": "certification",
+      "value": "IFS, ISO, HACCP",
+      "unit": null,
+      "quote": "IFS · ISO · HACCP"
+    },
+    {
+      "attribute": "certification",
+      "value": "uvršten na Cologne List®",
+      "unit": null,
+      "quote": "Proizvod je uvršten na Cologne List®"
+    },
+    {
+      "attribute": "testing",
+      "value": "laboratorijski testirano metodom HPLC",
+      "unit": null,
+      "quote": "Laboratorijski testirano metodom HPLC"
+    },
+    {
+      "attribute": "testing",
+      "value": "svaka serija neovisno testirana u akreditiranim njemačkim laboratorijima na aktivnu tvar, teške metale i mikrobiologiju",
+      "unit": null,
+      "quote": "Svaku seriju neovisno testiramo u akreditiranim\nnjemačkim laboratorijima na sadržaj aktivne tvari, teške metale i\nmikrobiologiju"
+    },
+    {
+      "attribute": "diet",
+      "value": "pogodno za vegane",
+      "unit": null,
+      "quote": "Pogodno\nza vegane"
+    },
+    {
+      "attribute": "diet",
+      "value": "kreatin nije životinjskog podrijetla",
+      "unit": null,
+      "quote": "Kreatin nije životinjskog podrijetla"
+    },
+    {
+      "attribute": "form",
+      "value": "mikronizirani 200 mesh",
+      "unit": null,
+      "quote": "Mikronizirani 200 mesh"
+    },
+    {
+      "attribute": "form",
+      "value": "min. 70 % prolazi kroz sito 200 mesh",
+      "unit": null,
+      "quote": "(min. 70 % prolazi kroz sito 200 mesh)"
+    },
+    {
+      "attribute": "form",
+      "value": "prah",
+      "unit": null,
+      "quote": "prah"
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "1 mjerica (5 g) u 250–300 ml vode, soka ili proteinskog napitka",
+      "unit": null,
+      "quote": "Pomiješajte 1 mjericu (5 g) u 250–300 ml vode, soka ili\nproteinskog napitka."
+    },
+    {
+      "attribute": "usage_on_label",
+      "value": "3 g dnevno kao osnova, 5 g dnevno prema novijim studijama",
+      "unit": null,
+      "quote": "3 g dnevno kao\nosnove, 5 g dnevno prema novijim studijama"
+    },
+    {
+      "attribute": "price",
+      "value": "0,11 € po dnevnoj dozi",
+      "unit": null,
+      "quote": "0,11 €"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "povećanje fizičke izvedbe pri 3 g dnevno (EFSA)",
+      "unit": null,
+      "quote": "pri 3 g dnevno kreatin\npovećava fizičku izvedbu tijekom ponavljanih kratkih\nintenzivnih intervala."
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "savršena topljivost, bez grudica i taloga",
+      "unit": null,
+      "quote": "Savršena topljivost"
+    },
+    {
+      "attribute": "marketing_statement",
+      "value": "zalihe fosfokreatina +20–40 %",
+      "unit": null,
+      "quote": "povećat ćete zalihe fosfokreatina u mišićima za 20–40 %"
+    },
+    {
+      "attribute": "brand_claim",
+      "value": "najbolji omjer cijene i kvalitete",
+      "unit": null,
+      "quote": "Najbolji omjer cijene i kvalitete."
+    },
+    {
+      "attribute": "brand_claim",
+      "value": "više od 500 recenziranih studija o monohidratu",
+      "unit": null,
+      "quote": "iza njega stoji više od 500 recenziranih studija"
+    },
+    {
+      "attribute": "brand_positioning",
+      "value": "za početnike i napredne",
+      "unit": null,
+      "quote": "početnici i napredni, najbolji omjer cijene i učinka"
+    }
+  ],
+  "gaps": [
+    "nema podatka o veličini pakiranja",
+    "nema broja doza u pakiranju",
+    "nema navedenih okusa (spominju se samo aromatizirane verzije)",
+    "nema proteina ni BCAA po dozi",
+    "nema ocjene, broja recenzija, popusta, promocije ni zalihe",
+    "nema podatka o distributeru"
+  ]
+}
