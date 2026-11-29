@@ -12,11 +12,6 @@
       "post": "P3"
     },
     {
-      "diff": "05_posts/P3/slides.edits.diff",
-      "kind": "rerender",
-      "post": "P3"
-    },
-    {
       "diff": "05_posts/P2/slides.edits.diff",
       "kind": "rerender",
       "post": "P2"
@@ -30,13 +25,18 @@
       "post": "P2"
     },
     {
-      "diff": "05_posts/P3/caption.edits.diff",
-      "post": "P3"
-    },
-    {
       "diff": "05_posts/P1/slides.edits.diff",
       "kind": "slides",
       "post": "P1"
+    },
+    {
+      "diff": "05_posts/P3/slides.edits.diff",
+      "kind": "rerender",
+      "post": "P3"
+    },
+    {
+      "diff": "05_posts/P3/caption.edits.diff",
+      "post": "P3"
     }
   ],
   "posts": [
@@ -508,7 +508,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 384 chars (re-checked on the caption edited at Gate B)",
+          "message": "caption 394 chars (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "blocker",
           "target": "copy"
@@ -516,7 +516,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 384 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
+          "message": "caption 394 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "major",
           "target": "copy"
@@ -672,14 +672,14 @@
           "passed": true,
           "severity": "minor",
           "superseded": [
-            "caption.body[1]: 'Objedinjuje tri izvora bjelančevina sirutke' → 'Just Whey objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača.' (The sentence has no stated subject. The previous sentence's subject is 'mjerica', so this reads as 'the scoop combines three sources'. The masculine 'Proizveden je' in body[2] is also left without a clear antecedent.)"
+            "caption.body[2]: 'Proizveden je u Njemačkoj' → 'Just Whey proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱' (There is no masculine noun in the caption for \"Proizveden\" to refer to. The last subject before it is the feminine \"mjerica\" in body[0], and body[1] also has no stated subject. Grammatically it reads as if the scoop was made in Germany.)"
           ],
           "target": "copy"
         },
         {
           "check": "QA-AST-03",
           "details": [],
-          "message": "The GymBeam / JUST WHEY pack is fully visible inside the white circle in all four scenes, and the name is clearly readable. The jar shows the Chocolate Milkshake flavour, but the copy never names a flavour, so this is fine.",
+          "message": "\"GymBeam JUST WHEY\" is clearly readable in all four scenes. The pack sits whole inside the circle and no text covers it. It is the Chocolate Milkshake pack, but no flavour is named in the copy, so this is fine.",
           "passed": true,
           "severity": "blocker",
           "target": "layout"
@@ -687,7 +687,7 @@
         {
           "check": "QA-CRE-01",
           "details": [],
-          "message": "rubric {'goal_fit': 4, 'brand_fit': 3, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.7 — Every claim is backed by F-064 to F-077, and there is no price, promo or health-effect language. The structure works for purchase interest: question, one hard number (22 g), formula and no fillers, then the CTA. Mobile type is large and has strong contrast. The orange accent keyword and the chips are clear.\n\nWeaknesses:\n- The hook asks what fits in a scoop, but the visuals never show a scoop or powder. Scenes 1–3 reuse the same static pack render (AS-010), so the reveal the concept promises never happens and the frames feel near-identical.\n- Scene 2 has a large dead black gap between the sub line and the product circle.\n\nClosest reference: 11.jpg (product-focused reel with a bold uppercase white caption and an orange-accent keyword, 'APSOLUTNO NIŠTA,'). The headline treatment and orange accent match it well. The biggest difference is that the GymBeam feed is filmed, real-scene footage with products on a kitchen table and a casual tone. This post is a flat black template with a cut-out render in a circle, so it reads more like an ad than native GymBeam HR content.",
+          "message": "rubric {'goal_fit': 4, 'brand_fit': 3, 'hook': 3, 'clarity': 4, 'readability': 5, 'coherence': 4} mean 3.8 — Clear, compliant fact sequence (question → 22 g → blend/no fillers → CTA). Large bold uppercase type with orange accents reads well on mobile. However, the same packshot-in-circle appears in all four scenes. The 'scoop' promised by the hook is never shown, so the reel looks like four static cards rather than a fast product reel. Closest reference: 11.jpg (product on a counter with a bold white/orange uppercase caption overlay 'APSOLUTNO NIŠTA'). Biggest difference: the feed shows real products in real settings with native-video energy, while this post is a flat black/orange template with an isolated render. The orange/black palette and the caption tone ('link u opisu profila', emoji) do match the brand.",
           "passed": false,
           "severity": "major",
           "target": "copy"
@@ -700,18 +700,18 @@
         "coherence": 4,
         "goal_fit": 4,
         "hook": 3,
-        "notes": "Every claim is backed by F-064 to F-077, and there is no price, promo or health-effect language. The structure works for purchase interest: question, one hard number (22 g), formula and no fillers, then the CTA. Mobile type is large and has strong contrast. The orange accent keyword and the chips are clear.\n\nWeaknesses:\n- The hook asks what fits in a scoop, but the visuals never show a scoop or powder. Scenes 1–3 reuse the same static pack render (AS-010), so the reveal the concept promises never happens and the frames feel near-identical.\n- Scene 2 has a large dead black gap between the sub line and the product circle.\n\nClosest reference: 11.jpg (product-focused reel with a bold uppercase white caption and an orange-accent keyword, 'APSOLUTNO NIŠTA,'). The headline treatment and orange accent match it well. The biggest difference is that the GymBeam feed is filmed, real-scene footage with products on a kitchen table and a casual tone. This post is a flat black template with a cut-out render in a circle, so it reads more like an ad than native GymBeam HR content.",
-        "readability": 4
+        "notes": "Clear, compliant fact sequence (question → 22 g → blend/no fillers → CTA). Large bold uppercase type with orange accents reads well on mobile. However, the same packshot-in-circle appears in all four scenes. The 'scoop' promised by the hook is never shown, so the reel looks like four static cards rather than a fast product reel. Closest reference: 11.jpg (product on a counter with a bold white/orange uppercase caption overlay 'APSOLUTNO NIŠTA'). Biggest difference: the feed shows real products in real settings with native-video energy, while this post is a flat black/orange template with an isolated render. The orange/black palette and the caption tone ('link u opisu profila', emoji) do match the brand.",
+        "readability": 5
       },
-      "rubric_mean": 3.6666666666666665,
+      "rubric_mean": 3.8333333333333335,
       "status": "passed_with_majors",
-      "top_improvement": "Replace the static pack render in scenes 1–3 with a real product shot that pays off the hook: a 30 g scoop of powder lifted out of or beside the Just Whey jar, filmed on a table without people. That would deliver the 'što stane u mjericu' reveal and bring the look closer to the feed's real-footage style."
+      "top_improvement": "Show the scoop itself. Change the visual between scenes, e.g. a 30 g scoop of powder or a scoop coming out of the tub, instead of reusing the same AS-010 packshot four times. This would answer the hook visually and give the reel the movement and real-product feel of GymBeam's feed."
     }
   ],
   "run": {
-    "api_seconds": 1381.332,
-    "cost_usd": 7.1985808,
-    "llm_calls": 33,
+    "api_seconds": 1405.064,
+    "cost_usd": 7.4201718,
+    "llm_calls": 34,
     "models": [
       "claude-opus-5-5"
     ]

@@ -510,3 +510,25 @@ Architecture Decision Records in short form. Each decision states context, the c
   - After the cover alone, the AI hook score stayed 3 and the mean read 3.8.
   - With the question cards, the hook score is 4 and P1 passes with no finding at all: 4 on all six criteria, mean 4.0. Before, it passed with one language major.
   - The reviewer's next idea is a visual one: show each card's own proof (the badge on the pack) instead of the same packshot four times.
+
+### D54 — Last mile for a link-only reader: the delivery page, the README, the reel's fact scene
+- **Status:** Accepted (2026-11-29)
+- **Context:**
+  - The submission is now a repository link (D53), so a reviewer may only browse GitHub.
+  - GitHub shows `index.html` as code, and the README showed only each post's cover.
+  - The delivery page was 14,657 px long, 8,100 px of it the recipe's history.
+  - The AI review of P3 named a dead black band in the reel's fact scene.
+- **Decision:**
+  - **Delivery page:** the before/after history folds into a closed section, and its images load only when it opens. The page is now 6,755 px.
+  - **Overview image:** every delivery gains `pregled_objava.jpg`, every slide and reel scene with one row per post. It takes the reel frames from the same ffmpeg step as the review, so it also works in a fresh clone.
+  - **README:** shows that image, the CI badge and direct links to the post folders and the reel.
+  - **Link check:** `tools/check.py` checks that every relative Markdown link resolves (104 files, none broken).
+  - **A CLI bug found on the way:** `recipe deliver` crashed in its last message for a run outside the repository. Messages now show such paths as they are. The e2e test runs `status` and `deliver` on its temporary run, and it fails without the fix.
+  - **Reel template:** an unnumbered fact scene centres its text in its box. The stage does not move, so there is no new overlap risk.
+  - **P3 at Gate B:**
+    - re-rendered with the new template, with one AI re-review;
+    - its origin sentence now names its subject („Just Whey proizveden je u Njemačkoj…“), closing a language note.
+- **Effect:**
+  - P3 moved from 3.67 to 3.83, because readability rose from 4 to 5.
+  - Its one major stays: brand fit and hook are 3, because the reel never shows a scoop and repeats one packshot. No official photo or video of a scoop exists, and the recipe does not generate product images.
+  - P1 (4.0) and P2 (4.5) have no finding.

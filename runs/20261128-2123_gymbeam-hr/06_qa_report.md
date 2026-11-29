@@ -6,7 +6,7 @@ _Generated 2026-11-28T21:41:35+01:00_
 |---|---|---|---|---|---|
 | P1 | passed | 1 | edited at Gate B | 4.0 | 0 / 0 / 0 |
 | P2 | passed | 0 | edited at Gate B | 4.5 | 0 / 0 / 0 |
-| P3 | passed_with_majors | 0 | edited at Gate B | 3.7 | 0 / 1 / 0 |
+| P3 | passed_with_majors | 0 | edited at Gate B | 3.8 | 0 / 1 / 0 |
 
 ## P1 — Što znači „provjereno“? 100% Kreatin – GymBeam
 
@@ -78,8 +78,8 @@ _Generated 2026-11-28T21:41:35+01:00_
 | QA-FMT-01 | blocker | ✅ | reel 1080×1920 (re-checked on the caption edited at Gate B) |
 | QA-FMT-02 | blocker | ✅ | h264 yuv420p 30/1 audio=True 14.4s (re-checked on the caption edited at Gate B) |
 | QA-FMT-01 | blocker | ✅ | cover (1080, 1920) (re-checked on the caption edited at Gate B) |
-| QA-FMT-03 | blocker | ✅ | caption 384 chars (re-checked on the caption edited at Gate B) |
-| QA-FMT-03 | major | ✅ | caption 384 chars (brand maximum 450) (re-checked on the caption edited at Gate B) |
+| QA-FMT-03 | blocker | ✅ | caption 394 chars (re-checked on the caption edited at Gate B) |
+| QA-FMT-03 | major | ✅ | caption 394 chars (brand maximum 450) (re-checked on the caption edited at Gate B) |
 | QA-FMT-03 | major | ✅ | hook 41 chars (re-checked on the caption edited at Gate B) |
 | QA-FMT-04 | blocker | ✅ | 4 hashtags (platform max 5) (re-checked on the caption edited at Gate B) |
 | QA-FMT-04 | major | ✅ | range 2–5, missing always-tags: none (re-checked on the caption edited at Gate B) |
@@ -99,31 +99,25 @@ _Generated 2026-11-28T21:41:35+01:00_
 | QA-TRU-05 | major | ✅ | other claim issues |
 | QA-LNG-03 | major | ✅ | proofreading |
 | QA-LNG-03 | minor | ✅ | proofreading (minor) — 1 caption finding(s) settled by the Gate B caption edit (diff) |
-| QA-AST-03 | blocker | ✅ | The GymBeam / JUST WHEY pack is fully visible inside the white circle in all four scenes, and the name is clearly readable. The jar shows the Chocolate Milkshake flavour, but the copy never names a flavour, so this is fine. |
-| QA-CRE-01 | major | ❌ | rubric {'goal_fit': 4, 'brand_fit': 3, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.7 — Every claim is backed by F-064 to F-077, and there is no price, promo or health-effect language. The structure works for purchase interest: question, one hard number (22 g), formula and no fillers, then the CTA. Mobile type is large and has strong contrast. The orange accent keyword and the chips are clear.
+| QA-AST-03 | blocker | ✅ | "GymBeam JUST WHEY" is clearly readable in all four scenes. The pack sits whole inside the circle and no text covers it. It is the Chocolate Milkshake pack, but no flavour is named in the copy, so this is fine. |
+| QA-CRE-01 | major | ❌ | rubric {'goal_fit': 4, 'brand_fit': 3, 'hook': 3, 'clarity': 4, 'readability': 5, 'coherence': 4} mean 3.8 — Clear, compliant fact sequence (question → 22 g → blend/no fillers → CTA). Large bold uppercase type with orange accents reads well on mobile. However, the same packshot-in-circle appears in all four scenes. The 'scoop' promised by the hook is never shown, so the reel looks like four static cards rather than a fast product reel. Closest reference: 11.jpg (product on a counter with a bold white/orange uppercase caption overlay 'APSOLUTNO NIŠTA'). Biggest difference: the feed shows real products in real settings with native-video energy, while this post is a flat black/orange template with an isolated render. The orange/black palette and the caption tone ('link u opisu profila', emoji) do match the brand. |
 
-Weaknesses:
-- The hook asks what fits in a scoop, but the visuals never show a scoop or powder. Scenes 1–3 reuse the same static pack render (AS-010), so the reveal the concept promises never happens and the frames feel near-identical.
-- Scene 2 has a large dead black gap between the sub line and the product circle.
-
-Closest reference: 11.jpg (product-focused reel with a bold uppercase white caption and an orange-accent keyword, 'APSOLUTNO NIŠTA,'). The headline treatment and orange accent match it well. The biggest difference is that the GymBeam feed is filmed, real-scene footage with products on a kitchen table and a casual tone. This post is a flat black template with a cut-out render in a circle, so it reads more like an ad than native GymBeam HR content. |
-
-**Reviewer's top improvement:** Replace the static pack render in scenes 1–3 with a real product shot that pays off the hook: a 30 g scoop of powder lifted out of or beside the Just Whey jar, filmed on a table without people. That would deliver the 'što stane u mjericu' reveal and bring the look closer to the feed's real-footage style.
+**Reviewer's top improvement:** Show the scoop itself. Change the visual between scenes, e.g. a 30 g scoop of powder or a scoop coming out of the tub, instead of reusing the same AS-010 packshot four times. This would answer the hook visually and give the reel the movement and real-product feel of GymBeam's feed.
 
 ## Gate B edits (human)
 
 - P2: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
 - P3: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
-- P3: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
 - P2: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
 - P1: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P1/caption.edits.diff`)
 - P2: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P2/caption.edits.diff`)
-- P3: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P3/caption.edits.diff`)
 - P1: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
+- P3: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
+- P3: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P3/caption.edits.diff`)
 
 Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, QA-BRD-01, QA-BRD-03, QA-AST-04.
 
 ## Run
 
-- LLM calls: 33 · Σ API time: 1381 s · API-equivalent cost estimate: $7.20
+- LLM calls: 34 · Σ API time: 1405 s · API-equivalent cost estimate: $7.42
 - Models: claude-opus-5-5

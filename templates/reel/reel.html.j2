@@ -66,7 +66,7 @@ html, body { background: var(--primary); }   /* never a white frame between or b
     <div class="safe">
       {% if sc.s.label %}<div class="hl r-label txt" style="top: 20px; animation: slideL .45s ease-out {{ t0 + 0.1 }}s both;">{{ sc.s.label }}</div>{% endif %}
       {% if img %}
-      <div class="hl" style="top: {{ 250 if sc.s.label else 100 }}px; height: {{ 440 if sc.s.label else 560 }}px; display: flex; flex-direction: column; gap: 26px;">{# sub follows the headline, no fixed gap #}
+      <div class="hl" style="top: {{ 250 if sc.s.label else 100 }}px; height: {{ 440 if sc.s.label else 560 }}px; display: flex; flex-direction: column; gap: 26px; justify-content: {{ 'flex-start' if sc.s.label else 'center' }};">{# sub follows the headline, no fixed gap; an unnumbered fact centres in its box, so a short text does not leave one dead band above the stage (AI review, D53) #}
         <div class="h-l up txt fit fg" data-min="50" style="max-height: {{ 290 if sc.s.label else 420 }}px; font-size: 96px;">{{ sc.s.headline | words(t0) }}</div>
         {% if sc.s.sub %}<div class="body txt fit fg2" data-min="28" style="max-height: 120px; font-size: 46px; animation: up .5s ease-out {{ t0 + 0.45 }}s both;">{{ sc.s.sub }}</div>{% endif %}
       </div>

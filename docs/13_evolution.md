@@ -169,7 +169,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 
 Fixes (D53): brand settings moved to the brief (the replay proves the AI input is unchanged); every review and score labelled as AI; the unattended runs' QA reports added; the repository link replaces the ZIP; an authorship line. At Gate B the author turned P1 into a buyer's checklist. The cover is „4 provjere prije kupnje kreatina“, and each card is a buyer's question answered with ✓ in the page's words. P1 now passes with no finding: 4.0, hook 3 → 4. |
 | Last refinements | Each caption opens in the brand's rhythm („Nije samo kreatin. Provjeren kreatin.“). Fact extraction now catches the explaining sentences the author had added by hand: 5 of 5 in a research-only test run (D50). |
-| Delivered | Carousel 4.0, image 4.5 (no finding), reel 3.7, no blocker. Re-reviews moved the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
+| Delivered | Carousel 4.0 and image 4.5 with no finding; reel 3.8 with one major (the rubric below 4.0: brand fit and hook stay at 3 because the reel never shows a scoop and repeats one packshot, and no official photo or video of a scoop exists). No blocker. Re-reviews move the rubric by ±0.2, so iteration stopped by decision, not at a perfect score. |
 
 ![The delivered posts](evolution/final3_posts.jpg)
 

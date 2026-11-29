@@ -1,15 +1,19 @@
 --- P3 slides (AI)
 +++ P3 slides (edited at Gate B)
-@@ -1,12 +1,12 @@
+@@ -1,16 +1,16 @@
  {
 -  "alt_text": "Reel u 4 scene, pakiranje Just Whey u krugu. Natpisi: „Just Whey: mjerica od 30 g“, „Najmanje 22 g bjelančevina“, „Bez punila i zgušnjivača“ s čipovima WPC, WPI, WPH, „Saznajte više“.",
 +  "alt_text": "Reel u 4 scene, pakiranje Just Whey u krugu. Natpisi: „Što stane u mjericu od 30 g?“, „Najmanje 22 g bjelančevina“, „Bez punila i zgušnjivača“ s čipovima WPC, WPI, WPH, „Saznajte više“.",
-   "note": "Change only the text values. Templates, the order and the number of slides stay as they are.",
+   "note": "Change only the text values and each slide's refs (fact IDs behind its text). Templates, the order and the number of slides stay as they are.",
    "post": "P3",
    "slides": [
      {
 -      "headline": "Just Whey: *mjerica od 30 g*",
 +      "headline": "Što stane u *mjericu od 30 g*?",
+       "refs": [
+         "F-037",
+         "F-067"
+       ],
        "slide": 1,
 -      "sub": "Evo što sadrži",
 +      "sub": "Just Whey",

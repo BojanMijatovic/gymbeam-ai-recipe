@@ -57,7 +57,7 @@ Koji okus prvi isprobavate? Napišite broj okusa u komentarima! 👇
 - **Format:** reel · **Cilj (goal):** purchase_interest · **KPI:** Link-in-bio taps / profile visits from the reel (secondary: reel shares)
 - **Why this post:** Reels are the brand's main format (9 of its 12 own posts, A-010). This one asks what fits in a 30 g scoop and answers with label facts: at least 22 g of protein; concentrate, isolate and hydrolysate; no fillers or thickeners (A-026). It closes on the brand's usual link-in-bio call to action (A-023), with no prices or promotions.
 - **Files:** reel.mp4, cover.png, caption.txt
-- **QA:** passed_with_majors, rubric mean 3.7
+- **QA:** passed_with_majors, rubric mean 3.8
 - **Alt text:** Reel u 4 scene, pakiranje Just Whey u krugu. Natpisi: „Što stane u mjericu od 30 g?“, „Najmanje 22 g bjelančevina“, „Bez punila i zgušnjivača“ s čipovima WPC, WPI, WPH, „Saznajte više“.
 - **Predloženi termin:** dan 1, 18:00 (5 od 9 reelova brenda u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 - **Audio:** designed for sound-off viewing (all information is on screen); add in-app music when publishing — music licensing is out of scope.
@@ -67,7 +67,7 @@ Jedna mjerica. Tri sirutke. Bez punila. 🥄
 
 Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.
 Just Whey objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača.
-Proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱
+Just Whey proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱
 
 Saznajte više na linku u opisu profila! 🛒
 
