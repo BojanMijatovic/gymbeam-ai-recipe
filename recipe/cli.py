@@ -198,11 +198,30 @@ def web_app(
     # An open run page keeps its event stream open, and Python 3.12's Server.wait_closed() waits for every connection:
     # Ctrl+C never stopped the server. Now the streams end when it stops (app.state.stopping), and after 2 s any other
     # open request is cancelled. A job runs on in its own process group; a restarted server adopts it (app.pid).
+    import signal
+    import time
+    from types import FrameType
+
+    class Server(uvicorn.Server):
+        """One Ctrl+C arrives twice under `uv run` (from the terminal and forwarded by uv). uvicorn reads a second
+        SIGINT as "force quit" and skips waiting for the open requests, which then log tracebacks. A second SIGINT
+        within a second is the same keypress; a deliberate second Ctrl+C still forces the exit."""
+        first_sigint = 0.0
+
+        def handle_exit(self, sig: int, frame: FrameType | None) -> None:
+            if sig == signal.SIGINT and self.should_exit and time.monotonic() - self.first_sigint < 1.0:
+                return
+            if sig == signal.SIGINT and not self.should_exit:
+                self.first_sigint = time.monotonic()
+            super().handle_exit(sig, frame)
+
     api = create_app()
-    server = uvicorn.Server(uvicorn.Config(api, host="127.0.0.1", port=port, log_level="warning",
-                                           timeout_graceful_shutdown=2))
+    server = Server(uvicorn.Config(api, host="127.0.0.1", port=port, log_level="warning", timeout_graceful_shutdown=2))
     api.state.stopping = lambda: server.should_exit
-    server.run()
+    try:
+        server.run()
+    except KeyboardInterrupt:  # Ctrl+C reaches uv and the app, and uvicorn re-raises it after a clean shutdown
+        raise typer.Exit(130) from None
     if not server.started:
         raise typer.Exit(3)  # as uvicorn.run: the server did not start
 

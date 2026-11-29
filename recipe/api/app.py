@@ -25,6 +25,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from recipe import gates, pipeline
 from recipe.api import competitors, docs, insights, projects, reuse, views
@@ -102,6 +103,8 @@ def create_app() -> FastAPI:
     app = FastAPI(title="AI recept — GymBeam HR", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
     app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_methods=["*"], allow_headers=["*"])
+    # Only requests to this machine by name: a page that rebinds its own domain to 127.0.0.1 is refused (400).
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=["127.0.0.1", "localhost"])
     jobs = Jobs(views.RUNS_DIR)  # also adopts jobs a previous server started that are still working
 
     def run_dir(run_id: str) -> Path:
@@ -142,6 +145,8 @@ def create_app() -> FastAPI:
         except (gates.GateError, HTTPException, OSError) as exc:  # the run waits at Gate A; the log says why
             with (d / "app.log").open("a", encoding="utf-8") as log:
                 log.write(f"✗ demo autopilot at Gate A: {exc}\n")
+
+    start_lock = threading.Lock()  # two requests at once must not both pass the busy check
 
     def idle(d: Path) -> None:
         if jobs.running(d.name):
@@ -189,14 +194,15 @@ def create_app() -> FastAPI:
             raise HTTPException(404, f"Projekt {body.brand} nema brif")
         if body.demo and body.brand != "gymbeam-hr":
             raise HTTPException(400, "Demo ponavlja samo isporučeno pokretanje GymBeama")
-        active = jobs.active_id()
-        if active:
-            raise HTTPException(409, f"Već radi drugo pokretanje: {active}")
-        ctx = pipeline.new_run(brief, load_settings(provider_override="stub" if body.demo else None),
-                               auto_approve=body.mode == "auto")
-        write_json_atomic(ctx.run_dir / views.APP_FILE,
-                          {"mode": body.mode, "demo": body.demo, "brand": body.brand, "model": body.model})
-        continue_run(ctx.run_dir)
+        with start_lock:
+            active = jobs.active_id()
+            if active:
+                raise HTTPException(409, f"Već radi drugo pokretanje: {active}")
+            ctx = pipeline.new_run(brief, load_settings(provider_override="stub" if body.demo else None),
+                                   auto_approve=body.mode == "auto")
+            write_json_atomic(ctx.run_dir / views.APP_FILE,
+                              {"mode": body.mode, "demo": body.demo, "brand": body.brand, "model": body.model})
+            continue_run(ctx.run_dir)
         return status(ctx.run_dir)
 
     @app.get("/api/runs/{run_id}")

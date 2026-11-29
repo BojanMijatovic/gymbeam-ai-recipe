@@ -18,7 +18,7 @@ PHASE_LABELS = {"brief": "Brif", "research": "Istraživanje", "analysis": "Anali
 TASK_LABELS = {"research.extract_facts": "Činjenice sa stranice proizvoda", "analysis.visual": "Čitanje Instagram objava",
                "analysis.synthesis": "Analiza brenda", "plan.generate": "Plan triju objava",
                "production.copy": "Tekst i raspored objave", "qa.review": "AI pregled objave"}
-RUN_ID = re.compile(r"^\d{8}-\d{4}_[a-z0-9-]+$")
+RUN_ID = re.compile(r"^\d{8}-\d{4}_[a-z0-9-]+\Z")  # \Z: no trailing newline
 APP_FILE = "app.json"  # the mode the app started the run in
 
 
@@ -39,7 +39,10 @@ def run_dir_of(run_id: str) -> Path:
 
 def file_in_run(run_dir: Path, rel: str) -> Path:
     """A file inside the run folder; anything that resolves outside it (`..`, links) is not found."""
-    path = (run_dir / rel).resolve()
+    try:
+        path = (run_dir / rel).resolve()
+    except ValueError:  # e.g. an embedded null byte
+        raise NotFound(rel) from None
     if not path.is_relative_to(run_dir.resolve()) or not path.is_file():
         raise NotFound(rel)
     return path
@@ -234,5 +237,7 @@ def posts(run_dir: Path) -> dict[str, Any]:
             "reference": reference_image(run_dir, review),
         })
     grid = run_dir / "inputs" / "instagram" / "00_grid.jpg"  # W5: the brand's profile grid, as a person captured it
+    brief = run_dir / "01_brief.json"
     return {"posts": out, "delivered": (run_dir / "delivery" / "index.html").is_file(), "schedule": schedule(run_dir),
+            "handle": read(brief).get("instagram_handle") if brief.is_file() else None,
             "grid": url(run_dir, "inputs/instagram/00_grid.jpg") if grid.is_file() else None}

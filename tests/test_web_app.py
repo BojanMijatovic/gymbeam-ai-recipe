@@ -123,7 +123,7 @@ def test_the_app_runs_the_demo_through_both_gates_to_the_delivery(tmp_path, monk
 
     monkeypatch.setattr(pipeline, "RUNS_DIR", tmp_path)
     monkeypatch.setattr(views, "RUNS_DIR", tmp_path)
-    client = TestClient(create_app())
+    client = TestClient(create_app(), base_url="http://127.0.0.1")
 
     run_id = client.post("/api/runs", json={"brand": "gymbeam-hr", "mode": "gates", "demo": True}).json()["id"]
     assert client.post("/api/runs", json={"brand": "gymbeam-hr", "demo": True}).status_code == 409  # one at a time
@@ -305,7 +305,7 @@ def test_the_app_changes_only_runs_it_started_and_only_at_their_step(tmp_path, m
     delivered = _run_folder(tmp_path, "20261129-1000_gymbeam-hr", app={"mode": "gates", "demo": False},
                             done=(*up_to_plan, "production", "qa"), delivered=True)
     before = (terminal / "manifest.json").read_bytes()
-    client = TestClient(create_app())
+    client = TestClient(create_app(), base_url="http://127.0.0.1")
 
     status = client.get(f"/api/runs/{terminal.name}").json()
     assert status["step"] == "gate_a" and status["read_only"] is True
@@ -338,7 +338,8 @@ def test_the_submitted_zip_shows_the_delivered_posts_from_delivery(tmp_path):
             assert (shipped / link.split("/files/", 1)[1]).is_file(), link
 
 
-def test_ctrl_c_stops_the_app_while_a_run_page_is_open():
+@pytest.mark.parametrize("deliveries", [1, 2])  # under `uv run`, one Ctrl+C arrives twice (terminal and uv)
+def test_ctrl_c_stops_the_app_while_a_run_page_is_open(deliveries):
     """A run page keeps its event stream open, and Python 3.12's Server.wait_closed() waits for every connection: without
     a shutdown limit, Ctrl+C (even twice) never stopped the server. Now the stream ends when the server stops; a job is
     not affected (its own process group, adopted on restart)."""
@@ -368,7 +369,8 @@ def test_ctrl_c_stops_the_app_while_a_run_page_is_open():
             lines = events.iter_lines()  # held, so the connection stays open, as a browser's EventSource keeps it
             assert next(lines).startswith("data: ")
             started = time.monotonic()
-            proc.send_signal(signal.SIGINT)
+            for _ in range(deliveries):
+                proc.send_signal(signal.SIGINT)
             out, _ = proc.communicate(timeout=10)  # TimeoutExpired: the server never stops
         assert time.monotonic() - started < 6
         assert "Traceback" not in out  # the stream ended; nothing had to be cancelled

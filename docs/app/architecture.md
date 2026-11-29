@@ -20,7 +20,7 @@ The app is a thin layer over the recipe: it adds no step to the pipeline. The en
 | UI | Next.js (App Router, static export, Turbopack) | 16.4.6 |
 | | React · TypeScript | 19.3.0 · 5.9.3 |
 | | Tailwind CSS · shadcn/ui (Radix, style radix-nova) · lucide-react · sonner | 4.3.3 · 4.23.1 · 1.84.0 · 2.0.8 |
-| Build | pnpm (pinned in `web/package.json`) · Node.js | 10.33.2 · 20.9+ |
+| Build | pnpm (pinned in `web/package.json`) · Node.js | 10.33.2 · 22+ (a locked dependency requires it) |
 | Tests | pytest · Playwright (Chromium) | 9.2 · 1.65.2 |
 
 ## Server: `recipe/api/`
@@ -64,7 +64,7 @@ The OpenAPI description is at `/api/docs`.
 
 ## Security
 
-Local only (127.0.0.1). Real AI never starts on one click: the start screen checks the shop and the evidence, then asks. The shop check uses the recipe's User-Agent, respects robots.txt and never works around a refusal (HTTP 403). Run IDs must match the recipe's pattern and exist under `runs/`; a file is served only if it resolves inside its run folder; the docs tab serves `docs/app` only. The browser never sees a secret. CORS allows `localhost:3000` for development only.
+Local only (127.0.0.1), and a request must name this machine (127.0.0.1 or localhost), so a page that rebinds its own domain to 127.0.0.1 is refused (DNS rebinding). Only the app's own runs change: a run started from the terminal is shown read-only, and a gate action works only at its step (409 otherwise). Real AI never starts on one click: the start screen checks the shop and the evidence, then asks. The shop check uses the recipe's User-Agent, respects robots.txt and never works around a refusal (HTTP 403). Run IDs must match the recipe's pattern and exist under `runs/`; a file is served only if it resolves inside its run folder (a null byte or a trailing newline is not found); the docs tab serves `docs/app` only. The browser never sees a secret. CORS allows `localhost:3000` for development only.
 
 ## Tests and CI
 

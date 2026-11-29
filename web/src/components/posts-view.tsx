@@ -59,7 +59,8 @@ function CaptionEditor({ runId, post, editable, onSaved }: {
   );
 }
 
-function PostCard({ runId, post, n, editable, onSaved }: {
+function PostCard({ runId, post, n, editable, onSaved, handle }: {
+  handle?: string;
   runId: string;
   post: PostView;
   n: number;
@@ -70,7 +71,7 @@ function PostCard({ runId, post, n, editable, onSaved }: {
   const passed = (post.qa?.results.length ?? 0) - failed.length;
   return (
     <article className="grid items-start gap-6 rounded-2xl border border-border bg-paper p-5 lg:grid-cols-[300px_1fr]">
-      <PhoneFrame post={post} />
+      <PhoneFrame post={post} handle={handle} />
       <div className="flex flex-col gap-5">
         <div className="flex flex-col gap-1">
           <div className="flex items-center gap-2">
@@ -139,7 +140,8 @@ function PostCard({ runId, post, n, editable, onSaved }: {
 }
 
 /** Gate B: the finished posts with the checks and the AI review; a caption can be edited before the delivery. */
-export function PostsView({ runId, posts, status, onDone, onSaved }: {
+export function PostsView({ runId, posts, status, onDone, onSaved, handle }: {
+  handle?: string;
   runId: string;
   posts: PostView[];
   status: RunStatus;
@@ -171,7 +173,7 @@ export function PostsView({ runId, posts, status, onDone, onSaved }: {
         </p>
       </div>
       {posts.map((p, i) => (
-        <PostCard key={p.id} runId={runId} post={p} n={i + 1} editable={editable} onSaved={onSaved} />
+        <PostCard key={p.id} runId={runId} post={p} n={i + 1} editable={editable} onSaved={onSaved} handle={handle} />
       ))}
       {status.step === "gate_b" && status.read_only && (
         <p className="rounded-2xl bg-ink p-4 text-sm text-paper/80">

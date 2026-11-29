@@ -131,7 +131,8 @@ def unlink_internal_docs(stage: Path) -> None:
             md.write_text(new, encoding="utf-8")
 
 
-SCANNED = {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".env", ".j2", ".html", ".example", ""}
+SCANNED = {".py", ".md", ".yaml", ".yml", ".json", ".txt", ".toml", ".env", ".j2", ".html", ".example", ".ts", ".tsx",
+           ".css", ".sh", ".cfg", ".ini", ""}
 
 
 def secret_hits(files: Iterable[Path], root: Path) -> list[str]:

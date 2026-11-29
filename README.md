@@ -66,7 +66,7 @@ The app's own documentation (running it, the flow, the architecture, the AI, the
 | uv | Python 3.12 environment | `brew install uv` |
 | ffmpeg | Reel encoding | `brew install ffmpeg` |
 | Chromium (via Playwright) | Rendering HTML templates to PNG/frames | `uv run playwright install chromium` |
-| Node.js 20.9+ with pnpm (or npm) | Only for the web app: `recipe app` builds its UI once | `brew install node pnpm` |
+| Node.js 22+ with pnpm (or npm) | Only for the web app: `recipe app` builds its UI once | `brew install node pnpm` |
 
 Optional: smaller subscription plans can use a lighter model for the whole run: `--model sonnet`.
 

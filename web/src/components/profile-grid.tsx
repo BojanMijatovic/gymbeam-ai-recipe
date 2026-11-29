@@ -3,7 +3,7 @@ import { fileUrl, type PostView, type Slot } from "@/lib/api";
 
 /** W5 — the profile after publishing: the three new posts (outlined) above the brand's grid as a person captured it.
  * Published 3, 2, 1, so Objava 1 is first in the grid (the same order as the delivery's calendar). */
-export function ProfileGrid({ posts, grid, slots = [], handle = "gymbeamhr" }: {
+export function ProfileGrid({ posts, grid, slots = [], handle = "profil" }: {
   posts: PostView[];
   grid: string | null;
   slots?: Slot[];

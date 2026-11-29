@@ -7,7 +7,7 @@
 | uv (Python 3.12) | The recipe and the app's server | `brew install uv` |
 | ffmpeg | Encoding the reel | `brew install ffmpeg` |
 | Chromium for Playwright | Rendering the posts | `uv run playwright install chromium` |
-| Node.js 20.9+ with pnpm (or npm) | Building the UI, once | `brew install node pnpm` |
+| Node.js 22+ with pnpm (or npm) | Building the UI, once | `brew install node pnpm` |
 | Claude Code, logged in | Real AI runs only; the demo does not need it | <https://claude.com/claude-code> |
 
 ## Start
@@ -67,7 +67,7 @@ A static export has no rewrites, so in development the UI calls the API by its a
 | „ugniježđena sesija“ banner | The server was started from inside Claude Code | Start `uv run recipe app` in a normal terminal |
 | „Poslužitelj radi sa starijim kodom od sučelja“, or a tab that cannot load its data | The server was started before the code was updated: it serves the new UI with its old routes | Stop it (Ctrl+C in its terminal) and start `uv run recipe app` again |
 | „Claude Code (`claude`) nije pronađen“ | `claude` is not on PATH | Install Claude Code and log in, or use the demo |
-| The UI does not load, the API does | `web/out` was not built (no Node.js) | Install Node.js 20.9+ and pnpm, then `cd web && pnpm install && pnpm build` |
+| The UI does not load, the API does | `web/out` was not built (no Node.js) | Install Node.js 22+ and pnpm, then `cd web && pnpm install && pnpm build` |
 | `address already in use` | Port 8000 is taken | `uv run recipe app --port 8001` |
 | „Već radi drugo pokretanje“ | One job runs at a time | Wait, or stop it with „Prekini“ |
 | A real run stops in production with a screenshot timeout | The computer slept | Keep it awake and on power, then „Nastavi“ |

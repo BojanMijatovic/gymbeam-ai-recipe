@@ -17,7 +17,7 @@ DELIVERED = REPO_ROOT / "runs" / "20261128-2123_gymbeam-hr"
 
 @pytest.fixture(scope="module")
 def client() -> TestClient:
-    return TestClient(create_app())
+    return TestClient(create_app(), base_url="http://127.0.0.1")
 
 
 def test_the_projects_tab_lists_the_brand_with_its_variants_competitors_evidence_and_runs(client):
@@ -98,6 +98,15 @@ def test_the_delivery_schedule_is_read_from_its_calendar_file_in_croatian_time()
     assert [s["post"] for s in slots] == ["P3", "P2", "P1"]
     assert all(s["start"].endswith("T18:00:00+01:00") for s in slots)
     assert slots[0]["title"].startswith("Objava 3 (reel)") and any(n.startswith("Glazba:") for n in slots[0]["notes"])
+
+
+def test_the_api_answers_only_requests_to_this_machine_and_finds_no_odd_paths(client):
+    """DNS rebinding: a page whose domain points at 127.0.0.1 names its own host, and is refused. A null byte in a
+    file path or a newline after a run ID is not found, not a server error."""
+    assert TestClient(create_app(), base_url="http://attacker.example").get("/api/health").status_code == 400
+    assert client.get("/api/runs/20261128-2123_gymbeam-hr/files/..%00/x").status_code == 404
+    assert client.get("/api/runs/20261128-2123_gymbeam-hr%0A").status_code == 404
+    assert client.get("/api/runs/20261128-2123_gymbeam-hr/posts").json()["handle"] == "gymbeamhr"
 
 
 def test_the_health_answer_names_the_api_version_the_ui_expects(client):

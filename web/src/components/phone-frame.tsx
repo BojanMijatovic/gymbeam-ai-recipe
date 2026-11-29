@@ -7,7 +7,8 @@ import { fileUrl, type PostView } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 /** The post as a follower sees it: carousel slides in order, the image, or the reel with its cover. */
-export function PhoneFrame({ post, handle = "gymbeamhr" }: { post: PostView; handle?: string }) {
+export function PhoneFrame({ post, handle }: { post: PostView; handle?: string }) {
+  handle = handle || "profil";
   const [i, setI] = useState(0);
   const slides = post.slides;
   const reel = post.media.reel;
