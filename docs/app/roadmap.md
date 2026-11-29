@@ -1,0 +1,18 @@
+# What comes next
+
+Ordered by value for the person who makes the posts. Estimates are for one developer with the current codebase.
+
+| # | Next | Why | Estimate |
+|---|---|---|---|
+| 1 | **A real measurement of new posts from the same analysis** | The 11 minutes are an estimate from the phase times | 15 min, one real run |
+| 2 | **Parallel AI calls** in production, QA and the screenshot reading | 7–9 minutes less a run; needs care with rendering and the retry rule (never keep a worse retry) | 1 day with tests |
+| 3 | **Instagram evidence in the app:** upload screenshots, add each post's link and caption, write `posts.yaml` | Today a person edits files for about 25 minutes; Instagram stays unscraped (D15) | half a day |
+| 4 | **An AI draft of the brief** from the shop's pages, confirmed by a person | About 10 minutes less per new brand | half a day |
+| 5 | **AI-suggested competitors**, labelled as assumptions, each website checked by code | A faster start for the benchmark; the evidence is still captured by a person | half a day |
+| 6 | **Edit the plan in a form** at Gate A | Today the app approves the plan; edits go through the CLI's editor | half a day |
+| 7 | **The new posts inside the brand's profile grid** | Shows how the feed would look before publishing | 2 hours |
+| 8 | **Learning in the app:** the ledger of applied changes and their measured effect (`recipe learn`) | The prototype exists in the CLI (S09) | half a day |
+| 9 | **The brand's own Instagram insights** through the Graph API, with the brand's permission | Reach, saves and comments per post would turn the AI rubric into measured results | 2–3 days, needs access |
+| 10 | **A hosted version** with the Anthropic API | Usable without a local setup; needs an API key, a server with Chromium and ffmpeg, storage and sign-in | 1 week |
+
+Known and older than the app: in the CLI, `recipe approve --gate posts` after `--edit-post` replaces the gate record and drops the list of caption edits. The app avoids it; the CLI fix is small and waits for the next version.

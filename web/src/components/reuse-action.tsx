@@ -24,7 +24,7 @@ export function ReuseAction({ status }: { status: RunStatus }) {
   const demo = status.demo || !realPossible;
   if (demo && !gymbeam) return null; // the demo replays GymBeam's recorded answers only
   const start = async () => {
-    if (!demo && !window.confirm("Pravi AI: oko 11 minuta i oko $2,5 po API cijeni (plan, tekst i pregled; analiza se ne ponavlja). Pokrenuti?")) return;
+    if (!demo && !window.confirm("Pravi AI, procjena: oko 11 minuta i oko $2,5 po API cijeni (plan, tekst i pregled; analiza se ne ponavlja). Pokrenuti?")) return;
     setBusy(true);
     try {
       const run = await postJSON<RunStatus>(`/api/runs/${status.id}/reuse`, { mode, demo });
@@ -45,7 +45,7 @@ export function ReuseAction({ status }: { status: RunStatus }) {
         </span>
         <span className="flex items-center gap-1.5 text-xs font-semibold">
           <TimerIcon className="size-3.5 text-brand" />
-          {demo ? "Demo: oko 1 min, bez troška" : "Pravi AI: oko 11 min umjesto 18, oko $2,5 umjesto $4,5"}
+          {demo ? "Demo: oko 1 min, bez troška" : "Pravi AI, procjena: oko 11 min umjesto 18 i oko $2,5 umjesto $4,5"}
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2">

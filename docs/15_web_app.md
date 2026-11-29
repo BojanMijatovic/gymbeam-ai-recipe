@@ -160,3 +160,8 @@ The author approved this scope at 15:55. Branch `web-app`; at each milestone, on
 | **22:45** | **Hard stop** | |
 
 **Package budget:** the ZIP is 19.8 MB of its 20 MB. New docs are text; a new screenshot replaces or shrinks an existing one.
+
+| Time | Status |
+|---|---|
+| 16:30 | S1–S6 done and on `main` (M1 and M2 together, CI running): 126 tests green. A Mac sleeping at 1% battery (16:05–16:25) stalled one test run; on power it passed |
+| 16:50 | S7: `docs/app/` (README, running, flow, architecture, ai, roadmap), README, index, D59 |

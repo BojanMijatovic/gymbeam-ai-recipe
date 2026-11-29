@@ -37,7 +37,7 @@ Unattended (e.g. for reviewers): `uv run recipe run --brief inputs/gymbeam-hr/br
 
 ## Web app
 
-`uv run recipe app` opens the same recipe in the browser (D58, [docs/15_web_app.md](docs/15_web_app.md)): a FastAPI server over the same pipeline and gates, and a Next.js UI in the brand's colours and font. Three modes: **Automatski** (one click to three posts; the gates pass on their own only without a failed blocker), **Sa mojim provjerama** (it stops at the plan and at the posts), and **Demo bez AI** (the delivered run replayed offline in about a minute, no Claude Code needed).
+`uv run recipe app` opens the same recipe in the browser (D58, [docs/15_web_app.md](docs/15_web_app.md)): a FastAPI server over the same pipeline and gates, and a Next.js UI in the brand's colours and font. Three modes: **Automatski** (one click to three posts; the gates pass on their own only without a failed blocker), **Sa mojim provjerama** (it stops at the plan and at the posts), and **Demo bez AI** (the delivered run replayed offline in about a minute, no Claude Code needed). Tabs for **Projekti** (every brand with its runs, and a new project's brief with a check of its shop), **Konkurencija** (the competitor benchmark), **Postavke** and **Dokumentacija** (D59). **Nove objave iz iste analize** starts a new set of posts at the plan, reusing the research and the analysis.
 
 The AI's work is visible as it happens:
 - every AI call with an excerpt of what it returned;
@@ -53,6 +53,8 @@ Edits at the gates are stored as diffs, exactly as in the terminal, and the deli
 ![Gate B in the app: the post in a phone frame, the AI reviewer's six scores and the feed image it compared the post with](docs/app/app_post.jpg)
 
 ![The delivered run in the app: what the author changed at the gates, as the stored diffs](docs/app/app_human_edits.jpg)
+
+The app's own documentation (running it, the flow, the architecture, the AI, the roadmap): [docs/app/](docs/app/README.md).
 
 ## Requirements
 
