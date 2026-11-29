@@ -11,8 +11,8 @@ Checked:
 - every fact on a post is verified on its saved page;
 - the delivery is complete.
 
-The delivered run is not in git (runs/ is ignored); it ships in the submission ZIP. Without it, or without Chromium
-and ffmpeg, the test is skipped with the reason.
+The delivered run is committed under runs/ and ships in the submission ZIP. Without it, or without Chromium and
+ffmpeg, the test is skipped with the reason.
 """
 
 from __future__ import annotations
@@ -59,7 +59,7 @@ def _chromium_installed() -> bool:
 pytestmark = [
     pytest.mark.e2e,
     pytest.mark.skipif(not REFERENCE.exists(), reason=f"{REFERENCE.relative_to(REPO_ROOT)} is not here "
-                       "(runs/ is not in git; the delivered run ships in the submission ZIP)"),
+                       "(the delivered run is committed under runs/ and ships in the submission ZIP)"),
     pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="ffmpeg is not on PATH"),
 ]
 

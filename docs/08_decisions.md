@@ -445,5 +445,36 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **`uv run tools/check.py`** runs ruff, every test, and a secret scan of the files a commit would take.
 - **Evidence:**
   - 85 tests pass in about 30 s.
-  - Statement coverage rose from 46% to 81%. Only the real AI provider, `claude_cli.py`, is never run by a test, on purpose.
+  - Statement coverage rose from 46% to 81%. The real AI provider, `claude_cli.py`, was not yet run by any test (D52 adds tests against a fake `claude`).
   - The e2e test also passes in the package layout, where the Instagram screenshots are shrunk to JPG and the run is copied as the package copies it.
+
+### D52 — Type check, tests of the real AI provider, and CI
+- **Status:** Accepted (2026-11-29)
+- **Context:** After D51 three gaps were left:
+  - no type check;
+  - the real AI provider (`claude -p`) was never run by a test;
+  - no CI.
+- **Decision:**
+  - **mypy** checks the code, the tools and the tests. It is configured in `pyproject.toml` with the pydantic plugin and `check_untyped_defs`, and stubs for PyYAML and Markdown are installed. The 76 findings were narrowing and annotation issues, none a failure seen in a run. Fixes:
+    - optionals narrowed where code had already ruled `None` out (posting times, the Gate B post ID, the add-fact source, the CLI run folder);
+    - shared `Literal` types in the schema (fact method, asset kind, caption status);
+    - HTML attributes read as text (`_attr`);
+    - typed Pillow pixels, and `Image.Resampling.LANCZOS`;
+    - colour totals kept as floats instead of a `Counter`. The e2e test confirms the palette is unchanged.
+  - **`tests/test_claude_cli.py`** (14 tests) runs the provider against a fake `claude` program. `PATH` holds only the fake, so no test can reach the real CLI or a model. The fake records each call and answers with the envelope fields a real call returns (spike 2026-11-27). Covered:
+    - the command line: `-p`, JSON output, model, effort, system prompt and schema; no tools for text tasks; read-only access to the run folder for vision; never `--bare`;
+    - the prompt on stdin, and the run folder as the working folder;
+    - the result fields;
+    - retries on CLI errors and on output that is not JSON, and a timeout;
+    - one schema repair round, then an error;
+    - a refusal that is not retried;
+    - the nested-session guard, and the missing CLI.
+  - **CI** (`.github/workflows/checks.yml`) runs on every push to `main` and every pull request: Ubuntu 24.04, `uv sync --locked`, ffmpeg, Chromium, then `uv run tools/check.py`.
+    - Actions are pinned to commit SHAs, with read-only permissions and no persisted credentials.
+    - The delivered run is committed under `runs/`, so CI runs the end-to-end replay too.
+    - Validated against the GitHub workflow schema (check-jsonschema), and `zizmor` reports no findings.
+- **Evidence:**
+  - 99 tests pass in about 35 s; coverage is 83%, with `claude_cli.py` at 100%.
+  - ruff and mypy are clean.
+  - In a fresh `git clone`, `uv sync --locked` plus `uv run tools/check.py` passes all 99 tests, including the end-to-end replay, on macOS.
+  - The workflow has not yet run on GitHub's Linux runner: it runs once the commits are pushed.

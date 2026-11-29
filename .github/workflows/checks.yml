@@ -1,0 +1,37 @@
+# Every check on each push to main and each pull request, with the same command as locally (uv run tools/check.py):
+# ruff, mypy, the tests (among them the offline end-to-end replay of the delivered run committed under runs/) and the
+# secret scan. No AI call is made: the AI answers are recorded (tests/fixtures/llm). Network only installs the tools.
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d  # v10.4.0
+        with:
+          version: "0.13.10"
+          enable-cache: true
+      - name: Python and packages from uv.lock
+        run: uv sync --locked
+      - name: ffmpeg (reel encoding and checks)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Chromium for Playwright (rendering)
+        run: uv run playwright install --with-deps chromium
+      - name: All checks
+        run: uv run tools/check.py

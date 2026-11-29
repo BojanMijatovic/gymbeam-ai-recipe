@@ -108,7 +108,7 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ## Development
 
 ```bash
-uv run tools/check.py                                                  # all checks: ruff, 85 tests, secret scan (~30 s, offline)
+uv run tools/check.py                                                  # all checks: ruff, mypy, 99 tests, secret scan (~35 s, offline)
 uv run pytest -m "not e2e"                                             # the unit tests only (under a second)
 LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI (live pages)
 uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
@@ -125,7 +125,11 @@ Two differences come from changes made after delivery (D45), and the test checks
 - ten fact values that said more than their quote are now the quote;
 - without competitors in the brief, the first plan passes without the repair round.
 
-The test needs the delivered run, which ships in the ZIP; `runs/` is not in git. A manual stub run fetches the live pages, so a changed page can change a fact.
+The delivered run is committed under `runs/` (and ships in the ZIP), so a fresh clone runs this test too. A manual stub run fetches the live pages, so a changed page can change a fact.
+
+The real AI provider is tested against a fake `claude` program on `PATH` (`tests/test_claude_cli.py`, D52). The fake records the command line, stdin and working folder and answers with the fields a real `claude -p` envelope has. The tests cover retries, timeouts, schema repair, refusals and the nested-session guard. No test can reach the real CLI.
+
+CI (`.github/workflows/checks.yml`) runs the same `uv run tools/check.py` on Ubuntu for every push to `main` and every pull request, after `uv sync --locked`, ffmpeg and Chromium.
 
 Every real run saves each structured AI response to `runs/<id>/llm_responses/`; copy them to `tests/fixtures/llm/` to refresh the stub.
 
