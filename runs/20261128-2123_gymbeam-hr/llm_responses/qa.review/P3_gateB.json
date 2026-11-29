@@ -1,19 +1,11 @@
 {
   "claims": [],
-  "language": [
-    {
-      "where": "caption.body[2]",
-      "span": "Proizveden je u Njemačkoj",
-      "issue": "There is no masculine noun in the caption for \"Proizveden\" to refer to. The last subject before it is the feminine \"mjerica\" in body[0], and body[1] also has no stated subject. Grammatically it reads as if the scoop was made in Germany.",
-      "fix": "Just Whey proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱",
-      "severity": "minor"
-    }
-  ],
+  "language": [],
   "label": {
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "\"GymBeam JUST WHEY\" is clearly readable in all four scenes. The pack sits whole inside the circle and no text covers it. It is the Chocolate Milkshake pack, but no flavour is named in the copy, so this is fine."
+    "note": "\"JUST WHEY\" and the GymBeam logo on the 2000 g Chocolate Milkshake jar are readable in every scene. The jar sits whole inside the white circle and no text or graphics cover it. Neither the copy nor the caption names a flavour, so showing the chocolate milkshake pack is fine for a general product post."
   },
   "rubric": {
     "goal_fit": 4,
@@ -22,7 +14,7 @@
     "clarity": 4,
     "readability": 5,
     "coherence": 4,
-    "notes": "Clear, compliant fact sequence (question → 22 g → blend/no fillers → CTA). Large bold uppercase type with orange accents reads well on mobile. However, the same packshot-in-circle appears in all four scenes. The 'scoop' promised by the hook is never shown, so the reel looks like four static cards rather than a fast product reel. Closest reference: 11.jpg (product on a counter with a bold white/orange uppercase caption overlay 'APSOLUTNO NIŠTA'). Biggest difference: the feed shows real products in real settings with native-video energy, while this post is a flat black/orange template with an isolated render. The orange/black palette and the caption tone ('link u opisu profila', emoji) do match the brand."
+    "notes": "Every on-image claim (30 g scoop, at least 22 g protein, WPC/WPI/WPH, no fillers or thickeners) and every caption statement (made in Germany, milk from cows that graze freely) is backed by F-064 to F-068 and F-077. There is no price or promo content and no people. The Croatian is correct and uses the formal 'vi' throughout. Hierarchy is clear: large uppercase headlines with orange accent keywords, short subs and chips, and good contrast at mobile size. The scenes fit together but feel static. The same jar packshot in the same circle appears in all four scenes, and the 'what fits in one scoop' promise is never shown, because there is no scoop or powder on screen. Closest reference: 11.jpg, which uses the same orange accent, a product-led layout and the same caption CTA ('Kliknite na link u opisu profila! 🛒'). The biggest difference is that the feed is real-scene, UGC-style video with a creator and bold subtitle captions, while this post is a flat black-and-orange graphic template with a 3D jar render. Next to the people-led grid it looks more like an ad than an organic GymBeam HR post."
   },
-  "top_improvement": "Show the scoop itself. Change the visual between scenes, e.g. a 30 g scoop of powder or a scoop coming out of the tub, instead of reusing the same AS-010 packshot four times. This would answer the hook visually and give the reel the movement and real-product feel of GymBeam's feed."
+  "top_improvement": "Make the visuals match the hook. In scenes 1–3, replace or add to the static jar render with a real shot of one 30 g scoop of powder (for example, a scoop lifted out of the jar or levelled off). Without it, 'Što stane u mjericu od 30 g?' gets no visual answer, the reel feels static, and it looks more like the brand's real-scene feed."
 }

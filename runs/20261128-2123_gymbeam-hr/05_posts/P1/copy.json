@@ -70,7 +70,7 @@
       "body": "✓ Da. Uvršten je na popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
       "cta": null,
       "duration_s": null,
-      "headline": "Je li na *Cologne List®*?",
+      "headline": "Je li uvršten na *Cologne List®*?",
       "items": [],
       "label": "1",
       "refs": [
@@ -98,7 +98,7 @@
     },
     {
       "asset": "AS-003",
-      "body": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+      "body": "✓ Da. Svaka se serija neovisno testira na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
       "cta": null,
       "duration_s": null,
       "headline": "Testira li se *svaka serija*?",
@@ -134,8 +134,8 @@
       "duration_s": null,
       "headline": "Provjereno – *ukratko*",
       "items": [
-        "Uvršteno na Cologne List®",
-        "Testirano metodom HPLC",
+        "Uvršten na Cologne List®",
+        "Testiran metodom HPLC",
         "Provjerena čistoća svake serije",
         "IFS · ISO · HACCP"
       ],

@@ -1,26 +1,11 @@
 {
   "claims": [],
-  "language": [
-    {
-      "where": "caption.cta",
-      "span": "da vam provjera bude pri ruci",
-      "issue": "A purpose clause built as 'da + present' is a Serbian-leaning construction. Standard Croatian prefers 'kako bi' + conditional.",
-      "fix": "kako bi vam provjera bila pri ruci",
-      "severity": "minor"
-    },
-    {
-      "where": "caption.cta",
-      "span": "kod sljedeće kupnje kreatina",
-      "issue": "'Kod' used to mean 'at the time of' is a calque (Germanism). Standard Croatian uses 'pri' + locative.",
-      "fix": "pri sljedećoj kupnji kreatina",
-      "severity": "minor"
-    }
-  ],
+  "language": [],
   "label": {
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "The GymBeam Creatine Monohydrate 100% Pure micronised (Unflavoured) pack fits '100% Kreatin – GymBeam'. The GymBeam name on the pack is clearly readable on all six slides. The pack is never covered: on slide 1 the headline sits above it, and on slides 2–6 it sits fully inside the circle."
+    "note": "GymBeam Creatine Monohydrate pack (Unflavoured) is clearly readable on all slides, large on slide 1 and in the circle crops on 2–6; never cut off or covered by text. No flavour or variant is named in the copy, so the unflavoured pack fits."
   },
   "rubric": {
     "goal_fit": 4,
@@ -29,7 +14,7 @@
     "clarity": 4,
     "readability": 4,
     "coherence": 4,
-    "notes": "The question-and-answer cards plus the recap slide work well for saves, and the save CTA appears both on the last slide and in the caption. The orange/black/white palette, bold condensed caps with an accent-coloured keyword, and GymBeam wordmark fit the brand. Closest reference: 11.jpg (orange GymBeam shaker plus products, bold caps text in white with the accent in orange). Biggest difference: the feed is people-led reels with a casual tone, while this post is a clean graphic carousel without people. The brief rules out people, so this is not marked down. Weaknesses: slides 2–5 repeat the same packshot (shown at the same size, alternating left and right), so the four proof points look alike and none shows evidence. On slide 6 there is a large empty gap between the headline and the checklist. The plan said the last slide would list 'what is in the tub', but the final slide recaps the four checks instead, and the product is a pouch, not a tub. The cover headline '4 provjere prije kupnje kreatina' is clear and specific, but the caption hook ('Što znači „provjereno“…') frames the post differently, so the two do not fully match."
+    "notes": "Closest reference: the BLACK FRIDAY tile in 00_grid.jpg (bold black/white uppercase headline, key word in GymBeam orange). The pack-plus-shaker product shot on slide 1 also echoes 11.jpg. Biggest difference: the feed is mostly people-led reels with casual, emoji-heavy captions; this post is a cleaner static infographic, but people are excluded by the brief, so not marked down. Strengths: numbered 1–4 cards, x/6 counters, question headline + short '✓ Da.' answer, summary checklist and save CTA = good saves structure. Weaknesses: slides 2–5 reuse the identical packshot, so no card visually shows its proof (Cologne List entry, lab report, IFS seal), which weakens save value; the cover promises a general buyer's guide but delivers single-product checks; slide 6 has a large empty band between headline and checklist; the caption opens with 'Četiri provjere' but lists five points (the vegan line); slide 5 headline asks about standards while its answer leads with 'Proizvedeno u Njemačkoj'. Lighter body text on the orange slides 3 and 5 is readable but the thinnest element at feed size."
   },
-  "top_improvement": "On slides 2–5, replace the identical packshot with a close crop of the matching proof on the pack. For example, show the 'HPLC tested' badge on slide 3, the 'Lab tested' badge on slide 4, and the IFS badge with 'Made in Germany' on slide 5. Each card would then show its own evidence instead of the same image four times."
+  "top_improvement": "On slides 2–5, replace the repeated identical packshot with a visual of each card's specific proof: the Cologne List® entry or logo (slide 2), a crop of the 2026 independent HPLC / active-ingredient lab report (slide 3), the 2026 heavy-metals and microbiology batch test (slide 4), and a close-up of the pack's IFS / HPLC seals and 'Made in Germany' mark (slide 5). Each card should show the proof rather than only state it, which is what makes the carousel worth saving."
 }

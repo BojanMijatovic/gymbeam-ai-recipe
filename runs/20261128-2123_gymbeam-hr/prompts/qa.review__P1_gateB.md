@@ -1,4 +1,4 @@
-<!-- qa.review@1.2.0 model=claude-opus-5-5 effort=medium -->
+<!-- qa.review@1.3.0 model=claude-opus-5-5 effort=medium -->
 ## System
 
 You are the final reviewer of an Instagram post before it goes to the brand: a strict Croatian proofreader,
@@ -20,47 +20,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
 <copy>
 {
  "caption": {
-  "body": [
-   {
-    "kind": "fact",
-    "refs": [
-     "F-026"
-    ],
-    "text": "Proizvod je uvršten na Cologne List®."
-   },
-   {
-    "kind": "fact",
-    "refs": [
-     "F-028"
-    ],
-    "text": "Provjerena čistoća svake serije."
-   },
-   {
-    "kind": "fact",
-    "refs": [
-     "F-023",
-     "F-025"
-    ],
-    "text": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP."
-   },
-   {
-    "kind": "fact",
-    "refs": [
-     "F-022",
-     "F-029",
-     "F-031"
-    ],
-    "text": "100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane."
-   }
-  ],
-  "cta": "Spremite objavu 📌 da vam provjera bude pri ruci kod sljedeće kupnje kreatina!",
-  "hashtags": [
-   "#gymbeamhr",
-   "#gbfit",
-   "#gbnutrition",
-   "#kreatin"
-  ],
-  "hook": "Što znači „provjereno“ za 100% Kreatin – GymBeam? 🔍"
+  "text": "Četiri provjere. Jedan kreatin. 🔍\n\n100% Kreatin – GymBeam uvršten je na Cologne List®.\nLaboratorijski testirano metodom HPLC.\nProvjerena čistoća svake serije.\nProizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.\nPogodno za vegane: kreatin nije životinjskog podrijetla. 🌱\n\nSpremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kreatin!\n\n#gymbeamhr #gbfit #gbnutrition #kreatin"
  },
  "slides": [
   {
@@ -82,7 +42,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
    "body": "✓ Da. Uvršten je na popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
    "cta": null,
    "duration_s": null,
-   "headline": "Je li na *Cologne List®*?",
+   "headline": "Je li uvršten na *Cologne List®*?",
    "items": [],
    "label": "1",
    "refs": [
@@ -110,7 +70,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-003",
-   "body": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+   "body": "✓ Da. Svaka se serija neovisno testira na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
    "cta": null,
    "duration_s": null,
    "headline": "Testira li se *svaka serija*?",
@@ -146,8 +106,8 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
    "duration_s": null,
    "headline": "Provjereno – *ukratko*",
    "items": [
-    "Uvršteno na Cologne List®",
-    "Testirano metodom HPLC",
+    "Uvršten na Cologne List®",
+    "Testiran metodom HPLC",
     "Provjerena čistoća svake serije",
     "IFS · ISO · HACCP"
    ],
@@ -166,9 +126,24 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
 }
 </copy>
 In headlines, `*word*` marks the keyword that the template sets in the accent colour; the asterisks are not visible.
+If `caption` holds only `text`, a person edited the caption at Gate B: review that text as it will be published. It has no fact references, so check its statements against all the facts below.
 
 <referenced_facts>
 - F-003: 100% Kreatin - GymBeam — source wording: "100% Kreatin - GymBeam"
+- F-004: Suplementi > Kreatin > Kreatin Monohidrat > 100% Kreatin - GymBeam — source wording: "Suplementi > Kreatin > Kreatin Monohidrat > 100% Kreatin - GymBeam"
+- F-005: 1000 g — source wording: "100% Kreatin Monohidrat - GymBeam 1000 g - bez okusa"
+- F-006: bez okusa — source wording: "100% Kreatin Monohidrat - GymBeam 1000 g - bez okusa"
+- F-007: 250 g — source wording: "100% Kreatin Monohidrat - GymBeam 250 g - bez okusa"
+- F-008: 500 g — source wording: "100% Kreatin Monohidrat - GymBeam 500 g - bez okusa"
+- F-009: 750 g — source wording: "100% Kreatin Monohidrat - GymBeam 750 g - bez okusa"
+- F-010: limun - limeta — source wording: "100% Kreatin Monohidrat - GymBeam 1000 g - limun - limeta"
+- F-011: mango - marakuja — source wording: "100% Kreatin Monohidrat - GymBeam 1000 g - mango - marakuja"
+- F-012: 1500 g — source wording: "100% Kreatin Monohidrat - GymBeam 1500 g - zelena jabuka"
+- F-013: zelena jabuka — source wording: "100% Kreatin Monohidrat - GymBeam 1500 g - zelena jabuka"
+- F-014: Anti-Doping (Cologne List) — Independent Lab Test — source wording: "Anti-Doping (Cologne List) - 2026 - Kreatín 100% Monohydrate - GymBeam - unflavored | Independent Lab Test"
+- F-015: Active ingredients — Independent Lab Test — source wording: "Active ingredients-2026-Kreatín 100% Monohydrate - GymBeam - green apple | Independent Lab Test"
+- F-016: Microbiology & Heavy Metals — Independent Lab Test — source wording: "Microbiology & Heavy Metals - 2026 - Creatine monohydrate - mango-maracuja 750 g | Independent Lab Test"
+- F-017: Creatinine — Independent Lab Test — source wording: "Creatinine - 2026 - Kreatín 100% Monohydrate - GymBeam - unflavored | Independent Lab Test"
 - F-022: 100 % mikronizirani kreatin monohidrat — source wording: "100 % Mikronizirani kreatin monohidrat od GymBeam"
 - F-023: Proizvedeno u Njemačkoj — source wording: "Proizvedeno u Njemačkoj"
 - F-025: IFS, ISO, HACCP — source wording: "IFS · ISO · HACCP"
@@ -176,11 +151,14 @@ In headlines, `*word*` marks the keyword that the template sets in the accent co
 - F-027: laboratorijski testirano metodom HPLC — source wording: "Laboratorijski testirano metodom HPLC"
 - F-028: provjerena čistoća svake serije — source wording: "Provjerena čistoća svake serije"
 - F-029: mikronizirani, 200 mesh — source wording: "Mikronizirani 200 mesh"
+- F-030: min. 70 % prolazi kroz sito 200 mesh — source wording: "(min. 70 % prolazi kroz sito 200 mesh)"
 - F-031: pogodno za vegane; nije životinjskog podrijetla — source wording: "Kreatin nije životinjskog podrijetla"
+- F-032: 1 mjerica (5 g) u 250–300 ml vode, soka ili proteinskog napitka — source wording: "Pomiješajte 1 mjericu (5 g) u 250–300 ml vode, soka ili"
 - F-097: neovisna provjera metodom HPLC u njemačkim laboratorijima: u pakiranju je samo čisti kreatin, bez punila i nepotrebnih primjesa — source wording: "Finalni proizvod dodatno dajemo neovisno provjeriti metodom HPLC u njemačkim laboratorijima, tako da imate potvrdu da se u pakiranju nalazi samo čisti kreatin, bez punila i nepotrebnih primjesa."
 - F-098: Svaku seriju neovisno testiramo u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju — source wording: "Svaku seriju neovisno testiramo u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju"
 - F-099: Cologne List®: popis dodataka prehrani s minimaliziranim dopinškim rizikom — source wording: "Proizvod je uvršten na Cologne List® , popis dodataka prehrani s minimaliziranim dopinškim rizikom"
 - F-100: proizvod zadovoljava standarde IFS, ISO i HACCP — source wording: "Upravo zato proizvod zadovoljava standarde IFS, ISO i HACCP."
+- F-101: pogodno za vegane — source wording: "Pogodno za vegane"
 </referenced_facts>
 
 <claims>

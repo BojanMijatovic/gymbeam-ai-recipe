@@ -641,3 +641,22 @@ def test_a_post_is_named_by_its_finished_cover_not_the_plan():
     ics = publishing_calendar([post], {"P1": {"day": 1, "time": "18:00", "basis": "b"}}, {"P1": "objava_1_karusel"},
                               date(2026, 11, 30), titles={"P1": "4 provjere prije kupnje kreatina"})
     assert "SUMMARY:Objava 1 (karusel): 4 provjere prije kupnje kreatina" in ics and "Plan title" not in ics
+
+
+def test_the_reviewer_sees_the_caption_that_will_be_published(tmp_path):
+    from recipe.phases.qa import delivered_caption, review_inputs
+
+    copy = {"caption": {"hook": "AI hook", "body": [{"text": "b", "refs": ["F-1"]}], "cta": "c", "hashtags": []},
+            "slides": [{"template": "T-fact_card", "refs": ["F-2"]}], "alt_text": "a"}
+    facts = {"F-1": {"id": "F-1"}, "F-2": {"id": "F-2"}, "F-3": {"id": "F-3"}}
+    shown, seen = review_inputs(copy, facts, None)                  # no edit: the AI's caption, referenced facts only
+    assert shown["caption"]["hook"] == "AI hook" and [f["id"] for f in seen] == ["F-1", "F-2"]
+    shown, seen = review_inputs(copy, facts, "Edited caption")      # Gate B edit: the published text, every fact
+    assert shown["caption"] == {"text": "Edited caption"} and len(seen) == 3
+
+    assert delivered_caption(tmp_path) is None                      # never edited
+    (tmp_path / "caption.ai.txt").write_text("AI text\n", encoding="utf-8")
+    (tmp_path / "caption.txt").write_text("AI text\n", encoding="utf-8")
+    assert delivered_caption(tmp_path) is None                      # edited back to the AI's text
+    (tmp_path / "caption.txt").write_text("Human text\n", encoding="utf-8")
+    assert delivered_caption(tmp_path) == "Human text"

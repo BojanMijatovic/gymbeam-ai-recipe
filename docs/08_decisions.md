@@ -544,3 +544,26 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Evidence in the repository:** its QA report and its overview image are in `docs/evolution/unattended_runs/`. The run folder stays local.
   - **What it left for a person:** a claim nuance ("certifikati" where the page says standards), small language notes, and P3's look. These are the things Gate B is for.
   - **One finding was a code gap:** „100% / Kreatin“ split across two lines. A new typesetting rule keeps a percentage with the word it qualifies („100% Kreatin“, „100 % mikronizirani“), with a test.
+
+### D56 — The AI review reads the caption as it will be published
+- **Status:** Accepted (2026-11-29, after the sixth independent AI review, 7/10)
+- **Context:**
+  - The review read the AI's structured caption from `copy.json`. A caption a person edited at Gate B (`caption.txt`) was re-checked only by code.
+  - The edit then settled the AI's caption findings whose quoted text was gone. So "no finding" on a caption meant no finding on the AI's text, not on the text that gets published.
+  - The review missed that P2's edited opening line said „Devet okusa“ while its image says eight flavours and an unflavoured version.
+- **Decision:**
+  - **Reviewing the published text:** after a Gate B caption edit, the reviewer sees the published caption as `caption.text`. A person's text cites no facts, so it is checked against every fact in the post's scope (`review_inputs`, `delivered_caption`). The review prompt is now 1.3.0.
+  - **Remembering what was reviewed:** the QA report stores the hash of the caption the reviewer saw. `recipe deliver` settles AI caption findings only when the caption has changed since that review, so findings about the published text stay open.
+  - **Naming:** every post is named by its finished cover in the delivery page, its README, the calendar and the PDF (`final_title`). The plan's concept title stays as „Koncept iz plana“.
+  - **P2 at Gate B:** „Devet okusa“ became „Devet opcija“.
+- **Effect:** three rounds of AI review (P1 three times, P2 once, P3 twice) found real issues in the published text, and the author fixed them at Gate B:
+  - **P1's opening line:** „Nije samo kreatin.“ could read as more than creatine. „Ne bilo koji kreatin.“ implied other brands are untested. It is now „Četiri provjere. Jedan kreatin.“, in the same rhythm as P2 and P3.
+  - **P1's slides:**
+    - „Je li uvršten na Cologne List®?“ is the page's own wording;
+    - card 3 has a verb: „Svaka se serija neovisno testira …“;
+    - slide 6 agrees in gender with the questions.
+  - **P3's caption:** „Tri oblika sirutke“ (WPC, WPI and WPH are forms of one whey), no repeated „Jedna mjerica“, and the brand's own call to action „Kliknite na link u opisu profila!“.
+  - **Final:**
+    - P1 4.0 and P2 4.67 with no finding;
+    - P3 3.83 with one major, its look (brand fit and hook 3);
+    - every review covers the published caption.

@@ -32,7 +32,7 @@ from recipe.schemas.production import CATALOG, CopyOutput
 from recipe.schemas.qa import ReviewOutput
 from recipe.settings import TEMPLATES_DIR, run_rules
 from recipe.textnorm import normalise
-from recipe.util import dump_json, now_iso, read_json, read_yaml, write_json_atomic, write_text_atomic
+from recipe.util import dump_json, now_iso, read_json, read_yaml, sha256_text, write_json_atomic, write_text_atomic
 
 FORMAT_WORD = {"reel": "reel", "carousel": "karusel", "image": "slika"}
 
@@ -73,19 +73,41 @@ def feed_references(ctx: RunContext, n: int = 4) -> list[Path]:
     return out[:n]
 
 
+def delivered_caption(post_dir: Path) -> str | None:
+    """The caption a person edited at Gate B, when it differs from the AI's (caption.ai.txt keeps the AI's)."""
+    now, ai = post_dir / "caption.txt", post_dir / "caption.ai.txt"
+    if now.exists() and ai.exists():
+        text = now.read_text(encoding="utf-8").strip()
+        if text != ai.read_text(encoding="utf-8").strip():
+            return text
+    return None
+
+
+def review_inputs(copy: dict, facts: dict, edited: str | None) -> tuple[dict, list[dict]]:
+    """The copy and facts the AI reviewer sees. After a Gate B caption edit it reviews the caption as it will be
+    published; that text carries no fact references, so it is checked against every fact in the post's scope (D56).
+    Without an edit: the AI's structured caption and the facts its slides and caption reference."""
+    shown = {k: copy[k] for k in ("caption", "slides", "alt_text")}
+    if edited is not None:
+        shown["caption"] = {"text": edited}
+        return shown, list(facts.values())
+    refs = {r for b in copy["caption"]["body"] for r in b["refs"]} | {r for s in copy["slides"] for r in s.get("refs", [])}
+    return shown, [f for fid, f in facts.items() if fid in refs]
+
+
 def run_review(ctx: RunContext, shared: dict, post: dict, key: str) -> ReviewOutput:
     post_dir = ctx.path("05_posts", post["id"])
     copy = read_json(post_dir / "copy.json")
     render = read_json(post_dir / "render.json")
     facts, _ = post_scope(shared, post)
-    refs = {r for b in copy["caption"]["body"] for r in b["refs"]} | {r for s in copy["slides"] for r in s.get("refs", [])}
+    shown, review_facts = review_inputs(copy, facts, delivered_caption(post_dir))
     images = review_images(post, post_dir, render)
     feed = feed_references(ctx)
     brief = read_json(ctx.path("01_brief.json"))
     return call_llm(ctx, "qa", "qa.review", {
         "brand_name": brief["brand_name"], "post": post,
-        "copy_json": json.dumps({k: copy[k] for k in ("caption", "slides", "alt_text")}, ensure_ascii=False, indent=1),
-        "facts": [f for fid, f in facts.items() if fid in refs], "claims": shared["claims_list"],
+        "copy_json": json.dumps(shown, ensure_ascii=False, indent=1),
+        "facts": review_facts, "claims": shared["claims_list"],
         "images": [p.name for p in images], "feed": [p.name for p in feed],
         "must_avoid": brief.get("must_avoid") or [],
     }, ReviewOutput, key=key, images=images + feed)
@@ -522,6 +544,8 @@ def edit_slides(ctx: RunContext, post_id: str, rerender_only: bool = False) -> s
     scores.pop("notes")
     for entry in report["posts"]:
         if entry["id"] == post_id:
+            seen = delivered_caption(post_dir)
+            entry["reviewed_caption_sha"] = sha256_text(seen) if seen is not None else None
             entry.update({"status": status_of(results), "kept": "edited at Gate B", "rubric": review.rubric.model_dump(),
                           "rubric_mean": mean(scores.values()), "top_improvement": review.top_improvement,
                           "results": [r.to_dict() for r in results]})
@@ -632,7 +656,8 @@ def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
         for r in fresh:
             r["message"] += " (re-checked on the caption edited at Gate B)"
         caption = ctx.path("05_posts", entry["id"], "caption.txt").read_text(encoding="utf-8")
-        ai_rows = [settle_caption_findings(r, caption) for r in entry["results"] if r["check"] in AI_CHECKS]
+        seen = entry.get("reviewed_caption_sha") == sha256_text(caption.strip())   # D56: the AI reviewed this very text
+        ai_rows = [r if seen else settle_caption_findings(r, caption) for r in entry["results"] if r["check"] in AI_CHECKS]
         entry["results"] = fresh + ai_rows
         entry["status"] = status_of([checks.CheckResult(**{k: v for k, v in r.items() if k != "superseded"})
                                      for r in entry["results"]])

@@ -29,7 +29,7 @@
   ],
   "format": "carousel",
   "post_id": "P1",
-  "rendered_at": "2026-11-29T11:04:18+01:00",
+  "rendered_at": "2026-11-29T12:24:43+01:00",
   "slides": [
     {
       "file": "slide_01.png",
@@ -83,7 +83,7 @@
           "h": 59,
           "overflow": false,
           "scene": null,
-          "text": "100% KREATIN – GYMBEAM",
+          "text": "100% KREATIN – GYMBEAM",
           "w": 421.515625,
           "x": 594.484375,
           "y": 64
@@ -153,7 +153,7 @@
           "h": 196.546875,
           "overflow": false,
           "scene": null,
-          "text": "JE LI NA COLOGNE LIST®?",
+          "text": "JE LI UVRŠTEN NA COLOGNE LIST®?",
           "w": 952,
           "x": 64,
           "y": 286.890625
@@ -326,7 +326,7 @@
           "h": 112.78125,
           "overflow": false,
           "scene": null,
-          "text": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+          "text": "✓ Da. Svaka se serija neovisno testira na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
           "w": 900,
           "x": 64,
           "y": 504.25
@@ -474,13 +474,13 @@
         {
           "font_family": "BrandSans, sans-serif",
           "font_size": 40,
-          "h": 93.5625,
+          "h": 50.375,
           "overflow": false,
           "scene": null,
-          "text": "Uvršteno na Cologne List®",
-          "w": 486,
+          "text": "Uvršten na Cologne List®",
+          "w": 463.71875,
           "x": 138,
-          "y": 589.4375
+          "y": 611.03125
         },
         {
           "font_family": "BrandSans, sans-serif",
@@ -488,10 +488,10 @@
           "h": 50.375,
           "overflow": false,
           "scene": null,
-          "text": "Testirano metodom HPLC",
-          "w": 469.75,
+          "text": "Testiran metodom HPLC",
+          "w": 446.625,
           "x": 138,
-          "y": 703.21875
+          "y": 687.03125
         },
         {
           "font_family": "BrandSans, sans-serif",
@@ -502,7 +502,7 @@
           "text": "Provjerena čistoća svake serije",
           "w": 486,
           "x": 138,
-          "y": 773.8125
+          "y": 757.625
         },
         {
           "font_family": "BrandSans, sans-serif",
@@ -513,7 +513,7 @@
           "text": "IFS · ISO · HACCP",
           "w": 311.109375,
           "x": 138,
-          "y": 887.59375
+          "y": 871.40625
         },
         {
           "font_family": "BrandSans, sans-serif",

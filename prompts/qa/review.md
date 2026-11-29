@@ -1,6 +1,6 @@
 ---
 id: qa.review
-version: 1.2.0
+version: 1.3.0
 phase: qa
 model: claude-opus-5-5
 effort: medium
@@ -24,6 +24,7 @@ Goal: {{ post.goal }} · Format: {{ post.format }} · Concept: {{ post.concept_t
 {{ copy_json }}
 </copy>
 In headlines, `*word*` marks the keyword that the template sets in the accent colour; the asterisks are not visible.
+If `caption` holds only `text`, a person edited the caption at Gate B: review that text as it will be published. It has no fact references, so check its statements against all the facts below.
 
 <referenced_facts>
 {% for f in facts -%}

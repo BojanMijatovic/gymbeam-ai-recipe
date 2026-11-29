@@ -22,7 +22,7 @@
 -      "body": "Neovisni laboratorijski test (Cologne List) iz 2026. proveden je na varijanti bez okusa.",
 -      "headline": "Uvršten na *Cologne List®*",
 +      "body": "✓ Da. Uvršten je na popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
-+      "headline": "Je li na *Cologne List®*?",
++      "headline": "Je li uvršten na *Cologne List®*?",
        "label": "1",
        "refs": [
          "F-026",
@@ -50,7 +50,7 @@
      {
 -      "body": "Sastav: 100 % mikronizirani kreatin monohidrat, 200 mesh.",
 -      "headline": "Provjerena *čistoća* svake serije",
-+      "body": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
++      "body": "✓ Da. Svaka se serija neovisno testira na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
 +      "headline": "Testira li se *svaka serija*?",
        "label": "3",
        "refs": [
@@ -82,8 +82,10 @@
 -      "headline": "Što je u *pakiranju*?",
 +      "headline": "Provjereno – *ukratko*",
        "items": [
-         "Uvršteno na Cologne List®",
-         "Testirano metodom HPLC",
+-        "Uvršteno na Cologne List®",
+-        "Testirano metodom HPLC",
++        "Uvršten na Cologne List®",
++        "Testiran metodom HPLC",
          "Provjerena čistoća svake serije",
 -        "Proizvedeno u Njemačkoj",
 -        "100 % kreatin monohidrat, 200 mesh",

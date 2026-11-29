@@ -38,10 +38,10 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 | Post | Format · goal | Failed checks (blocker / major / minor) | Retries | AI rubric (target ≥ 4.0) |
 |---|---|---|---|---|
 | Objava 1 — 4 provjere prije kupnje kreatina | carousel · saves | 0 / 0 / 0 | 1 | 4.0 |
-| Objava 2 — Just Whey: koji okus prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
+| Objava 2 — Just Whey: koji okus prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.7 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.8 |
 
-Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 105 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Three unattended real-AI runs, the last with today's code, had no blocker (`docs/evolution/unattended_runs/`).
+Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 106 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Three unattended real-AI runs, the last with today's code, had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
@@ -49,7 +49,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **5:43 author work**, **12:14 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 34 AI calls, 1405 s AI time, ≈ $7.42 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
+Measured from session logs: **5:43 author work**, **12:27 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 41 AI calls, 1670 s AI time, ≈ $9.20 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
 **Refinement:** At Gate A I had three one-off lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as verified facts, so every card explains its check (3.5 → 4.0). Last, I made P1 a buyer's checklist: each card asks a question and answers it from the page (AI hook 3 → 4, no finding).
 

@@ -18,7 +18,7 @@ The plan as approved at Gate A (concepts and rationale, written before the posts
 - **Predloženi termin:** dan 3, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
 ```
-Nije samo kreatin. Provjeren kreatin. 🔍
+Četiri provjere. Jedan kreatin. 🔍
 
 100% Kreatin – GymBeam uvršten je na Cologne List®.
 Laboratorijski testirano metodom HPLC.
@@ -36,7 +36,7 @@ Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kre
 - **Format:** image · **Cilj (goal):** comments · **KPI:** Comments, i.e. the number of replies naming a flavour number
 - **Why this post:** One question with every answer in view: nine numbered Just Whey options, each with its flavour colour, so a reply is a single number. It reuses the only comment prompt the brand has used, "Koji okus prvi isprobavate?" (A-021, A-025), on the brand orange (A-012); a single image shows every option at once, which a carousel would hide.
 - **Files:** image.png, caption.txt
-- **QA:** passed, rubric mean 4.5
+- **QA:** passed, rubric mean 4.7
 - **Alt text:** Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu.
 - **Predloženi termin:** dan 2, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
@@ -63,13 +63,13 @@ Koji okus prvi isprobavate? Napišite broj okusa u komentarima! 👇
 - **Audio:** designed for sound-off viewing (all information is on screen); add in-app music when publishing — music licensing is out of scope.
 
 ```
-Jedna mjerica. Tri sirutke. Bez punila. 🥄
+Jedna mjerica. Tri oblika sirutke. Bez punila. 🥄
 
-Jedna mjerica od 30 g sadrži najmanje 22 g bjelančevina.
+Mjerica od 30 g sadrži najmanje 22 g bjelančevina.
 Just Whey objedinjuje tri izvora bjelančevina sirutke: koncentrat (WPC), izolat (WPI) i hidrolizat (WPH), bez punila i zgušnjivača.
 Just Whey proizveden je u Njemačkoj od mlijeka krava koje slobodno pasu travu. 🌱
 
-Saznajte više na linku u opisu profila! 🛒
+Kliknite na link u opisu profila! 🛒
 
 #gymbeamhr #gbfit #gbnutrition #whey
 ```
