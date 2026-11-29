@@ -40,7 +40,8 @@ DEMO_PLAN = REPO_ROOT / DEMO_SOURCE / "04_plan.approved.json"  # the author's Ga
 # `next dev` runs on port 3000 and calls the API directly (a static export has no rewrites).
 DEV_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
 # Raised when the API changes; the UI compares it with its own, so a server older than the UI is reported.
-API_VERSION = 3  # 1: the run screens (D58) · 2: the tabs, reuse, schedule (D59) · 3: a project's evidence in /api/brands
+API_VERSION = 4  # 1: the run screens (D58) · 2: the tabs, reuse, schedule (D59) · 3: a project's evidence in /api/brands
+# · 4: terminal runs read-only, gate actions only at their step, a run's model
 
 
 def build_ui() -> str | None:
@@ -146,6 +147,19 @@ def create_app() -> FastAPI:
         if jobs.running(d.name):
             raise HTTPException(409, "Pokretanje još radi; pričekajte da stane na provjeri")
 
+    step_names = {"running": "radi", "gate_a": "čeka plan", "gate_b": "čeka objave", "done": "isporučeno",
+                  "error": "greška", "stopped": "zaustavljeno"}
+
+    def actionable(d: Path, *steps: str) -> None:
+        """The app changes only runs it started, and only at the step an action belongs to. A delivered run, or one
+        started from the terminal (the delivered and the benchmark run), is shown, never changed."""
+        idle(d)
+        if not (d / views.APP_FILE).is_file():
+            raise HTTPException(409, "Ovo pokretanje je pokrenuto iz terminala: aplikacija ga samo prikazuje")
+        step = status(d)["step"]
+        if step not in steps:
+            raise HTTPException(409, f"Pokretanje nije na tom koraku (sada: {step_names.get(step, step)})")
+
     @app.get("/api/health")
     def health() -> dict[str, Any]:
         return {
@@ -217,7 +231,7 @@ def create_app() -> FastAPI:
     @app.post("/api/runs/{run_id}/resume")
     def resume(run_id: str) -> dict[str, Any]:
         d = run_dir(run_id)
-        idle(d)
+        actionable(d, "stopped", "error")
         continue_run(d)
         return status(d)
 
@@ -231,7 +245,7 @@ def create_app() -> FastAPI:
     @app.post("/api/runs/{run_id}/gate-a")
     def gate_a(run_id: str, body: GateA) -> dict[str, Any]:
         d = run_dir(run_id)
-        idle(d)
+        actionable(d, "gate_a")
         ctx = pipeline.open_run(d, settings_for(d), auto_approve=False)
         edited = body.plan
         if edited is None and views.mode_of(d).get("demo"):
@@ -250,7 +264,7 @@ def create_app() -> FastAPI:
     @app.post("/api/runs/{run_id}/gate-b")
     def gate_b(run_id: str, body: GateB) -> dict[str, Any]:
         d = run_dir(run_id)
-        idle(d)
+        actionable(d, "gate_b")
         ctx = pipeline.open_run(d, settings_for(d), auto_approve=False)
         try:
             if body.action == "caption":

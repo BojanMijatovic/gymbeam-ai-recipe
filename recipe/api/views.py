@@ -84,6 +84,9 @@ def status(run_dir: Path, running: bool = False, exit_code: int | None = None) -
         "brief": m.get("brief"),
         "provider": m.get("providers", {}).get("llm"),
         **mode_of(run_dir),
+        # Started from the terminal (no app.json), e.g. the delivered and the benchmark run: shown, never changed.
+        "read_only": not (run_dir / APP_FILE).is_file(),
+        "model_used": next((c.get("model_resolved") for c in calls if c.get("model_resolved")), None),
         "step": step_of(m, running, delivered),
         "current": current,
         "job": {"running": running, "exit_code": exit_code},
@@ -178,6 +181,17 @@ def schedule(run_dir: Path) -> list[dict[str, Any]]:
 
 
 MEDIA_ORDER = ("cover.png", "image.png", "reel.mp4")
+SHIPPED_ONCE = re.compile(r"^- (\S+) → (\S+)$")
+
+
+def shipped_once(post_dir: Path) -> dict[str, str]:
+    """In the submitted ZIP, rendered media identical to delivery/ ship once, from there (tools/package.py), and
+    MEDIA_IN_DELIVERY.txt lists them: {file name in 05_posts/: run-relative path of the delivered copy}."""
+    note = post_dir / "MEDIA_IN_DELIVERY.txt"
+    if not note.is_file():
+        return {}
+    return {m.group(1): m.group(2) for line in note.read_text(encoding="utf-8").splitlines()
+            if (m := SHIPPED_ONCE.match(line.strip()))}
 
 
 def posts(run_dir: Path) -> dict[str, Any]:
@@ -192,16 +206,21 @@ def posts(run_dir: Path) -> dict[str, Any]:
         if not (d / "copy.json").is_file():
             continue
         copy = read(d / "copy.json")
-        slides = sorted(f.name for f in d.glob("slide_*.png"))
-        media = [n for n in MEDIA_ORDER if (d / n).is_file()]
+        moved = shipped_once(d)
+
+        def rel(name: str, pid: str = p["id"], folder: Path = d, moved: dict[str, str] = moved) -> str:
+            return moved[name] if name in moved and not (folder / name).is_file() else f"05_posts/{pid}/{name}"
+
+        slides = sorted({f.name for f in d.glob("slide_*.png")} | {n for n in moved if re.fullmatch(r"slide_\d+\.png", n)})
+        media = [n for n in MEDIA_ORDER if (d / n).is_file() or n in moved]
         review = qa.get(p["id"], {})
         caption = (d / "caption.txt").read_text(encoding="utf-8") if (d / "caption.txt").is_file() else ""
         ai_caption = d / "caption.ai.txt"
         out.append({
             "id": p["id"], "format": p["format"], "goal": p["goal"], "kpi": p["kpi"], "concept": p["title"],
             "title": final_title(copy), "alt_text": copy.get("alt_text"),
-            "slides": [url(run_dir, f"05_posts/{p['id']}/{n}") for n in slides],
-            "media": {n.split(".")[0]: url(run_dir, f"05_posts/{p['id']}/{n}") for n in media},
+            "slides": [url(run_dir, rel(n)) for n in slides],
+            "media": {n.split(".")[0]: url(run_dir, rel(n)) for n in media},
             "caption": caption, "caption_edited": ai_caption.is_file() and ai_caption.read_text(encoding="utf-8") != caption,
             "qa": {
                 "status": review.get("status"), "rubric": {k: v for k, v in (review.get("rubric") or {}).items()

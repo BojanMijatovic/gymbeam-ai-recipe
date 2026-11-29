@@ -117,7 +117,7 @@ Code collects gate edit diffs, failed checks, reviewer notes and retries. One AI
 
 **Competitor benchmark (D41).** The brief may list up to three competitors, with evidence captured the same way as the brand's. The analysis compares them with the brand (DIM-12 findings, a statistics table), and code requires every planned post to say how it differs. See [docs/14_competitor_benchmark.md](docs/14_competitor_benchmark.md).
 
-So far: five sessions, fourteen changes applied by the author, six proposals rejected by code. The measured effects are mixed. The test-scope rule (L-20261128-1731-01) cut QA-TRU-05 failures from 2 of 6 posts to 2 of 15 over the next five runs. Running the language list before QA (L-20261128-1941-05) cut QA-LNG-01 failures from 3 of 12 posts to 0 of 6. Most other changes showed no measurable effect. With samples this small, this is a signal, not proof.
+So far: five sessions, fourteen changes applied by the author, six proposals rejected by code. The measured effects are mixed. Measured on 29 November over the author's runs since each change (most of them are not in the package; the unattended runs' QA reports are in [docs/evolution/unattended_runs/](docs/evolution/unattended_runs/)): the test-scope rule (L-20261128-1731-01) cut QA-TRU-05 failures from 2 of 6 posts to 5 of 24, and running the language list before QA (L-20261128-1941-05) cut QA-LNG-01 failures from 3 of 12 posts to 0 of 15. Most other changes showed no measurable effect. With samples this small, this is a signal, not proof.
 
 ## Configuration
 
@@ -151,7 +151,7 @@ The end-to-end test (`tests/test_e2e.py`, D51) replays the delivered run offline
 - the pages and images come from its `02_sources/`, and any real HTTP request fails the test;
 - Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
 
-With the same pages and the recorded AI answers, it checks that research and analysis reproduce the delivered run exactly and that production passes the AI drafts through unchanged. This proves the code around the AI is deterministic; the model itself is not re-run, so it says nothing about how a new AI answer would differ. It also checks that every fact on a post is verified on its saved page, and that rendering, QA and delivery are complete.
+With the same pages and the recorded AI answers, it checks that the sources and the analysis reproduce the delivered run exactly (the facts too, except ten values narrowed to their quotes since D45) and that production passes the AI drafts through unchanged. This proves the code around the AI is deterministic; the model itself is not re-run, so it says nothing about how a new AI answer would differ. It also checks that every fact on a post is verified on its saved page, and that rendering, QA and delivery are complete.
 
 Two differences come from changes made after delivery (D45), and the test checks them too:
 - ten fact values that said more than their quote are now the quote;

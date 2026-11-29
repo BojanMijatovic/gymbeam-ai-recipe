@@ -94,13 +94,17 @@ export function PlanView({ runId, posts, status, onDone }: {
       </div>
       <div className="sticky bottom-4 flex flex-col items-start gap-3 rounded-2xl bg-ink p-4 text-paper shadow-xl sm:flex-row sm:items-center sm:justify-between">
         <p className="text-sm text-paper/80">
-          {status.demo
-            ? "Demo: odobrenje primjenjuje autorovu izmjenu iz isporučenog pokretanja (jednokratni laboratorijski testovi izvan poruka o svakoj seriji). Izmjena se sprema kao diff."
-            : "Gate A: odobrenjem počinje izrada objava. Odluka se bilježi u manifest."}
+          {status.read_only
+            ? `Pokrenuto iz terminala: aplikacija ga samo prikazuje. Plan se odobrava u terminalu: uv run recipe approve --run runs/${runId} --gate plan`
+            : status.demo
+              ? "Demo: odobrenje primjenjuje autorovu izmjenu iz isporučenog pokretanja (jednokratni laboratorijski testovi izvan poruka o svakoj seriji). Izmjena se sprema kao diff."
+              : "Gate A: odobrenjem počinje izrada objava. Odluka se bilježi u manifest."}
         </p>
-        <Button size="lg" className="h-11 shrink-0 rounded-full px-6 font-extrabold" onClick={approve} disabled={busy}>
-          {busy ? <Loader2Icon className="animate-spin" /> : <CheckIcon />} Odobri plan
-        </Button>
+        {!status.read_only && (
+          <Button size="lg" className="h-11 shrink-0 rounded-full px-6 font-extrabold" onClick={approve} disabled={busy}>
+            {busy ? <Loader2Icon className="animate-spin" /> : <CheckIcon />} Odobri plan
+          </Button>
+        )}
       </div>
     </div>
   );

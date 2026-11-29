@@ -101,7 +101,7 @@ def test_the_delivery_schedule_is_read_from_its_calendar_file_in_croatian_time()
 
 
 def test_the_health_answer_names_the_api_version_the_ui_expects(client):
-    assert client.get("/api/health").json()["api_version"] == 3
+    assert client.get("/api/health").json()["api_version"] == 4
 
 
 def test_the_docs_tab_renders_the_app_docs_and_serves_nothing_else(client):

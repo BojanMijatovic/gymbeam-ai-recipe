@@ -23,6 +23,8 @@ export interface RunStatus {
   brief?: string;
   provider?: string;
   mode: "auto" | "gates" | "cli";
+  read_only?: boolean;
+  model_used?: string | null;
   demo: boolean;
   brand?: string;
   step: Step;
@@ -138,7 +140,7 @@ export interface Brand {
 }
 
 // The API this UI was built for (recipe/api/app.py API_VERSION); an older server is reported, not shown as empty.
-export const EXPECTED_API_VERSION = 3;
+export const EXPECTED_API_VERSION = 4;
 
 export interface Slot {
   post: string;

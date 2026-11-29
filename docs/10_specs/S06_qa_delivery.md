@@ -12,7 +12,7 @@
 
 ## 1. Check catalog
 
-Severity: **blocker** (must pass to deliver) · **major** (must pass or be explicitly waived at Gate B with a reason) · **minor** (reported).
+Severity: **blocker** (must pass to deliver) · **major** (reported; the author decides at Gate B, and an approved post may ship with it, listed in the QA summary) · **minor** (reported).
 Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented, built only with slack (5 checks) — see [../09_project_plan.md](../09_project_plan.md) §2.
 
 ### Format (`FMT`)
@@ -88,7 +88,7 @@ Scope: **MVP** = built for the deadline (20 checks) · **deferred** = documented
 
 ## 4. Report — `06_qa_report.md`
 
-Per post: table of checks (pass/fail/waived/deferred), rubric scores, retries used, final status. Run summary: models used, LLM calls, Σ API time, Σ estimated API-equivalent cost, render time.
+Per post: table of checks (pass/fail/deferred), rubric scores, retries used, final status. Run summary: models used, LLM calls, Σ API time, Σ estimated API-equivalent cost, render time.
 
 ## 5. Gate B
 
@@ -98,7 +98,7 @@ Three actions (D40): approve; `--edit-post P<n>` edits a caption (diff stored, r
 recipe approve --run runs/<id> --gate posts
 ```
 
-Shows each post (paths), caption and QA summary. Choices: approve all / request changes on post N (free-text feedback → production re-runs for that post) / edit a caption directly (diff stored) / waive a major check (reason required). Decision, edits and waivers are recorded in the manifest. In the demo run this gate is done **by hand**, and at least one real edit becomes the PDF's refinement example (R-29).
+Shows each post (paths), caption and QA summary. Choices (`recipe approve --gate posts`): approve; edit a caption (`--edit-post`, diff stored); edit the text on a post's images (`--edit-slides`) and re-render it (`--rerender`), each re-checked and re-reviewed. There is no separate waiver: approving a post with a failed major accepts it, and the QA summary lists it. The decision and the edits are recorded in the manifest. In the demo run this gate is done **by hand**, and at least one real edit becomes the PDF's refinement example (R-29).
 
 After a caption edit, delivery re-runs the post's code checks on the edited caption and replaces those rows in the QA report (D42). If the AI review read this very caption (D56), its rows stay open. Otherwise an AI caption finding whose quoted text the edit removed is settled, and the report says the AI findings about the caption predate the edit.
 

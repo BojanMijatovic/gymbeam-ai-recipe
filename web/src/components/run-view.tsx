@@ -86,18 +86,20 @@ function ProgressView({ status, feed, dna }: { status: RunStatus; feed: FeedItem
           <p className="text-[11px] text-paper/50">
             {status.demo
               ? "Demo: snimljeni AI odgovori isporučenog pokretanja na spremljenim stranicama, bez mreže i bez troška."
-              : "Pravi AI: claude-opus-5-5 kroz Claude Code. Cijena je API ekvivalent; s pretplatom se ne naplaćuje po pozivu."}
+              : `Pravi AI: ${status.model_used ?? "claude-opus-5-5"} kroz Claude Code. Cijena je API ekvivalent; s pretplatom se ne naplaćuje po pozivu.`}
           </p>
           <div className="flex gap-2">
             {running ? (
               <Button variant="secondary" size="sm" className="rounded-full" onClick={() => act("cancel")}>
                 <SquareIcon /> Prekini
               </Button>
-            ) : (status.step === "stopped" || status.step === "error") && (
+            ) : (status.step === "stopped" || status.step === "error") && (status.read_only ? (
+              <span className="text-[11px] text-paper/50">Pokrenuto iz terminala: nastavlja se u terminalu (uv run recipe run --run runs/{status.id}).</span>
+            ) : (
               <Button size="sm" className="rounded-full" onClick={() => act("resume")}>
                 <PlayIcon /> Nastavi
               </Button>
-            )}
+            ))}
           </div>
         </div>
         <AiFeed items={feed} running={running} />

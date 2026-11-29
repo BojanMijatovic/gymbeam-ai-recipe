@@ -4,7 +4,7 @@ The recipe was first built and tested on recorded (stub) responses. Then it was 
 
 This is the learning loop from the improvement proposal, done by hand during development: **checks find the problem → a rule or template changes → a re-run shows whether it helped.**
 
-Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The final runs with the author's Instagram evidence have their own folders; the third one is delivered ([below](#final-run-3-delivered-2026-11-28-evening)).
+Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed with `recipe run --run … --from <phase>`. The final runs with the author's Instagram evidence have their own folders; the third one is delivered ([below](#final-run-3-delivered-2026-11-28-evening)). Of the runs on this page, the package holds the delivered run and the competitor-benchmark run (`runs/20261128-1940_gymbeam-hr`); the others stay on the author's machine, and the unattended runs' QA reports are in [evolution/unattended_runs/](evolution/unattended_runs/).
 
 ---
 
@@ -152,7 +152,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 
 ## Final run 3, delivered (2026-11-28 evening)
 
-`runs/20261128-2123_gymbeam-hr`, with every D42/D43 change and the three learning rules applied that evening. 20 AI calls (about $4.35 API-equivalent) up to Gate B; with every Gate B re-review through D57, 46 calls and about $10.20. The caption range was measured from the brand's own captions (150–450), and the analysis chose white for headlines on orange, as the brand does.
+`runs/20261128-2123_gymbeam-hr`, with every D42/D43 change and the three learning rules applied that evening. 18 AI calls (about $3.86 API-equivalent) up to Gate B; with every Gate B re-review through D57, 46 calls and about $10.20. The caption range was measured from the brand's own captions (150–450), and the analysis chose white for headlines on orange, as the brand does.
 
 | Step | What happened |
 |---|---|

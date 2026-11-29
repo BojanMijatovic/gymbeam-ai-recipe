@@ -275,6 +275,69 @@ def test_a_restarted_server_adopts_a_job_that_is_still_working(tmp_path):
             proc.kill()
 
 
+def _run_folder(root: Path, name: str, *, app: dict | None, done: tuple[str, ...], delivered: bool = False) -> Path:
+    d = root / name
+    d.mkdir()
+    m = Manifest.create(d, name, "inputs/gymbeam-hr/brief.yaml", "stub")
+    for phase in done:
+        m.data["phases"][phase]["status"] = "done"
+    m.save()
+    if app is not None:
+        (d / "app.json").write_text(json.dumps(app), encoding="utf-8")
+    if delivered:
+        (d / "delivery").mkdir()
+        (d / "delivery" / "index.html").write_text("<html></html>", encoding="utf-8")
+    return d
+
+
+def test_the_app_changes_only_runs_it_started_and_only_at_their_step(tmp_path, monkeypatch):
+    """A run started from the terminal (the delivered and the benchmark run) is shown, never changed: one click on
+    „Odobri plan“ would otherwise start real AI on a committed run. An app run's gates act only at their own step."""
+    from fastapi.testclient import TestClient
+
+    from recipe.api import views
+    from recipe.api.app import create_app
+
+    monkeypatch.setattr(views, "RUNS_DIR", tmp_path)
+    up_to_plan = ("brief", "research", "analysis", "plan")
+    terminal = _run_folder(tmp_path, "20261128-1940_gymbeam-hr", app=None, done=up_to_plan)
+    stopped = _run_folder(tmp_path, "20261129-0900_gymbeam-hr", app=None, done=("brief",))
+    delivered = _run_folder(tmp_path, "20261129-1000_gymbeam-hr", app={"mode": "gates", "demo": False},
+                            done=(*up_to_plan, "production", "qa"), delivered=True)
+    before = (terminal / "manifest.json").read_bytes()
+    client = TestClient(create_app())
+
+    status = client.get(f"/api/runs/{terminal.name}").json()
+    assert status["step"] == "gate_a" and status["read_only"] is True
+    r = client.post(f"/api/runs/{terminal.name}/gate-a", json={"action": "approve"})
+    assert r.status_code == 409 and "iz terminala" in r.json()["detail"]
+    assert client.post(f"/api/runs/{stopped.name}/resume").status_code == 409
+    assert (terminal / "manifest.json").read_bytes() == before and not (terminal / "app.pid").exists()
+
+    assert client.get(f"/api/runs/{delivered.name}").json()["read_only"] is False
+    for path, body in (("gate-a", {"action": "approve"}), ("gate-b", {"action": "caption", "post": "P1", "text": "x"}),
+                       ("resume", {})):
+        r = client.post(f"/api/runs/{delivered.name}/{path}", json=body)
+        assert r.status_code == 409 and "isporučeno" in r.json()["detail"], path
+
+
+def test_the_submitted_zip_shows_the_delivered_posts_from_delivery(tmp_path):
+    """The ZIP ships rendered media identical to delivery/ once, from there (tools/package.py); the app still shows
+    every slide, image and reel of the delivered run."""
+    from recipe.api import views
+    from tools.package import copy_run
+
+    copy_run(DELIVERED, tmp_path)
+    shipped = tmp_path / "runs" / DELIVERED.name
+    assert not list((shipped / "05_posts" / "P1").glob("slide_*.png"))  # moved by the packager
+    in_repo, in_zip = views.posts(DELIVERED)["posts"], views.posts(shipped)["posts"]
+    assert [(len(p["slides"]), sorted(p["media"])) for p in in_zip] == [(len(p["slides"]), sorted(p["media"])) for p in in_repo]
+    assert sum(len(p["slides"]) + len(p["media"]) for p in in_zip) > 0
+    for p in in_zip:
+        for link in p["slides"] + list(p["media"].values()):
+            assert (shipped / link.split("/files/", 1)[1]).is_file(), link
+
+
 def test_ctrl_c_stops_the_app_while_a_run_page_is_open():
     """A run page keeps its event stream open, and Python 3.12's Server.wait_closed() waits for every connection: without
     a shutdown limit, Ctrl+C (even twice) never stopped the server. Now the stream ends when the server stops; a job is

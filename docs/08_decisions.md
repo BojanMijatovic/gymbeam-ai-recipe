@@ -384,6 +384,16 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Justification:** a post may carry the author's short justification (`05_posts/P<n>/justification.md`), written after Gate B from the finished post and the analysis findings it cites. The delivery README and the viewer show it as "Why this post (the author)" above the plan's rationale, which stays labelled as the approved plan's. Writing it is recorded as a human action in the manifest.
 - **Effect:** after `--rerender P2` the image scored 4.5 with no finding (was 3.8). The other two posts keep their rubric findings.
 
+### D47 — Facts a person adds with their quote, and slide text tied to its sources
+- **Status:** Accepted (2026-11-28, after the fourth AI review)
+- **Context:** The fourth independent AI review (7/10) found that P1 named the creatine's checks without explaining them, although the product page explains each one, and that the docs said the page never says „Pogodno za vegane“ when it does (a search error by the assistant at Gate B). The extraction had missed those sentences.
+- **Decision:**
+  - **`recipe add-fact`:** a person may add a fact the extraction missed. Code accepts it only if its quote is on the saved page (the same check as for extracted facts), its value says no more than the quote, and its attribute is a known one. The fact is appended with method `human` and the next free ID, and the manifest records it as a human action.
+  - **Slide sources:** a slide edited at Gate B may name the facts behind its text (`refs`), and the copy checks validate them like the AI's own references.
+  - **Delivery:** the delivery shows the author's justification of the finished post (D46); the plan's concept and rationale, written before production, stay on the plan page.
+- **Effect:** five facts were added to the delivered run (F-097–F-101: two on testing, two on certifications, and „Pogodno za vegane“). P1's cards each got one explaining line with exact references, the vegan statement was corrected everywhere, and P1 went from 3.5 to 4.0 (AI rubric). Since D50 the extraction finds these sentences itself.
+- **Evidence:** `research.add_human_fact` and its test (`tests/test_checks.py`, a quote not on the page is refused); the delivered run's `facts.json` (method `human`) and `manifest.json` (`human_actions`, 2026-11-28 22:48).
+
 ### D48 — A publishing calendar in the delivery
 - **Status:** Accepted (2026-11-28)
 - **Context:** The delivery suggested publishing slots (D43) only as text, so a social team still had to copy them into its own planning.
@@ -410,7 +420,7 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Captions:** they were accurate, but they listed page facts, while the brand opens with short, playful lines („Nije samo med. Nešto izvanredno.“).
 - **Decision:**
   - **Extraction (prompt 1.1.0, effort medium):** it also reports explaining sentences (what a test checks, what a listing or standard means) and headings or badges. When a fact repeats, it quotes the sentence that says the most. A value may only say what its own quote says (code enforces this, D44/D45).
-    - *Test* (`runs/20261128-2325_gymbeam-hr`, research only): all five page sentences the author had added are now found, each with its own verified quote. 133 facts instead of 96, none dropped.
+    - *Test* (`runs/20261128-2325_gymbeam-hr`, research only, not in the package): all five page sentences the author had added are now found, each with its own verified quote. 133 facts instead of 96, none dropped.
   - **Captions (author's Gate B edits):** each caption opens in the brand's rhythm without a new claim — P1 „Nije samo kreatin. Provjeren kreatin.“, P2 „Devet okusa. Jedno pitanje.“, P3 „Jedna mjerica. Tri sirutke. Bez punila.“ — and the product name stays in the caption. The code checks were re-run on the edited captions.
 
 ### D51 — An offline end-to-end replay of the delivered run, a lint configuration and one command for every check
@@ -426,7 +436,7 @@ Architecture Decision Records in short form. Each decision states context, the c
     - A replay fetcher serves the pages and images that run saved, and any real HTTP request fails the test.
     - Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
   - **What the e2e test checks:**
-    - These are identical to the delivered run: sources, facts, assets, palette and font candidates, Instagram posts, brand tokens, statistics and analysis.
+    - These are identical to the delivered run: sources, assets, palette and font candidates, Instagram posts, brand tokens, statistics and analysis. The facts are too, except ten values narrowed to their quotes since D45.
     - The AI drafts of all three posts, on-image text and caption, are identical to the delivered ones. The stub returns those drafts, so this shows that production passes them through unchanged, not that the model would write them again.
     - Every fact on a post is verified on its saved page.
     - The media have Instagram's sizes and the reel lasts 12–15 s.

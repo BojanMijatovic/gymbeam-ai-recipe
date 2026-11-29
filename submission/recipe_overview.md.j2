@@ -40,7 +40,7 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 {% for p in posts -%}
 | Objava {{ loop.index }} — {{ p.concept }} | {{ p.format }} · {{ p.goal }} | {{ p.blockers }} / {{ p.majors }} / {{ p.minors }} | {{ p.retries }} | {{ "%.1f"|format(p.rubric_mean) }} |
 {% endfor %}
-Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. {{ self_tests }} tests run in CI on every push. {{ clean_room }}
+Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. {{ self_tests }} tests run in CI on every push to main. {{ clean_room }}
 
 ## Limitations — what may vary
 
@@ -55,6 +55,6 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments per post); gate edits; QA failures; competitors' EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far: two changes cut their errors (2 of 6 posts → 2 of 15; 3 of 12 → 0 of 6), most moved nothing measurable.
+- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far (29 November): two changes cut their errors (2 of 6 posts → 5 of 24; 3 of 12 → 0 of 15), most moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a judge calibrated on human ratings (`tools/calibrate.py`), with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach.

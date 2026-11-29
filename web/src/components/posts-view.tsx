@@ -147,7 +147,7 @@ export function PostsView({ runId, posts, status, onDone, onSaved }: {
   onSaved: () => void;
 }) {
   const [busy, setBusy] = useState(false);
-  const editable = status.step === "gate_b";
+  const editable = status.step === "gate_b" && !status.read_only; // a terminal run is shown, never changed
   const blocked = posts.some((p) => p.qa?.status === "blocked");
   const approve = async () => {
     setBusy(true);
@@ -173,6 +173,12 @@ export function PostsView({ runId, posts, status, onDone, onSaved }: {
       {posts.map((p, i) => (
         <PostCard key={p.id} runId={runId} post={p} n={i + 1} editable={editable} onSaved={onSaved} />
       ))}
+      {status.step === "gate_b" && status.read_only && (
+        <p className="rounded-2xl bg-ink p-4 text-sm text-paper/80">
+          Pokrenuto iz terminala: aplikacija ga samo prikazuje. Objave se odobravaju u terminalu: uv run recipe approve
+          --run runs/{runId} --gate posts
+        </p>
+      )}
       {editable && (
         <div className="sticky bottom-4 flex flex-col items-start gap-3 rounded-2xl bg-ink p-4 text-paper shadow-xl sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm text-paper/80">
