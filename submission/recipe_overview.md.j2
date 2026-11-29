@@ -27,10 +27,10 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 
 ## Key decisions
 
-- **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand font and colours (Inter, #FF4100), measured from the site CSS.
+- **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand's font and colours, measured from its site.
 - **Facts vs claims.** Product facts need a verified quote; health statements may only use the EU-authorised wording (Reg. 432/2012) with its condition. Until a human enters the Croatian text from EUR-Lex, the posts deliberately state facts only.
 - **The brand's idiom.** Its measured caption length, its captions as tone examples, its on-image style (capitals, one orange keyword), the product on every slide.
-- **No people** (D7): real people need image rights, generated ones invent likenesses. This is the main gap to the brand's people-led feed.
+- **No people** (D7): real people need image rights, generated ones invent likenesses; the main gap to the brand's people-led feed.
 - **Claude Code headless**; reproducibility comes from structure: schemas, fact store, templates, checks, gates.
 
 ## Verification
@@ -44,7 +44,7 @@ Code checks cover formats, safe zones, references, claims, Croatian vocabulary a
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0, 4.0 / 4.0 / 3.8). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 

@@ -619,3 +619,11 @@ def test_calendar_lines_are_folded_at_75_octets():
     ics = publishing_calendar(posts, {"P1": {"day": 1, "time": "18:00", "basis": "ž" * 80}}, {"P1": "x"}, date(2026, 11, 30))
     assert all(len(line.encode("utf-8")) <= 75 for line in ics.split("\r\n"))
     assert ics.replace("\r\n ", "").count("Č" * 60) == 1          # unfolding restores the text
+
+
+def test_typeset_keeps_a_percentage_with_its_word():
+    from recipe.phases.production import typeset
+
+    out = typeset({"body": "Samo 100% Kreatin – GymBeam: 100 % mikronizirani kreatin, 70 % više."})
+    assert "100% Kreatin" in out["body"]                    # unattended run 20261129-1123 split '100% / Kreatin'
+    assert "100 % mikronizirani" in out["body"] and "70 % više" in out["body"]

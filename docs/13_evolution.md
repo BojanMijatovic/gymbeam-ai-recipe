@@ -161,6 +161,7 @@ The dry run's own copy, re-rendered with the changed templates (no AI):
 | Flavour colours | Each flavour tile got a colour cue (D46); re-rendered with `--rerender P2` and re-reviewed: the image went from 3.8 to **4.5, no finding**. |
 | Fourth independent AI review | 7/10. It found that P1 named its checks without explaining them although the page explains each one, and that the docs claimed the page never says „Pogodno za vegane“ when it does (a search error by the assistant at Gate B). Five missed sentences became facts with `recipe add-fact`, each quote verified by code. P1's cards each got one explaining line with exact refs, and the vegan statement was corrected everywhere (D47). P1 went from 3.5 to 4.0. |
 | Fifth independent AI review (2026-11-29) | 7/10, would pass technically and stands out on engineering; posts 6/10. It found:
+| Unattended run with the code through D54 (2026-11-29) | `runs/20261129-1123_gymbeam-hr` (not committed): brief to delivery with no human step in 17 min 43 s, 21 AI calls, $4.65. Scores 4.0 / 4.0 / 3.8, no blocker, 128 facts and none dropped. Left for a person: P1 said „certifikati“ where the page says standards, and split „100% / Kreatin“ (fixed in code, D55); P3's look scored 3. QA report and posts: [unattended_runs/](evolution/unattended_runs/). |
 - a stale PDF (71 tests) and an old ZIP;
 - GymBeam notes and shop selectors built into the code;
 - reviews and QA scores not labelled as AI;

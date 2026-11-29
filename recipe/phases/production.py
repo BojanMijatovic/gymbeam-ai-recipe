@@ -45,6 +45,7 @@ def scene_words(s) -> int:
 
 _UNIT = re.compile(r"(\d)\s+(g|kg|mg|µg|ml|l|%|mesh|kom\.?|doza)(?=\b|\s|$)", re.IGNORECASE)
 _REL = re.compile(r"([≥≤<>~±])\s+(\d)")
+_PCT_WORD = re.compile(r"(?<=%) (?=\*?[^\W\d_])")  # "100% Kreatin": a percentage stays with the word it qualifies
 _INTRA_HYPHEN = re.compile(r"(?<=\w)-(?=\w)")
 _ENUM = re.compile(r"^\s*\d{1,2}\s*[.)]\s+")
 _SPACED_HYPHEN = re.compile(r"(?<=\w) - (?=\w)")     # 'limun - limeta' → 'limun – limeta' (Croatian typography)
@@ -90,6 +91,7 @@ def typeset(sd: dict) -> dict:
     never break, list items carry no hand-written numbers (templates number them)."""
     def fix(s: str) -> str:
         s = _UNIT.sub("\\1\u00a0\\2", s)
+        s = _PCT_WORD.sub("\u00a0", s)
         s = _REL.sub("\\1\u00a0\\2", s)
         s = _SPACED_HYPHEN.sub(" \u2013 ", s)
         s = _SEP.sub("\u00a0\\1 ", s)

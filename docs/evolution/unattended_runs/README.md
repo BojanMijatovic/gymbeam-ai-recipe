@@ -1,13 +1,31 @@
-# Two unattended real-AI runs (evidence for the PDF's "unattended runs" line)
+# Three unattended real-AI runs (evidence for the PDF's "unattended runs" line)
 
-Both runs used `recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` with the real model (claude-opus-5-5 via `claude -p`). Nobody edited them: Gate A and Gate B were passed automatically (recorded as `auto`). Gate B can pass automatically only when no QA blocker failed.
+All three used `recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` with the real model (claude-opus-5-5 via `claude -p`). Nobody edited them: Gate A and Gate B passed automatically, recorded as `auto`. Gate B can pass automatically only when no QA blocker failed.
 
-| Run | Code at | AI calls | Cost (API equivalent) | AI reviewer's rubric mean, P1 / P2 / P3 | Blockers |
-|---|---|---|---|---|---|
-| `20261128-2038_gymbeam-hr` | `bc5e84a` (D42) | 23 | $4.51 | 4.0 / 3.3 / 3.7 | 0 |
-| `20261128-2105_gymbeam-hr` | `83dbcf6` (D42 follow-ups, D43) | 21 | $4.09 | 4.0 / 3.7 / 4.0 | 0 |
+| Run | Code at | AI calls | Wall time | Cost (API equivalent) | AI reviewer's rubric mean, P1 / P2 / P3 | Blockers |
+|---|---|---|---|---|---|---|
+| `20261128-2038_gymbeam-hr` | `bc5e84a` (D42) | 23 | — | $4.51 | 4.0 / 3.3 / 3.7 | 0 |
+| `20261128-2105_gymbeam-hr` | `83dbcf6` (D42 follow-ups, D43) | 21 | — | $4.09 | 4.0 / 3.7 / 4.0 | 0 |
+| `20261129-1123_gymbeam-hr` | `820f2dd`, the code through D54 | 21 | 17 min 43 s | $4.65 | 4.0 / 4.0 / 3.8 | 0 |
 
-- **Files here:** the QA report of each run, copied unchanged.
+## The run with the code through D54 (2026-11-29)
+
+![Every slide and reel scene of the unattended run with the code through D54](20261129-1123_gymbeam-hr_pregled_objava.jpg)
+
+It started from the brief and the live product pages and made three posts with no human step:
+- 128 facts were extracted, none dropped.
+- The plan chose a carousel (saves), an image (comments) and a reel (purchase interest).
+- No blocker failed, and no price, promotion or health claim appeared.
+
+What it left for a person at Gate B, as the delivered run's author did:
+- **P1, a claim nuance:** slide 5 says the plant has "certifikati" (certificates) for IFS, ISO and HACCP, while the page speaks of standards. The delivered run's author wrote „prema standardima“ at Gate B.
+- **P1, a line break:** „100% / Kreatin“ split across two lines. This was a code gap, not a human one: since D55 a percentage stays with the word it qualifies.
+- **P3, the look:** brand fit and hook score 3, as in the delivered run. The reel never shows a scoop and repeats one packshot, and no official photo or video of a scoop exists.
+- **Small language notes** on all three posts.
+
+## Notes
+
+- **Files here:** each run's QA report, copied unchanged, and the third run's overview image.
 - **Not here:** the full run folders (pages, images, renders, about 20 MB each). They stay on the author's machine; the delivered run `runs/20261128-2123_gymbeam-hr` is in the repository.
-- **About the scores:** the rubric is the AI reviewer's own (the same model family that writes the posts), not calibrated against people (D49).
-- **Code since then:** it changed after these runs (D44–D53). The offline end-to-end test replays the delivered run with the current code (D51).
+- **About the scores:** the rubric is the AI reviewer's own, from the same model family that writes the posts, and is not calibrated against people (D49).
+- **Code since the first two:** it changed (D44–D55). The offline end-to-end test replays the delivered run with the current code (D51), and the third run used the code through D54. The one change after it, D55, fixes the line break it found.

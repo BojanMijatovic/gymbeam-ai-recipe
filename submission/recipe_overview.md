@@ -27,10 +27,10 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 
 ## Key decisions
 
-- **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand font and colours (Inter, #FF4100), measured from the site CSS.
+- **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand's font and colours, measured from its site.
 - **Facts vs claims.** Product facts need a verified quote; health statements may only use the EU-authorised wording (Reg. 432/2012) with its condition. Until a human enters the Croatian text from EUR-Lex, the posts deliberately state facts only.
 - **The brand's idiom.** Its measured caption length, its captions as tone examples, its on-image style (capitals, one orange keyword), the product on every slide.
-- **No people** (D7): real people need image rights, generated ones invent likenesses. This is the main gap to the brand's people-led feed.
+- **No people** (D7): real people need image rights, generated ones invent likenesses; the main gap to the brand's people-led feed.
 - **Claude Code headless**; reproducibility comes from structure: schemas, fact store, templates, checks, gates.
 
 ## Verification
@@ -39,19 +39,19 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 |---|---|---|---|---|
 | Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 0 / 0 | 1 | 4.0 |
 | Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
-| Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.7 |
+| Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.8 |
 
-Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 102 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Two unattended real-AI runs had no blocker (`docs/evolution/unattended_runs/`).
+Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 104 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Three unattended real-AI runs, the last with today's code, had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0, 4.0 / 4.0 / 3.8). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 
-Measured from session logs: **5:34 author work**, **11:14 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 33 AI calls, 1381 s AI time, ≈ $7.20 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
+Measured from session logs: **5:35 author work**, **11:52 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 34 AI calls, 1405 s AI time, ≈ $7.42 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
-**Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as code-verified facts, so every card explains its check (3.5 → 4.0). Last, I made P1 a buyer's checklist: each card asks a question and answers it from the page (AI hook 3 → 4, no finding left).
+**Refinement:** At Gate A I had three one-off lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as verified facts, so every card explains its check (3.5 → 4.0). Last, I made P1 a buyer's checklist: each card asks a question and answers it from the page (AI hook 3 → 4, no finding).
 
 ## Next version: learning from results
 

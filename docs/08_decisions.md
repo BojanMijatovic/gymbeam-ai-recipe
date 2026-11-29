@@ -532,3 +532,15 @@ Architecture Decision Records in short form. Each decision states context, the c
   - P3 moved from 3.67 to 3.83, because readability rose from 4 to 5.
   - Its one major stays: brand fit and hook are 3, because the reel never shows a scoop and repeats one packshot. No official photo or video of a scoop exists, and the recipe does not generate product images.
   - P1 (4.0) and P2 (4.5) have no finding.
+
+### D55 — An unattended run with the code through D54; a percentage stays with its word
+- **Status:** Accepted (2026-11-29)
+- **Context:** The fifth AI review noted that no full real-AI run had used the code after the delivered run (D44–D54). The replay test covers the code with recorded AI answers, but not the current prompts with the real model.
+- **Decision:**
+  - **The run:** at `820f2dd`, `recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` ran in a clean terminal with the real model. It went from brief to delivery with no human step:
+    - 17 min 43 s, 21 AI calls, $4.65;
+    - 128 facts, none dropped;
+    - scores 4.0 / 4.0 / 3.8, no blocker.
+  - **Evidence in the repository:** its QA report and its overview image are in `docs/evolution/unattended_runs/`. The run folder stays local.
+  - **What it left for a person:** a claim nuance ("certifikati" where the page says standards), small language notes, and P3's look. These are the things Gate B is for.
+  - **One finding was a code gap:** „100% / Kreatin“ split across two lines. A new typesetting rule keeps a percentage with the word it qualifies („100% Kreatin“, „100 % mikronizirani“), with a test.
