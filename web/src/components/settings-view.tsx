@@ -84,7 +84,7 @@ export function SettingsView() {
               <Row k="Pokrenut izvan Claude Code sesije" v={<Flag ok={!h.nested_session} yes="da: pravi AI radi" no="ne: pravi AI ne može (ugniježđena sesija)" />} />
               <Row k="Sučelje izgrađeno (web/out)" v={<Flag ok={h.ui_built} yes="da" no="ne" />} />
               <Row k="Demo bez AI dostupan" v={<Flag ok={h.demo_available} yes="da" no="ne" />} />
-              <Row k="Aktivno pokretanje" v={h.active_run ?? "—"} />
+              <Row k="Aktivno pokretanje" v={h.active_run ?? "nijedno"} />
             </>
           )}
         </section>

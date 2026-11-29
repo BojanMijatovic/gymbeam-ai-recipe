@@ -146,6 +146,7 @@ function NewProject({ onCreated }: { onCreated: () => void }) {
 export function ProjectsView() {
   const [projects, setProjects] = useState<Project[] | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [expanded, setExpanded] = useState<string[]>([]);
   const load = () =>
     getJSON<Project[]>("/api/projects")
       .then((p) => {
@@ -198,7 +199,7 @@ export function ProjectsView() {
             {p.formats.map((f) => <span key={f} className="rounded-full border border-border px-2.5 py-1 text-xs">{FORMAT_LABELS[f] ?? f}</span>)}
           </div>
           <div className="overflow-hidden rounded-xl border border-border">
-            {p.runs.slice(0, 6).map((r) => (
+            {(expanded.includes(p.slug) ? p.runs : p.runs.slice(0, 6)).map((r) => (
               <Link key={r.id} href={`/run/?id=${r.id}`}
                 className="flex items-center justify-between gap-3 border-b border-border px-4 py-2.5 text-sm last:border-0 hover:bg-background">
                 <span className="flex items-center gap-2 tabular-nums">
@@ -213,6 +214,12 @@ export function ProjectsView() {
                 </span>
               </Link>
             ))}
+            {!expanded.includes(p.slug) && p.runs.length > 6 && (
+              <button type="button" onClick={() => setExpanded([...expanded, p.slug])}
+                className="w-full px-4 py-2.5 text-left text-xs font-semibold text-muted-foreground hover:bg-background">
+                Prikaži sva pokretanja ({p.runs.length})
+              </button>
+            )}
             {p.runs.length === 0 && <p className="px-4 py-3 text-sm text-muted-foreground">Još nema pokretanja.</p>}
           </div>
         </section>

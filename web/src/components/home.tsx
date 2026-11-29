@@ -49,6 +49,7 @@ export function Home() {
   const [demo, setDemo] = useState(false);
   const [model, setModel] = useState<"" | "sonnet">("");
   const [starting, setStarting] = useState(false);
+  const [allRuns, setAllRuns] = useState(false);
 
   useEffect(() => {
     getJSON<Brand[]>("/api/brands").then(setBrands).catch(() => setBrands([]));
@@ -189,7 +190,7 @@ export function Home() {
         <section className="flex flex-col gap-3">
           <h2 className="text-sm font-extrabold uppercase tracking-wide">Pokretanja</h2>
           <div className="overflow-hidden rounded-2xl border border-border bg-paper">
-            {runs.slice(0, 8).map((r) => (
+            {(allRuns ? runs : runs.slice(0, 8)).map((r) => (
               <Link key={r.id} href={`/run/?id=${r.id}`}
                 className="flex items-center justify-between gap-4 border-b border-border px-5 py-3 text-sm last:border-0 hover:bg-background">
                 <span className="flex flex-col">
@@ -218,6 +219,12 @@ export function Home() {
                 </span>
               </Link>
             ))}
+            {!allRuns && runs.length > 8 && (
+              <button type="button" onClick={() => setAllRuns(true)}
+                className="w-full px-5 py-3 text-left text-xs font-semibold text-muted-foreground hover:bg-background">
+                Prikaži sva pokretanja ({runs.length})
+              </button>
+            )}
           </div>
         </section>
       )}
