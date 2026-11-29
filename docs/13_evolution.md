@@ -10,6 +10,8 @@ Runs 1–6 used the same run folder (`runs/20261127-1233_gymbeam-hr`), resumed w
 
 ## Results by run
 
+These are the development runs of 27 November, without Instagram evidence, before the fixes they led to. ⛔ means a code check stopped that post before delivery, which is its job. The delivered run has no blocker, and neither do the other two final runs or the five unattended runs.
+
 | Run | Resumed from | P1 (carousel) | P2 | P3 | AI calls | What the checks found → fix |
 |---|---|---|---|---|---|---|
 | 1 | brief | ⛔ blocked | ⛔ blocked | ⚠️ 2.8 | 21 | Grey covers (colour roles misread), every creatine image excluded (packaging icons read as claim badges), a dosing post contradicting the label, a confusing flavour reel, a cover sub-line running into the product card → **D24, D25, D26, D27** |
