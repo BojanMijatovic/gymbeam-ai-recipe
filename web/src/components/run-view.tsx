@@ -15,6 +15,7 @@ import { BrandHeadline } from "@/components/brand-headline";
 import { HumanEdits } from "@/components/human-edits";
 import { PlanView } from "@/components/plan-view";
 import { PostsView } from "@/components/posts-view";
+import { ProfileGrid } from "@/components/profile-grid";
 import { ReuseAction } from "@/components/reuse-action";
 import { Stepper } from "@/components/stepper";
 import { Button } from "@/components/ui/button";
@@ -120,11 +121,12 @@ function ProgressView({ status, feed, dna }: { status: RunStatus; feed: FeedItem
   );
 }
 
-function DeliveryView({ status, posts, feed, dna }: {
+function DeliveryView({ status, posts, feed, dna, grid }: {
   status: RunStatus;
   posts: PostView[];
   feed: FeedItem[];
   dna: BrandDNA | null;
+  grid: string | null;
 }) {
   const base = `/api/runs/${status.id}`;
   const links = [
@@ -165,6 +167,7 @@ function DeliveryView({ status, posts, feed, dna }: {
           </Button>
         ))}
       </div>
+      <ProfileGrid posts={posts} grid={grid} />
       <ReuseAction status={status} />
       <HumanEdits runId={status.id} />
       {feed.length > 0 && (
@@ -188,12 +191,18 @@ export function RunView() {
   const [plan, setPlan] = useState<PlanPost[] | null>(null);
   const [posts, setPosts] = useState<PostView[] | null>(null);
   const [dna, setDna] = useState<BrandDNA | null>(null);
+  const [grid, setGrid] = useState<string | null>(null);
   const status = data?.status;
   const step = status?.step;
   const analysisDone = status?.phases.find((p) => p.name === "analysis")?.status === "done";
 
   const loadPosts = useCallback(() => {
-    if (id) getJSON<{ posts: PostView[] }>(`/api/runs/${id}/posts`).then((r) => setPosts(r.posts)).catch(() => {});
+    if (id) getJSON<{ posts: PostView[]; grid: string | null }>(`/api/runs/${id}/posts`)
+        .then((r) => {
+          setPosts(r.posts);
+          setGrid(r.grid ?? null);
+        })
+        .catch(() => {});
   }, [id]);
 
   useEffect(() => {
@@ -223,7 +232,7 @@ export function RunView() {
       ) : step === "gate_b" && posts ? (
         <PostsView runId={status.id} posts={posts} status={status} onDone={() => setPosts(null)} onSaved={loadPosts} />
       ) : step === "done" && posts ? (
-        <DeliveryView status={status} posts={posts} feed={data?.feed ?? []} dna={dna} />
+        <DeliveryView status={status} posts={posts} feed={data?.feed ?? []} dna={dna} grid={grid} />
       ) : (
         <ProgressView status={status} feed={data?.feed ?? []} dna={dna} />
       )}

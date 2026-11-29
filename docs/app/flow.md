@@ -16,7 +16,7 @@
 | Brend, Analiza | **Recept radi** (dark) | Phases tick live; counters for AI calls, API-equivalent cost and AI time. **W1:** every AI call as it happens, with an excerpt of its answer. **W2:** the brand DNA once the analysis is done | Watch; „Prekini“ stops the job and every `claude -p` it started; „Nastavi“ resumes |
 | Plan | **Plan triju objava** (Gate A) | Three cards: format, goal, concept, messages with **fact chips** and reasons with **finding chips** | **W3:** hover a fact to see its verbatim quote highlighted in the saved product page. „Odobri plan“ |
 | Objave | **Tri gotove objave** (Gate B) | Each post in a phone frame (carousel slides, image, reel); the checks that failed; **W4:** the AI reviewer's six scores and the feed image it compared the post with | Edit a caption („Spremi opis“), then „Odobri objave“. A blocker disables approval |
-| Isporuka | **Isporuka spremna** | The covers; the delivery viewer, the ZIP, the calendar, the overview sheet; **W6:** what the author changed at the gates, as diffs; the run's AI calls in order and the brand DNA | Open or download; or **Nove objave iz iste analize** |
+| Isporuka | **Isporuka spremna** | The covers; the delivery viewer, the ZIP, the calendar, the overview sheet; **W5:** the three new posts above the brand's profile grid; **W6:** what the author changed at the gates, as diffs; the run's AI calls in order and the brand DNA | Open or download; or **Nove objave iz iste analize** |
 
 **Nove objave iz iste analize** starts a new run that reuses this run's brief, research and analysis and begins at the plan: new concepts and new posts without repeating 7.5 minutes of research and analysis.
 

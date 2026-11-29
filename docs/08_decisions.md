@@ -626,6 +626,7 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Konkurencija:** the competitor benchmark (D41) as a page: the brand's and each competitor's statistics, the DIM-12 findings, and how each planned post differs.
   - **New posts from the same analysis:** a new run reuses a finished run's brief, research and analysis (the files and their manifest records, without their AI calls) and starts at the plan; the phases are unchanged.
   - **Postavke** shows the settings read-only; the model can be chosen per run. **Dokumentacija** shows the app's docs in the app.
+  - **W5:** the delivery shows the three new posts above the brand's profile grid, in their publishing order.
 - **Rejected:** a search for new clients (off the task, and collecting contacts is a privacy risk); parallel AI calls inside the engine (5–8 min less a run, but the engine stays frozen this sprint; roadmap).
 - **Evidence:** `tests/test_app_tabs.py` (projects, a new brief validated and never overwritten, the brand-fit check on saved pages, the benchmark, the docs) and `tests/test_web_app.py` (new posts from the same analysis through the API with the demo's autopilot, Chromium through every tab). In the first real run the reused phases took 7.5 of 18.3 minutes and $1.94 of $4.51; a real run of the reuse itself is still to be measured.
 - **Docs:** [app/](app/README.md).

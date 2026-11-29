@@ -178,4 +178,6 @@ def posts(run_dir: Path) -> dict[str, Any]:
             } if review else None,
             "reference": reference_image(run_dir, review),
         })
-    return {"posts": out, "delivered": (run_dir / "delivery" / "index.html").is_file()}
+    grid = run_dir / "inputs" / "instagram" / "00_grid.jpg"  # W5: the brand's profile grid, as a person captured it
+    return {"posts": out, "delivered": (run_dir / "delivery" / "index.html").is_file(),
+            "grid": url(run_dir, "inputs/instagram/00_grid.jpg") if grid.is_file() else None}

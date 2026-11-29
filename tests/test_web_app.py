@@ -231,6 +231,7 @@ def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
             page.get_by_role("button", name="Odobri objave").click()
             page.get_by_text("Otvori isporuku").wait_for(timeout=180_000)
             run_id = page.url.split("id=")[1]
+            page.get_by_text("Kako će izgledati").wait_for(timeout=15_000)  # W5: the new posts above the profile grid
             # The other tabs (D59) open and show their content.
             # (the runs folder is a temporary one here, so the competitor tab shows its empty state)
             for tab, text in (("Projekti", "Novi projekt"), ("Konkurencija", "Isti dokazi kao za brend"),

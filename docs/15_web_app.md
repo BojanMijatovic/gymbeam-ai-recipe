@@ -164,4 +164,5 @@ The author approved this scope at 15:55. Branch `web-app`; at each milestone, on
 | Time | Status |
 |---|---|
 | 16:30 | S1–S6 done and on `main` (M1 and M2 together, CI running): 126 tests green. A Mac sleeping at 1% battery (16:05–16:25) stalled one test run; on power it passed |
-| 16:50 | S7: `docs/app/` (README, running, flow, architecture, ai, roadmap), README, index, D59 |
+| 16:36 | S7: `docs/app/` (README, running, flow, architecture, ai, roadmap), README, index, D59 |
+| 16:45 | M1/M2 green in CI (9f22674). W5 built (ahead of time): the new posts above the profile grid on the delivery |

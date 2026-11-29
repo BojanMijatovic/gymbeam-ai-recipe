@@ -44,7 +44,7 @@ The AI's work is visible as it happens:
 - the brand DNA the analysis settled on;
 - on the plan, a fact's verbatim quote highlighted in the saved product page;
 - on each post, the AI reviewer's six scores and the feed image it compared the post with;
-- on the delivery, what a person changed at the gates, as the stored diffs against the AI's version.
+- on the delivery, the three new posts above the brand's profile grid, and what a person changed at the gates, as the stored diffs against the AI's version.
 
 Edits at the gates are stored as diffs, exactly as in the terminal, and the delivery is the same folder. In the app, the delivered run (marked „Predani run“) shows its 46 AI calls in order and the author's gate edits.
 
