@@ -11,14 +11,15 @@ Checked:
 - every fact on a post is verified on its saved page;
 - the delivery is complete.
 
-The delivered run is committed under runs/ and ships in the submission ZIP. Without it, or without Chromium and
-ffmpeg, the test is skipped with the reason.
+The delivered run is committed under runs/. Without it, or without Chromium and ffmpeg, the test is skipped with
+the reason; with RECIPE_REQUIRE_E2E set (CI does), it fails instead, so a green CI means the replay ran.
 """
 
 from __future__ import annotations
 
 import json
 import mimetypes
+import os
 import shlex
 import shutil
 import subprocess
@@ -56,12 +57,18 @@ def _chromium_installed() -> bool:
         return False
 
 
-pytestmark = [
-    pytest.mark.e2e,
-    pytest.mark.skipif(not REFERENCE.exists(), reason=f"{REFERENCE.relative_to(REPO_ROOT)} is not here "
-                       "(the delivered run is committed under runs/ and ships in the submission ZIP)"),
-    pytest.mark.skipif(not (shutil.which("ffmpeg") and shutil.which("ffprobe")), reason="ffmpeg is not on PATH"),
-]
+pytestmark = pytest.mark.e2e
+
+
+def _missing() -> str | None:
+    """Why the replay cannot run on this machine, or None."""
+    if not REFERENCE.exists():
+        return f"{REFERENCE.relative_to(REPO_ROOT)} is not here (the delivered run is committed under runs/)"
+    if not (shutil.which("ffmpeg") and shutil.which("ffprobe")):
+        return "ffmpeg is not on PATH"
+    if not _chromium_installed():
+        return "Chromium for Playwright is not installed: uv run playwright install chromium"
+    return None
 
 
 class ReplayWeb:
@@ -109,8 +116,11 @@ def _duration_s(video: Path) -> float:
 
 
 def test_delivered_run_replays_offline(tmp_path, monkeypatch):
-    if not _chromium_installed():
-        pytest.skip("Chromium for Playwright is not installed: uv run playwright install chromium")
+    missing = _missing()
+    if missing and os.environ.get("RECIPE_REQUIRE_E2E"):  # CI: a skipped replay must not pass as green
+        pytest.fail(f"the end-to-end replay must run here, but {missing}")
+    if missing:
+        pytest.skip(missing)
     web = ReplayWeb(REFERENCE)
     network: list[str] = []  # also caught if some code swallowed the error
 

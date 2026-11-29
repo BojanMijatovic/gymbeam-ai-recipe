@@ -14,7 +14,7 @@
       "edits_diff": "04_plan.edits.diff"
     },
     "B_posts": {
-      "at": "2026-11-28T23:25:03+01:00",
+      "at": "2026-11-29T10:52:57+01:00",
       "decision": "edited",
       "edits": [
         {
@@ -38,11 +38,6 @@
           "post": "P2"
         },
         {
-          "diff": "05_posts/P1/slides.edits.diff",
-          "kind": "slides",
-          "post": "P1"
-        },
-        {
           "diff": "05_posts/P1/caption.edits.diff",
           "post": "P1"
         },
@@ -53,6 +48,11 @@
         {
           "diff": "05_posts/P3/caption.edits.diff",
           "post": "P3"
+        },
+        {
+          "diff": "05_posts/P1/slides.edits.diff",
+          "kind": "slides",
+          "post": "P1"
         }
       ]
     }
@@ -687,6 +687,23 @@
           "prompt": "qa.review@1.2.0",
           "provider": "claude_cli",
           "started_at": "2026-11-28T22:50:58+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.284307,
+          "duration_api_ms": 45930,
+          "duration_ms": 45999,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 29974,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 5056,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-29T10:52:10+01:00",
           "task": "qa.review"
         }
       ],

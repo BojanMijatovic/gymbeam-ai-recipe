@@ -14,7 +14,7 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 
 | # | Section | Content | Req. |
 |---|---|---|---|
-| 1 | Header | Title, brand + `@gymbeamhr`, date, links to repo/ZIP | R-01, R-25 |
+| 1 | Header | Title, brand + `@gymbeamhr`, date, link to the repository (D53) | R-01, R-25 |
 | 2 | What it does | 2–3 sentences + phase table (input → does → output) | R-20, R-21 |
 | 3 | How to run | Requirements (Claude Code; API-key path experimental; `uv`; ffmpeg), 4–5 commands, human actions, config files, expected time and usage | R-26, R-30 |
 | 4 | Key decisions | 5 bullets: hybrid rendering with real assets; fact store + EU claims; no Instagram scraping; `claude -p` with slim flags; reproducibility through structure | R-28, E-4 |
@@ -37,7 +37,7 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 | Excluded | `.env`, `.venv/`, caches, `__pycache__/`, other runs, OS files, original PNG screenshots, reel frame folders, internal planning docs (`docs/02`, `07`, `09`, `12`) |
 | ZIP | `gymbeam-ai-recipe.zip` built by a script from a clean `git archive` + the example run; the script **fails above 20 MB** and prints the largest files. Rendered media that `delivery/` holds byte for byte ship once (a `MEDIA_IN_DELIVERY.txt` note in each `05_posts/P<n>/` lists them); the final package is 15.2 MB |
 | Download link | Ready by Saturday as a fallback if the ZIP is too large for e-mail: a public GitHub repo (after the secret scan) or a cloud-storage link |
-| GitHub | Optional extra. A private repo is unreadable to reviewers without an invite → the **ZIP is the guaranteed path**; the e-mail says so |
+| GitHub | **The submission (D53):** the public repository holds the code, the delivered run and the PDF; the task accepts GitHub code. The ZIP is no longer built (`tools/package.py` stays for a ZIP on request) |
 | `RUN_IN_CLAUDE_CODE.md` | Short instructions for a reviewer working inside Claude Code: open a normal terminal for `recipe run` (nested-session guard), or follow the documented workaround if the spike (S07 §2 item e) proves one; where the example run and prompts are to read without running anything |
 | README requirements | Claude Code (subscription login) — or an API key for the experimental path; `uv`; ffmpeg; expected run time and number of LLM calls; `--model sonnet` option for smaller plans |
 
@@ -74,6 +74,6 @@ How the deliverables reviewers see first are produced and checked. Covers R-24�
 
 - [ ] To: the address in the task PDF · Subject: "AI recept — GymBeam HR (@gymbeamhr) — <author name>"
 - [ ] Body (≤ 10 lines): what is attached, how to run in 3 lines, where the three posts are (`delivery/`, open `index.html` first), time spent
-- [ ] Attachments: `recipe_overview.pdf`, `gymbeam-ai-recipe.zip` (or a download link if too large)
+- [ ] Attachments: `recipe_overview.pdf` and the repository link (D53)
 - [ ] Secret scan passed; clean-room test passed
 - [ ] Sent before Sunday 2026-11-29 20:00 CET (internal target)

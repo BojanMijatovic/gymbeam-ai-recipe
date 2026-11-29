@@ -4,7 +4,7 @@ _Generated 2026-11-28T21:41:35+01:00_
 
 | Post | Status | Retries | Kept version | Rubric mean | Failed blocker / major / minor |
 |---|---|---|---|---|---|
-| P1 | passed_with_majors | 1 | edited at Gate B | 4.0 | 0 / 1 / 0 |
+| P1 | passed_with_majors | 1 | edited at Gate B | 3.8 | 0 / 1 / 0 |
 | P2 | passed | 0 | edited at Gate B | 4.5 | 0 / 0 / 0 |
 | P3 | passed_with_majors | 0 | edited at Gate B | 3.7 | 0 / 1 / 0 |
 
@@ -32,13 +32,13 @@ _Generated 2026-11-28T21:41:35+01:00_
 | QA-AST-01 | blocker | ✅ | 3 source asset(s) unchanged (re-checked on the caption edited at Gate B) |
 | QA-AST-02 | major | ✅ | no upscaling (re-checked on the caption edited at Gate B) |
 | QA-TRU-05 | blocker | ✅ | unsupported effect/health statements |
-| QA-TRU-05 | major | ✅ | other claim issues |
-| QA-LNG-03 | major | ❌ | proofreading: slide4.body: 'Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.' → 'Neovisno testiranje u akreditiranim njemačkim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.' (The list after the colon has no case link to "testiranje", so it reads as clipped. The source says "na sadržaj aktivne tvari, teške metale i mikrobiologiju".) |
-| QA-LNG-03 | minor | ✅ | proofreading (minor) — 1 caption finding(s) settled by the Gate B caption edit (diff) |
-| QA-AST-03 | blocker | ✅ | The GymBeam wordmark and "Creatine Monohydrate" are clearly readable on every slide, including the smaller pack on slide 6. The full pack is shown on every slide, and no text or graphics cover it. The unflavoured creatine monohydrate pack matches "100% Kreatin – GymBeam". One small layout issue: on slide 4 the last body line "i mikrobiologija." almost touches the top of the orange circle ring. This does not affect the pack. |
-| QA-CRE-01 | major | ✅ | rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 5, 'coherence': 4} mean 4.0 — Goal fit: the numbered proof cards and the recap checklist on slide 6 are easy to save. The 'Spremite za sljedeću kupnju' CTA on the cover, on slide 6 and in the caption backs up the saves goal. However, every card is a claim about this one product, not a buyer's checklist, so there is less reason to save it for later. The plan's 'checklist of what is in the tub' became a recap of the four checks instead (vegan, 200 mesh and 100% monohydrate appear only in the caption). Hook: '4 provjere' gives a reason to swipe, but it is not curiosity-driven. Readability: large bold type, strong contrast and one idea per slide work well at feed size. Coherence: the white/orange alternation and the 1–4 numbering are consistent. The body text on slide 4 almost collides with the circle, and slide 5 has a large empty gap. Brand fit: the closest reference is the 'BLACK FRIDAY' tile in 00_grid.jpg, with its heavy uppercase sans-serif and GymBeam orange accent words. The biggest difference is that the brand feed is mostly people-led reels with lively, emoji-rich captions. This post is a clean studio-product infographic carousel. That gap comes from the brief's no-people rule, so it was not marked down. The caption tone is drier than the brand's usual voice. |
+| QA-TRU-05 | major | ✅ | other claim issues — 1 caption finding(s) settled by the Gate B caption edit (diff) |
+| QA-LNG-03 | major | ✅ | proofreading |
+| QA-LNG-03 | minor | ✅ | proofreading (minor) — 3 caption finding(s) settled by the Gate B caption edit (diff) |
+| QA-AST-03 | blocker | ✅ | Every slide shows the same GymBeam Creatine Monohydrate 100% Pure micronised Unflavoured pouch. The GymBeam logo and product name are easy to read at feed size. The pack is never covered by text. On slides 2 and 4 the circle frame almost touches the bottom edge, but the pack itself is not cut off. The product is shown as a pouch, not a tub, and the copy never says tub, so there is no conflict. |
+| QA-CRE-01 | major | ❌ | rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.8 — Goal fit: the numbered proof cards and the summary checklist with the save button work well for saves. Hook: the cover „4 provjere prije kupnje kreatina“ promises a checklist the reader can use on any creatine, but cards 1–4 just state this product's features. That is less useful to save and slightly mismatched with the cover. Readability: body text and headlines are large and high-contrast. Slides 5 and 6 have a lot of empty space between the headline or body and the product or list. Brand fit: GymBeam orange and black, a heavy condensed sans in all caps with orange accent words, and the real pouch. The closest reference is the BLACK FRIDAY tile in 00_grid.jpg (bold orange and black caps headline). The biggest difference is the treatment: this post uses flat studio graphic cards with the product cut out on a white circle, while the feed uses photo or video scenes with the product in a real setting and text overlaid. Only the wet product shot on the cover comes close to that. The caption is more factual and has fewer emojis than the casual tone in 02.jpg and 11.jpg, but it is still recognisably on-brand. |
 
-**Reviewer's top improvement:** Make the post more worth saving: on slide 6 and in the hook, change the closing recap into a 'what to check on a creatine label' checklist. Use the same four points, adding 100% monohydrate / 200 mesh / vegan from F-022/F-029/F-031 as the plan intended. A follower then gets a reusable shopping checklist, not just a summary of the product's credentials.
+**Reviewer's top improvement:** Rewrite the cover and cards 1–4 as questions a reader can check themselves (e.g. „Je li na Cologne List®?“, „Je li testiran metodom HPLC?“, „Testira li se svaka serija?“, „IFS · ISO · HACCP?“), with a ✓ answer for 100% Kreatin – GymBeam on each card. That makes the cover's promise of „4 provjere prije kupnje“ true and gives people a stronger reason to save the post.
 
 ## P2 — Koji okus Just Wheya prvi isprobavate?
 
@@ -116,14 +116,14 @@ Closest reference: 11.jpg (product-focused reel with a bold uppercase white capt
 - P3: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
 - P3: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
 - P2: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
-- P1: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
 - P1: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P1/caption.edits.diff`)
 - P2: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P2/caption.edits.diff`)
 - P3: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P3/caption.edits.diff`)
+- P1: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
 
 Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, QA-BRD-01, QA-BRD-03, QA-AST-04.
 
 ## Run
 
-- LLM calls: 30 · Σ API time: 1258 s · API-equivalent cost estimate: $6.41
+- LLM calls: 31 · Σ API time: 1304 s · API-equivalent cost estimate: $6.70
 - Models: claude-opus-5-5

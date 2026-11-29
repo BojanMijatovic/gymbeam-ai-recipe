@@ -2,7 +2,7 @@
 
 **Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · **Author:** Bojan Mijatović · [bojan.freelance.jobs@gmail.com](mailto:bojan.freelance.jobs@gmail.com) · [github.com/BojanMijatovic](https://github.com/BojanMijatovic) · **Date:** 2026-11-29
 
-**Package:** `gymbeam-ai-recipe.zip` — code, prompts, rules and the delivered run; the three posts are in `runs/20261128-2123_gymbeam-hr/delivery/` (open `index.html` first).
+**Repository:** [github.com/BojanMijatovic/gymbeam-ai-recipe](https://github.com/BojanMijatovic/gymbeam-ai-recipe) — code, prompts, rules and the delivered run; the posts are in `runs/20261128-2123_gymbeam-hr/delivery/` (open `index.html` first).
 
 ![The three posts](recipe_overview_posts.png)
 
@@ -23,39 +23,39 @@ A Python CLI runs six resumable phases; each writes to `runs/<id>/`, so a run is
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min). Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new brand = a new folder).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min). Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model, effort), `.env` (provider), `inputs/<brand>/brief.yaml` (a new Croatian brand = a new folder if its shop has schema.org data; only GymBeam was run).
 
 ## Key decisions
 
 - **Real assets, rendered text.** Image models distort labels and diacritics, so product photos and logo are the official files, unmodified; text is typeset in the brand font and colours (Inter, #FF4100), measured from the site CSS.
 - **Facts vs claims.** Product facts need a verified quote; health statements may only use the EU-authorised wording (Reg. 432/2012) with its condition. Until a human enters the Croatian text from EUR-Lex, the posts deliberately state facts only.
-- **The brand's idiom.** Captions within its measured length, its own captions as tone examples, its on-image style (capitals, one orange keyword), the product on every slide, a product-photo cover; the reviewer judges brand fit against its feed.
-- **No people** (D7): real people need image rights, generated ones invent likenesses. This is the main difference from the brand's people-led feed.
-- **Claude Code headless** (577 tokens overhead per call); reproducibility comes from structure: schemas, fact store, templates, checks, gates.
+- **The brand's idiom.** Its measured caption length, its captions as tone examples, its on-image style (capitals, one orange keyword), the product on every slide.
+- **No people** (D7): real people need image rights, generated ones invent likenesses. This is the main gap to the brand's people-led feed.
+- **Claude Code headless**; reproducibility comes from structure: schemas, fact store, templates, checks, gates.
 
 ## Verification
 
-| Post | Format · goal | Failed checks (blocker / major / minor) | Retries | Rubric (target ≥ 4.0) |
+| Post | Format · goal | Failed checks (blocker / major / minor) | Retries | AI rubric (target ≥ 4.0) |
 |---|---|---|---|---|
-| Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 1 / 0 | 1 | 4.0 |
+| Objava 1 — Što znači „provjereno“? 100% Kreatin – GymBeam | carousel · saves | 0 / 1 / 0 | 1 | 3.8 |
 | Objava 2 — Koji okus Just Wheya prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.5 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.7 |
 
-Code checks cover formats, safe zones, references, claims, Croatian vocabulary, address form, glyphs and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 71 self-tests. Clean-room: a fresh clone (`uv sync`, 62 tests) replayed the recorded AI responses to delivery with the same QA results up to Gate B, and two unattended real-AI runs delivered three posts with no blocker.
+Code checks cover formats, safe zones, references, claims, Croatian vocabulary and image integrity; the vision review judges implications, proofreading, labels and a creative rubric. 102 tests run in CI on every push. An offline test replays the delivered run (recorded AI answers, saved pages) and reproduces its facts, analysis and AI drafts. Two unattended real-AI runs had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0), but the final run's copy brought back a test removed at Gate A. The AI reviewer moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION); engagement findings are indicative. No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 
-Measured from session logs: **5:22 author work**, **10:07 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 30 AI calls, 1258 s AI time, ≈ $6.41 API-equivalent (covered by the subscription).
+Measured from session logs: **5:32 author work**, **11:06 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 31 AI calls, 1304 s AI time, ≈ $6.70 API-equivalent (covered by the subscription). Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
-**Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as code-verified facts, so every card explains its check (3.5 → 4.0).
+**Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as code-verified facts, so every card explains its check (3.5 → 4.0). Last, I gave the cover a buyer's hook and put card 3 in the page's wording (AI hook score unchanged: 3 of 5).
 
 ## Next version: learning from results
 
-- **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; comment text; competitors' EU ads (Meta Ad Library).
+- **Data:** Instagram Graph API on the brand's account (reach, saves, comments, link clicks per post); gate edits; QA failures; competitors' EU ads (Meta Ad Library).
 - **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes; code rejects any without evidence, I approve each, and later runs measure the effect: 5 sessions, 14 changes. Mixed so far: test-scope errors fell from 2 of 6 posts to 2 of 15, known language errors from 3 of 12 to 0 of 6; most other changes moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
-- **How to know it is better:** frozen briefs scored offline by a rubric judge calibrated on human ratings (`tools/calibrate.py` builds the blind rating page), with zero blocker regressions; then alternating versions on live posts over several weeks, compared on saves and comments per reach. Promote only if better offline and not worse live.
+- **How to know it is better:** frozen briefs scored offline by a judge calibrated on human ratings (`tools/calibrate.py`), with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach.

@@ -152,11 +152,12 @@ def _original_media_url(url: str) -> str:
     return re.sub(r"/media/catalog/product/cache/[0-9a-f]+/", "/media/catalog/product/", url)
 
 
-def _kind_from_name(name: str) -> AssetKind:
+def _kind_from_name(name: str, brand_key: str) -> AssetKind:
+    """From the file name: 'lifestyle' → photo; a mockup, a pack size or the brand's own name → packshot."""
     n = name.lower()
     if "lifestyle" in n:
         return "lifestyle"
-    if "mockup" in n or re.search(r"\d+\s?(g|kg)\b", n) or "gymbeam" in n:
+    if "mockup" in n or re.search(r"\d+\s?(g|kg)\b", n) or (brand_key and brand_key in n):
         return "packshot"
     return "other"
 
@@ -175,7 +176,13 @@ def _save_fetch(res: FetchResult, path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------- steps
-def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, attributes: dict) -> None:
+# Runs made before D53 have no site settings in 01_brief.json; re-running their research keeps the reading they had.
+LEGACY_SITE = {"description_selector": "#description", "manufacturer_property": "Proizvođač",
+               "gallery_path": "/catalog/product/"}
+
+
+def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, attributes: dict, site: dict,
+             brand_key: str) -> None:
     slug, url = product["slug"], product["url"]
     res = fetcher.get(url)
     raw_path = ctx.path("02_sources", "web", f"{slug}.html")
@@ -189,7 +196,8 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
     prod = _first(items, "Product") or {}
     offers = (prod.get("offers") or {}).get("offers") or []
     certs = prod.get("hasCertification") or []
-    desc_el = soup.select_one("#description")
+    desc_sel = site.get("description_selector")
+    desc_el = soup.select_one(desc_sel) if desc_sel else None
     desc_text = _block_text(desc_el) if desc_el else ""
     props = {p.get("name"): p.get("value") for p in prod.get("additionalProperty") or []}
     agg = prod.get("offers") or {}
@@ -199,13 +207,15 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
              f"- category: {prod.get('category', '')}", f"- description: {prod.get('description', '')}"]
     lines += [f"- variant: {o.get('name', '')}" for o in offers]
     lines += [f"- certification: {c.get('name', '')} | {c.get('certificationIdentification', '')}" for c in certs]
-    if props.get("Proizvođač"):
-        lines.append(f"- Proizvođač: {props['Proizvođač']}")
+    maker_prop = site.get("manufacturer_property")
+    maker = props.get(maker_prop) if maker_prop else None
+    if maker:
+        lines.append(f"- {maker_prop}: {maker}")
     if agg.get("lowPrice") is not None:
         lines.append(f"- price range EUR: {agg.get('lowPrice')}–{agg.get('highPrice')}")
     if rating:
         lines.append(f"- rating: {rating.get('ratingValue')} ({rating.get('reviewCount')} reviews)")
-    lines += ["", "## Description (#description)", desc_text]
+    lines += ["", f"## Description ({desc_sel or 'none'})", desc_text]
     text = "\n".join(lines)
     text_path = ctx.path("02_sources", "web", f"{slug}.md")
     write_text_atomic(text_path, text + "\n")
@@ -234,8 +244,8 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
     for ctype, line in cert_types.items():
         ident = line.rsplit("|", 1)[-1].strip()
         reg.add_fact(slug, "certification", f"{ctype} — {ident}" if ident else ctype, line, src.id, "structured")
-    if props.get("Proizvođač"):
-        reg.add_fact(slug, "manufacturer", props["Proizvođač"], f"Proizvođač: {props['Proizvođač']}", src.id, "structured")
+    if maker:
+        reg.add_fact(slug, "manufacturer", maker, f"{maker_prop}: {maker}", src.id, "structured")
     if agg.get("lowPrice") is not None:
         line = f"price range EUR: {agg.get('lowPrice')}–{agg.get('highPrice')}"
         reg.add_fact(slug, "price", f"{agg.get('lowPrice')}–{agg.get('highPrice')} EUR", line, src.id, "structured")
@@ -256,9 +266,10 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
 
     # images: product gallery (alt text names this product) + JSON-LD images + og:image; originals preferred
     name_key = " ".join((prod.get("name") or slug).lower().split()[:2])
+    gallery = site.get("gallery_path")
     urls: list[str] = [
         _attr(img, "src") for img in soup.find_all("img")
-        if "/catalog/product/" in _attr(img, "src") and name_key in _attr(img, "alt").lower()
+        if gallery and gallery in _attr(img, "src") and name_key in _attr(img, "alt").lower()
     ]
     urls += list(prod.get("image") or [])
     og = soup.find("meta", property="og:image")
@@ -276,7 +287,7 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
             if r.ok and r.content_type.startswith("image/"):
                 path = img_dir / name
                 _save_fetch(r, path)
-                asset = reg.add_asset(slug, _kind_from_name(name), path, candidate)
+                asset = reg.add_asset(slug, _kind_from_name(name, brand_key), path, candidate)
                 reg.add_source(type="image", url=candidate, http_status=r.status, sha256=asset.sha256,
                                raw_path=asset.path, status="VERIFIED")
                 break
@@ -493,7 +504,8 @@ def run(ctx: RunContext) -> None:
         try:
             _homepage(ctx, reg, fetcher, brief["website_url"], brief)
             for product in brief["products"]:
-                _product(ctx, reg, fetcher, product, attributes)
+                _product(ctx, reg, fetcher, product, attributes, brief["site"] if "site" in brief else LEGACY_SITE,
+                         brief["brand_slug"].split("-")[0])  # 'gymbeam-hr' → 'gymbeam'
         finally:
             fetcher.close()
 

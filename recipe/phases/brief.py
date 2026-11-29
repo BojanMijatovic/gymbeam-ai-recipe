@@ -114,6 +114,12 @@ def run(ctx: RunContext, brief_file: Path) -> None:
                 product_images.append(str(dst.relative_to(ctx.run_dir)))
             else:
                 warnings.append(f"Product image not found: {rel}")
+        fonts = {}
+        for family, rel in brief.assets.fonts.items():
+            if (REPO_ROOT / rel).exists():
+                fonts[family] = rel
+            else:
+                warnings.append(f"Font file not found for {family}: {rel}; that family falls back to Inter.")
 
         # --- Instagram evidence (human-provided; D15) ---
         screenshots: list[str] = []
@@ -167,6 +173,9 @@ def run(ctx: RunContext, brief_file: Path) -> None:
             url_checks=url_checks,
             warnings=warnings,
             created_at=now_iso(),
+            desk_research_notes=brief.desk_research_notes,
+            site=brief.site,
+            fonts=fonts,
         )
         out_path = ctx.path("01_brief.json")
         write_json_atomic(out_path, out.model_dump(by_alias=True))

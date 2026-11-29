@@ -34,4 +34,6 @@ jobs:
       - name: Chromium for Playwright (rendering)
         run: uv run playwright install --with-deps chromium
       - name: All checks
+        env:
+          RECIPE_REQUIRE_E2E: "1"  # the end-to-end replay must run, not skip
         run: uv run tools/check.py

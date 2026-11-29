@@ -3,9 +3,9 @@
 ```json
 {
   "run": {
-    "llm_calls": 30,
-    "api_seconds": 1257.581,
-    "cost_usd": 6.4148760000000005,
+    "llm_calls": 31,
+    "api_seconds": 1303.511,
+    "cost_usd": 6.699183,
     "models": [
       "claude-opus-5-5"
     ]
@@ -18,7 +18,7 @@
       "edits_diff": "04_plan.edits.diff"
     },
     "B_posts": {
-      "at": "2026-11-28T23:25:03+01:00",
+      "at": "2026-11-29T10:52:57+01:00",
       "decision": "edited",
       "edits": [
         {
@@ -42,11 +42,6 @@
           "post": "P2"
         },
         {
-          "diff": "05_posts/P1/slides.edits.diff",
-          "kind": "slides",
-          "post": "P1"
-        },
-        {
           "diff": "05_posts/P1/caption.edits.diff",
           "post": "P1"
         },
@@ -57,6 +52,11 @@
         {
           "diff": "05_posts/P3/caption.edits.diff",
           "post": "P3"
+        },
+        {
+          "diff": "05_posts/P1/slides.edits.diff",
+          "kind": "slides",
+          "post": "P1"
         }
       ]
     }

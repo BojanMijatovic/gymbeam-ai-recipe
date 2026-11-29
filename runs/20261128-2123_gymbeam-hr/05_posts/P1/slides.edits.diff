@@ -1,18 +1,21 @@
 --- P1 slides (AI)
 +++ P1 slides (edited at Gate B)
-@@ -1,5 +1,5 @@
+@@ -1,81 +1,77 @@
  {
 -  "alt_text": "Karusel od 6 slajdova: fotografija 100% Kreatin – GymBeam s naslovom o 4 provjere, četiri numerirane kartice s pakiranjem proizvoda i završni popis provjera s gumbom za spremanje.",
 +  "alt_text": "Karusel od 6 slajdova: fotografija proizvoda 100% Kreatin – GymBeam s naslovom o 4 provjere, četiri numerirane kartice s pakiranjem proizvoda i završni popis provjera s gumbom za spremanje.",
    "note": "Change only the text values and each slide's refs (fact IDs behind its text). Templates, the order and the number of slides stay as they are.",
    "post": "P1",
    "slides": [
-@@ -9,73 +9,69 @@
+     {
+-      "headline": "100% Kreatin – GymBeam: 4 *provjere*",
++      "headline": "4 provjere *prije kupnje* kreatina",
+       "refs": [
          "F-003"
        ],
        "slide": 1,
 -      "sub": "Spremite za kupnju",
-+      "sub": "Spremite za sljedeću kupnju",
++      "sub": "100% Kreatin – GymBeam",
        "template": "T-photo_cover"
      },
      {
@@ -45,7 +48,7 @@
      },
      {
 -      "body": "Sastav: 100 % mikronizirani kreatin monohidrat, 200 mesh.",
-+      "body": "Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.",
++      "body": "Neovisno testiranje u akreditiranim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
        "headline": "Provjerena *čistoća* svake serije",
        "label": "3",
        "refs": [

@@ -3,10 +3,10 @@ VERSION:2.0
 PRODID:-//gymbeam-ai-recipe//publishing slots//HR
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:P1-20261129@gymbeam-ai-recipe
-DTSTAMP:20261128T222504Z
-DTSTART:20261201T170000Z
-DTEND:20261201T171500Z
+UID:P1-20261130@gymbeam-ai-recipe
+DTSTAMP:20261129T095433Z
+DTSTART:20261202T170000Z
+DTEND:20261202T171500Z
 SUMMARY:Objava 1 (karusel): Što znači „provjereno“? 100% Kreatin – 
  GymBeam
 DESCRIPTION:Mapa: objava_1_karusel\nOpis: caption.txt\nAlt tekst: Napredne 
@@ -14,20 +14,20 @@ DESCRIPTION:Mapa: objava_1_karusel\nOpis: caption.txt\nAlt tekst: Napredne
  u 18:00
 END:VEVENT
 BEGIN:VEVENT
-UID:P2-20261129@gymbeam-ai-recipe
-DTSTAMP:20261128T222504Z
-DTSTART:20261130T170000Z
-DTEND:20261130T171500Z
+UID:P2-20261130@gymbeam-ai-recipe
+DTSTAMP:20261129T095433Z
+DTSTART:20261201T170000Z
+DTEND:20261201T171500Z
 SUMMARY:Objava 2 (slika): Koji okus Just Wheya prvi isprobavate?
 DESCRIPTION:Mapa: objava_2_slika\nOpis: caption.txt\nAlt tekst: Napredne po
  stavke → Pristupačnost\nPrvi sat: odgovorite na prve komentare\nTermin:
   glavni termin brenda: 6 od 12 objava u 18:00
 END:VEVENT
 BEGIN:VEVENT
-UID:P3-20261129@gymbeam-ai-recipe
-DTSTAMP:20261128T222504Z
-DTSTART:20261129T170000Z
-DTEND:20261129T171500Z
+UID:P3-20261130@gymbeam-ai-recipe
+DTSTAMP:20261129T095433Z
+DTSTART:20261130T170000Z
+DTEND:20261130T171500Z
 SUMMARY:Objava 3 (reel): Što stane u mjericu od 30 g?
 DESCRIPTION:Mapa: objava_3_reel\nOpis: caption.txt\nAlt tekst: Napredne pos
  tavke → Pristupačnost\nGlazba: dodajte je u aplikaciji (licencu daje In

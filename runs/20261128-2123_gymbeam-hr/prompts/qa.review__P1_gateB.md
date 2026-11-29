@@ -68,13 +68,13 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
    "body": null,
    "cta": null,
    "duration_s": null,
-   "headline": "100% Kreatin – GymBeam: 4 *provjere*",
+   "headline": "4 provjere *prije kupnje* kreatina",
    "items": [],
    "label": null,
    "refs": [
     "F-003"
    ],
-   "sub": "Spremite za sljedeću kupnju",
+   "sub": "100% Kreatin – GymBeam",
    "template": "T-photo_cover"
   },
   {
@@ -110,7 +110,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-003",
-   "body": "Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.",
+   "body": "Neovisno testiranje u akreditiranim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
    "cta": null,
    "duration_s": null,
    "headline": "Provjerena *čistoća* svake serije",

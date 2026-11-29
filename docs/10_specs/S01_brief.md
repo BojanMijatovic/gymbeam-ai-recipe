@@ -39,6 +39,9 @@ Interactive mode writes the answers to `inputs/<brand>/brief.yaml` first, so eve
 | 14 | `assets.product_images` | Extra product images? | paths | — | PNG/JPG ≥ 800 px |
 | 15 | `assets.instagram_screenshots_dir` | Folder with screenshots of recent posts + `posts.yaml`? | path | recommended | warn if < 6 images; every screenshot needs a URL and a caption in `posts.yaml` |
 | 16 | `tone_override` | Any tone of voice to enforce? | text | — | default: derived in Phase 3 |
+| 17 | `assets.fonts` | Brand font files beyond the bundled Inter (D53)? | `{family: path}` | — | missing file → warning, that family falls back to Inter |
+| 18 | `desk_research_notes` | Notes from your own desk research (D53)? | text | — | the analysis confirms or contradicts them with evidence and never copies them as facts |
+| 19 | `site.description_selector`, `site.manufacturer_property`, `site.gallery_path` | How the shop's product pages are read (D53)? | CSS selector, property name, URL part | — | research always reads the schema.org product data (JSON-LD); these add the long description, the manufacturer field and the gallery images |
 
 ## 3. Output schema — `01_brief.json`
 

@@ -129,7 +129,7 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-27 | 09:40–09:51 | `claude -p` test (author), CLI options review, docs update | 0:11 |
 | 2026-11-27 | 09:51–09:58 | CLI update + ffmpeg install (author), docs update | 0:07 |
 | 2026-11-27 | 09:58–10:06 | Model alias test (author), specifications S00–S07, rules | 0:08 |
-| 2026-11-27 | 10:06–10:33 | Review: self-review, Instagram robots check, independent review, verification of its claims, fixes (v1.1), review log | 0:27 |
+| 2026-11-27 | 10:06–10:33 | Review: self-review, Instagram robots check, independent AI review, verification of its claims, fixes (v1.1), review log | 0:27 |
 | 2026-11-27 | 10:33–11:00 | Sign-off questions, `uv` install (author) | 0:27 |
 | 2026-11-27 | 11:00–12:10 | Build: environment, spike script, skeleton, Phases 1–6 on stub data, templates, rendering, QA, delivery, self-tests (M3) | 1:10 |
 | 2026-11-27 | 12:10–12:18 | README, RUN_IN_CLAUDE_CODE, submission tooling (time report, PDF, ZIP), Instagram-path test + fix, clean-room test on stub | 0:08 |
@@ -148,11 +148,11 @@ Wall-clock blocks are logged here. The split between author-active and AI-genera
 | 2026-11-28 | 16:28–17:04 | Instagram evidence (author's screenshots, 15 posts): link–screenshot pairs checked by the post time in each link, 13 captions transcribed + 2 copied, contact names painted over, `caption_source` labels (D35) | 0:36 |
 | 2026-11-28 | 17:04–17:48 | Final run 1: palette bug caught before Gate A (D36) and restart; author's Gate A edit; Gate B review; third learning session + D37; re-run; approval; fourth session | 0:44 |
 | 2026-11-28 | 17:48–18:15 | Delivery, viewer fixes, fixtures, docs, ZIP (duplicates removed, 21.5 → 15.2 MB), clean-room stub + real-AI run from the ZIP | 0:27 |
-| 2026-11-28 | 18:15–18:47 | Independent cold review (6/10), its claims verified; review fixes (statuses, D6, lint) | 0:32 |
+| 2026-11-28 | 18:15–18:47 | Independent cold AI review (6/10), its claims verified; review fixes (statuses, D6, lint) | 0:32 |
 | 2026-11-28 | 18:47–19:12 | Pre-submission fixes (D38, D39), final run 2 to Gate A, author's Gate A edits | 0:25 |
 | 2026-11-28 | 19:12–19:28 | On-image edits at Gate B (D40) and their follow-ups; Gate B edits; competitor benchmark built (D41) | 0:16 |
 | 2026-11-28 | 19:28–19:51 | Competitor evidence (author's screenshots, Polleo Sport) and benchmark run; fifth learning session; docs for the delivered run | 0:23 |
-| 2026-11-28 | 19:51–20:15 | Second independent review (6/10), its claims verified; the author decides to rework the posts | 0:24 |
+| 2026-11-28 | 19:51–20:15 | Second independent AI review (6/10), its claims verified; the author decides to rework the posts | 0:24 |
 | 2026-11-28 | 20:15–20:39 | D42: the brand's headline idiom, photo cover, product on every slide, captions within the brand's length, 12–15 s reel, reviewer with the feed; credibility fixes | 0:24 |
 | 2026-11-28 | 20:39–21:05 | Unattended dry run 1 and its fixes (keyword colour, carousel rhythm, 2 × 2 board, dark reel with motion); learning -03/-04/-05 applied with the author; D43 publishing slots | 0:26 |
 | 2026-11-28 | 21:05–21:23 | Unattended dry run 2; caption range measured from the brand's captions; plan visual direction limited to template layouts; Croatian flavour names | 0:18 |

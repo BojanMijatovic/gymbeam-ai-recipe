@@ -2,7 +2,7 @@
 
 > Internal working document — not part of the submission package.
 > **Date:** 2026-11-27. **Scope:** all documents in `docs/` and the root README.
-> **Method:** (1) ordered self-review 00 → 11, with spot checks against live sources; (2) an independent review by a separate reviewer given only the task and the documents, not the author's conclusions; (3) every finding resolved below; (4) link check (0 broken links).
+> **Method:** (1) ordered self-review 00 → 11, with spot checks against live sources; (2) an independent review by a separate AI agent (a fresh Claude session) given only the task and the documents, not the author's conclusions; (3) every finding resolved below; (4) link check (0 broken links).
 > **Outcome:** v1.1 frozen; further changes only via a decision-log entry (D17).
 
 Resolution codes: **A** accepted as proposed · **M** accepted with modification · **R** rejected (with reason).
@@ -31,7 +31,7 @@ Resolution codes: **A** accepted as proposed · **M** accepted with modification
 | S16 | minor | QA-FMT-03 severity ambiguous | A | S06 |
 | S17 | minor | A status message counted 27 QA checks; the catalog has 25 | A | Corrected: 25 (20 MVP + 5 deferred) |
 
-## 2. Independent review findings
+## 2. Independent AI review findings
 
 | # | Sev. | Finding (short) | Res. | Resolution |
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ Resolution codes: **A** accepted as proposed · **M** accepted with modification
 
 **Rejected:** none. Two items were modified (#6, #21) for the safety and licensing reasons stated.
 
-## 3. Strengths confirmed by the independent review
+## 3. Strengths confirmed by the independent AI review
 
 - Requirement traceability (task → IDs → evidence); the Croatian transcription matches the PDF.
 - Real, unmodified product assets with HTML/CSS typography — the right answer to label accuracy and diacritics.

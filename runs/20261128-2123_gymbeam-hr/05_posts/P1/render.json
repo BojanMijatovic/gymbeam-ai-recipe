@@ -29,7 +29,7 @@
   ],
   "format": "carousel",
   "post_id": "P1",
-  "rendered_at": "2026-11-28T22:50:58+01:00",
+  "rendered_at": "2026-11-29T10:52:10+01:00",
   "slides": [
     {
       "file": "slide_01.png",
@@ -68,14 +68,14 @@
       "texts": [
         {
           "font_family": "BrandSans, sans-serif",
-          "font_size": 80,
+          "font_size": 100,
           "h": 226,
           "overflow": false,
           "scene": null,
-          "text": "100% KREATIN – GYMBEAM: 4 PROVJERE",
+          "text": "4 PROVJERE PRIJE KUPNJE KREATINA",
           "w": 952,
           "x": 64,
-          "y": 131.609375
+          "y": 128
         },
         {
           "font_family": "BrandSans, sans-serif",
@@ -83,9 +83,9 @@
           "h": 59,
           "overflow": false,
           "scene": null,
-          "text": "SPREMITE ZA SLJEDEĆU KUPNJU",
-          "w": 501.890625,
-          "x": 514.109375,
+          "text": "100% KREATIN – GYMBEAM",
+          "w": 421.515625,
+          "x": 594.484375,
           "y": 64
         }
       ]
@@ -323,10 +323,10 @@
         {
           "font_family": "BrandSans, sans-serif",
           "font_size": 40,
-          "h": 160,
+          "h": 112.78125,
           "overflow": false,
           "scene": null,
-          "text": "Neovisno testiranje u akreditiranim njemačkim laboratorijima: aktivna tvar, teški metali i mikrobiologija.",
+          "text": "Neovisno testiranje u akreditiranim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
           "w": 900,
           "x": 64,
           "y": 504.25

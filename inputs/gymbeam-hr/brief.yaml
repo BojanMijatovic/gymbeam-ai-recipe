@@ -45,5 +45,16 @@ assets:
   logo: null                                  # taken from the gymbeam.hr header (inline SVG) in Phase 2; a file path here would override it
   product_images: []                          # auto-downloaded from the product pages in Phase 2
   instagram_screenshots_dir: inputs/gymbeam-hr/instagram/
+  fonts: {}                                   # font family → file in the repository, beside the bundled Inter
 
 tone_override: null
+
+# Desk-research notes for the analysis (D53): it confirms or contradicts them with evidence, never copies them as facts.
+desk_research_notes: "Captions sampled on 2026-11-27 used formal/plural 'vi' (3/3); hashtags #gymbeamhr #gbfit plus #gbmen/#gbwomen/#gbig and one topical tag; CTA 'Kliknite na link u opisu profila!'; reels ≈ 2/3 of the last 12 posts; 0 comments on 3 sampled posts."
+
+# How the product pages are read (D53). Research always reads the schema.org product data (JSON-LD); these add
+# this shop's long description and its manufacturer field.
+site:
+  description_selector: "#description"
+  manufacturer_property: "Proizvođač"
+  gallery_path: /catalog/product/               # this shop's product gallery images (Magento)

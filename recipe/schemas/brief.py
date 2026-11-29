@@ -44,11 +44,23 @@ class CompetitorInput(BaseModel):
     note: str = ""
 
 
+class SiteSettings(BaseModel):
+    """How the brand's product pages are read (S02, D53). Research always reads the schema.org product data (JSON-LD);
+    these optional settings add a shop's long description and its manufacturer field."""
+
+    model_config = ConfigDict(extra="forbid")
+    description_selector: str | None = Field(None, description="CSS selector of the long product description")
+    manufacturer_property: str | None = Field(None, description="schema.org additionalProperty that names the manufacturer")
+    gallery_path: str | None = Field(None, description="URL part of the product gallery images, e.g. /catalog/product/")
+
+
 class BriefAssets(BaseModel):
     model_config = ConfigDict(extra="forbid")
     logo: str | None = None
     product_images: list[str] = Field(default_factory=list)
     instagram_screenshots_dir: str | None = None
+    fonts: dict[str, str] = Field(default_factory=dict,
+                                  description="font family → font file in the repository, beside the bundled Inter")
 
 
 class BriefInput(BaseModel):
@@ -70,6 +82,8 @@ class BriefInput(BaseModel):
     must_avoid: list[str] = Field(default_factory=list)
     assets: BriefAssets = Field(default_factory=BriefAssets)
     tone_override: str | None = None
+    desk_research_notes: str | None = None  # given to the analysis to confirm or contradict, never copied as fact
+    site: SiteSettings = Field(default_factory=SiteSettings)
 
     @field_validator("instagram_handle")
     @classmethod
@@ -168,5 +182,8 @@ class BriefOutput(BaseModel):
     url_checks: dict[str, int | str]
     warnings: list[str]
     created_at: str
+    desk_research_notes: str | None = None
+    site: SiteSettings = Field(default_factory=SiteSettings)
+    fonts: dict[str, str] = Field(default_factory=dict)
 
     model_config = ConfigDict(populate_by_name=True)

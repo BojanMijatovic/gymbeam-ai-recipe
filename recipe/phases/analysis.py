@@ -17,10 +17,11 @@ from recipe.util import media_time, now_iso, read_json, read_yaml, write_json_at
 
 BATCH = 6
 EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\U0001F000-\U0001F2FF☀-➿⬀-⯿]")
-LOCAL_FONTS = {"Inter": "templates/fonts/Inter-Variable.ttf"}
-SEEDS = ("Captions sampled on 2026-11-27 used formal/plural 'vi' (3/3); hashtags #gymbeamhr #gbfit plus "
-         "#gbmen/#gbwomen/#gbig and one topical tag; CTA 'Kliknite na link u opisu profila!'; reels ≈ 2/3 of the "
-         "last 12 posts; 0 comments on 3 sampled posts.")
+LOCAL_FONTS = {"Inter": "templates/fonts/Inter-Variable.ttf"}  # bundled (OFL); a brief adds others (assets.fonts)
+# Runs made before D53 have no desk-research notes in 01_brief.json; re-running their analysis keeps the notes they had.
+LEGACY_NOTES = ("Captions sampled on 2026-11-27 used formal/plural 'vi' (3/3); hashtags #gymbeamhr #gbfit plus "
+                "#gbmen/#gbwomen/#gbig and one topical tag; CTA 'Kliknite na link u opisu profila!'; reels ≈ 2/3 of the "
+                "last 12 posts; 0 comments on 3 sampled posts.")
 
 
 # ------------------------------------------------------------------ step A: statistics (no AI)
@@ -153,7 +154,8 @@ def caption_range(posts: list[dict]) -> tuple[int, int] | None:
 
 
 def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], logo_id: str | None,
-                 posts: list[dict] | None = None) -> dict:
+                 posts: list[dict] | None = None, local_fonts: dict[str, str] | None = None) -> dict:
+    local_fonts = local_fonts or LOCAL_FONTS
     cand = [c["hex"] for c in palette]
     colors = {}
     for role, tok in syn.colors.model_dump().items():
@@ -176,10 +178,10 @@ def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], log
             ctx.manifest.warn(f"contrast {k} = {checks[k]} < 4.5 — use only for large text (≥ 48 px bold)")
     typo = syn.typography.model_dump()
     for key in ("heading_family", "body_family"):
-        if typo[key] not in LOCAL_FONTS:
+        if typo[key] not in local_fonts:
             ctx.manifest.warn(f"font {typo[key]} not available locally → Inter (fallback)")
             typo[key] = "Inter"
-    typo["files"] = {fam: LOCAL_FONTS[fam] for fam in {typo["heading_family"], typo["body_family"]}}
+    typo["files"] = {fam: local_fonts[fam] for fam in {typo["heading_family"], typo["body_family"]}}
     voice = syn.voice.model_dump()
     voice["hashtags"]["total_max"] = min(voice["hashtags"]["total_max"], 5)
     measured = caption_range(posts or [])
@@ -264,6 +266,7 @@ def run(ctx: RunContext) -> None:
         observations, profile = run_visual(ctx, brief, imgs, palette) if imgs else ([], None)
 
         usable = [f for f in facts if f["usable_in_copy"] and f["status"] == "VERIFIED"]
+        local_fonts = {**LOCAL_FONTS, **(brief.get("fonts") or {})}
         syn = call_llm(ctx, "analysis", "analysis.synthesis", {
             "brand_name": brief["brand_name"], "handle": brief["instagram_handle"], "post_count": brief["post_count"],
             "audience": brief.get("audience"), "goals": brief["goals"], "formats": brief["formats_allowed"],
@@ -272,7 +275,9 @@ def run(ctx: RunContext) -> None:
                 [{k: v for k, v in o.items() if v not in (None, [], False)} for o in observations],
                 ensure_ascii=False, indent=1),
             "facts": usable, "palette": palette[:20], "fonts": list(fonts.get("font_families", {})),
-            "local_fonts": list(LOCAL_FONTS), "sources": sources, "seeds": SEEDS,
+            "local_fonts": list(local_fonts), "sources": sources,
+            "seeds": (brief["desk_research_notes"] if "desk_research_notes" in brief else LEGACY_NOTES)
+            or "(the brief has no desk-research notes)",
             "dimensions": ", ".join(f"{k} {v}" for k, v in DIMENSIONS.items()),
             "competitors": [{"handle": c["handle"], "note": c.get("note", ""),
                              "posts": [{k: p[k] for k in ("id", "url", "caption")} for p in c["posts"]]}
@@ -304,7 +309,7 @@ def run(ctx: RunContext) -> None:
                                  "status": "UNAVAILABLE", "confidence_note": "added by code (S03 acceptance)"})
 
         logo = next((a["id"] for a in assets if a["kind"] == "logo"), None)
-        tokens = build_tokens(ctx, syn, palette, logo, posts)
+        tokens = build_tokens(ctx, syn, palette, logo, posts, local_fonts)
         asset_review = {}
         for o in observations:
             if o["image_type"] != "product_asset":

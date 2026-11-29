@@ -1,12 +1,12 @@
 # GymBeam HR — AI Instagram recipe
 
-A reproducible AI recipe that turns a brand's public website and Instagram evidence into **three finished Instagram posts in the brand's colours, type and voice**, with every statement traced to a verified source.
+1. **What it is:** a recipe (Python and Claude) that turns a brand's website and Instagram evidence into three finished Instagram posts. Here: a carousel, an image and a reel for GymBeam Hrvatska ([@gymbeamhr](https://www.instagram.com/gymbeamhr/), [gymbeam.hr](https://gymbeam.hr/)).
+2. **The posts:** open `runs/20261128-2123_gymbeam-hr/delivery/index.html` in a browser for a phone-frame preview with the captions and every fact's source, or use the folders `objava_1_karusel/`, `objava_2_slika/` and `objava_3_reel/` next to it.
+3. **How to run it:** with Claude Code logged in (no API key), `uv` and ffmpeg: `uv sync`, `uv run playwright install chromium`, then `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml`. It stops twice for a person: at the plan (Gate A) and at the finished posts (Gate B).
+4. **AI and code:** Claude reads the feed, writes the analysis, the plan and the copy, and reviews the rendered images. Code checks every fact against the saved product page, applies the EU health-claim rules, renders the images and the video, and runs the checks.
+5. **Authorship:** Claude Code wrote the code to the author's requirements; the author made the decisions in every phase and at both gates.
 
-- **Brand (demo):** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · [gymbeam.hr](https://gymbeam.hr/)
-- **Output:** `runs/<run-id>/delivery/` → `objava_<n>_<format>/` (e.g. `objava_1_karusel/`: media + caption), README with goal, format and rationale, sources, QA summary
-- **Start here:** open `runs/<run-id>/delivery/index.html` in a browser — the three posts in a phone frame (swipe the carousel, play the reel), captions, QA scores, every fact with its source quote, a profile preview and the recipe's before/after history
-- **AI:** Claude (`claude-opus-5-5`) through Claude Code's headless mode — **no API key needed**
-- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 4.0, image 4.5 (no finding), reel 3.7 (rubric 1–5), no blocker. The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (three one-off lab tests kept out of P1's per-batch and Cologne List messages, the photo cover) and the posts at Gate B: P1's on-image text and caption (the creatinine test removed again; five page sentences the extraction had missed added as verified facts, so every card explains its check), P2's colours and P3's hook. The ZIP also ships the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
+- **Delivered run:** `runs/20261128-2123_gymbeam-hr/` (final run 3, with the brand-idiom templates of D42): carousel 4.0, image 4.5 (no finding), reel 3.7, no blocker. These are the AI reviewer's 1–5 rubric scores: the same model family scores what it wrote, not calibrated against people (D49). The reviewer now scores against the brand's photo-led feed, and the remaining gap is that look. The author edited the plan at Gate A (three one-off lab tests kept out of P1's per-batch and Cologne List messages, the photo cover) and the posts at Gate B: P1's on-image text and caption (the creatinine test removed again; five page sentences the extraction had missed added as verified facts, so every card explains its check), P2's colours and P3's hook. The repository also holds the competitor-benchmark run `runs/20261128-1940_gymbeam-hr/` (analysis and plan). [How it got there](docs/13_evolution.md#final-run-3-delivered-2026-11-28-evening)
 
 ---
 
@@ -93,7 +93,7 @@ So far: five sessions, fourteen changes applied by the author, six proposals rej
 |---|---|
 | `.env` (from `.env.example`) | `LLM_PROVIDER=claude_cli` (default) · `stub` (replays fixtures, no AI) · `anthropic_api` (experimental, not built) |
 | `recipe.yaml` | Model and effort per task, retries, QA thresholds, fetch limits |
-| `inputs/<brand>/brief.yaml` | Everything brand-specific — a new brand is a new folder; no code changes |
+| `inputs/<brand>/brief.yaml` | Everything brand-specific, including desk-research notes, how the shop's pages are read (`site`) and extra fonts (D53). A new brand is a new folder, with no code changes, if its shop publishes schema.org product data and it posts in Croatian (`hr-HR`; the language rules are Croatian). So far only GymBeam has been run. |
 | `rules/*.yaml` | Claims allow/denylist, Croatian language rules, fact vocabulary |
 
 Precedence for the model: `--model` > `recipe.yaml` > prompt front matter.
@@ -108,7 +108,7 @@ Current Claude models do not accept sampling parameters, so wording and concept 
 ## Development
 
 ```bash
-uv run tools/check.py                                                  # all checks: ruff, mypy, 99 tests, secret scan (~35 s, offline)
+uv run tools/check.py                                                  # all checks: ruff, mypy, every test, secret scan (~35 s, offline)
 uv run pytest -m "not e2e"                                             # the unit tests only (under a second)
 LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve   # full run without AI (live pages)
 uv run recipe deliver --run runs/<id>                                  # rebuild delivery/ after a later Gate B edit (no AI)
@@ -138,7 +138,7 @@ Submission tooling ([docs/10_specs/S08_submission.md](docs/10_specs/S08_submissi
 ```bash
 uv run python tools/time_report.py                                   # author-active vs AI-generation time from session logs
 uv run python tools/build_pdf.py --run runs/<id> --author "…" --refinement "…" --clean-room "…"   # ≤ 2 pages, no TODOs
-uv run python tools/package.py --run runs/<id> --extra-run runs/20261128-1940_gymbeam-hr   # ZIP from git HEAD + the delivered run + the competitor benchmark run, secret scan, ≤ 20 MB
+uv run python tools/package.py --run runs/<id> --extra-run runs/20261128-1940_gymbeam-hr   # only on request: the repository link is the submission (D53)
 ```
 
 ## Repository

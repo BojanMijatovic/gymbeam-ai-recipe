@@ -114,7 +114,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 
 ### D17 — Scope and simplifications after review
 - **Status:** Accepted (2026-11-27)
-- **Context:** Self-review and an independent review ([12_review_log.md](12_review_log.md)) found the MVP too large for the deadline and some paths untestable.
+- **Context:** Self-review and an independent AI review ([12_review_log.md](12_review_log.md)) found the MVP too large for the deadline and some paths untestable.
 - **Decision:**
   - Docs frozen; further changes only via a decision-log entry.
   - `anthropic_api` and all image providers are experimental or deferred; nothing untested is advertised as working.
@@ -264,8 +264,8 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Evidence:** Re-render of the final run's reel with unchanged copy: 01 → 02 (bullets) → 03, matching the hook. 3 new tests.
 
 ### D38 — Pre-submission review: what a human cannot fix later must be fixed by the recipe
-- **Status:** Accepted (2026-11-28, after an independent review of the package)
-- **Context:** An independent reviewer read the package cold and scored it 6/10. The engineering held, but the posts did not:
+- **Status:** Accepted (2026-11-28, after an independent AI review of the package)
+- **Context:** An independent AI reviewer (a fresh Claude session given only the package) read it cold and scored it 6/10. The engineering held, but the posts did not:
   - language errors that QA had marked "minor" were shipped on the images;
   - P2's sub line was in the copy but no template rendered it;
   - the closing slide promised a summary but had no place for one;
@@ -285,7 +285,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 
 ### D40 — A human can edit the text on the images at Gate B
 - **Status:** Accepted (2026-11-28, new final run, Gate B)
-- **Context:** The new final run's P2 image said "Osam okusa i verzija bez okusa – bez sladila i aroma". That reads as if the whole range had no sweeteners, but the flavours contain stevia. QA flagged it (QA-TRU-05, major) after its one retry. Gate B could only edit captions, so the only ways out were another production gamble or shipping the error. The independent review had named the same gap.
+- **Context:** The new final run's P2 image said "Osam okusa i verzija bez okusa – bez sladila i aroma". That reads as if the whole range had no sweeteners, but the flavours contain stevia. QA flagged it (QA-TRU-05, major) after its one retry. Gate B could only edit captions, so the only ways out were another production gamble or shipping the error. The independent AI review had named the same gap.
 - **Decision:** `recipe approve --gate posts --edit-slides P<n>` opens the post's on-image text (every template slot, plus the alt text) in `$EDITOR`.
   - Templates and slide count stay fixed.
   - The copy rules are re-checked first, so a rule-breaking edit changes nothing.
@@ -311,8 +311,8 @@ Architecture Decision Records in short form. Each decision states context, the c
 
 
 ### D42 — The posts follow the brand's own idiom, and the reviewer sees the feed
-- **Status:** Accepted (2026-11-28, after the second independent review)
-- **Context:** The second independent review scored the project 6/10: "an impressive machine, average posts". Its findings about the delivered run were checked one by one and held:
+- **Status:** Accepted (2026-11-28, after the second independent AI review)
+- **Context:** The second independent AI review scored the project 6/10: "an impressive machine, average posts". Its findings about the delivered run were checked one by one and held:
   - captions of 1,105, 715 and 552 characters against the brand's own maximum of 500, which the analysis measured but the copy step never received;
   - no product on carousel slides 2–5 (against D33), because the template made the asset optional;
   - an 18.3 s reel with the same packshot in five of six scenes and a product scene that said nothing;
@@ -357,9 +357,9 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Typesetting:** a name ending in ® or ™ stays on one line.
 - **Evidence:** `test_a_fact_value_cannot_claim_more_suitability_than_its_quote`, `test_ai_caption_findings_settled_only_when_their_text_is_gone`, `test_a_trademarked_name_never_breaks_across_lines`.
 
-### D45 — The third independent review (6.5/10) and its fixes
+### D45 — The third independent AI review (6.5/10) and its fixes
 - **Status:** Accepted (2026-11-28, after final run 3)
-- **Context:** A third cold review of final run 3 scored it 6.5/10: "good, not excellent". It rated the recipe strongly and the posts as still template cards. Its verifiable findings held.
+- **Context:** A third cold AI review of final run 3 scored it 6.5/10: "good, not excellent". It rated the recipe strongly and the posts as still template cards. Its verifiable findings held.
   - **Reel:** the first frame was white, and the keyword "pop" let two words touch ("MJERICUOD") during the animation.
   - **P1:** the cover promised 4 checks while the closing list had 6 items. Slide 4's body did not support its headline, and the caption left out HPLC.
   - **P2:** "koja je čista sirutka" quotes the shop, but the same page says vitamins and minerals are added to the blend.
@@ -377,7 +377,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Evidence:** `test_any_fact_value_word_missing_from_the_quote_falls_back_to_the_quote`; the smallest gap between neighbouring words during the reel's hook animation is 21 px (measured frame by frame).
 
 ### D46 — Flavour colour cues and the author's justification per post
-- **Status:** Accepted (2026-11-28, after the third review)
+- **Status:** Accepted (2026-11-28, after the third AI review)
 - **Context:** The third review called the flavour board a flat banner. It also found the delivery's "why this post" text to be the plan's AI rationale, which partly no longer matched the finished posts (e.g. "the templates cannot highlight a single word").
 - **Decision:**
   - **Flavour board:** each tile gets a colour cue: the number circle and a band along the bottom. The colour comes from a fixed code mapping of words in the shop's flavour name (chocolate, vanilla, caramel, banana, blueberry…). It is illustrative only, never a claim, and a flavour no word matches gets no colour.
@@ -396,7 +396,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 
 ### D49 — A tool to calibrate the AI reviewer against human ratings
 - **Status:** Tool built (2026-11-28); no valid measurement yet.
-- **Context:** The PDF proposes judging the recipe offline with a rubric judge calibrated on human ratings, but the reviewer had never been compared with a person. Four independent reviews and the reviewer itself disagreed about how good the posts are.
+- **Context:** The PDF proposes judging the recipe offline with a rubric judge calibrated on human ratings, but the reviewer had never been compared with a person. Four independent AI reviews (fresh Claude sessions) and the AI reviewer itself disagreed about how good the posts are.
 - **Decision:**
   - `tools/calibrate.py page` builds a blind rating page with every real run's posts (18 so far). The order is random, no AI scores are shown, and the brand's grid is the reference. A person rates each post on the reviewer's 1–5 scale (overall, brand fit, hook).
   - `tools/calibrate.py report` computes rank correlation, mean difference and bias against the reviewer's rubric, and writes `calibration/`.
@@ -416,7 +416,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 ### D51 — An offline end-to-end replay of the delivered run, a lint configuration and one command for every check
 - **Status:** Accepted (2026-11-29)
 - **Context:**
-  - The cold assessment after the fourth review found 71 unit tests but 46% statement coverage.
+  - The cold assessment after the fourth AI review found 71 unit tests but 46% statement coverage.
   - No test ran the pipeline, the CLI, the providers or the viewer. The stub run was a manual step, and it still fetched the live pages.
   - There was no lint configuration: ruff found an undefined name that the tests could not catch.
   - No single command ran every check.
@@ -477,4 +477,34 @@ Architecture Decision Records in short form. Each decision states context, the c
   - 99 tests pass in about 35 s; coverage is 83%, with `claude_cli.py` at 100%.
   - ruff and mypy are clean.
   - In a fresh `git clone`, `uv sync --locked` plus `uv run tools/check.py` passes all 99 tests, including the end-to-end replay, on macOS.
-  - The workflow has not yet run on GitHub's Linux runner: it runs once the commits are pushed.
+  - First run on GitHub (run 46247012256, Ubuntu 24.04): every step green in about 2 minutes. Since D53 the workflow sets `RECIPE_REQUIRE_E2E`, so the end-to-end replay fails instead of skipping when it cannot run, and a green run shows that it ran on Linux.
+
+### D53 — Brand settings in the brief, honest labels, the repository as the submission, P1's cover
+- **Status:** Accepted (2026-11-29, after the fifth independent AI review, 7/10)
+- **Context:** The review found that the README claimed "a new brand is a new folder, no code changes", while the code held GymBeam's desk notes (`SEEDS`), this shop's description selector, manufacturer field and gallery path, and a packshot hint that looked for "gymbeam". It also found:
+  - reviews and QA scores presented without saying they were AI;
+  - unattended runs cited in the PDF that no reader could check;
+  - a PDF that was out of date (71 tests);
+  - a P1 cover that read like a catalogue line, and a known grammar error on card 3.
+- **Decision:**
+  - **Brand settings live in the brief:**
+    - `desk_research_notes` replaces the hard-coded seeds.
+    - `site` sets the description selector, the manufacturer field and the gallery path. Research always reads the schema.org product data; without `site` it reads only that.
+    - `assets.fonts` adds font files beside the bundled Inter.
+    - The packshot hint uses the brief's brand name.
+    - Runs made before D53 keep the reading they were made with, so re-running them is unchanged.
+    - GymBeam's brief holds exactly the old values. The replay test passes, and the rendered analysis prompt's notes block is byte-identical.
+    - The README states the real scope: Croatian brands whose shop publishes schema.org product data. Only GymBeam has been run.
+  - **Labels:** the five reviews are named as AI agents (fresh Claude sessions), and every AI rubric score says it comes from the writer's model family and is not calibrated against people.
+  - **Evidence:** the two unattended runs' QA reports are in `docs/evolution/unattended_runs/`.
+  - **CI:** `RECIPE_REQUIRE_E2E` turns a skipped replay into a failure.
+  - **Submission:** the public repository link replaces the ZIP. The task accepts GitHub code, and the PDF header links the repository.
+  - **Authorship (README and PDF):** "Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates."
+  - **P1 at Gate B (the author's edit, one AI re-review):**
+    - The cover became „4 provjere *prije kupnje* kreatina“, with the product name as its label instead of a second "kupnju".
+    - Card 3 took the page's wording: „… na sadržaj aktivne tvari, teške metale i mikrobiologiju“.
+- **Effect:**
+  - The grammar major is gone, and card 3's text no longer nears the ring.
+  - The AI hook score stayed 3. The reviewer suggests turning cards 1–4 into questions a buyer checks.
+  - The mean moved from 4.0 to 3.8: readability changed on slides 5–6, which were not edited, within the reviewer's ±0.2.
+  - P1 has no blocker; its one major is the rubric below 4.0.
