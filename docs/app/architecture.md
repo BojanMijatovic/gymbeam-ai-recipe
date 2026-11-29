@@ -42,7 +42,7 @@ The app is a thin layer over the recipe: it adds no step to the pipeline. The en
 |---|---|---|
 | GET | `/api/health` | The API version (the UI reports a server older than itself), provider, `claude` on PATH, nested session, UI built, demo available, active run |
 | GET | `/api/brands` · `/api/projects` | Briefs under `inputs/`, each with its Instagram evidence · projects with evidence and runs |
-| POST | `/api/projects` · `/api/projects/check` | A new project's brief · the brand-fit check |
+| POST | `/api/projects` · `/api/projects/check` | A new project's brief · the brand-fit check (also before every real run) |
 | GET / POST | `/api/runs` | List · start (brand, mode, demo, model) |
 | GET | `/api/runs/{id}` · `/api/runs/{id}/events` | Status · server-sent events |
 | POST | `/api/runs/{id}/cancel` · `/resume` · `/reuse` | Stop · continue · new posts from the same analysis |
@@ -64,13 +64,13 @@ The OpenAPI description is at `/api/docs`.
 
 ## Security
 
-Local only (127.0.0.1). Run IDs must match the recipe's pattern and exist under `runs/`; a file is served only if it resolves inside its run folder; the docs tab serves `docs/app` only. The browser never sees a secret. CORS allows `localhost:3000` for development only.
+Local only (127.0.0.1). Real AI never starts on one click: the start screen checks the shop and the evidence, then asks. The shop check uses the recipe's User-Agent, respects robots.txt and never works around a refusal (HTTP 403). Run IDs must match the recipe's pattern and exist under `runs/`; a file is served only if it resolves inside its run folder; the docs tab serves `docs/app` only. The browser never sees a secret. CORS allows `localhost:3000` for development only.
 
 ## Tests and CI
 
 | Test | Proves |
 |---|---|
-| `tests/test_web_app.py` | Gate edits as data; the page replay; adoption after a restart; W6; the demo through both gates to the delivery through the API, then new posts from the same analysis with the demo's autopilot; Chromium clicking through the built UI and every tab |
-| `tests/test_app_tabs.py` | Projects; a new project validated and never overwritten; the brand-fit check on saved pages; the benchmark; the docs and their path checks |
+| `tests/test_web_app.py` | Gate edits as data; the page replay; adoption after a restart; W6; the demo through both gates to the delivery through the API, then new posts from the same analysis with the demo's autopilot; Chromium clicking through the built UI and every tab; Ctrl+C stops a real `recipe app` with a run page open |
+| `tests/test_app_tabs.py` | Projects; a new project validated and never overwritten; the brand-fit check on saved pages; each project's Instagram evidence for the start screen; the benchmark; the delivery's calendar slots; the API version; the docs and their path checks |
 
 CI builds the UI (corepack, pnpm from `package.json`) before `tools/check.py`, which runs ruff, mypy, every test, the link check, the secret scan and the blocked-file-type check.

@@ -27,6 +27,15 @@ The server listens on 127.0.0.1 only. Ctrl+C stops it within about a second, als
 - **Demo bez AI** replays the delivered run: the stub returns its recorded AI answers and the research reads its saved pages, offline, in about a minute. Its Gate A applies the author's recorded plan edit, because the recorded drafts were written for that plan. The demo exists for GymBeam only.
 - A real run takes about 18 minutes from brief to delivery (the first real run from the app: 18 min 19 s, 18 AI calls, $4.51 API-equivalent). **Nove objave iz iste analize** took 10 min 8 s when measured (13 AI calls, $2.59); with the same brief it makes the same three topics in new wording.
 
+## A new project
+
+1. **Projekti → Novi projekt:** the brief's questions. **Provjeri trgovinu** reads robots.txt, the shop, one product page, its schema.org Product data and its language. Save a shop that passes: the research phase reads the product facts from that data. Use the product's current address: a shop may answer a product it no longer lists with its category page, which has no product data. Saving a shop that fails asks first.
+2. **Instagram evidence**, captured by a person (Instagram is never fetched): screenshots of the brand's newest posts and `posts.yaml` with their captions in `inputs/<folder>/instagram/` (format: `inputs/gymbeam-hr/instagram/posts.example.yaml`; 12 recommended, fewer than 6 gives a warning). Without it the recipe runs, but the feed findings are UNAVAILABLE.
+3. **Competitors** (optional): the brief's `competitors`, with the same evidence in `inputs/<folder>/competitors/<profile>/`.
+4. **Pokretanja → Napravi 3 objave:** the app checks the shop again and asks before the real run.
+
+Four sites were checked while testing the app (2026-11-29): two shops passed all five checks; two sites answer automated clients with HTTP 403 (one of them a price comparator, not a shop). An old product address from a web search showed a shop's category page instead of the product, and the check caught it (no product data). The app reports each case; the recipe works around none.
+
 **Keep the computer awake and on power during a real run.** On 2026-11-29 a Mac went to sleep at 1% battery in the middle of a test run, and the paused Chromium timed out when it woke.
 
 ## What a run leaves
@@ -63,4 +72,8 @@ A static export has no rewrites, so in development the UI calls the API by its a
 | „Već radi drugo pokretanje“ | One job runs at a time | Wait, or stop it with „Prekini“ |
 | A real run stops in production with a screenshot timeout | The computer slept | Keep it awake and on power, then „Nastavi“ |
 | The calendar file seems empty | Its three slots are on the days after the delivery, at 18:00 Croatian time (D48), not today | Look on those days; the delivery screen lists the slots |
+| „Provjera trgovine“: HTTP 403 | The site refuses automated clients | Use a shop that allows the recipe; it never works around a refusal |
+| „schema.org Product podaci: nema“ | The page has no product data: the address may no longer show the product (a shop can answer with its category page), or the shop does not publish the data | Open the address in a browser and use the product's current page; the recipe needs the data for the product facts |
+| At the start, „Provjera trgovine nije prošla“, though Projekti passed | The shop answered the product page with an error for a moment; the message shows the status | Cancel and start again: the check runs again. If it keeps failing, the shop is refusing the recipe |
+| „Projekt nema Instagram dokaza“ | No `posts.yaml` in `inputs/<folder>/instagram/` | Add the screenshots and `posts.yaml` (see „A new project“) |
 | Gmail refuses the ZIP | A `.js`/`.mjs` file in the package | `tools/check.py` and `tools/package.py` refuse these; config files are `.ts`/`.json` |

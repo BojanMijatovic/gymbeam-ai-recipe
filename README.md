@@ -39,6 +39,8 @@ Unattended (e.g. for reviewers): `uv run recipe run --brief inputs/gymbeam-hr/br
 
 `uv run recipe app` opens the same recipe in the browser (D58, [docs/15_web_app.md](docs/15_web_app.md)): a FastAPI server over the same pipeline and gates, and a Next.js UI in the brand's colours and font. Three modes: **Automatski** (one click to three posts; the gates pass on their own only without a failed blocker), **S mojim provjerama** (it stops at the plan and at the posts), and **Demo bez AI** (the delivered run replayed offline in about a minute, no Claude Code needed). Tabs for **Projekti** (every brand with its runs, and a new project's brief with a check of its shop), **Konkurencija** (the competitor benchmark), **Postavke** and **Dokumentacija** (D59). **Nove objave iz iste analize** starts a new set of posts at the plan, reusing the research and the analysis: measured once at 10 minutes instead of 18; with the same brief it made the same three topics in new wording.
 
+Nothing real starts on one click: before a real run the app checks the project's shop and its Instagram evidence, names what failed, and asks (about 18 minutes and $4.5 API-equivalent, measured). A new project needs a shop that sends its schema.org product data in Croatian (the recipe's product facts come from it) and the brand's Instagram evidence, captured by a person; competitors are added in its brief, and Konkurencija explains how (there is no competitor search). Steps: [docs/app/running.md](docs/app/running.md).
+
 The AI's work is visible as it happens:
 - every AI call with an excerpt of what it returned;
 - the brand DNA the analysis settled on;

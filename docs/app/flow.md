@@ -7,7 +7,7 @@
    - **S mojim provjerama:** the run stops at the plan (Gate A) and at the finished posts (Gate B).
    - **Demo bez AI:** the delivered run replayed offline (see [running.md](running.md)); GymBeam only, and another project says so.
    - **Model:** `claude-opus-5-5` as in `recipe.yaml`, or `sonnet` for a smaller subscription plan (the CLI's `--model`).
-2. **Napravi 3 objave** creates the run folder and starts `recipe run` in the background. One job runs at a time. A real run asks first (about 18 minutes and $4.5 API-equivalent, measured), and a project without Instagram evidence is named before the start: the run would go on with the feed findings UNAVAILABLE. While a run works the button waits, and it comes back when the run ends.
+2. **Napravi 3 objave** creates the run folder and starts `recipe run` in the background. One job runs at a time. Before a real run the app checks the project's shop again (the check of Projekti) and asks (about 18 minutes and $4.5 API-equivalent, measured), naming a failed check and missing Instagram evidence: such a run would have no product facts to cite, or go on with the feed findings UNAVAILABLE. While a run works the button waits, and it comes back when the run ends.
 
 ## A run: five steps
 

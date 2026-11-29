@@ -10,7 +10,9 @@ import { BrandHeadline } from "@/components/brand-headline";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
-import { FORMAT_LABELS, GOAL_LABELS, getJSON, postJSON, type Brand, type Health, type RunStatus } from "@/lib/api";
+import {
+  FORMAT_LABELS, GOAL_LABELS, getJSON, postJSON, type Brand, type FitCheck, type Health, type RunStatus,
+} from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const OFFICIAL_RUN = "20261128-2123_gymbeam-hr"; // the delivered run (README, PDF), with the author's gate edits
@@ -83,11 +85,26 @@ export function Home() {
 
   async function start() {
     if (!brand) return;
+    const real = !(demo && demoPossible);
+    // Before a real run, the same shop check as on Projekti: a shop the recipe cannot read would waste the run.
+    let shop = "";
+    if (real && brand.products[0]) {
+      setStarting(true);
+      try {
+        const fit = await postJSON<FitCheck>("/api/projects/check", { website_url: brand.website, product_url: brand.products[0] });
+        if (!fit.ok) shop = `\n\nProvjera trgovine nije prošla (${fit.checks.filter((c) => !c.passed).map((c) => (c.detail ? `${c.label}: ${c.detail}` : c.label)).join("; ")}): ` +
+          "run ne bi imao činjenica o proizvodu s doslovnim citatom.";
+      } catch (e) {
+        shop = `\n\nProvjera trgovine nije uspjela: ${(e as Error).message}`;
+      } finally {
+        setStarting(false);
+      }
+    }
     // A real run is confirmed, like „Nove objave“: one click would otherwise start about 18 minutes of real AI.
-    if (!(demo && demoPossible) && !window.confirm(
+    if (real && !window.confirm(
       "Pokrenuti pravi AI? Cijeli run izmjereno traje oko 18 minuta i stoji oko $4,5 po API cijeni (pretplata se ne " +
       "naplaćuje po pozivu)." + (noEvidence ? `\n\nProjekt nema Instagram dokaza (posts.yaml i snimke zaslona u ` +
-      `inputs/${brand.slug}/instagram/): nalazi o feedu brenda bit će UNAVAILABLE.` : ""))) return;
+      `inputs/${brand.slug}/instagram/): nalazi o feedu brenda bit će UNAVAILABLE.` : "") + shop)) return;
     setStarting(true);
     try {
       const run = await postJSON<RunStatus>("/api/runs", {
