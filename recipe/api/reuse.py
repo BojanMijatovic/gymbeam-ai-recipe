@@ -33,10 +33,10 @@ def new_run_from(source: Path, settings: Settings) -> RunContext:
     manifest = json.loads((source / "manifest.json").read_text(encoding="utf-8"))
     missing = [p for p in REUSED_PHASES if manifest["phases"][p].get("status") != "done"]
     if missing:
-        raise ReuseError(f"{source.name} has not finished {', '.join(missing)}, so there is no analysis to reuse")
+        raise ReuseError(f"{source.name} nije završio {', '.join(missing)}, pa nema analize za ponovnu upotrebu")
     brief = REPO_ROOT / manifest["brief"]
     if not brief.is_file():
-        raise ReuseError(f"The brief {manifest['brief']} is gone")
+        raise ReuseError(f"Brif {manifest['brief']} više ne postoji")
     ctx = pipeline.new_run(brief, settings, auto_approve=False)
     for name in REUSED_FILES:
         if (source / name).is_file():

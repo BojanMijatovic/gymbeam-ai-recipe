@@ -41,7 +41,7 @@ Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `u
 | Objava 2 — Just Whey: koji okus prvi isprobavate? | image · comments | 0 / 0 / 0 | 0 | 4.3 |
 | Objava 3 — Što stane u mjericu od 30 g? | reel · purchase_interest | 0 / 1 / 0 | 0 | 3.8 |
 
-Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. 129 tests run in CI on every push. An offline test with the recorded AI answers and saved pages reproduces the delivered run's facts and analysis exactly (the model is not re-run). Five unattended real-AI runs, two from the web app, had no blocker (`docs/evolution/unattended_runs/`).
+Code checks formats, safe zones, references, claims, language and image integrity; a vision review judges claims, language, labels and a rubric. 130 tests run in CI on every push. An offline test with the recorded AI answers and saved pages reproduces the delivered run's facts and analysis exactly (the model is not re-run). Five unattended real-AI runs, two from the web app, had no blocker (`docs/evolution/unattended_runs/`).
 
 ## Limitations — what may vary
 
@@ -49,7 +49,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **6:29 author work**, **16:53 AI generation/waiting** over three days, 27–29 November (pauses capped at 30 min). The delivered run: 46 AI calls, 1837 s AI time, ≈ $10.20 API-equivalent. Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
+Measured from session logs: **6:43 author work**, **17:27 AI generation/waiting** over three days, 27–29 November (pauses capped at 30 min). The delivered run: 46 AI calls, 1837 s AI time, ≈ $10.20 API-equivalent. Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates.
 
 **Refinement (before → after → why):** The AI's plan backed P1's Cologne List and „every batch“ messages with three 2026 lab reports (anti-doping; microbiology and heavy metals; creatinine). At Gate A I removed them: each is a single test, one on a flavoured variant, so they cannot prove „every batch“. At Gate B I removed the creatinine test again when the copy brought it back. Later I made P1 a buyer's checklist (AI hook 3 → 4).
 

@@ -41,7 +41,7 @@ The app is a thin layer over the recipe: it adds no step to the pipeline. The en
 | Method | Path | Purpose |
 |---|---|---|
 | GET | `/api/health` | The API version (the UI reports a server older than itself), provider, `claude` on PATH, nested session, UI built, demo available, active run |
-| GET | `/api/brands` · `/api/projects` | Briefs under `inputs/` · projects with evidence and runs |
+| GET | `/api/brands` · `/api/projects` | Briefs under `inputs/`, each with its Instagram evidence · projects with evidence and runs |
 | POST | `/api/projects` · `/api/projects/check` | A new project's brief · the brand-fit check |
 | GET / POST | `/api/runs` | List · start (brand, mode, demo, model) |
 | GET | `/api/runs/{id}` · `/api/runs/{id}/events` | Status · server-sent events |

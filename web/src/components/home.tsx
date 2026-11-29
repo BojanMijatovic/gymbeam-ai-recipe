@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowRightIcon, BotIcon, CheckCircle2Icon, Loader2Icon, PlayIcon, ShieldCheckIcon } from "lucide-react";
+import { ArrowRightIcon, BotIcon, CheckCircle2Icon, Loader2Icon, PlayIcon, ShieldCheckIcon, TriangleAlertIcon } from "lucide-react";
 import { toast } from "sonner";
 
 import { BrandHeadline } from "@/components/brand-headline";
@@ -62,12 +62,32 @@ export function Home() {
       .catch(() => setHealth(null));
   }, []);
 
-  const brand = brands.find((b) => b.slug === wanted) ?? brands[0];
+  const active = health?.active_run;
+  useEffect(() => {
+    if (!active) return;
+    // While a run works the start button waits; it is enabled again as soon as that run ends, without a reload.
+    const t = setInterval(() => {
+      getJSON<Health>("/api/health").then(setHealth).catch(() => {});
+      getJSON<RunStatus[]>("/api/runs").then(setRuns).catch(() => {});
+    }, 3000);
+    return () => clearInterval(t);
+  }, [active]);
+
+  // Without ?brand=, the project of the newest run: a new project does not change the start screen under the author.
+  const recent = brands.find((b) => runs[0]?.brief?.startsWith(`inputs/${b.slug}/`));
+  const brand = brands.find((b) => b.slug === wanted) ?? recent ?? brands[0];
   const demoPossible = Boolean(health?.demo_available && brand?.demo);
   const busy = health?.active_run;
 
+  const noEvidence = Boolean(brand?.evidence && !brand.evidence.posts_yaml);
+
   async function start() {
     if (!brand) return;
+    // A real run is confirmed, like „Nove objave“: one click would otherwise start about 18 minutes of real AI.
+    if (!(demo && demoPossible) && !window.confirm(
+      "Pokrenuti pravi AI? Cijeli run izmjereno traje oko 18 minuta i stoji oko $4,5 po API cijeni (pretplata se ne " +
+      "naplaćuje po pozivu)." + (noEvidence ? `\n\nProjekt nema Instagram dokaza (posts.yaml i snimke zaslona u ` +
+      `inputs/${brand.slug}/instagram/): nalazi o feedu brenda bit će UNAVAILABLE.` : ""))) return;
     setStarting(true);
     try {
       const run = await postJSON<RunStatus>("/api/runs", {
@@ -143,7 +163,7 @@ export function Home() {
                 {mode === m.id && <CheckCircle2Icon className="size-4 text-brand" />}
               </span>
               <span className="text-sm text-muted-foreground">{m.text}</span>
-              <span className="text-xs text-muted-foreground">{demo ? "≈ 1 min (demo)" : "≈ 18 min s pravim AI-jem"}</span>
+              <span className="text-xs text-muted-foreground">{demo && demoPossible ? "≈ 1 min (demo)" : "≈ 18 min s pravim AI-jem"}</span>
             </span>
           </button>
         ))}
@@ -157,6 +177,9 @@ export function Home() {
             <span className="text-xs text-paper/60">
               Ponavlja isporučeni run sa snimljenim AI odgovorima i spremljenim stranicama, bez mreže.
             </span>
+            {health?.demo_available && !demoPossible && (
+              <span className="text-xs text-paper/80">Za ovaj projekt demo ne postoji: ponavlja se samo isporučeni run GymBeama.</span>
+            )}
           </span>
         </label>
         <div className="flex flex-wrap items-center gap-3">
@@ -185,6 +208,16 @@ export function Home() {
           </Button>
         </div>
       </section>
+      {noEvidence && (
+        <p className="-mt-6 flex items-start gap-2 rounded-xl border border-warn/30 bg-warn/10 p-3 text-sm text-warn">
+          <TriangleAlertIcon className="mt-0.5 size-4 shrink-0" />
+          <span>
+            Projekt nema Instagram dokaza: snimke zaslona i <code>posts.yaml</code> dodaje čovjek u{" "}
+            <code>inputs/{brand?.slug}/instagram/</code> (Instagram se ne preuzima). Bez njih recept radi, ali nalazi o
+            feedu brenda bit će UNAVAILABLE.
+          </span>
+        </p>
+      )}
 
       {runs.length > 0 && (
         <section className="flex flex-col gap-3">

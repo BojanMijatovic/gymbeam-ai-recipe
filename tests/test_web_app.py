@@ -215,7 +215,7 @@ def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
         with sync_playwright() as p:
             browser = p.chromium.launch()
             page = browser.new_page(viewport={"width": 1280, "height": 900})
-            page.goto(f"http://127.0.0.1:{port}/")
+            page.goto(f"http://127.0.0.1:{port}/?brand=gymbeam-hr")  # the demo is GymBeam's; other projects may exist
             page.get_by_text("Od brenda do").wait_for()
             page.wait_for_load_state("networkidle")  # the health answer may switch the demo on by itself first
             switch = page.get_by_role("switch")

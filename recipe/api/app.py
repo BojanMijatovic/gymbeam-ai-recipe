@@ -40,7 +40,7 @@ DEMO_PLAN = REPO_ROOT / DEMO_SOURCE / "04_plan.approved.json"  # the author's Ga
 # `next dev` runs on port 3000 and calls the API directly (a static export has no rewrites).
 DEV_ORIGINS = ["http://localhost:3000", "http://127.0.0.1:3000"]
 # Raised when the API changes; the UI compares it with its own, so a server older than the UI is reported.
-API_VERSION = 2  # 1: the run screens (D58) · 2: the tabs, reuse, schedule (D59)
+API_VERSION = 3  # 1: the run screens (D58) · 2: the tabs, reuse, schedule (D59) · 3: a project's evidence in /api/brands
 
 
 def build_ui() -> str | None:
@@ -91,7 +91,9 @@ def _brands() -> list[dict[str, Any]]:
         out.append({"slug": brief.parent.name, "name": d.get("brand_name"), "instagram": d.get("instagram_handle"),
                     "website": d.get("website_url"), "products": d.get("products") or [], "goals": d.get("goals") or [],
                     "audience": d.get("audience"), "formats": d.get("formats_allowed") or [],
-                    "demo": brief.parent.name == "gymbeam-hr"})  # the demo replays this brand's delivered run
+                    "demo": brief.parent.name == "gymbeam-hr",  # the demo replays this brand's delivered run
+                    # without it the engine goes on with the feed findings UNAVAILABLE; the start screen says so first
+                    "evidence": projects.evidence(brief.parent / "instagram")})
     return out
 
 
@@ -105,7 +107,7 @@ def create_app() -> FastAPI:
         try:
             return views.run_dir_of(run_id)
         except views.NotFound:
-            raise HTTPException(404, f"No run {run_id}") from None
+            raise HTTPException(404, f"Pokretanje {run_id} ne postoji") from None
 
     def status(d: Path) -> dict[str, Any]:
         job = jobs.get(d.name)
@@ -123,7 +125,7 @@ def create_app() -> FastAPI:
         try:
             job = jobs.start(d, auto_approve=auto and not hold_at_a, demo=demo, model=mode.get("model"))
         except JobBusy as busy:
-            raise HTTPException(409, f"Another run is working: {busy.run_id}") from None
+            raise HTTPException(409, f"Već radi drugo pokretanje: {busy.run_id}") from None
         if demo and auto and hold_at_a:
             threading.Thread(target=demo_autopilot, args=(d, job), daemon=True).start()
 
@@ -142,7 +144,7 @@ def create_app() -> FastAPI:
 
     def idle(d: Path) -> None:
         if jobs.running(d.name):
-            raise HTTPException(409, "The run is still working; wait for it to stop at the gate")
+            raise HTTPException(409, "Pokretanje još radi; pričekajte da stane na provjeri")
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -170,12 +172,12 @@ def create_app() -> FastAPI:
     def start_run(body: StartRun) -> dict[str, Any]:
         brief = INPUTS / body.brand / "brief.yaml"
         if not views.RUN_ID.match(f"20000101-0000_{body.brand}") or not brief.is_file():
-            raise HTTPException(404, f"No brief for {body.brand}")
+            raise HTTPException(404, f"Projekt {body.brand} nema brif")
         if body.demo and body.brand != "gymbeam-hr":
-            raise HTTPException(400, "The demo replays the delivered GymBeam run only")
+            raise HTTPException(400, "Demo ponavlja samo isporučeno pokretanje GymBeama")
         active = jobs.active_id()
         if active:
-            raise HTTPException(409, f"Another run is working: {active}")
+            raise HTTPException(409, f"Već radi drugo pokretanje: {active}")
         ctx = pipeline.new_run(brief, load_settings(provider_override="stub" if body.demo else None),
                                auto_approve=body.mode == "auto")
         write_json_atomic(ctx.run_dir / views.APP_FILE,
@@ -223,7 +225,7 @@ def create_app() -> FastAPI:
     def get_plan(run_id: str) -> dict[str, Any]:
         d = run_dir(run_id)
         if not (d / "04_plan.json").is_file():
-            raise HTTPException(404, "No plan yet")
+            raise HTTPException(404, "Plana još nema")
         return views.plan(d)
 
     @app.post("/api/runs/{run_id}/gate-a")
@@ -236,8 +238,8 @@ def create_app() -> FastAPI:
             edited = views.read(DEMO_PLAN)  # the demo replays the author's Gate A edit (see continue_run)
         try:
             decision = gates.approve_plan(ctx, edit=False, edited=edited)
-        except gates.GateError as exc:
-            raise HTTPException(400, str(exc)) from None
+        except gates.GateError as exc:  # the engine's message, shared with the CLI, after a Croatian lead
+            raise HTTPException(400, f"Plan nije prihvaćen: {exc}") from None
         continue_run(d)
         return {"decision": decision, "status": status(d)}
 
@@ -253,14 +255,14 @@ def create_app() -> FastAPI:
         try:
             if body.action == "caption":
                 if not body.post or body.text is None:
-                    raise HTTPException(400, "A caption edit needs the post and its text")
+                    raise HTTPException(400, "Izmjena opisa treba objavu i tekst")
                 return {"decision": gates.approve_posts(ctx, body.post, caption_text=body.text), "status": status(d)}
             # An edit already approves with edits; approving again would replace the gate record and drop them.
             decision = ctx.manifest.data["gates"]["B_posts"].get("decision")
             if decision not in ("edited", "approved", "auto"):
                 decision = gates.approve_posts(ctx, None)
-        except gates.GateError as exc:
-            raise HTTPException(400, str(exc)) from None
+        except gates.GateError as exc:  # the engine's message, shared with the CLI, after a Croatian lead
+            raise HTTPException(400, f"Objave nisu prihvaćene: {exc}") from None
         continue_run(d)
         return {"decision": decision, "status": status(d)}
 
@@ -270,7 +272,7 @@ def create_app() -> FastAPI:
         source = run_dir(run_id)
         active = jobs.active_id()
         if active:
-            raise HTTPException(409, f"Another run is working: {active}")
+            raise HTTPException(409, f"Već radi drugo pokretanje: {active}")
         source_mode = views.mode_of(source)
         demo = source_mode.get("demo", False) if body.demo is None else body.demo
         try:
@@ -303,7 +305,7 @@ def create_app() -> FastAPI:
         try:
             return projects.brand_fit(body.website_url, body.product_url, fetcher)
         except (FetchRefused, httpx.HTTPError) as exc:
-            raise HTTPException(400, f"The check could not read the pages: {exc}") from None
+            raise HTTPException(400, f"Provjera nije mogla pročitati stranice: {exc}") from None
 
     @app.get("/api/competitors")
     def get_competitors() -> dict[str, Any] | None:
@@ -324,14 +326,14 @@ def create_app() -> FastAPI:
         try:
             return docs.page(name)
         except docs.DocNotFound:
-            raise HTTPException(404, f"No document {name}") from None
+            raise HTTPException(404, f"Dokument {name} ne postoji") from None
 
     @app.get("/api/document-assets/{name}")
     def get_doc_asset(name: str) -> FileResponse:
         try:
             return FileResponse(docs.asset(name))
         except docs.DocNotFound:
-            raise HTTPException(404, f"No image {name}") from None
+            raise HTTPException(404, f"Slika {name} ne postoji") from None
 
     @app.get("/api/runs/{run_id}/insights")
     def get_insights(run_id: str) -> dict[str, Any]:
@@ -347,21 +349,21 @@ def create_app() -> FastAPI:
         try:
             return insights.proof(run_dir(run_id), fact_id)
         except views.NotFound:
-            raise HTTPException(404, f"No fact {fact_id}") from None
+            raise HTTPException(404, f"Činjenica {fact_id} ne postoji") from None
 
     @app.get("/api/runs/{run_id}/files/{rel:path}")
     def get_file(run_id: str, rel: str) -> FileResponse:
         try:
             return FileResponse(views.file_in_run(run_dir(run_id), rel))
         except views.NotFound:
-            raise HTTPException(404, "No such file in this run") from None
+            raise HTTPException(404, "Te datoteke nema u ovom pokretanju") from None
 
     @app.get("/api/runs/{run_id}/delivery.zip")
     def delivery_zip(run_id: str) -> Response:
         d = run_dir(run_id)
         delivery = d / "delivery"
         if not (delivery / "index.html").is_file():
-            raise HTTPException(404, "No delivery yet")
+            raise HTTPException(404, "Isporuke još nema")
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             for f in sorted(delivery.rglob("*")):

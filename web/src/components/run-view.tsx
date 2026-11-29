@@ -191,7 +191,7 @@ function DeliveryView({ status, posts, feed, dna, grid, slots }: {
 
 export function RunView() {
   const id = useSearchParams().get("id");
-  const { data } = useRunEvents(id);
+  const { data, missing } = useRunEvents(id);
   const [plan, setPlan] = useState<PlanPost[] | null>(null);
   const [posts, setPosts] = useState<PostView[] | null>(null);
   const [dna, setDna] = useState<BrandDNA | null>(null);
@@ -220,6 +220,12 @@ export function RunView() {
   }, [id, step, loadPosts]);
 
   if (!id) return <p>Nedostaje ID pokretanja. <Link href="/" className="underline">Natrag</Link></p>;
+  if (missing)
+    return (
+      <p className="text-sm">
+        Pokretanje <code>{id}</code> ne postoji. <Link href="/" className="underline">Natrag na Pokretanja</Link>
+      </p>
+    );
   if (!status) return <p className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2Icon className="size-4 animate-spin" /> Povezivanje…</p>;
 
   return (

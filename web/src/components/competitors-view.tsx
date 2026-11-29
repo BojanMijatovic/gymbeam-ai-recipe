@@ -36,9 +36,26 @@ export function CompetitorsView() {
         feeda, AI analiza ih uspoređuje (DIM-12), a plan za svaku objavu mora reći po čemu se razlikuje.
         {b && (
           <>
-            {" "}Iz pokretanja <Link href={`/run/?id=${b.run}`} className="underline">{b.run}</Link> (analiza i plan).
+            {" "}Prikazano je najnovije pokretanje s konkurentima:{" "}
+            <Link href={`/run/?id=${b.run}`} className="underline">{b.run}</Link> (analiza i plan).
           </>
         )}
+      </p>
+    </div>
+  );
+  const howTo = (
+    <div className="max-w-3xl rounded-xl border border-border bg-paper p-4 text-sm">
+      <p className="font-bold">Kako dodati konkurenta</p>
+      <ol className="mt-1 list-decimal pl-5 text-muted-foreground">
+        <li>U brif projekta upišite <code>competitors</code>: Instagram profil, mapu dokaza i zašto baš taj konkurent (najviše 3).</li>
+        <li>
+          Snimke zaslona i <code>posts.yaml</code> konkurenta spremite u <code>inputs/&lt;projekt&gt;/competitors/&lt;profil&gt;/</code>,
+          kao za brend; Instagram se ne preuzima.
+        </li>
+        <li>Pokrenite recept s tim brifom: ovdje se prikazuje usporedba iz najnovijeg pokretanja s konkurentima.</li>
+      </ol>
+      <p className="mt-1 text-xs text-muted-foreground">
+        Pretraga konkurenata nije ugrađena; prijedlozi konkurenata od AI-ja u planu su za sljedeću verziju.
       </p>
     </div>
   );
@@ -57,6 +74,7 @@ export function CompetitorsView() {
         <p className="text-sm">
           Još nema pokretanja s konkurentima: dodajte ih u brif (<code>competitors</code>, D41) s istim dokazima kao za brend.
         </p>
+        {howTo}
       </div>
     );
   return (
@@ -116,6 +134,7 @@ export function CompetitorsView() {
           ))}
         </div>
       </section>
+      {howTo}
     </div>
   );
 }

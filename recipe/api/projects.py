@@ -28,7 +28,8 @@ class ProjectError(ValueError):
     pass
 
 
-def _evidence(folder: Path) -> dict[str, Any]:
+def evidence(folder: Path) -> dict[str, Any]:
+    """The Instagram evidence a person captured in a folder: screenshots, posts listed in posts.yaml."""
     shots = [p for p in folder.glob("*") if p.suffix.lower() in (".png", ".jpg", ".jpeg")] if folder.is_dir() else []
     posts_file = folder / "posts.yaml"
     posts = (yaml.safe_load(posts_file.read_text(encoding="utf-8")) or {}).get("posts", []) if posts_file.is_file() else []
@@ -51,7 +52,7 @@ def projects(runs: list[dict[str, Any]]) -> list[dict[str, Any]]:
             "website": data.get("website_url"), "products": data.get("products") or [],
             "goals": data.get("goals") or [], "formats": data.get("formats_allowed") or [], "variants": variants,
             "competitors": [{"handle": h, "note": n} for h, n in competitors.items()],
-            "evidence": _evidence(brief.parent / "instagram"),
+            "evidence": evidence(brief.parent / "instagram"),
             "runs": [r for r in runs if (r.get("brief") or "").startswith(f"inputs/{slug}/")],
         })
     return out
@@ -67,10 +68,10 @@ def create_project(payload: dict[str, Any]) -> dict[str, Any]:
     """Write inputs/<slug>/brief.yaml from the form, after the same validation the brief phase applies."""
     slug = str(payload.get("slug") or "").strip().lower()
     if not SLUG.match(slug):
-        raise ProjectError("The project's folder name needs 2–41 characters: lowercase letters, digits and hyphens")
+        raise ProjectError("Mapa projekta treba 2–41 znak: mala slova, brojke i crtice")
     target = INPUTS / slug / "brief.yaml"
     if target.exists():
-        raise ProjectError(f"inputs/{slug}/brief.yaml already exists; a project is never overwritten from the app")
+        raise ProjectError(f"inputs/{slug}/brief.yaml već postoji; aplikacija nikad ne prepisuje projekt")
     data: dict[str, Any] = {
         "brand_name": str(payload.get("brand_name") or "").strip(),
         "instagram_handle": str(payload.get("instagram_handle") or "").strip().lstrip("@"),
@@ -88,7 +89,7 @@ def create_project(payload: dict[str, Any]) -> dict[str, Any]:
         BriefInput.model_validate(data)
     except ValidationError as exc:
         problems = "; ".join(f"{'.'.join(str(p) for p in e['loc'])}: {e['msg']}" for e in exc.errors())
-        raise ProjectError(f"The brief is not valid: {problems}") from None
+        raise ProjectError(f"Brif nije valjan: {problems}") from None
     target.parent.mkdir(parents=True, exist_ok=True)
     (target.parent / "instagram").mkdir(exist_ok=True)
     target.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), encoding="utf-8")

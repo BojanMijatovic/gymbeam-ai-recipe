@@ -28,11 +28,23 @@ def test_the_projects_tab_lists_the_brand_with_its_variants_competitors_evidence
     assert "20261128-2123_gymbeam-hr" in {r["id"] for r in gymbeam["runs"]}
 
 
+def test_the_start_screen_knows_whether_a_project_has_instagram_evidence(client, tmp_path, monkeypatch):
+    """Before a real run the app names a project without evidence: the engine would go on, its feed findings UNAVAILABLE."""
+    from recipe.api import app as app_module
+
+    gymbeam = {b["slug"]: b for b in client.get("/api/brands").json()}["gymbeam-hr"]["evidence"]
+    assert gymbeam["posts"] == 15 and gymbeam["posts_yaml"] and gymbeam["screenshots"] >= 15
+    (tmp_path / "novi-brend" / "instagram").mkdir(parents=True)
+    (tmp_path / "novi-brend" / "brief.yaml").write_text("brand_name: Novi brend\n", encoding="utf-8")
+    monkeypatch.setattr(app_module, "INPUTS", tmp_path)
+    assert client.get("/api/brands").json()[0]["evidence"] == {"screenshots": 0, "posts": 0, "posts_yaml": False}
+
+
 def test_a_new_project_is_validated_like_the_brief_and_never_overwritten(tmp_path, monkeypatch):
     monkeypatch.setattr(projects, "INPUTS", tmp_path)
-    with pytest.raises(projects.ProjectError, match="folder name"):
+    with pytest.raises(projects.ProjectError, match="Mapa projekta"):
         projects.create_project({"slug": "Novi Brend"})
-    with pytest.raises(projects.ProjectError, match="not valid"):
+    with pytest.raises(projects.ProjectError, match="nije valjan"):
         projects.create_project({"slug": "novi-brend", "brand_name": "Novi", "website_url": "https://novi.hr/"})
     form = {"slug": "novi-brend", "brand_name": "Novi brend", "instagram_handle": "@novibrend",
             "website_url": "https://novi.hr/", "products": "https://novi.hr/proizvod-1.html\nhttps://novi.hr/proizvod-2.html",
@@ -41,7 +53,7 @@ def test_a_new_project_is_validated_like_the_brief_and_never_overwritten(tmp_pat
     brief = yaml.safe_load((tmp_path / "novi-brend" / "brief.yaml").read_text(encoding="utf-8"))
     assert brief["instagram_handle"] == "novibrend" and len(brief["products"]) == 2
     assert brief["must_avoid"] == ["cijene", "akcije"] and (tmp_path / "novi-brend" / "instagram").is_dir()
-    with pytest.raises(projects.ProjectError, match="already exists"):
+    with pytest.raises(projects.ProjectError, match="već postoji"):
         projects.create_project(form)
 
 
@@ -89,7 +101,7 @@ def test_the_delivery_schedule_is_read_from_its_calendar_file_in_croatian_time()
 
 
 def test_the_health_answer_names_the_api_version_the_ui_expects(client):
-    assert client.get("/api/health").json()["api_version"] == 2
+    assert client.get("/api/health").json()["api_version"] == 3
 
 
 def test_the_docs_tab_renders_the_app_docs_and_serves_nothing_else(client):

@@ -134,10 +134,11 @@ export interface Brand {
   audience?: string;
   formats: string[];
   demo: boolean;
+  evidence?: { screenshots: number; posts: number; posts_yaml: boolean };
 }
 
 // The API this UI was built for (recipe/api/app.py API_VERSION); an older server is reported, not shown as empty.
-export const EXPECTED_API_VERSION = 2;
+export const EXPECTED_API_VERSION = 3;
 
 export interface Slot {
   post: string;
@@ -228,15 +229,26 @@ export const fileUrl = (path: string) => `${API}${path}`;
 export function useRunEvents(runId: string | null) {
   const [data, setData] = useState<{ status: RunStatus; feed: FeedItem[] } | null>(null);
   const [connected, setConnected] = useState(false);
+  const [missing, setMissing] = useState(false);
   useEffect(() => {
     if (!runId) return;
     const source = new EventSource(`${API}/api/runs/${runId}/events`);
     source.onopen = () => setConnected(true);
-    source.onerror = () => setConnected(false); // EventSource reconnects by itself
+    source.onerror = () => {
+      setConnected(false); // EventSource reconnects by itself, unless the run does not exist
+      fetch(`${API}/api/runs/${runId}`)
+        .then((r) => {
+          if (r.status === 404) {
+            setMissing(true);
+            source.close();
+          }
+        })
+        .catch(() => {});
+    };
     source.onmessage = (e) => setData(JSON.parse(e.data));
     return () => source.close();
   }, [runId]);
-  return { data, connected };
+  return { data, connected, missing };
 }
 
 export const FORMAT_LABELS: Record<string, string> = { carousel: "Karusel", image: "Slika", reel: "Reel", story: "Story" };

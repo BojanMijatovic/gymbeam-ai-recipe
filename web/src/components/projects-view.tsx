@@ -35,13 +35,16 @@ function NewProject({ onCreated }: { onCreated: () => void }) {
   const [formats, setFormats] = useState<string[]>(FORMATS);
   const [fit, setFit] = useState<FitCheck | null>(null);
   const [busy, setBusy] = useState<"check" | "save" | null>(null);
-  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+  const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm({ ...form, [k]: e.target.value });
+    if (k === "website_url" || k === "products") setFit(null); // a result always belongs to the URLs shown
+  };
   const toggle = (list: string[], v: string, setter: (l: string[]) => void) =>
     setter(list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
   const firstProduct = form.products.split(/[\n,]/).map((s) => s.trim()).find(Boolean) ?? "";
 
   const check = async () => {
+    setFit(null);
     setBusy("check");
     try {
       setFit(await postJSON<FitCheck>("/api/projects/check", { website_url: form.website_url, product_url: firstProduct }));
@@ -52,6 +55,8 @@ function NewProject({ onCreated }: { onCreated: () => void }) {
     }
   };
   const save = async () => {
+    if (!fit && !window.confirm("Trgovina još nije provjerena („Provjeri trgovinu“). Spremiti projekt bez provjere?")) return;
+    if (fit && !fit.ok && !window.confirm("Recept ovu trgovinu ne može pouzdano čitati. Ipak spremiti projekt?")) return;
     setBusy("save");
     try {
       const r = await postJSON<{ slug: string; brief: string }>("/api/projects", { ...form, goals, formats });

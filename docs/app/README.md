@@ -10,9 +10,9 @@
 
 | Tab | What it does |
 |---|---|
-| **Pokretanja** | Start a run for a project: automatic, or with the author's checks at the plan and the posts; real AI or the demo; the model for the run. The list of runs. |
+| **Pokretanja** | Start a run for a project: automatic, or with the author's checks at the plan and the posts; real AI (it asks first) or the demo; the model for the run. The list of runs. |
 | **Projekti** | Every brand under `inputs/` with its brief variants, competitors, Instagram evidence and runs. A new project writes a new brief after the brief's own validation, with a check of whether the recipe can read the brand's shop. |
-| **Konkurencija** | The competitor benchmark (D41): the brand's and each competitor's measured feeds side by side, the analysis' DIM-12 findings, how each planned post differs. |
+| **Konkurencija** | The competitor benchmark (D41): the brand's and each competitor's measured feeds side by side, the analysis' DIM-12 findings, how each planned post differs, and how a competitor is added; no competitor search (roadmap). |
 | **Postavke** | The recipe's settings (model, effort per task, QA thresholds), read-only, and whether this server can run real AI. |
 | **Dokumentacija** | These documents. |
 
