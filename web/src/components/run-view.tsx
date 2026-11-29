@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { AiFeed } from "@/components/ai-feed";
 import { BrandDna } from "@/components/brand-dna";
 import { BrandHeadline } from "@/components/brand-headline";
+import { HumanEdits } from "@/components/human-edits";
 import { PlanView } from "@/components/plan-view";
 import { PostsView } from "@/components/posts-view";
 import { Stepper } from "@/components/stepper";
@@ -118,7 +119,12 @@ function ProgressView({ status, feed, dna }: { status: RunStatus; feed: FeedItem
   );
 }
 
-function DeliveryView({ status, posts }: { status: RunStatus; posts: PostView[] }) {
+function DeliveryView({ status, posts, feed, dna }: {
+  status: RunStatus;
+  posts: PostView[];
+  feed: FeedItem[];
+  dna: BrandDNA | null;
+}) {
   const base = `/api/runs/${status.id}`;
   const links = [
     { href: `${base}/files/delivery/index.html`, icon: ExternalLinkIcon, label: "Otvori isporuku", primary: true },
@@ -158,6 +164,18 @@ function DeliveryView({ status, posts }: { status: RunStatus; posts: PostView[] 
           </Button>
         ))}
       </div>
+      <HumanEdits runId={status.id} />
+      {feed.length > 0 && (
+        <section className="rounded-3xl bg-ink p-6">
+          <AiFeed items={feed} running={false} />
+        </section>
+      )}
+      {dna && (
+        <section className="flex flex-col gap-4 rounded-2xl border border-border bg-paper p-6">
+          <BrandHeadline text="DNK *brenda*" className="text-2xl" as="h2" />
+          <BrandDna dna={dna} />
+        </section>
+      )}
     </div>
   );
 }
@@ -193,7 +211,8 @@ export function RunView() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Stepper status={status} />
           <span className="text-xs text-muted-foreground tabular-nums">
-            {status.id} · {status.demo ? "Demo bez AI" : "Pravi AI"} · {status.mode === "auto" ? "automatski" : "s provjerama"}
+            {status.id} · {status.demo ? "Demo bez AI" : "Pravi AI"} ·{" "}
+            {status.mode === "auto" ? "automatski" : status.mode === "gates" ? "s provjerama" : "pokrenut iz terminala"}
           </span>
         </div>
       </div>
@@ -202,7 +221,7 @@ export function RunView() {
       ) : step === "gate_b" && posts ? (
         <PostsView runId={status.id} posts={posts} status={status} onDone={() => setPosts(null)} onSaved={loadPosts} />
       ) : step === "done" && posts ? (
-        <DeliveryView status={status} posts={posts} />
+        <DeliveryView status={status} posts={posts} feed={data?.feed ?? []} dna={dna} />
       ) : (
         <ProgressView status={status} feed={data?.feed ?? []} dna={dna} />
       )}

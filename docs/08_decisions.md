@@ -602,3 +602,17 @@ Architecture Decision Records in short form. Each decision states context, the c
   - P2 4.33 with no finding;
   - P3 3.83: its look;
   - no blocker, and every review covers the published caption.
+
+### D58 — A web app over the same recipe
+- **Status:** Accepted (2026-11-29, before submission)
+- **Context:** The recruiter's e-mail prefers an application, and the task values "a more useful process". The recipe ran as a CLI with interactive gates; a reviewer had to read a terminal to follow it.
+- **Decision:**
+  - `uv run recipe app` serves a local web app on 127.0.0.1:8000: a FastAPI server (`recipe/api/`) and a Next.js static export with Tailwind and shadcn/ui (`web/`), which the command builds once with pnpm or npm. Plan, scope, API and status: [15_web_app.md](15_web_app.md).
+  - **A thin layer.** A run is the CLI's `recipe run` as a background job in its own process group; the gates call `recipe/gates.py`; every screen reads the run folder. Two engine changes, both tested: a plan or caption edit can arrive as data instead of from `$EDITOR` (the CLI path is unchanged), and `recipe/replay.py` shares the end-to-end test's page replay with the demo.
+  - **Three modes:** automatic (the gates pass on their own only without a failed blocker, D16), with the author's checks, and a demo without AI: the stub on the delivered run's saved pages. The demo's Gate A applies the author's recorded edit, because the recorded drafts were written for that plan.
+  - **The AI made visible:** a live feed of the AI calls with an excerpt of each answer (W1), the brand DNA (W2), a fact's verbatim quote highlighted in its saved page (W3), the reviewer's six scores and the feed image it compared each post with (W4), and on the delivery what the author changed at the gates, as the stored diffs (W6). All of it comes from files every run already writes.
+  - **The look comes from the project:** the brand tokens, D39 contrast, the posts' own Inter font file, Croatian UI text; every AI score is labelled as the AI reviewer's.
+  - **Safety:** localhost only; run IDs and file paths are validated; one job at a time; cancel stops the job's process group, including `claude -p`; a restarted server adopts a job that is still working. No `.js` or `.mjs` file in the repository, because Gmail refuses them even inside a ZIP: `tools/check.py` and `tools/package.py` check it.
+- **Evidence:** the demo runs through both gates to the delivery through the API, and Chromium clicks through the built UI against the real server (`tests/test_web_app.py`); CI builds the UI before every check. A real AI run started with one click in the app's automatic mode (`runs/20261129-1456_gymbeam-hr`) went from brief to delivery in 18 min 19 s: 18 AI calls, $4.51 API-equivalent, 153 facts, AI rubric 4.0 / 3.7 / 4.5, no blocker ([unattended_runs/](evolution/unattended_runs/)).
+- **Rejected:** Streamlit or NiceGUI (faster to build, but the author chose Next.js and FastAPI); a hosted app (it needs an API key and a server with Chromium and ffmpeg).
+- **Consequences:** Node.js is needed once, to build the UI; the CLI stays the main path; `tools/check.py` now takes about two minutes. Known and older than the app: in the CLI, `recipe approve --gate posts` after `--edit-post` replaces the gate record and drops the list of caption edits; the app avoids it.

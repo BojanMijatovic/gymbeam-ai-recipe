@@ -160,7 +160,7 @@ export function Home() {
             </Link>
           )}
           <Button size="lg" className="h-12 rounded-full px-7 text-base font-extrabold" onClick={start}
-            disabled={!brand || starting || Boolean(busy)}>
+            disabled={!brand || !health || starting || Boolean(busy)}>
             {starting ? <Loader2Icon className="animate-spin" /> : <PlayIcon />}
             Napravi 3 objave
           </Button>

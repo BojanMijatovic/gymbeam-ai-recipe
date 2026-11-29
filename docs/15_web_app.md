@@ -32,7 +32,7 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 - **W3 Proof on hover:** a fact chip shows its verbatim quote highlighted in the saved product-page text, with the link.
 - **W4 The reviewer's eye:** per post the six rubric scores as bars, the reviewer's note, and the feed image it compared the post with, side by side.
 
-**Stretch (only if on time at checkpoint 1):** W5 the three new posts inside the brand's profile grid; W6 the author's Gate A/B edits as a diff; plan edit in a form.
+**Stretch (only if on time at checkpoint 1):** W5 the three new posts inside the brand's profile grid; W6 the author's Gate A/B edits as a diff (built: the delivery screen, `GET /api/runs/{id}/edits`); plan edit in a form.
 
 **Later (not in this sprint):** brief form and evidence upload; slide-text edit and add-fact in the UI; hosted version; the Anthropic API provider; desktop package.
 
@@ -69,6 +69,7 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | POST | `/api/runs/{id}/gate-b` | Caption edit or approve; approve builds the delivery |
 | GET | `/api/runs/{id}/insights` | W1, W2 |
 | GET | `/api/runs/{id}/proof/{fact_id}` | W3 |
+| GET | `/api/runs/{id}/edits` | W6: the author's gate edits as diffs |
 | GET | `/api/runs/{id}/files/{path}` | Run files |
 | GET | `/api/runs/{id}/delivery.zip` | The delivery |
 
@@ -126,3 +127,5 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | 14:32 | 0 | Done: FastAPI server, `recipe app`, Next.js 16 static export with shadcn/ui in the brand theme, blocked file types refused by `check.py` and `package.py` |
 | 14:41 | 1, 1b | Done: jobs, events, gate actions without an editor, `recipe/replay.py`, the API with W1–W4 data; the demo runs through both gates to the delivery through the API in a test (117 tests, all checks green; `check.py` now ≈ 70 s) |
 | 14:54 | 2, 3 | Done: the five screens with W1–W4, checked screen by screen in Chromium; a browser test clicks through the demo; CI builds the UI first (118 tests, all checks green, ≈ 1:45). Next: checkpoint 1, the author clicks through the demo |
+| 15:15 | Checkpoint 1, 4 | The author started a real AI run from the app (automatic): `runs/20261129-1456_gymbeam-hr`, 18 min 19 s, 18 AI calls, $4.51, 4.0 / 3.7 / 4.5, no blocker. Fixed meanwhile: a restarted server adopts a job that still works (`app.pid`) |
+| 15:35 | 5 | Done: W6 (stretch), the delivered run's AI calls and brand DNA on the delivery screen, docs (README with images, 06, D58, S08, index, 13, RUN_IN_CLAUDE_CODE), the PDF (2 pages, ≈ 995 words), the run as evidence; 120 tests green |

@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import threading
+import time
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -42,22 +43,56 @@ class Job:
         return self.proc.poll()
 
 
+PID_FILE = "app.pid"  # the job's process, so a restarted server still knows the run is working
+
+
+def alive(pid: int, run_dir: Path) -> bool:
+    """True if `pid` is this run's `recipe run` process (a reused PID of another program does not count)."""
+    try:
+        os.kill(pid, 0)
+    except (ProcessLookupError, PermissionError):
+        return False
+    command = subprocess.run(["ps", "-p", str(pid), "-o", "command="], capture_output=True, text=True,
+                             check=False).stdout
+    return "recipe.cli" in command and run_dir.name in command
+
+
 class Jobs:
-    def __init__(self) -> None:
+    def __init__(self, runs_dir: Path | None = None) -> None:
         self._lock = threading.Lock()
         self._jobs: dict[str, Job] = {}
+        # Jobs a previous server started that are still working: the job runs in its own session, so it outlives
+        # a server restart. Without this the UI would show the run as stopped and offer to start it twice.
+        self._adopted: dict[str, tuple[int, Path]] = {}
+        for pid_file in sorted(runs_dir.glob(f"*/{PID_FILE}")) if runs_dir else []:
+            try:
+                pid = int(pid_file.read_text(encoding="utf-8").strip())
+            except ValueError:
+                continue
+            if alive(pid, pid_file.parent):
+                self._adopted[pid_file.parent.name] = (pid, pid_file.parent)
 
     def get(self, run_id: str) -> Job | None:
         return self._jobs.get(run_id)
 
-    def active(self) -> Job | None:
-        return next((j for j in list(self._jobs.values()) if j.running), None)
+    def running(self, run_id: str) -> bool:
+        job = self._jobs.get(run_id)
+        if job:
+            return job.running
+        adopted = self._adopted.get(run_id)
+        if adopted and alive(*adopted):
+            return True
+        self._adopted.pop(run_id, None)
+        return False
+
+    def active_id(self) -> str | None:
+        return next((rid for rid in [*self._jobs, *self._adopted] if self.running(rid)), None)
 
     def start(self, run_dir: Path, *, auto_approve: bool, demo: bool) -> Job:
         with self._lock:
-            busy = self.active()
+            busy = self.active_id()
             if busy:
-                raise JobBusy(busy.run_id)
+                raise JobBusy(busy)
             cmd = [sys.executable, "-m", "recipe.cli", "run", "--run", str(run_dir)]
             if auto_approve:
                 cmd.append("--auto-approve")
@@ -73,19 +108,29 @@ class Jobs:
                 # A new session, so cancel can stop the whole group (the CLI and any `claude -p` it started).
                 proc = subprocess.Popen(cmd, cwd=REPO_ROOT, env=env, stdout=fh, stderr=subprocess.STDOUT,
                                         start_new_session=True)
+            (run_dir / PID_FILE).write_text(str(proc.pid), encoding="utf-8")
             job = Job(run_dir.name, proc, log)
             self._jobs[run_dir.name] = job
+            self._adopted.pop(run_dir.name, None)
             return job
 
     def cancel(self, run_id: str) -> bool:
-        job = self._jobs.get(run_id)
-        if not job or not job.running:
+        """Stop the run's whole process group (the CLI and any `claude -p` it started)."""
+        if not self.running(run_id):
             return False
+        job = self._jobs.get(run_id)
+        pid = job.proc.pid if job else self._adopted[run_id][0]
         try:
-            os.killpg(job.proc.pid, signal.SIGTERM)
-            job.proc.wait(timeout=10)
+            os.killpg(pid, signal.SIGTERM)
+            if job:
+                job.proc.wait(timeout=10)
+            else:
+                for _ in range(100):
+                    if not self.running(run_id):
+                        break
+                    time.sleep(0.1)
         except subprocess.TimeoutExpired:
-            os.killpg(job.proc.pid, signal.SIGKILL)
+            os.killpg(pid, signal.SIGKILL)
         except ProcessLookupError:
             pass
         return True

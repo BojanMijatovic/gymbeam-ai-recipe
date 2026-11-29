@@ -14,6 +14,7 @@ Claude Code can still help you **inside** its session with everything that does 
 | Inspect a run | `uv run recipe status --run runs/<run-id>` |
 | Run every check offline: ruff, mypy, all tests (among them the replay of the delivered run), links, secret scan | `uv run tools/check.py` |
 | Run the whole pipeline without AI (replays recorded AI responses; fetches the live pages) | `LLM_PROVIDER=stub uv run recipe run --brief inputs/gymbeam-hr/brief.yaml --auto-approve` |
+| Try the web app's demo (no AI; started here, the app shows that real AI runs need a normal terminal) | `uv run recipe app`, then „Demo bez AI“ |
 | Read the delivered run | `runs/20261128-2123_gymbeam-hr/` — `04_plan.md`, `06_qa_report.md`, `delivery/README.md`, `prompts/` (every prompt exactly as sent), `llm_responses/` |
 
 ## Why not bypass the guard?

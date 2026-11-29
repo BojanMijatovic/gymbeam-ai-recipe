@@ -158,6 +158,10 @@ def test_the_app_runs_the_demo_through_both_gates_to_the_delivery(tmp_path, monk
     assert {c["task"] for c in seen["feed"]} == {"research.extract_facts", "analysis.visual", "analysis.synthesis",
                                                  "plan.generate", "production.copy", "qa.review"}
     assert all(c["excerpt"] for c in seen["feed"]) and seen["dna"]["colors"][0]["hex"] == "#FF4100"
+    # W6 in the demo: the author's own Gate A edit from the delivered run (18 lines), and the caption edit made here.
+    edits = client.get(f"/api/runs/{run_id}/edits").json()
+    assert edits[0]["file"] == "runs/20261128-2123_gymbeam-hr/04_plan.edits.diff" and len(edits[0]["lines"]) == 18
+    assert edits[1]["what"] == "P2 · opis objave" and any(line.startswith("+Devet opcija") for line in edits[1]["lines"])
 
     # Nothing outside the run folder is served.
     assert client.get(f"/api/runs/{run_id}/files/..%2F..%2Fpyproject.toml").status_code == 404
@@ -201,10 +205,12 @@ def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
             page = browser.new_page(viewport={"width": 1280, "height": 900})
             page.goto(f"http://127.0.0.1:{port}/")
             page.get_by_text("Od brenda do").wait_for()
+            page.wait_for_load_state("networkidle")  # the health answer may switch the demo on by itself first
             switch = page.get_by_role("switch")
             if switch.get_attribute("aria-checked") != "true":  # a machine with Claude Code would start real AI
                 switch.click()
             page.get_by_role("button", name="Napravi 3 objave").click()
+            page.get_by_text("Demo bez AI ·").wait_for(timeout=15_000)  # fails fast if a real AI run started
             page.get_by_role("button", name="Odobri plan").wait_for(timeout=180_000)
             assert page.get_by_text("Plan triju objava", exact=False).is_visible()
             page.get_by_role("button", name="Odobri plan").click()
@@ -218,6 +224,48 @@ def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
     finally:
         server.should_exit = True
         thread.join(timeout=10)
+
+
+def test_a_restarted_server_adopts_a_job_that_is_still_working(tmp_path):
+    """A job runs in its own session and outlives a server restart. The new server must see it as working (and be
+    able to stop it), or the UI would offer to start the same run a second time."""
+    import subprocess
+    import sys
+
+    from recipe.api.jobs import PID_FILE, Jobs
+
+    run_dir = tmp_path / "20261129-1500_gymbeam-hr"
+    run_dir.mkdir()
+    # stands in for `python -m recipe.cli run --run <dir>`, which the previous server started
+    proc = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)", "recipe.cli", "run", "--run",
+                             str(run_dir)], start_new_session=True)
+    try:
+        (run_dir / PID_FILE).write_text(str(proc.pid), encoding="utf-8")
+        other = tmp_path / "20261129-1400_gymbeam-hr"
+        other.mkdir()
+        (other / PID_FILE).write_text(str(os.getpid()), encoding="utf-8")  # a live PID, but not that run's job
+        jobs = Jobs(tmp_path)
+        assert jobs.running(run_dir.name) and jobs.active_id() == run_dir.name
+        assert not jobs.running(other.name)
+        assert jobs.cancel(run_dir.name)
+        proc.wait(timeout=10)
+        assert not jobs.running(run_dir.name) and jobs.active_id() is None
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+
+
+def test_the_human_edits_of_the_delivered_run_are_shown_as_their_diffs():
+    """W6 on the delivered run: the author's Gate A plan edit and Gate B text edits, each once, re-renders left out."""
+    from recipe.api.insights import human_edits
+
+    edits = human_edits(DELIVERED)
+    assert edits[0]["gate"] == "Gate A" and edits[0]["what"] == "plan"
+    assert any(line.startswith("-") for line in edits[0]["lines"]) and any(line.startswith("+") for line in edits[0]["lines"])
+    files = [e["file"] for e in edits]
+    assert len(files) == len(set(files))
+    p2 = next(e for e in edits if e["file"] == "05_posts/P2/caption.edits.diff")
+    assert p2["what"] == "P2 · opis objave" and any("Devet opcija" in line for line in p2["lines"] if line.startswith("+"))
 
 
 def test_replay_serves_the_saved_pages_and_reports_what_it_lacks():

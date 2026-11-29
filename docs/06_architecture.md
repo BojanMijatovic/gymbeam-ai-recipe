@@ -90,12 +90,14 @@ The layout as built (it was planned here before the build).
 ├── prompts/                 # versioned prompt templates, one per AI task
 ├── templates/               # HTML/CSS templates for the image, carousel slides and reel scenes; Inter font
 ├── rules/                   # claims allowlist/denylist, Croatian language rules, fact vocabulary
-├── recipe/                  # Python package: cli.py, pipeline.py, gates.py, learn.py, viewer.py, …
+├── recipe/                  # Python package: cli.py, pipeline.py, gates.py, learn.py, viewer.py, replay.py, …
+│   ├── api/                 # the web app's server (FastAPI): jobs, events, views, insights (D58, §10)
 │   ├── phases/              # brief, research, analysis, plan, production, qa
 │   ├── providers/           # claude_cli, stub (anthropic_api: not built, D17)
 │   ├── render/              # html→png, frames→mp4
 │   ├── qa/                  # code checks
 │   └── schemas/             # pydantic models for every phase output
+├── web/                     # the web app's UI: Next.js static export, Tailwind, shadcn/ui (D58, §10)
 ├── runs/                    # one folder per run; the delivered and the benchmark run are committed (the offline replay needs the delivered one, D51)
 ├── learning/                # learning sessions and the ledger of applied changes (S09)
 ├── tests/                   # unit tests, the provider against a fake `claude`, the offline replay; fixtures/llm/
@@ -150,3 +152,20 @@ Check definitions, MVP/deferred status and the fix loop: [10_specs/S06_qa_delive
 4. **Brand** — palette distance, font usage, logo placement, hashtag set, CTA pattern
 5. **Asset integrity** — packshot/logo hashes match sources; vision confirms legible, undistorted label
 6. **Creative quality** — vision rubric vs post goal (1–5), threshold to pass
+
+## 10. Web app (D58)
+
+`uv run recipe app` serves the same recipe in the browser on 127.0.0.1:8000. Plan, scope and API: [15_web_app.md](15_web_app.md).
+
+```
+browser (web/: Next.js static export) ──HTTP, server-sent events──▶ recipe/api (FastAPI)
+                                                                     │
+        a run: `recipe run --run <dir>` as a background job ◀────────┤  (its own process group; app.log; app.pid)
+        the gates: recipe/gates.py, the same functions as `recipe approve`
+        every screen: read from the run folder (manifest, plan, posts, QA report, llm_responses/)
+```
+
+- **A thin layer.** The app adds no step to the recipe: a run is the CLI in a background job, the gates call the same functions (a plan or caption edit arrives as data instead of from `$EDITOR`, with the same validation, diff and gate record), and every screen reads files the run writes anyway.
+- **Modes.** Automatic (`--auto-approve`, D16), with the author's checks (stops at Gate A and Gate B), and a demo without AI: the stub on the delivered run's saved pages (`recipe/replay.py`, shared with the end-to-end test). The demo's Gate A applies the author's recorded edit, so the recorded drafts fit.
+- **Live state.** One job at a time; the UI follows the manifest through server-sent events once a second, so a reload or a second tab sees the same state. A restarted server adopts a job that is still working (`app.pid`).
+- **Safety.** Localhost only; run IDs and file paths are validated, so nothing outside a run folder is served; cancel stops the job's whole process group, including `claude -p`.

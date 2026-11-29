@@ -3,7 +3,8 @@
 - W1 live AI feed: each AI call with an excerpt of what it returned (`llm_responses/<task>/<key>.json`);
 - W2 brand DNA: the colours, font, voice and top findings the analysis settled on;
 - W3 proof: a fact's verbatim quote, highlighted in the saved text of its page;
-- W4 the reviewer's eye: the brand-feed image the AI reviewer compared a post with.
+- W4 the reviewer's eye: the brand-feed image the AI reviewer compared a post with;
+- W6 the human in the loop: what a person changed at the gates, as the stored diffs.
 """
 
 from __future__ import annotations
@@ -16,6 +17,9 @@ from recipe.api.views import TASK_LABELS, NotFound, read, url
 from recipe.manifest import PHASES
 from recipe.textnorm import normalise
 
+RUBRIC_HR = {"goal_fit": "cilj", "brand_fit": "brend", "hook": "udica", "clarity": "jasnoća",
+             "readability": "čitljivost", "coherence": "cjelina"}  # the UI's names, in the rubric's own order
+
 
 def _clip(text: Any, n: int = 140) -> str:
     s = " ".join(str(text or "").split())
@@ -26,7 +30,9 @@ def excerpt(task: str, data: dict) -> list[str]:
     """Two or three short lines that show what one AI answer contained."""
     if task == "research.extract_facts":
         facts = data.get("facts", [])
-        return [f"{len(facts)} činjenica, svaka s doslovnim citatom"] + [_clip(f.get("value"), 80) for f in facts[:2]]
+        telling = [f for f in facts if f.get("attribute") not in ("name", "brand")] or facts  # not the product's name
+        return [f"{len(facts)} činjenica, svaka s doslovnim citatom"] + [
+            _clip(f"{f.get('attribute')}: {f.get('value')}", 90) for f in telling[:2]]
     if task == "analysis.visual":
         obs = data.get("observations", [])
         return [f"{len(obs)} snimaka pročitano"] + [
@@ -46,8 +52,8 @@ def excerpt(task: str, data: dict) -> list[str]:
     if task == "qa.review":
         rubric = {k: v for k, v in (data.get("rubric") or {}).items() if k != "notes"}
         mean = sum(rubric.values()) / len(rubric) if rubric else 0
-        return [f"AI ocjena {mean:.1f}/5 · " + " ".join(f"{k} {v}" for k, v in rubric.items()),
-                _clip(data.get("top_improvement"), 150)]
+        scores = " · ".join(f"{name} {rubric[key]}" for key, name in RUBRIC_HR.items() if key in rubric)
+        return [f"AI ocjena {mean:.1f}/5 · {scores}", _clip(data.get("top_improvement"), 150)]
     return []
 
 
@@ -113,6 +119,39 @@ def proof(run_dir: Path, fact_id: str) -> dict[str, Any]:
     if i >= 0:
         out.update(before=text[max(0, i - 220): i], match=text[i: i + len(quote)],
                    after=text[i + len(quote): i + len(quote) + 220])
+    return out
+
+
+def human_edits(run_dir: Path) -> list[dict[str, Any]]:
+    """W6: what a person changed at the gates, as the stored diffs against the AI's version (R-27)."""
+    from recipe.api.jobs import DEMO_SOURCE
+    from recipe.api.views import mode_of
+    from recipe.settings import REPO_ROOT
+
+    gates_rec = read(run_dir / "manifest.json")["gates"]
+    found: list[tuple[str, str, Path]] = []
+    if mode_of(run_dir).get("demo"):
+        # The demo's Gate A applies the plan the author approved in the delivered run. Diffed against the demo's own
+        # AI plan, that would also show the delivered run's repair round, so the demo shows the author's edit itself.
+        found.append(("Gate A", "plan (autorova izmjena u isporučenom pokretanju)",
+                      REPO_ROOT / DEMO_SOURCE / "04_plan.edits.diff"))
+    elif gates_rec["A_plan"].get("edits_diff"):
+        found.append(("Gate A", "plan", run_dir / gates_rec["A_plan"]["edits_diff"]))
+    for e in gates_rec["B_posts"].get("edits", []):
+        kind = e.get("kind", "caption")
+        if kind == "rerender":  # re-rendered with newer templates; the text did not change
+            continue
+        found.append(("Gate B", f"{e['post']} · {'opis objave' if kind == 'caption' else 'tekst na slici'}",
+                      run_dir / e["diff"]))
+    out, seen = [], set()
+    for gate, what, path in found:
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        lines = [ln for ln in path.read_text(encoding="utf-8").splitlines()
+                 if ln.startswith(("+", "-")) and not ln.startswith(("+++", "---"))]
+        rel = str(path.relative_to(run_dir)) if path.is_relative_to(run_dir) else str(path.relative_to(REPO_ROOT))
+        out.append({"gate": gate, "what": what, "file": rel, "lines": lines[:40], "more": max(0, len(lines) - 40)})
     return out
 
 

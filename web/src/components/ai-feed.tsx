@@ -4,7 +4,8 @@ import type { FeedItem } from "@/lib/api";
 
 /** W1 — the live AI feed: every call as it happens, and a short excerpt of what Claude returned. */
 export function AiFeed({ items, running }: { items: FeedItem[]; running: boolean }) {
-  const latest = [...items].reverse();
+  // While a run works the newest call is on top; a finished run reads in order, from the facts to the review.
+  const latest = running ? [...items].reverse() : items;
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">

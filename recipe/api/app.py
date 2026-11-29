@@ -83,7 +83,7 @@ def create_app() -> FastAPI:
     app = FastAPI(title="AI recept — GymBeam HR", docs_url="/api/docs", openapi_url="/api/openapi.json",
                   redoc_url=None)
     app.add_middleware(CORSMiddleware, allow_origins=DEV_ORIGINS, allow_methods=["*"], allow_headers=["*"])
-    jobs = Jobs()
+    jobs = Jobs(views.RUNS_DIR)  # also adopts jobs a previous server started that are still working
 
     def run_dir(run_id: str) -> Path:
         try:
@@ -93,7 +93,7 @@ def create_app() -> FastAPI:
 
     def status(d: Path) -> dict[str, Any]:
         job = jobs.get(d.name)
-        return views.status(d, running=bool(job and job.running), exit_code=job.exit_code if job else None)
+        return views.status(d, running=jobs.running(d.name), exit_code=job.exit_code if job else None)
 
     def settings_for(d: Path) -> Any:
         return load_settings(provider_override="stub" if views.mode_of(d).get("demo") else None)
@@ -125,13 +125,11 @@ def create_app() -> FastAPI:
                 log.write(f"✗ demo autopilot at Gate A: {exc}\n")
 
     def idle(d: Path) -> None:
-        job = jobs.get(d.name)
-        if job and job.running:
+        if jobs.running(d.name):
             raise HTTPException(409, "The run is still working; wait for it to stop at the gate")
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
-        active = jobs.active()
         return {
             "provider": load_settings().llm_provider,
             "claude_on_path": shutil.which("claude") is not None,
@@ -139,7 +137,7 @@ def create_app() -> FastAPI:
             "nested_session": "CLAUDECODE" in os.environ,
             "ui_built": (WEB_OUT / "index.html").exists(),
             "demo_available": (REPO_ROOT / DEMO_SOURCE / "02_sources" / "index.json").is_file(),
-            "active_run": active.run_id if active else None,
+            "active_run": jobs.active_id(),
         }
 
     @app.get("/api/brands")
@@ -148,7 +146,8 @@ def create_app() -> FastAPI:
 
     @app.get("/api/runs")
     def list_runs() -> list[dict[str, Any]]:
-        return views.runs({j.run_id for j in [jobs.active()] if j})
+        active = jobs.active_id()
+        return views.runs({active} if active else set())
 
     @app.post("/api/runs", status_code=201)
     def start_run(body: StartRun) -> dict[str, Any]:
@@ -157,9 +156,9 @@ def create_app() -> FastAPI:
             raise HTTPException(404, f"No brief for {body.brand}")
         if body.demo and body.brand != "gymbeam-hr":
             raise HTTPException(400, "The demo replays the delivered GymBeam run only")
-        active = jobs.active()
+        active = jobs.active_id()
         if active:
-            raise HTTPException(409, f"Another run is working: {active.run_id}")
+            raise HTTPException(409, f"Another run is working: {active}")
         ctx = pipeline.new_run(brief, load_settings(provider_override="stub" if body.demo else None),
                                auto_approve=body.mode == "auto")
         write_json_atomic(ctx.run_dir / views.APP_FILE, {"mode": body.mode, "demo": body.demo, "brand": body.brand})
@@ -250,6 +249,10 @@ def create_app() -> FastAPI:
     def get_insights(run_id: str) -> dict[str, Any]:
         d = run_dir(run_id)
         return {"feed": insights.feed(d), "dna": insights.brand_dna(d)}
+
+    @app.get("/api/runs/{run_id}/edits")
+    def get_edits(run_id: str) -> list[dict[str, Any]]:
+        return insights.human_edits(run_dir(run_id))
 
     @app.get("/api/runs/{run_id}/proof/{fact_id}")
     def get_proof(run_id: str, fact_id: str) -> dict[str, Any]:
