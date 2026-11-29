@@ -8,8 +8,9 @@
 3. pytest: the unit tests, the provider tests against a fake `claude`, and the end-to-end replay of the
    delivered run (tests/test_e2e.py).
 4. Links: every relative link in the Markdown files points to a file that exists.
-5. Secret scan: in a git checkout, of the files a commit would take (tracked, plus new files that are not ignored).
-   The package scans its own contents again when it is built (tools/package.py).
+5. Secret scan and blocked file types: in a git checkout, of the files a commit would take (tracked, plus new files
+   that are not ignored). No file may have a type Gmail refuses in an attachment (.js, .mjs, .exe, …), because the
+   ZIP goes by e-mail. The package checks its own contents again when it is built (tools/package.py).
 
 Stops at the first step that fails; the exit code is that step's.
 """
@@ -25,7 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.package import secret_hits  # noqa: E402
+from tools.package import blocked_files, secret_hits  # noqa: E402
 
 LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
 
@@ -83,7 +84,11 @@ def main(pytest_args: list[str]) -> int:
         if hits:
             print("✗ secret scan failed:\n  " + "\n  ".join(hits))
             return 1
-        print(f"{len(files)} files, no secret pattern")
+        blocked = blocked_files(files, ROOT)
+        if blocked:
+            print("✗ file types Gmail refuses in an attachment (the ZIP goes by e-mail):\n  " + "\n  ".join(blocked))
+            return 1
+        print(f"{len(files)} files, no secret pattern, no blocked file type")
     print("\n✓ all checks passed")
     return 0
 

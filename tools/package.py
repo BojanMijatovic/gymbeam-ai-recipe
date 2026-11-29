@@ -29,6 +29,20 @@ ROOT = Path(__file__).resolve().parent.parent
 EXCLUDE_DOCS = {"docs/02_task_analysis.md", "docs/07_content_plan_draft.md", "docs/09_project_plan.md",
                 "docs/12_review_log.md"}
 RUN_EXCLUDE = re.compile(r"(/frames/|/review_frames/|/05_posts/[^/]+/html/)")  # html = render intermediates (local file URLs)
+# File types Gmail refuses to send, also inside a ZIP: the package is sent as an e-mail attachment (docs/15_web_app.md).
+BLOCKED_TYPES = frozenset({
+    ".ade", ".adp", ".apk", ".appx", ".appxbundle", ".bat", ".cab", ".chm", ".cmd", ".com", ".cpl", ".diagcab",
+    ".diagcfg", ".diagpack", ".dll", ".dmg", ".ex", ".ex_", ".exe", ".hta", ".img", ".ins", ".iso", ".isp", ".jar",
+    ".jnlp", ".js", ".jse", ".lib", ".lnk", ".mde", ".mjs", ".msc", ".msi", ".msix", ".msixbundle", ".msp", ".mst",
+    ".nsh", ".pif", ".ps1", ".scr", ".sct", ".shb", ".sys", ".vb", ".vbe", ".vbs", ".vhd", ".vxd", ".wsc", ".wsf",
+    ".wsh", ".xll"})
+
+
+def blocked_files(files: Iterable[Path], root: Path) -> list[str]:
+    """Files whose type Gmail would refuse in an attachment (also used by tools/check.py on what git would commit)."""
+    return sorted(str(f.relative_to(root)) for f in files if f.is_file() and f.suffix.lower() in BLOCKED_TYPES)
+
+
 SECRET_PATTERNS = [re.compile(p) for p in (r"sk-ant-[A-Za-z0-9_-]{10,}", r"AIza[0-9A-Za-z_-]{30,}",
                                            r"\bsk-[A-Za-z0-9]{32,}", r"(?m)^\s*[A-Z_]*API_KEY=\S+",
                                            r"Authorization:\s*Bearer\s+\S{20,}")]
@@ -171,6 +185,10 @@ def main() -> int:
         hits = secret_scan(stage)
         if hits:
             print("✗ secret scan failed:\n  " + "\n  ".join(hits))
+            return 1
+        blocked = blocked_files(stage.rglob("*"), stage)
+        if blocked:
+            print("✗ file types Gmail refuses in an attachment:\n  " + "\n  ".join(blocked))
             return 1
         a.out.parent.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(a.out, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:

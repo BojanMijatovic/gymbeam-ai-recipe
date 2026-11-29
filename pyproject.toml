@@ -16,6 +16,8 @@ dependencies = [
   "fonttools>=4.53",
   "python-dotenv>=1.0",
   "markdown>=3.6",
+  "fastapi>=0.115",
+  "uvicorn>=0.32",
 ]
 
 [project.scripts]
@@ -40,6 +42,8 @@ packages = ["recipe"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["e2e: the whole pipeline replays the delivered run offline (about 30 s; needs Chromium and ffmpeg)"]
+# Starlette 1.10 asks for its successor HTTP client in the test client; httpx still works and is the API's own client.
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient` is deprecated"]
 
 [tool.ruff]
 line-length = 120

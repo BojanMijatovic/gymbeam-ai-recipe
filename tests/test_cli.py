@@ -8,7 +8,7 @@ from typer.testing import CliRunner
 
 from recipe.cli import app
 
-COMMANDS = [[], ["brief"], ["run"], ["approve"], ["status"], ["deliver"], ["add-fact"],
+COMMANDS = [[], ["brief"], ["run"], ["approve"], ["status"], ["deliver"], ["add-fact"], ["app"],
             ["learn"], ["learn", "propose"], ["learn", "apply"], ["learn", "revalidate"]]
 
 
@@ -39,3 +39,22 @@ def test_broken_relative_links_are_found(tmp_path):
     page.write_text("[ok](docs/real.md#part) ![img](docs/missing.png) [web](https://example.com) [anchor](#top)\n"
                     "```\n[in code](nowhere.md)\n```\n[gone](docs/gone.md)\n", encoding="utf-8")
     assert broken_links([page], tmp_path) == ["README.md: docs/missing.png", "README.md: docs/gone.md"]
+
+
+def test_gmail_blocked_file_types_are_found(tmp_path):
+    """The ZIP goes by e-mail and Gmail refuses .js/.mjs (and more) even inside a ZIP (docs/15_web_app.md)."""
+    from tools.package import blocked_files
+
+    for name in ("web/next.config.ts", "web/page.tsx", "web/postcss.config.mjs", "web/out/app.js", "tool.EXE"):
+        (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / name).write_text("x", encoding="utf-8")
+    assert blocked_files(tmp_path.rglob("*"), tmp_path) == ["tool.EXE", "web/out/app.js", "web/postcss.config.mjs"]
+
+
+def test_the_app_serves_health_and_no_ui_route_shadows_the_api():
+    from fastapi.testclient import TestClient
+
+    from recipe.api.app import create_app
+
+    body = TestClient(create_app()).get("/api/health").json()
+    assert set(body) == {"provider", "claude_on_path", "nested_session", "ui_built"}

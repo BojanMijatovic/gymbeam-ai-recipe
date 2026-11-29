@@ -169,6 +169,31 @@ def add_fact(
     typer.echo(f"Added {fact['id']} ({attribute}): {fact['value']}")
 
 
+@app.command("app")
+def web_app(
+    port: int = typer.Option(8000, "--port", help="Port on 127.0.0.1"),
+    open_browser: bool = typer.Option(True, "--open/--no-open", help="Open the browser"),
+) -> None:
+    """The web app (docs/15_web_app.md): the same recipe in the browser. Start it from a normal terminal."""
+    import threading
+    import webbrowser
+
+    import uvicorn
+
+    from recipe.api.app import WEB_OUT, build_ui, create_app
+
+    if not (WEB_OUT / "index.html").exists():
+        typer.echo("Building the UI once (web/out) …")
+        problem = build_ui()
+        if problem:
+            typer.echo(f"✗ {problem}. The API still runs: http://127.0.0.1:{port}/api/docs")
+    url = f"http://127.0.0.1:{port}/"
+    typer.echo(f"AI recept: {url}  (Ctrl+C stops it)")
+    if open_browser:
+        threading.Timer(1.0, webbrowser.open, [url]).start()
+    uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
+
+
 learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")
 app.add_typer(learn_app, name="learn")
 
