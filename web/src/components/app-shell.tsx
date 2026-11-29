@@ -1,10 +1,35 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { TriangleAlertIcon } from "lucide-react";
 
 import { getJSON, type Health } from "@/lib/api";
+import { cn } from "@/lib/utils";
+
+const TABS = [
+  { href: "/", label: "Pokretanja", match: (p: string) => p === "/" || p.startsWith("/run") },
+  { href: "/projects/", label: "Projekti", match: (p: string) => p.startsWith("/projects") },
+  { href: "/competitors/", label: "Konkurencija", match: (p: string) => p.startsWith("/competitors") },
+  { href: "/settings/", label: "Postavke", match: (p: string) => p.startsWith("/settings") },
+  { href: "/docs/", label: "Dokumentacija", match: (p: string) => p.startsWith("/docs") },
+];
+
+function Tabs() {
+  const path = usePathname() ?? "/";
+  return (
+    <nav className="mx-auto flex w-full max-w-6xl gap-1 overflow-x-auto px-6">
+      {TABS.map((t) => (
+        <Link key={t.href} href={t.href}
+          className={cn("whitespace-nowrap border-b-2 px-3 py-2.5 text-sm font-bold transition",
+            t.match(path) ? "border-brand text-ink" : "border-transparent text-muted-foreground hover:text-ink")}>
+          {t.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 /** Header and the server's health: a real AI run needs Claude Code on PATH and a server started outside Claude Code. */
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -31,6 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             claude-opus-5-5 · isti recept kao u terminalu
           </span>
         </div>
+        <Tabs />
       </header>
       {warn && (
         <div className="border-b border-warn/30 bg-warn/10">

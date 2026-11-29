@@ -145,6 +145,56 @@ export interface Health {
   active_run: string | null;
 }
 
+export interface Project {
+  slug: string;
+  name: string;
+  instagram: string;
+  website: string;
+  products: string[];
+  goals: string[];
+  formats: string[];
+  variants: string[];
+  competitors: { handle: string; note: string }[];
+  evidence: { screenshots: number; posts: number; posts_yaml: boolean };
+  runs: RunStatus[];
+}
+
+export interface FitCheck {
+  ok: boolean;
+  product_name: string | null;
+  checks: { id: string; label: string; passed: boolean; detail: string }[];
+  note: string;
+}
+
+export interface FeedMetrics {
+  handle: string;
+  name?: string;
+  note?: string;
+  posts: number;
+  reels: number;
+  photo_or_carousel: number;
+  caption_median: number;
+  emoji_median: number;
+  vi_posts: number;
+  ti_posts: number;
+  collab_posts: number;
+  top_hashtags: string[];
+  cta: string[];
+}
+
+export interface Benchmark {
+  run: string;
+  brand: FeedMetrics;
+  competitors: FeedMetrics[];
+  findings: { id: string; statement: string; status: string }[];
+  plan: { id: string; format: string; goal: string; title: string; differs: string | null }[];
+}
+
+export interface DocItem {
+  name: string;
+  title: string;
+}
+
 export async function getJSON<T>(path: string): Promise<T> {
   const res = await fetch(`${API}${path}`, { cache: "no-store" });
   if (!res.ok) throw new Error((await res.json().catch(() => null))?.detail ?? `${res.status} ${path}`);
@@ -184,9 +234,8 @@ export const GOAL_LABELS: Record<string, string> = {
   comments: "Komentari",
   purchase_interest: "Interes za kupnju",
   education: "Edukacija",
-  reach: "Doseg",
-  engagement: "Reakcije",
-  product_launch: "Predstavljanje proizvoda",
+  reactions: "Reakcije",
+  product_presentation: "Predstavljanje proizvoda",
 };
 export const RUBRIC_LABELS: Record<string, string> = {
   goal_fit: "Cilj",

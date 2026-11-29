@@ -167,6 +167,18 @@ def test_the_app_runs_the_demo_through_both_gates_to_the_delivery(tmp_path, monk
     assert client.get(f"/api/runs/{run_id}/files/..%2F..%2Fpyproject.toml").status_code == 404
     assert client.get("/api/runs/..%2F..%2Fetc/plan").status_code == 404
 
+    # New posts from the same analysis (D59), automatic: the new run starts at the plan, with no AI call of its own
+    # for brief, research or analysis; the demo's autopilot applies the author's Gate A edit and runs to the delivery.
+    reused = client.post(f"/api/runs/{run_id}/reuse", json={"mode": "auto"}).json()
+    new_id = reused["id"]
+    assert new_id != run_id and reused["demo"] is True
+    assert {p["name"]: p["calls"] for p in reused["phases"]}["analysis"] == 0
+    _wait(client, new_id, {"done"})
+    manifest = json.loads((tmp_path / new_id / "manifest.json").read_text(encoding="utf-8"))
+    assert [manifest["phases"][p].get("reused_from") for p in ("brief", "research", "analysis")] == [run_id] * 3
+    assert manifest["gates"]["A_plan"]["decision"] == "edited" and manifest["gates"]["B_posts"]["decision"] == "auto"
+    assert (tmp_path / new_id / "delivery" / "index.html").is_file()
+
 
 @pytest.mark.e2e
 def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
@@ -219,6 +231,12 @@ def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
             page.get_by_role("button", name="Odobri objave").click()
             page.get_by_text("Otvori isporuku").wait_for(timeout=180_000)
             run_id = page.url.split("id=")[1]
+            # The other tabs (D59) open and show their content.
+            # (the runs folder is a temporary one here, so the competitor tab shows its empty state)
+            for tab, text in (("Projekti", "Novi projekt"), ("Konkurencija", "Isti dokazi kao za brend"),
+                              ("Postavke", "Model (recipe.yaml)"), ("Dokumentacija", "The web app")):
+                page.get_by_role("link", name=tab, exact=True).click()
+                page.get_by_text(text).first.wait_for(timeout=15_000)
             browser.close()
         assert (tmp_path / run_id / "delivery" / "index.html").is_file()
     finally:

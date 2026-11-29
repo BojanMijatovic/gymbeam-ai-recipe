@@ -92,7 +92,7 @@ class Jobs:
     def active_id(self) -> str | None:
         return next((rid for rid in [*self._jobs, *self._adopted] if self.running(rid)), None)
 
-    def start(self, run_dir: Path, *, auto_approve: bool, demo: bool) -> Job:
+    def start(self, run_dir: Path, *, auto_approve: bool, demo: bool, model: str | None = None) -> Job:
         with self._lock:
             busy = self.active_id()
             if busy:
@@ -100,6 +100,8 @@ class Jobs:
             cmd = [sys.executable, "-m", "recipe.cli", "run", "--run", str(run_dir)]
             if auto_approve:
                 cmd.append("--auto-approve")
+            if model and not demo:  # the CLI's --model (e.g. sonnet for smaller plans); the demo replays answers
+                cmd += ["--model", model]
             env = {**os.environ, "PYTHONUNBUFFERED": "1"}
             env.pop(REPLAY_ENV, None)
             if demo:

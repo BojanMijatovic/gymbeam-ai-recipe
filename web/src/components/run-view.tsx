@@ -15,6 +15,7 @@ import { BrandHeadline } from "@/components/brand-headline";
 import { HumanEdits } from "@/components/human-edits";
 import { PlanView } from "@/components/plan-view";
 import { PostsView } from "@/components/posts-view";
+import { ReuseAction } from "@/components/reuse-action";
 import { Stepper } from "@/components/stepper";
 import { Button } from "@/components/ui/button";
 import {
@@ -164,6 +165,7 @@ function DeliveryView({ status, posts, feed, dna }: {
           </Button>
         ))}
       </div>
+      <ReuseAction status={status} />
       <HumanEdits runId={status.id} />
       {feed.length > 0 && (
         <section className="rounded-3xl bg-ink p-6">

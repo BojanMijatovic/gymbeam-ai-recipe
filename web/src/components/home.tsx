@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { ArrowRightIcon, BotIcon, CheckCircle2Icon, Loader2Icon, PlayIcon, ShieldCheckIcon } from "lucide-react";
 import { toast } from "sonner";
@@ -41,11 +41,13 @@ const MODES = [
 
 export function Home() {
   const router = useRouter();
+  const wanted = useSearchParams().get("brand");
   const [brands, setBrands] = useState<Brand[]>([]);
   const [runs, setRuns] = useState<RunStatus[]>([]);
   const [health, setHealth] = useState<Health | null>(null);
   const [mode, setMode] = useState<"auto" | "gates">("gates");
   const [demo, setDemo] = useState(false);
+  const [model, setModel] = useState<"" | "sonnet">("");
   const [starting, setStarting] = useState(false);
 
   useEffect(() => {
@@ -59,14 +61,17 @@ export function Home() {
       .catch(() => setHealth(null));
   }, []);
 
-  const brand = brands[0];
+  const brand = brands.find((b) => b.slug === wanted) ?? brands[0];
+  const demoPossible = Boolean(health?.demo_available && brand?.demo);
   const busy = health?.active_run;
 
   async function start() {
     if (!brand) return;
     setStarting(true);
     try {
-      const run = await postJSON<RunStatus>("/api/runs", { brand: brand.slug, mode, demo });
+      const run = await postJSON<RunStatus>("/api/runs", {
+        brand: brand.slug, mode, demo: demo && demoPossible, model: model || null,
+      });
       router.push(`/run/?id=${run.id}`);
     } catch (e) {
       toast.error((e as Error).message);
@@ -145,7 +150,7 @@ export function Home() {
 
       <section className="flex flex-col items-start gap-4 rounded-2xl bg-ink p-6 text-paper sm:flex-row sm:items-center sm:justify-between">
         <label className="flex items-center gap-3">
-          <Switch checked={demo} onCheckedChange={setDemo} disabled={!health?.demo_available} />
+          <Switch checked={demo && demoPossible} onCheckedChange={setDemo} disabled={!demoPossible} />
           <span className="flex flex-col">
             <span className="text-sm font-bold">Demo bez AI</span>
             <span className="text-xs text-paper/60">
@@ -153,11 +158,24 @@ export function Home() {
             </span>
           </span>
         </label>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           {busy && (
             <Link href={`/run/?id=${busy}`} className="text-xs text-paper/70 underline">
               Aktivni run: {busy}
             </Link>
+          )}
+          {brands.length > 1 && (
+            <select aria-label="Projekt" value={brand?.slug} onChange={(e) => router.replace(`/?brand=${e.target.value}`)}
+              className="h-10 rounded-full border border-paper/20 bg-ink px-3 text-sm text-paper">
+              {brands.map((b) => <option key={b.slug} value={b.slug}>{b.name}</option>)}
+            </select>
+          )}
+          {!(demo && demoPossible) && (
+            <select aria-label="Model" value={model} onChange={(e) => setModel(e.target.value as "" | "sonnet")}
+              className="h-10 rounded-full border border-paper/20 bg-ink px-3 text-sm text-paper">
+              <option value="">claude-opus-5-5 (recept)</option>
+              <option value="sonnet">sonnet (manji plan pretplate)</option>
+            </select>
           )}
           <Button size="lg" className="h-12 rounded-full px-7 text-base font-extrabold" onClick={start}
             disabled={!brand || !health || starting || Boolean(busy)}>

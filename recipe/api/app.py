@@ -18,6 +18,7 @@ from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any, Literal
 
+import httpx
 import yaml
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,8 +27,9 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from recipe import gates, pipeline
-from recipe.api import insights, views
+from recipe.api import competitors, docs, insights, projects, reuse, views
 from recipe.api.jobs import DEMO_SOURCE, Job, JobBusy, Jobs
+from recipe.fetch import Fetcher, FetchRefused
 from recipe.settings import REPO_ROOT, load_settings
 from recipe.util import write_json_atomic
 
@@ -55,6 +57,18 @@ class StartRun(BaseModel):
     brand: str = "gymbeam-hr"
     mode: Literal["auto", "gates"] = "gates"
     demo: bool = False
+    model: Literal["opus", "sonnet"] | None = None  # the CLI's --model for the whole run; None keeps recipe.yaml
+
+
+class Reuse(BaseModel):
+    mode: Literal["auto", "gates"] = "gates"
+    demo: bool | None = None  # None: the same as the run it reuses
+    model: Literal["opus", "sonnet"] | None = None
+
+
+class BrandFit(BaseModel):
+    website_url: str
+    product_url: str
 
 
 class GateA(BaseModel):
@@ -105,7 +119,7 @@ def create_app() -> FastAPI:
         # the author's recorded edit (as the end-to-end test does), never the AI plan as it is.
         hold_at_a = demo and not views.read(d / "manifest.json")["gates"]["A_plan"].get("decision")
         try:
-            job = jobs.start(d, auto_approve=auto and not hold_at_a, demo=demo)
+            job = jobs.start(d, auto_approve=auto and not hold_at_a, demo=demo, model=mode.get("model"))
         except JobBusy as busy:
             raise HTTPException(409, f"Another run is working: {busy.run_id}") from None
         if demo and auto and hold_at_a:
@@ -161,7 +175,8 @@ def create_app() -> FastAPI:
             raise HTTPException(409, f"Another run is working: {active}")
         ctx = pipeline.new_run(brief, load_settings(provider_override="stub" if body.demo else None),
                                auto_approve=body.mode == "auto")
-        write_json_atomic(ctx.run_dir / views.APP_FILE, {"mode": body.mode, "demo": body.demo, "brand": body.brand})
+        write_json_atomic(ctx.run_dir / views.APP_FILE,
+                          {"mode": body.mode, "demo": body.demo, "brand": body.brand, "model": body.model})
         continue_run(ctx.run_dir)
         return status(ctx.run_dir)
 
@@ -244,6 +259,75 @@ def create_app() -> FastAPI:
             raise HTTPException(400, str(exc)) from None
         continue_run(d)
         return {"decision": decision, "status": status(d)}
+
+    @app.post("/api/runs/{run_id}/reuse", status_code=201)
+    def reuse_run(run_id: str, body: Reuse) -> dict[str, Any]:
+        """New posts from the same analysis (D59): a new run that starts at the plan."""
+        source = run_dir(run_id)
+        active = jobs.active_id()
+        if active:
+            raise HTTPException(409, f"Another run is working: {active}")
+        source_mode = views.mode_of(source)
+        demo = source_mode.get("demo", False) if body.demo is None else body.demo
+        try:
+            ctx = reuse.new_run_from(source, load_settings(provider_override="stub" if demo else None))
+        except reuse.ReuseError as exc:
+            raise HTTPException(400, str(exc)) from None
+        write_json_atomic(ctx.run_dir / views.APP_FILE,
+                          {"mode": body.mode, "demo": demo, "brand": source_mode.get("brand") or
+                           Path(views.read(source / "manifest.json")["brief"]).parent.name,
+                           "model": body.model, "reused_from": source.name})
+        continue_run(ctx.run_dir)
+        return status(ctx.run_dir)
+
+    @app.get("/api/projects")
+    def get_projects() -> list[dict[str, Any]]:
+        active = jobs.active_id()
+        return projects.projects(views.runs({active} if active else set()))
+
+    @app.post("/api/projects", status_code=201)
+    def new_project(body: dict[str, Any]) -> dict[str, Any]:
+        try:
+            return projects.create_project(body)
+        except projects.ProjectError as exc:
+            raise HTTPException(400, str(exc)) from None
+
+    @app.post("/api/projects/check")
+    def check_brand(body: BrandFit) -> dict[str, Any]:
+        settings = load_settings()
+        fetcher = Fetcher(settings.get("fetch", "user_agent"), min_interval_s=0.5, timeout_s=15, retries=1)
+        try:
+            return projects.brand_fit(body.website_url, body.product_url, fetcher)
+        except (FetchRefused, httpx.HTTPError) as exc:
+            raise HTTPException(400, f"The check could not read the pages: {exc}") from None
+
+    @app.get("/api/competitors")
+    def get_competitors() -> dict[str, Any] | None:
+        return competitors.benchmark(views.RUNS_DIR)
+
+    @app.get("/api/settings")
+    def get_settings() -> dict[str, Any]:
+        recipe_yaml = yaml.safe_load((REPO_ROOT / "recipe.yaml").read_text(encoding="utf-8")) or {}
+        return {"recipe_yaml": recipe_yaml, "provider": load_settings().llm_provider,
+                "goals": projects.GOALS, "formats": projects.FORMATS}
+
+    @app.get("/api/documents")
+    def list_docs() -> list[dict[str, str]]:
+        return docs.listing()
+
+    @app.get("/api/documents/{name}")
+    def get_doc(name: str) -> dict[str, str]:
+        try:
+            return docs.page(name)
+        except docs.DocNotFound:
+            raise HTTPException(404, f"No document {name}") from None
+
+    @app.get("/api/document-assets/{name}")
+    def get_doc_asset(name: str) -> FileResponse:
+        try:
+            return FileResponse(docs.asset(name))
+        except docs.DocNotFound:
+            raise HTTPException(404, f"No image {name}") from None
 
     @app.get("/api/runs/{run_id}/insights")
     def get_insights(run_id: str) -> dict[str, Any]:

@@ -29,7 +29,7 @@ export function HumanEdits({ runId }: { runId: string }) {
         Izmjene na kapijama, spremljene kao diff naspram AI prijedloga: recept ne ovisi ni o jednoj nezabilježenoj
         ručnoj doradi.
       </p>
-      <div className="grid gap-3 md:grid-cols-2">
+      <div className="grid items-start gap-3 md:grid-cols-2">
         {edits.map((e) => (
           <details key={e.file} className="group rounded-xl bg-background p-3" open={e.gate === "Gate A"}>
             <summary className="flex cursor-pointer items-center gap-2 text-sm font-bold">

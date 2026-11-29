@@ -98,3 +98,24 @@
     @apply font-sans;
   }
 }
+
+/* The docs tab: Markdown rendered by the server, in the app's type and colours. */
+@layer components {
+  .doc-prose { @apply text-sm leading-relaxed text-ink/90; }
+  .doc-prose h1 { @apply mb-4 text-3xl font-extrabold uppercase tracking-tight text-ink; }
+  .doc-prose h2 { @apply mb-2 mt-8 text-xl font-extrabold text-ink; }
+  .doc-prose h3 { @apply mb-2 mt-6 text-base font-extrabold text-ink; }
+  .doc-prose p { @apply my-3; }
+  .doc-prose ul { @apply my-3 list-disc pl-5; }
+  .doc-prose ol { @apply my-3 list-decimal pl-5; }
+  .doc-prose li { @apply my-1; }
+  .doc-prose a { @apply font-semibold text-ink underline decoration-brand decoration-2 underline-offset-2; }
+  .doc-prose code { @apply rounded bg-background px-1 py-0.5 font-mono text-[0.85em]; }
+  .doc-prose pre { @apply my-4 overflow-x-auto rounded-xl bg-ink p-4 text-xs text-paper; }
+  .doc-prose pre code { @apply bg-transparent p-0 text-paper; }
+  .doc-prose table { @apply my-4 w-full border-collapse text-left text-sm; }
+  .doc-prose th { @apply border-b border-border bg-background px-3 py-2 text-[11px] font-bold uppercase tracking-wide text-muted-foreground; }
+  .doc-prose td { @apply border-b border-border px-3 py-2 align-top; }
+  .doc-prose img { @apply my-4 rounded-xl border border-border; }
+  .doc-prose strong { @apply font-extrabold text-ink; }
+}
