@@ -1,6 +1,6 @@
 # Brand analysis — GymBeam Hrvatska (@gymbeamhr)
 
-_Generated 2026-11-28T21:29:39+01:00 · labels: VERIFIED = backed by code statistics or ≥ 5 verified items; ASSUMPTION = inferred, small sample or machine-read._
+_Generated 2026-11-28T21:29:39+01:00 · labels describe a finding's evidence, not its reading: VERIFIED = it cites a code statistic or at least 5 verified items; ASSUMPTION = fewer verified items. The wording of every finding is the AI analyst's reading of that evidence; the verified data itself is in facts.json and 03_stats.json._
 
 ## Summary
 

@@ -66,7 +66,7 @@ How the deliverables reviewers see first are produced and checked. Covers R-24â€
 | Safe zones | Boxes inside / outside zones |
 | Resume | `--from <phase>` re-runs that phase and everything downstream (automatic stale detection: deferred) |
 | Fonts | Glyph-coverage check flags a font without `Ä‘` |
-| End to end (`-m e2e`, D51) | The whole pipeline replays the delivered run offline: recorded AI responses, saved pages and images, the author's approved plan at Gate A, no network. Research and analysis are identical to the delivered run, and so are the AI drafts of all three posts. Facts on posts are verified on their saved pages; media are at Instagram sizes; QA has no failed blocker; delivery is complete. |
+| End to end (`-m e2e`, D51) | The whole pipeline replays the delivered run offline: recorded AI responses, saved pages and images, the author's approved plan at Gate A, no network. Research and analysis are identical to the delivered run, and production passes the replayed AI drafts through unchanged (the model is not re-run). Facts on posts are verified on their saved pages; media are at Instagram sizes; QA has no failed blocker; delivery is complete. |
 | Command line | Every command's `--help`; the argument checks of `recipe run` |
 | Real AI provider (D52) | Against a fake `claude` on `PATH`. Checked: the command line (no `--bare`, no tools for text tasks, read-only access to the run folder for vision), the prompt on stdin, the run folder as working folder, the result fields, retries, timeout, one schema repair round, refusal, the nested-session guard. |
 

@@ -5,7 +5,7 @@
 1. **What it is:** a recipe (Python and Claude) that turns a brand's website and Instagram evidence into three finished Instagram posts. Here: a carousel, an image and a reel for GymBeam Hrvatska ([@gymbeamhr](https://www.instagram.com/gymbeamhr/), [gymbeam.hr](https://gymbeam.hr/)).
 2. **The posts:** shown below. Their files and captions are in [`objava_1_karusel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_1_karusel/), [`objava_2_slika/`](runs/20261128-2123_gymbeam-hr/delivery/objava_2_slika/) and [`objava_3_reel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/) (the [reel video](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/reel.mp4)). After cloning, open `runs/20261128-2123_gymbeam-hr/delivery/index.html` in a browser for a phone-frame preview with every fact's source. GitHub shows that page as code.
 3. **How to run it:** with Claude Code logged in (no API key), `uv` and ffmpeg: `uv sync`, `uv run playwright install chromium`, then `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml`. It stops twice for a person: at the plan (Gate A) and at the finished posts (Gate B).
-4. **AI and code:** Claude reads the feed, writes the analysis, the plan and the copy, and reviews the rendered images. Code checks every fact against the saved product page, applies the EU health-claim rules, renders the images and the video, and runs the checks.
+4. **AI and code:** Claude (model `claude-opus-5-5` through Claude Code's headless `claude -p`, effort set per task in `recipe.yaml`) reads the feed, writes the analysis, the plan and the copy, and reviews the rendered images. Code checks every fact against the saved product page, applies the EU health-claim rules, renders the images and the video, and runs the checks.
 5. **Authorship:** Claude Code wrote the code to the author's requirements; the author made the decisions in every phase and at both gates.
 
 ![The three delivered posts: every carousel slide, the image and the reel's scenes](runs/20261128-2123_gymbeam-hr/delivery/pregled_objava.jpg)
@@ -125,7 +125,7 @@ The end-to-end test (`tests/test_e2e.py`, D51) replays the delivered run offline
 - the pages and images come from its `02_sources/`, and any real HTTP request fails the test;
 - Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
 
-It checks that research and analysis reproduce the delivered run exactly, and that the AI drafts of all three posts are identical to the delivered ones. It also checks that every fact on a post is verified on its saved page, and that rendering, QA and delivery are complete.
+With the same pages and the recorded AI answers, it checks that research and analysis reproduce the delivered run exactly and that production passes the AI drafts through unchanged. This proves the code around the AI is deterministic; the model itself is not re-run, so it says nothing about how a new AI answer would differ. It also checks that every fact on a post is verified on its saved page, and that rendering, QA and delivery are complete.
 
 Two differences come from changes made after delivery (D45), and the test checks them too:
 - ten fact values that said more than their quote are now the quote;

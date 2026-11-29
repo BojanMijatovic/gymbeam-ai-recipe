@@ -202,8 +202,10 @@ def render_report(brief: dict, findings: list[dict], tokens: dict, syn: Synthesi
                   stats: dict, profile: dict | None) -> str:
     src_by_id = {s["id"]: s for s in sources}
     lines = [f"# Brand analysis — {brief['brand_name']} (@{brief['instagram_handle']})", "",
-             f"_Generated {now_iso()} · labels: VERIFIED = backed by code statistics or ≥ 5 verified items; "
-             "ASSUMPTION = inferred, small sample or machine-read._", "", "## Summary", ""]
+             f"_Generated {now_iso()} · labels describe a finding's evidence, not its reading: VERIFIED = it cites a "
+             "code statistic or at least 5 verified items; ASSUMPTION = fewer verified items. The wording of every "
+             "finding is the AI analyst's reading of that evidence; the verified data itself is in facts.json and "
+             "03_stats.json._", "", "## Summary", ""]
     lines += [f"- {s}" for s in syn.summary]
     if profile:
         lines += ["", f"**Profile (machine-read from the grid screenshot, ASSUMPTION):** {profile.get('bio') or '—'} · "

@@ -427,7 +427,7 @@ Architecture Decision Records in short form. Each decision states context, the c
     - Gate A gets the plan the author approved, through the same path as `recipe approve --gate plan --edit`.
   - **What the e2e test checks:**
     - These are identical to the delivered run: sources, facts, assets, palette and font candidates, Instagram posts, brand tokens, statistics and analysis.
-    - The AI drafts of all three posts, on-image text and caption, are identical to the delivered ones.
+    - The AI drafts of all three posts, on-image text and caption, are identical to the delivered ones. The stub returns those drafts, so this shows that production passes them through unchanged, not that the model would write them again.
     - Every fact on a post is verified on its saved page.
     - The media have Instagram's sizes and the reel lasts 12–15 s.
     - QA has no failed blocker, and the delivery is complete.

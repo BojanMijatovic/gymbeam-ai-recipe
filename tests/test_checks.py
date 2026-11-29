@@ -660,3 +660,19 @@ def test_the_reviewer_sees_the_caption_that_will_be_published(tmp_path):
     assert delivered_caption(tmp_path) is None                      # edited back to the AI's text
     (tmp_path / "caption.txt").write_text("Human text\n", encoding="utf-8")
     assert delivered_caption(tmp_path) == "Human text"
+
+
+def test_the_qa_report_says_whether_the_ai_read_the_edited_caption():
+    from recipe.phases.qa import render_report
+
+    post = {"id": "P1", "concept": "c", "status": "passed", "retries": 0, "rubric_mean": 4.0, "results": [],
+            "top_improvement": "t"}
+    run = {"llm_calls": 0, "api_seconds": 0, "cost_usd": 0, "models": []}
+    report = {"created_at": "2026-11-28T21:38", "updated_at": "2026-11-29T13:00", "run": run,
+              "gate_b_edits": [{"post": "P1", "diff": "05_posts/P1/caption.edits.diff"}],
+              "posts": [{**post, "caption_reviewed": True}]}
+    text = render_report(report)
+    assert "the AI review above read this caption" in text and "predate" not in text
+    assert "updated 2026-11-29T13:00" in text
+    report["posts"] = [{**post, "caption_reviewed": False}]
+    assert "predate this edit" in render_report(report)

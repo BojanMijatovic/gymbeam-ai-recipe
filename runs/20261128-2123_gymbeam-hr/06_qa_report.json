@@ -46,6 +46,7 @@
   ],
   "posts": [
     {
+      "caption_reviewed": true,
       "concept": "Što znači „provjereno“? 100% Kreatin – GymBeam",
       "id": "P1",
       "kept": "edited at Gate B",
@@ -267,6 +268,7 @@
       "top_improvement": "On slides 2–5, replace the repeated identical packshot with a visual of each card's specific proof: the Cologne List® entry or logo (slide 2), a crop of the 2026 independent HPLC / active-ingredient lab report (slide 3), the 2026 heavy-metals and microbiology batch test (slide 4), and a close-up of the pack's IFS / HPLC seals and 'Made in Germany' mark (slide 5). Each card should show the proof rather than only state it, which is what makes the carousel worth saving."
     },
     {
+      "caption_reviewed": true,
       "concept": "Koji okus Just Wheya prvi isprobavate?",
       "id": "P2",
       "kept": "edited at Gate B",
@@ -480,6 +482,7 @@
       "top_improvement": "Fix the bottom of the layout. Either stretch the 'Napišite broj u komentarima' pill to the full grid width, or make the Just Whey pack bigger and move it into the empty bottom-right corner. Right now the pack is a small cut-out inside a card, and the bottom right is dead space. Giving the product more room would also bring the post closer to the product-forward look of the feed."
     },
     {
+      "caption_reviewed": true,
       "concept": "Što stane u mjericu od 30 g?",
       "id": "P3",
       "kept": "edited at Gate B",
@@ -718,5 +721,6 @@
     ]
   },
   "schema": "qa_report",
-  "schema_version": "1.0.0"
+  "schema_version": "1.0.0",
+  "updated_at": "2026-11-29T12:58:00+01:00"
 }

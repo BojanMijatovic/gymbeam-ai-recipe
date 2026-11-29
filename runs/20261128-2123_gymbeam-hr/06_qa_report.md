@@ -1,6 +1,6 @@
 # QA report
 
-_Generated 2026-11-28T21:41:35+01:00_
+_Generated 2026-11-28T21:41:35+01:00 · updated 2026-11-29T12:58:00+01:00_
 
 | Post | Status | Retries | Kept version | Rubric mean | Failed blocker / major / minor |
 |---|---|---|---|---|---|
@@ -108,12 +108,12 @@ _Generated 2026-11-28T21:41:35+01:00_
 
 - P2: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
 - P3: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
-- P2: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P2/caption.edits.diff`)
+- P2: caption — the code rules were re-checked, and the AI review above read this caption (D56) (`05_posts/P2/caption.edits.diff`)
 - P2: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P2/slides.edits.diff`)
-- P3: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P3/caption.edits.diff`)
+- P3: caption — the code rules were re-checked, and the AI review above read this caption (D56) (`05_posts/P3/caption.edits.diff`)
 - P1: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
 - P3: re-rendered with the current templates, text unchanged; code checks and the AI review above were repeated (`05_posts/P3/slides.edits.diff`)
-- P1: caption — the code rules were re-checked; AI findings above about the caption predate this edit (`05_posts/P1/caption.edits.diff`)
+- P1: caption — the code rules were re-checked, and the AI review above read this caption (D56) (`05_posts/P1/caption.edits.diff`)
 - P1: text on the images — re-rendered; code checks and the AI review above were repeated (`05_posts/P1/slides.edits.diff`)
 
 Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, QA-BRD-01, QA-BRD-03, QA-AST-04.

@@ -200,7 +200,8 @@ def feedback_from(results: list[checks.CheckResult], review: ReviewOutput) -> li
 
 # ------------------------------------------------------------------ report
 def render_report(report: dict) -> str:
-    lines = ["# QA report", "", f"_Generated {report['created_at']}_", "",
+    updated = f" · updated {report['updated_at']}" if report.get("updated_at") else ""
+    lines = ["# QA report", "", f"_Generated {report['created_at']}{updated}_", "",
              "| Post | Status | Retries | Kept version | Rubric mean | Failed blocker / major / minor |",
              "|---|---|---|---|---|---|"]
     for p in report["posts"]:
@@ -218,11 +219,14 @@ def render_report(report: dict) -> str:
         lines += ["", f"**Reviewer's top improvement:** {p['top_improvement']}"]
     if report.get("gate_b_edits"):
         lines += ["", "## Gate B edits (human)", ""]
+        reviewed = {p["id"]: p.get("caption_reviewed") for p in report["posts"]}
         for e in report["gate_b_edits"]:
             what = ("text on the images — re-rendered; code checks and the AI review above were repeated"
                     if e.get("kind") == "slides" else
                     "re-rendered with the current templates, text unchanged; code checks and the AI review above "
                     "were repeated" if e.get("kind") == "rerender" else
+                    "caption — the code rules were re-checked, and the AI review above read this caption (D56)"
+                    if reviewed.get(e["post"]) else
                     "caption — the code rules were re-checked; AI findings above about the caption predate this edit")
             lines.append(f"- {e['post']}: {what} (`{e['diff']}`)")
     lines += ["", "Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), QA-LNG-04, "
@@ -645,7 +649,8 @@ def code_checks_on_edited_caption(ctx: RunContext, shared: dict, post: dict) -> 
 def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
     """D42: after a Gate B caption edit the report's code-check rows are recomputed on the edited caption, so it no
     longer lists a finding about wording the human already changed (seen in the delivered run: QA-LNG-01 on P1).
-    The AI review rows stay as they were and the report says they predate the edit."""
+    AI rows stay open when the AI review read this very caption (D56); otherwise caption findings it no longer
+    contains are settled, and the report says they predate the edit."""
     edited = {e["post"] for e in ctx.manifest.data["gates"]["B_posts"].get("edits", [])
               if e.get("kind", "caption") == "caption"}
     plan = {p["id"]: p for p in shared["plan"]["posts"]}
@@ -658,6 +663,7 @@ def recheck_caption_edits(ctx: RunContext, shared: dict, report: dict) -> None:
         caption = ctx.path("05_posts", entry["id"], "caption.txt").read_text(encoding="utf-8")
         seen = entry.get("reviewed_caption_sha") == sha256_text(caption.strip())   # D56: the AI reviewed this very text
         ai_rows = [r if seen else settle_caption_findings(r, caption) for r in entry["results"] if r["check"] in AI_CHECKS]
+        entry["caption_reviewed"] = seen
         entry["results"] = fresh + ai_rows
         entry["status"] = status_of([checks.CheckResult(**{k: v for k, v in r.items() if k != "superseded"})
                                      for r in entry["results"]])
@@ -699,6 +705,7 @@ def deliver(ctx: RunContext, shared: dict | None = None) -> list[Path]:
     report = read_json(report_path)
     recheck_caption_edits(ctx, shared, report)
     report["gate_b_edits"] = ctx.manifest.data["gates"]["B_posts"].get("edits", [])
+    report["updated_at"] = now_iso()
     write_json_atomic(report_path, report)
     write_text_atomic(ctx.path("06_qa_report.md"), render_report(report))
     return build_delivery(ctx, shared, report)
