@@ -4,8 +4,10 @@
   uv run tools/check.py -m "not e2e"     # extra arguments go to pytest: here without the end-to-end replay
 
 1. ruff: the lint rules in pyproject.toml.
-2. pytest: the unit tests, and the end-to-end replay of the delivered run (tests/test_e2e.py).
-3. Secret scan: in a git checkout, of the files a commit would take (tracked, plus new files that are not ignored).
+2. mypy: the type check configured in pyproject.toml (code, tools and tests).
+3. pytest: the unit tests, the provider tests against a fake `claude`, and the end-to-end replay of the
+   delivered run (tests/test_e2e.py).
+4. Secret scan: in a git checkout, of the files a commit would take (tracked, plus new files that are not ignored).
    The package scans its own contents again when it is built (tools/package.py).
 
 Stops at the first step that fails; the exit code is that step's.
@@ -42,6 +44,7 @@ def commit_candidates() -> list[Path] | None:
 
 def main(pytest_args: list[str]) -> int:
     step("ruff", [sys.executable, "-m", "ruff", "check", "."])
+    step("mypy", [sys.executable, "-m", "mypy"])
     step("pytest", [sys.executable, "-m", "pytest", *pytest_args])
     print("\n== secret scan", flush=True)
     files = commit_candidates()

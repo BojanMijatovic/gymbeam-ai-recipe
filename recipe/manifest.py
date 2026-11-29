@@ -87,7 +87,7 @@ class Manifest:
     @contextmanager
     def running(self, name: str, inputs: list[Path] | None = None) -> Iterator[dict[str, Any]]:
         """Mark a phase running; on success the caller records outputs via `finish`."""
-        ph = self.data["phases"][name] = {
+        ph: dict[str, Any] = {
             "status": "running",
             "started_at": now_iso(),
             "inputs": {self._rel(p): sha256_file(p) for p in (inputs or []) if p.exists()},
@@ -95,6 +95,7 @@ class Manifest:
             "llm_calls": [],
             "error": None,
         }
+        self.data["phases"][name] = ph
         self.save()
         try:
             yield ph

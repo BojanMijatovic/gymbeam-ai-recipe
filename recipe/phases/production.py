@@ -12,6 +12,7 @@ import math
 import re
 from collections import Counter
 from pathlib import Path
+from typing import cast
 
 from PIL import Image
 
@@ -136,7 +137,7 @@ def language_issues(texts: dict, lang: dict | None, address_form: str = "vi") ->
 
 
 def is_photo(asset: dict | None) -> bool:
-    return bool(asset) and asset.get("kind") == "lifestyle"
+    return asset is not None and asset.get("kind") == "lifestyle"
 
 
 def check_copy(copy: CopyOutput, post: dict, facts: dict, claims: dict, assets: dict, max_hashtags: int,
@@ -263,13 +264,18 @@ def packshot_box(path: str) -> dict | None:
     None for a photo with its own background: it fills the stage instead."""
     with Image.open(path) as im:
         rgb = im.convert("RGB")
-    px = rgb.resize((64, 64)).load()
-    border = [px[x, y] for x in range(64) for y in (0, 63)] + [px[x, y] for y in range(64) for x in (0, 63)]
+    small = rgb.resize((64, 64))
+    border = _rgb(small, [(x, y) for x in range(64) for y in (0, 63)] + [(x, y) for y in range(64) for x in (0, 63)])
     if sum(1 for r, g, b in border if min(r, g, b) >= 235) / len(border) < 0.9:
         return None
     x0, y0, x1, y1 = rgb.convert("L").point(lambda v: 255 if v < 235 else 0).getbbox() or (0, 0, *rgb.size)
     return {"w": rgb.width, "h": rgb.height, "cx": (x0 + x1) / 2, "cy": (y0 + y1) / 2,
             "diag": math.hypot(x1 - x0, y1 - y0)}
+
+
+def _rgb(im: Image.Image, points: list[tuple[int, int]]) -> list[tuple[int, int, int]]:
+    """Pixels of an RGB image as (r, g, b); Pillow types getpixel loosely (float | tuple | None)."""
+    return [cast(tuple[int, int, int], im.getpixel(p)) for p in points]
 
 
 @functools.lru_cache(maxsize=64)
@@ -279,7 +285,7 @@ def photo_edge(path: str, n: int = 6) -> dict:
     with Image.open(path) as im:
         rgb = im.convert("RGB")
     strip = rgb.crop((0, 0, rgb.width, max(4, rgb.height // 100))).resize((n, 1), Image.Resampling.BOX)
-    cols = [strip.getpixel((i, 0)) for i in range(n)]
+    cols = _rgb(strip, [(i, 0) for i in range(n)])
     luma = sum(0.2126 * r + 0.7152 * g + 0.0722 * b for r, g, b in cols) / n / 255
     return {"top": [f"#{r:02X}{g:02X}{b:02X}" for r, g, b in cols], "dark": luma < 0.5}
 

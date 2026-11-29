@@ -42,12 +42,12 @@ def _check_url(client: httpx.Client, url: str) -> int | str:
 def _normalise_screenshot(src: Path, dst: Path) -> None:
     """JPG, quality 85, max 1080 px wide (S01 §5) — keeps the package small."""
     with Image.open(src) as im:
-        im = im.convert("RGB")
-        if im.width > MAX_SCREENSHOT_WIDTH:
-            h = round(im.height * MAX_SCREENSHOT_WIDTH / im.width)
-            im = im.resize((MAX_SCREENSHOT_WIDTH, h), Image.LANCZOS)
-        dst.parent.mkdir(parents=True, exist_ok=True)
-        im.save(dst, "JPEG", quality=85, optimize=True)
+        rgb = im.convert("RGB")
+    if rgb.width > MAX_SCREENSHOT_WIDTH:
+        h = round(rgb.height * MAX_SCREENSHOT_WIDTH / rgb.width)
+        rgb = rgb.resize((MAX_SCREENSHOT_WIDTH, h), Image.Resampling.LANCZOS)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    rgb.save(dst, "JPEG", quality=85, optimize=True)
 
 
 def _load_evidence(ctx: RunContext, src_dir: Path, out_dir: Path) -> tuple[InstagramEvidence, list[str], str | None, str]:

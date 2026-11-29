@@ -146,7 +146,8 @@ def test_signals_and_baseline_from_a_gate_b_edit(tmp_path: Path):
     status, notes = learn.validate(base[0], {s["id"] for s in sig["signals"]}, CORPUS, DENY, LANG)
     assert status == "validated", notes
 
-    ledger = [{"id": "L-x", "title": "t", "applied_at": "2026-11-27T15:00:00+01:00", "evidence_checks": ["QA-CRE-01"]}]
+    ledger: list[dict] = [{"id": "L-x", "title": "t", "applied_at": "2026-11-27T15:00:00+01:00",
+                           "evidence_checks": ["QA-CRE-01"]}]
     ledger[0]["baseline"] = {"failing": 2, "posts": 3}
     eff = learn.effects(ledger, runs)[0]
     assert (eff["before"], eff["after"]) == ("2/3 posts", "1/1 posts")

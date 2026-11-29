@@ -49,10 +49,10 @@ def shrink_instagram(stage: Path) -> None:
             if src.suffix.lower() == ".png" and src.exists():
                 dst = src.with_suffix(".jpg")
                 with Image.open(src) as im:
-                    im = im.convert("RGB")
-                    if im.width > 1080:
-                        im = im.resize((1080, round(im.height * 1080 / im.width)), Image.LANCZOS)
-                    im.save(dst, "JPEG", quality=85, optimize=True)
+                    rgb = im.convert("RGB")
+                if rgb.width > 1080:
+                    rgb = rgb.resize((1080, round(rgb.height * 1080 / rgb.width)), Image.Resampling.LANCZOS)
+                rgb.save(dst, "JPEG", quality=85, optimize=True)
                 src.unlink()
         text = posts_yaml.read_text(encoding="utf-8")
         posts_yaml.write_text(re.sub(r"(\b(?:file|grid_file):\s*\S+)\.png\b", r"\1.jpg", text), encoding="utf-8")

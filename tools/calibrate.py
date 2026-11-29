@@ -69,9 +69,9 @@ def build_page(out_dir: Path, seed: int = 20261128) -> Path:
         for j, m in enumerate(it["media"]):
             name = f"p{n:02d}_{j:02d}.jpg"
             with Image.open(m) as im:
-                im = im.convert("RGB")
-                im.thumbnail((720, 720))
-                im.save(out_dir / "img" / name, quality=82)
+                rgb = im.convert("RGB")
+            rgb.thumbnail((720, 720))
+            rgb.save(out_dir / "img" / name, quality=82)
             imgs.append(f'<img src="img/{name}" loading="lazy">')
         radios = "".join(
             f'<div class="crit"><b>{label}</b> <span class="help">{help_}</span><div class="scale">'

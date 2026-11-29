@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Set
 
 from recipe.context import RunContext
 from recipe.llm import call_llm
@@ -23,7 +24,7 @@ def _dominant_format(stats: dict) -> str | None:
 
 
 def check_plan(plan: PlanOutput, brief: dict, facts: dict, claims: dict, findings: set[str],
-               usable_assets: dict, dominant: str | None, competition: set[str] = frozenset(),
+               usable_assets: dict, dominant: str | None, competition: Set[str] = frozenset(),
                lang: dict | None = None) -> list[str]:
     """Code checks 1–8 of S04 §1. Returns human-readable violations."""
     v: list[str] = []

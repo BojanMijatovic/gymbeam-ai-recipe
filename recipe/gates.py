@@ -94,10 +94,11 @@ def approve_posts(ctx: RunContext, edit_post: str | None, edit_slides: str | Non
                   rerender: str | None = None) -> str:
     """Approve all posts, edit one caption by hand, edit the text on one post's images (diffs stored), or re-render
     one post with the current templates."""
-    if edit_slides or rerender:
+    post_id = edit_slides or rerender
+    if post_id:
         from recipe.phases.qa import edit_slides as _edit_slides  # qa imports gates
 
-        return _edit_slides(ctx, edit_slides or rerender, rerender_only=bool(rerender))
+        return _edit_slides(ctx, post_id, rerender_only=bool(rerender))
     if not edit_post:
         ctx.manifest.record_gate("B_posts", "approved")
         return "approved"

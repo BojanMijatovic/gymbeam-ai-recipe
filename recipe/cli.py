@@ -75,6 +75,7 @@ def run(
         ctx = pipeline.new_run(brief, settings, auto_approve)
         typer.echo(f"Run: {ctx.run_dir.relative_to(REPO_ROOT)}")
     else:
+        assert run_dir is not None  # exactly one of the two, checked above
         ctx = pipeline.open_run(run_dir.resolve(), settings, auto_approve)
     try:
         code = pipeline.execute(ctx, start=from_phase, stop_after=until)

@@ -118,13 +118,13 @@ def test_typeset_keeps_separators_and_counts_on_their_line():
 def test_reel_numbering_includes_list_scenes():
     from recipe.phases.production import number_reel_scenes
 
-    sds = [{"template": "T-scene_hook"}, {"template": "T-scene_fact", "label": "01"},
+    sds: list[dict] = [{"template": "T-scene_hook"}, {"template": "T-scene_fact", "label": "01"},
            {"template": "T-scene_list", "items": ["a", "b"]}, {"template": "T-scene_fact", "label": "02"},
            {"template": "T-scene_cta"}]
     number_reel_scenes(sds)
     assert [sd.get("label") for sd in sds] == [None, "01", "02", "03", None]
     assert sds[2]["bullets"] is True
-    plain = [{"template": "T-scene_fact", "label": None}, {"template": "T-scene_list", "items": ["a"]}]
+    plain: list[dict] = [{"template": "T-scene_fact", "label": None}, {"template": "T-scene_list", "items": ["a"]}]
     number_reel_scenes(plain)                      # no numbered facts: lists keep their own 1–n numbers
     assert "bullets" not in plain[1] and plain[1].get("label") is None
 
@@ -184,10 +184,12 @@ def test_scene_durations_follow_reading_time():
                    {"template": "T-scene_list", "headline": "Okusi", "items": ["Banana", "Slani karamel", "Bez okusa"]},
                    {"template": "T-scene_cta", "headline": "Napišite broj u komentaru", "cta": "Komentirajte"}]})
     set_scene_durations(copy)
-    total = sum(s.duration_s for s in copy.slides)
+    durations = [s.duration_s for s in copy.slides]
+    assert all(d is not None for d in durations)
+    total = sum(d for d in durations if d is not None)
     assert 12 <= total <= 15.05                     # D42: 12–15 s reels
     for s in copy.slides:  # every scene gets at least its reading time
-        assert s.duration_s + 1e-6 >= READ_S_BASE + READ_S_PER_WORD * scene_words(s)
+        assert (s.duration_s or 0) + 1e-6 >= READ_S_BASE + READ_S_PER_WORD * scene_words(s)
 
 
 def test_text_image_collision_detected():
@@ -246,8 +248,8 @@ def test_competitor_evidence_and_plan_rule():
     assert st["instagram_posts_provided"] == 2 and st["format_from_url"]["reel"] == 1 and "css_top_colors" not in st
 
     plan = PlanOutput.model_validate(json.loads(Path("tests/fixtures/llm/plan.generate/main.json").read_text(encoding="utf-8")))
-    args = (plan, {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"], "products": []},
-            {}, {}, set(), {}, None)
+    args: tuple[PlanOutput, dict, dict, dict, set[str], dict, None] = (plan, {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"], "products": []},
+                   {}, {}, set(), {}, None)
     with_comp = [v for v in check_plan(*args, competition={"A-099"}) if "competition finding" in v]
     assert len(with_comp) == len(plan.posts)                  # every post must say how it differs
     assert not [v for v in check_plan(*args) if "competition finding" in v]
@@ -353,7 +355,7 @@ def test_copy_checks_enforce_photo_cover_product_on_every_slide_and_caption_leng
 
     post = {"format": "carousel", "format_spec": {"slides": 3}, "key_messages": []}
     assets = {"AS-002": {"kind": "packshot"}, "AS-003": {"kind": "packshot"}, "AS-004": {"kind": "lifestyle"}}
-    facts = {"F-001": {}}
+    facts: dict[str, dict] = {"F-001": {}}
     bad = _copy([{"template": "T-cover_hook", "headline": "Kako znate da je kreatin čist?", "asset": "AS-002"},
                  {"template": "T-fact_card", "label": "1", "headline": "Svaka *serija* testirana", "refs": ["F-001"]},
                  {"template": "T-cta_end", "headline": "*Spremite* i *podijelite*", "asset": "AS-002"}],
@@ -470,8 +472,8 @@ def test_language_list_runs_before_qa_in_copy_and_plan():
     assert "Wheyja" in v and "neovisno se testira" in v and "Croatian language list" in v
     raw = json.loads(Path("tests/fixtures/llm/plan.generate/main.json").read_text(encoding="utf-8"))
     raw["posts"][0]["concept_title_hr"] = "Koji okus Just Wheyja prvi isprobavate?"
-    args = (PlanOutput.model_validate(raw), {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"],
-                                             "products": []}, {}, {}, set(), {}, None)
+    args: tuple[PlanOutput, dict, dict, dict, set[str], dict, None] = (PlanOutput.model_validate(raw), {"post_count": 3, "goals": [], "formats_allowed": ["reel", "carousel", "image"],
+                                                    "products": []}, {}, {}, set(), {}, None)
     assert any("P1: concept_title_hr: 'Wheyja'" in x for x in check_plan(*args, lang=lang))
     assert not any("Wheyja" in x for x in check_plan(*args))       # without the list, no language finding
 
@@ -482,12 +484,14 @@ def test_posting_times_are_decoded_from_links_and_suggest_slots():
     from recipe.util import media_time
 
     t = media_time("https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/")
+    assert t is not None
     assert (t.year, t.month, t.day, t.hour, t.minute) == (2026, 11, 27, 18, 2)
     posts = [{"url": "https://www.instagram.com/gymbeamhr/reel/DgQK3B4AZ1p/", "is_collab": False},     # 18:02
              {"url": "https://www.instagram.com/gymbeamhr/reel/DgNl-nPB0ZC/", "is_collab": False},     # 18:01
              {"url": "https://www.instagram.com/gymbeamhr/p/DgMoJEXlyzs/", "is_collab": False},        # 09:00
              {"url": "https://www.instagram.com/zanamari/p/DgSCuv9DD_N/", "is_collab": True}]          # partner: skipped
     pt = posting_times(posts)
+    assert pt is not None
     assert pt["posts"] == 3 and pt["reel_hours"] == {"18:00": 2} and pt["post_hours"] == {"09:00": 1}
     slots = suggested_slots([{"id": "P1", "format": "carousel"}, {"id": "P2", "format": "reel"}], pt)
     assert slots["P2"]["day"] == 1 and slots["P2"]["time"] == "18:00"          # posted first, so P1 leads the grid
@@ -523,7 +527,7 @@ def test_a_trademarked_name_never_breaks_across_lines():
 def test_ai_caption_findings_settled_only_when_their_text_is_gone():
     from recipe.phases.qa import settle_caption_findings
 
-    row = {"check": "QA-TRU-05", "severity": "major", "passed": False, "message": "other claim issues", "target": "copy",
+    row: dict = {"check": "QA-TRU-05", "severity": "major", "passed": False, "message": "other claim issues", "target": "copy",
            "details": ["caption.body[3]: goes beyond F-031 ('100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane.')",
                        "slide6.items[5]: same ('Pogodno za vegane')"]}
     edited = "100 % mikronizirani kreatin monohidrat (200 mesh). Kreatin nije životinjskog podrijetla."

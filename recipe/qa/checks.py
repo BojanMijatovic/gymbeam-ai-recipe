@@ -72,7 +72,7 @@ def check_format(post: dict, post_dir: Path, copy: dict, render: dict, tokens: d
     fmt = post["format"]
     if fmt == "reel":
         info = ffprobe(post_dir / "reel.mp4")
-        v = next((s for s in info["streams"] if s["codec_type"] == "video"), {})
+        v: dict = next((s for s in info["streams"] if s["codec_type"] == "video"), {})
         a = [s for s in info["streams"] if s["codec_type"] == "audio"]
         dur = float(info["format"]["duration"])
         size_ok = (v.get("width"), v.get("height")) == (1080, 1920)
@@ -227,7 +227,8 @@ def check_truth(post: dict, copy: dict, facts: dict, claims: dict, denylist: dic
 def check_language(copy: dict, render: dict, lang: dict, address_form: str) -> list[CheckResult]:
     texts = all_texts(copy) + [(f"render.{i}", t["text"]) for i, s in enumerate(render["slides"])
                                for t in s.get("texts", [])]
-    deny, prefer = [], []
+    deny: list[str] = []
+    prefer: list[str] = []
     for where, text in texts:
         t = mask(text, lang["brand_terms"])
         for rule in lang["vocabulary"]:

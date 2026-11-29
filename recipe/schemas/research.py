@@ -7,6 +7,8 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 Status = Literal["VERIFIED", "ASSUMPTION", "UNAVAILABLE", "CONFLICT"]
+FactMethod = Literal["structured", "llm", "human"]
+AssetKind = Literal["packshot", "lifestyle", "logo", "other"]
 
 
 class Source(BaseModel):
@@ -30,7 +32,7 @@ class Fact(BaseModel):
     unit: str | None = None
     quote: str
     source_id: str
-    method: Literal["structured", "llm", "human"]
+    method: FactMethod
     status: Status
     usable_in_copy: bool
     conflict_with: list[str] = Field(default_factory=list)
@@ -40,7 +42,7 @@ class Fact(BaseModel):
 class Asset(BaseModel):
     id: str
     product: str | None
-    kind: Literal["packshot", "lifestyle", "logo", "other"]
+    kind: AssetKind
     path: str
     source_url: str | None
     sha256: str

@@ -11,15 +11,16 @@ import shutil
 import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
+from typing import Any, cast
 from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 from PIL import Image
 
 from recipe.context import RunContext
 from recipe.fetch import Fetcher, FetchResult
 from recipe.llm import call_llm
-from recipe.schemas.research import Asset, ExtractedFacts, Fact, InstagramPost, Source
+from recipe.schemas.research import Asset, AssetKind, ExtractedFacts, Fact, FactMethod, InstagramPost, Source, Status
 from recipe.settings import RULES_DIR
 from recipe.textnorm import hashtags, normalise, quote_found
 from recipe.util import now_iso, read_json, read_yaml, sha256_file, write_json_atomic, write_text_atomic
@@ -84,7 +85,7 @@ class Registry:
         return src
 
     def add_fact(self, subject: str, attribute: str, value: str, quote: str, source_id: str,
-                 method: str, unit: str | None = None) -> Fact | None:
+                 method: FactMethod, unit: str | None = None) -> Fact | None:
         meta = self.attributes.get(attribute)
         if meta is None:
             self.dropped.append({"reason": "unknown attribute", "attribute": attribute, "value": value})
@@ -103,7 +104,7 @@ class Registry:
         self.facts.append(fact)
         return fact
 
-    def add_asset(self, product: str | None, kind: str, path: Path, source_url: str | None) -> Asset:
+    def add_asset(self, product: str | None, kind: AssetKind, path: Path, source_url: str | None) -> Asset:
         with Image.open(path) as im:
             w, h = im.size
             alpha = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
@@ -151,13 +152,21 @@ def _original_media_url(url: str) -> str:
     return re.sub(r"/media/catalog/product/cache/[0-9a-f]+/", "/media/catalog/product/", url)
 
 
-def _kind_from_name(name: str) -> str:
+def _kind_from_name(name: str) -> AssetKind:
     n = name.lower()
     if "lifestyle" in n:
         return "lifestyle"
     if "mockup" in n or re.search(r"\d+\s?(g|kg)\b", n) or "gymbeam" in n:
         return "packshot"
     return "other"
+
+
+def _attr(el: Any, name: str) -> str:
+    """An HTML attribute as text: '' when the element or the attribute is missing, list values (class) joined."""
+    value = el.get(name) if isinstance(el, Tag) else None
+    if isinstance(value, list):
+        return " ".join(value)
+    return value or ""
 
 
 def _save_fetch(res: FetchResult, path: Path) -> None:
@@ -248,13 +257,13 @@ def _product(ctx: RunContext, reg: Registry, fetcher: Fetcher, product: dict, at
     # images: product gallery (alt text names this product) + JSON-LD images + og:image; originals preferred
     name_key = " ".join((prod.get("name") or slug).lower().split()[:2])
     urls: list[str] = [
-        img.get("src") for img in soup.find_all("img")
-        if "/catalog/product/" in (img.get("src") or "") and name_key in (img.get("alt") or "").lower()
+        _attr(img, "src") for img in soup.find_all("img")
+        if "/catalog/product/" in _attr(img, "src") and name_key in _attr(img, "alt").lower()
     ]
     urls += list(prod.get("image") or [])
     og = soup.find("meta", property="og:image")
-    if og and og.get("content"):
-        urls.append(og["content"])
+    if _attr(og, "content"):
+        urls.append(_attr(og, "content"))
     seen: set[str] = set()
     img_dir = ctx.path("assets", "products", slug)
     for u in urls:
@@ -283,7 +292,7 @@ def _homepage(ctx: RunContext, reg: Registry, fetcher: Fetcher, website: str, br
     soup = BeautifulSoup(res.text, "lxml")
     org = _first(_json_ld(soup), "Organization") or {}
     title = soup.title.get_text(strip=True) if soup.title else ""
-    og_desc = (soup.find("meta", property="og:description") or {}).get("content", "")
+    og_desc = _attr(soup.find("meta", property="og:description"), "content")
     lines = ["# Homepage", f"- title: {title}", f"- og:description: {og_desc}",
              f"- organization: {org.get('name', '')}", f"- legalName: {org.get('legalName', '')}"]
     lines += [f"- sameAs: {s}" for s in org.get("sameAs") or []]
@@ -302,7 +311,7 @@ def _homepage(ctx: RunContext, reg: Registry, fetcher: Fetcher, website: str, br
     # site stylesheets → font families and colour frequencies (measured brand evidence)
     css_report: dict = {"stylesheets": [], "font_families": {}, "font_faces": [], "colors": {}}
     for link in soup.find_all("link", rel="stylesheet"):
-        href = link.get("href")
+        href = _attr(link, "href")
         if not href:
             continue
         css_url = href if href.startswith("http") else website.rstrip("/") + "/" + href.lstrip("/")
@@ -370,7 +379,7 @@ def _svg_to_png(svg: Path, png: Path, scale: int = 6) -> None:
         browser.close()
 
 
-def caption_status(post: dict) -> str:
+def caption_status(post: dict) -> Status:
     """A caption pasted from Instagram is an exact input; one transcribed from a screenshot is machine-read (S00 §2)."""
     return "VERIFIED" if post.get("caption_source", "copied") == "copied" else "ASSUMPTION"
 
@@ -415,7 +424,7 @@ def palette_candidates(shares: dict[str, dict[str, float]], css_colors: dict[str
     """Merge measured colours into candidates. `shares`: source id → {hex: share of that source's pixels}.
     CSS colours count by frequency (total weight 1). The site's most used CSS colours are always kept, so a brand
     colour cannot drop out of the list when other sources contribute many colours (D36)."""
-    totals: Counter = Counter()
+    totals: dict[str, float] = defaultdict(float)
     per_source: dict[str, dict[str, float]] = defaultdict(dict)
     for sid, colours in shares.items():
         for hexv, share in colours.items():
@@ -425,7 +434,7 @@ def palette_candidates(shares: dict[str, dict[str, float]], css_colors: dict[str
     for hexv, n in css_colors.items():
         totals[hexv] += n / total_css
         per_source[hexv]["css"] = round(n / total_css, 3)
-    keep = [hexv for hexv, _ in totals.most_common(top)]
+    keep = [hexv for hexv, _ in sorted(totals.items(), key=lambda kv: kv[1], reverse=True)[:top]]
     keep += [hexv for hexv, _ in Counter(css_colors).most_common(css_keep) if hexv not in keep]
     out = []
     for hexv in keep:
@@ -445,17 +454,17 @@ def _palette(ctx: RunContext, reg: Registry, brief: dict) -> list[dict]:
         if a.kind not in ("logo", "packshot"):
             continue
         with Image.open(ctx.run_dir / a.path) as im:
-            im = im.convert("RGBA")
-            im.thumbnail((240, 240))
-            px = [p for p in im.get_flattened_data() if p[3] > 200]
+            rgba = im.convert("RGBA")
+        rgba.thumbnail((240, 240))
+        px = [p for p in cast(tuple[tuple[int, int, int, int], ...], rgba.get_flattened_data()) if p[3] > 200]
         if not px:
             continue
         rgb = Image.new("RGB", (len(px), 1))
         rgb.putdata([p[:3] for p in px])
         q = rgb.quantize(colors=6, method=Image.Quantize.MEDIANCUT)
-        pal = q.getpalette()
+        pal = q.getpalette() or []
         colours: dict[str, float] = defaultdict(float)
-        for idx, n in Counter(q.get_flattened_data()).items():
+        for idx, n in Counter(cast(tuple[int, ...], q.get_flattened_data())).items():  # palette indices
             r, g, b = pal[idx * 3: idx * 3 + 3]
             colours[f"#{r:02X}{g:02X}{b:02X}"] += n / len(px)
         shares[a.id] = dict(colours)
@@ -536,8 +545,8 @@ def add_human_fact(run_dir: Path, product: str, attribute: str, quote: str, valu
     sources = {x["id"]: x for x in read_json(run_dir / "02_sources" / "index.json")["sources"]}
     if source_id is None:   # the product's own page
         source_id = next((sid for sid, x in sources.items() if x.get("type") == "web" and product in (x.get("url") or "")), None)
-    src = sources.get(source_id or "")
-    if not src or not src.get("text_path"):
+    src = sources.get(source_id) if source_id else None
+    if source_id is None or not src or not src.get("text_path"):
         raise ValueError(f"no saved page text for source {source_id!r}")
     text = (run_dir / src["text_path"]).read_text(encoding="utf-8")
     if not quote_found(quote, text):

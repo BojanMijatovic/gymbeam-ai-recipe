@@ -30,8 +30,8 @@ WEEKDAYS_HR = ["ponedjeljak", "utorak", "srijeda", "četvrtak", "petak", "subota
 def posting_times(posts: list[dict]) -> dict | None:
     """When the brand publishes (posts by the brand itself, not partners), decoded from each link's media ID, so it is
     VERIFIED without any access to Instagram. Shows the publishing slots; it says nothing about which slot works best."""
-    times = [(p, media_time(p["url"])) for p in posts if not p["is_collab"]]
-    times = [(p, t) for p, t in times if t]
+    decoded = [(p, media_time(p["url"])) for p in posts if not p["is_collab"]]
+    times = [(p, t) for p, t in decoded if t is not None]
     if not times:
         return None
 
@@ -111,7 +111,8 @@ def _images(ctx: RunContext, brief: dict, posts: list[dict], assets: list[dict],
 
 def run_visual(ctx: RunContext, brief: dict, imgs: list[dict], palette: list[dict]) -> tuple[list[dict], dict | None]:
     candidates = {c["hex"] for c in palette}
-    observations, profile = [], None
+    observations: list[dict] = []
+    profile: dict | None = None
     for i in range(0, len(imgs), BATCH):
         batch = imgs[i:i + BATCH]
         out = call_llm(ctx, "analysis", "analysis.visual", {
@@ -185,7 +186,7 @@ def build_tokens(ctx: RunContext, syn: SynthesisOutput, palette: list[dict], log
     if measured:
         voice["caption_chars_min"], voice["caption_chars_max"] = measured
         voice["caption_chars_source"] = (f"code: P20–P80 of the brand's own captions "
-                                         f"(n={sum(1 for p in posts if not p.get('is_collab') and p.get('caption'))})")
+                                         f"(n={sum(1 for p in posts or [] if not p.get('is_collab') and p.get('caption'))})")
     return {
         "schema": "brand_tokens", "schema_version": "1.0.0",
         "colors": colors, "contrast": checks, "contrast_ok": contrast_ok,
@@ -283,7 +284,7 @@ def run(ctx: RunContext) -> None:
                  | {o["id"] for o in observations} | comp_ids)
         verified_ids = ({s["id"] for s in sources if s["status"] == "VERIFIED"}
                         | {f["id"] for f in facts if f["status"] == "VERIFIED"} | {p["id"] for p in posts} | comp_ids)
-        findings = []
+        findings: list[dict] = []
         for fd in syn.findings:
             if fd.dimension not in DIMENSIONS:
                 ctx.manifest.warn(f"finding with unknown dimension {fd.dimension} dropped")

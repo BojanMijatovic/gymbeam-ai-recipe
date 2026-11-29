@@ -240,7 +240,8 @@ def publishing_calendar(posts: list[dict], slots: dict[str, dict], folders: dict
                   f"DTSTART:{begin:%Y%m%dT%H%M%SZ}", f"DTEND:{begin + timedelta(minutes=15):%Y%m%dT%H%M%SZ}",
                   f"SUMMARY:{esc(summary)}", f"DESCRIPTION:{esc(description)}", "END:VEVENT"]
     def fold(line: str) -> str:   # RFC 5545: lines over 75 octets continue on the next line after one space
-        out, cur = [], ""
+        out: list[str] = []
+        cur = ""
         for ch in line:
             if len((cur + ch).encode("utf-8")) > (75 if not out else 74):
                 out.append(cur)
@@ -604,7 +605,8 @@ def settle_caption_findings(row: dict, caption: str) -> dict:
     if row["passed"] or not row.get("details"):
         return row
     norm = normalise(caption).lower()
-    keep, gone = [], []
+    keep: list[str] = []
+    gone: list[str] = []
     for d in row["details"]:
         if not d.lower().startswith("caption."):
             keep.append(d)

@@ -48,7 +48,7 @@ def thumbnail_strip(run: Path, out: Path) -> Path:
                 frames.append(Image.open(folder / name).convert("RGB"))
                 break
     h = 420
-    frames = [im.resize((round(im.width * h / im.height), h), Image.LANCZOS) for im in frames]
+    frames = [im.resize((round(im.width * h / im.height), h), Image.Resampling.LANCZOS) for im in frames]
     strip = Image.new("RGB", (sum(im.width for im in frames) + 16 * (len(frames) - 1), h), "white")
     x = 0
     for im in frames:
