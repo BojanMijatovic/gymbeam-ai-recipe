@@ -1,6 +1,7 @@
 # Every check on each push to main and each pull request, with the same command as locally (uv run tools/check.py):
-# ruff, mypy, the tests (among them the offline end-to-end replay of the delivered run committed under runs/) and the
-# secret scan. No AI call is made: the AI answers are recorded (tests/fixtures/llm). Network only installs the tools.
+# ruff, mypy, the tests (among them the offline end-to-end replay of the delivered run committed under runs/, and the
+# web app's demo through the API and in Chromium) and the secret scan. No AI call is made: the AI answers are
+# recorded (tests/fixtures/llm). Network only installs the tools.
 name: checks
 
 on:
@@ -33,7 +34,13 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - name: Chromium for Playwright (rendering)
         run: uv run playwright install --with-deps chromium
+      - name: The web app's UI (Next.js static export; the runner's Node, pnpm pinned in web/package.json)
+        working-directory: web
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm build
       - name: All checks
         env:
-          RECIPE_REQUIRE_E2E: "1"  # the end-to-end replay must run, not skip
+          RECIPE_REQUIRE_E2E: "1"  # the end-to-end replay and the app's tests must run, not skip
         run: uv run tools/check.py

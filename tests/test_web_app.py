@@ -164,6 +164,62 @@ def test_the_app_runs_the_demo_through_both_gates_to_the_delivery(tmp_path, monk
     assert client.get("/api/runs/..%2F..%2Fetc/plan").status_code == 404
 
 
+@pytest.mark.e2e
+def test_the_ui_walks_through_the_demo_in_a_browser(tmp_path, monkeypatch):
+    """The built UI (web/out) in Chromium against the real server: home → plan → posts → delivery, as a user clicks."""
+    from recipe.api.app import WEB_OUT
+
+    missing = _tools_missing() or (None if (WEB_OUT / "index.html").is_file() else
+                                   "the UI is not built: cd web && pnpm install && pnpm build")
+    if missing and os.environ.get("RECIPE_REQUIRE_E2E"):
+        pytest.fail(f"the UI test must run here, but {missing}")
+    if missing:
+        pytest.skip(missing)
+    import socket
+    import threading
+
+    import uvicorn
+    from playwright.sync_api import sync_playwright
+
+    from recipe import pipeline
+    from recipe.api import views
+    from recipe.api.app import create_app
+
+    monkeypatch.setattr(pipeline, "RUNS_DIR", tmp_path)
+    monkeypatch.setattr(views, "RUNS_DIR", tmp_path)
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    server = uvicorn.Server(uvicorn.Config(create_app(), host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
+    try:
+        while not server.started:
+            time.sleep(0.05)
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(viewport={"width": 1280, "height": 900})
+            page.goto(f"http://127.0.0.1:{port}/")
+            page.get_by_text("Od brenda do").wait_for()
+            switch = page.get_by_role("switch")
+            if switch.get_attribute("aria-checked") != "true":  # a machine with Claude Code would start real AI
+                switch.click()
+            page.get_by_role("button", name="Napravi 3 objave").click()
+            page.get_by_role("button", name="Odobri plan").wait_for(timeout=180_000)
+            assert page.get_by_text("Plan triju objava", exact=False).is_visible()
+            page.get_by_role("button", name="Odobri plan").click()
+            page.get_by_role("button", name="Odobri objave").wait_for(timeout=240_000)
+            assert page.get_by_text("AI ocjena").first.is_visible() and page.locator("video").count() == 1
+            page.get_by_role("button", name="Odobri objave").click()
+            page.get_by_text("Otvori isporuku").wait_for(timeout=180_000)
+            run_id = page.url.split("id=")[1]
+            browser.close()
+        assert (tmp_path / run_id / "delivery" / "index.html").is_file()
+    finally:
+        server.should_exit = True
+        thread.join(timeout=10)
+
+
 def test_replay_serves_the_saved_pages_and_reports_what_it_lacks():
     web = ReplayWeb(DELIVERED)
     url, (status, path) = next(iter(web.saved.items()))
