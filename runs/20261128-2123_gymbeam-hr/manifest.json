@@ -14,7 +14,7 @@
       "edits_diff": "04_plan.edits.diff"
     },
     "B_posts": {
-      "at": "2026-11-29T10:52:57+01:00",
+      "at": "2026-11-29T11:04:58+01:00",
       "decision": "edited",
       "edits": [
         {
@@ -704,6 +704,40 @@
           "prompt": "qa.review@1.2.0",
           "provider": "claude_cli",
           "started_at": "2026-11-29T10:52:10+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.2487266,
+          "duration_api_ms": 38432,
+          "duration_ms": 38687,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 30034,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4196,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-29T11:02:52+01:00",
+          "task": "qa.review"
+        },
+        {
+          "attempts": 1,
+          "cost_usd_estimate": 0.25067120000000004,
+          "duration_api_ms": 39389,
+          "duration_ms": 39612,
+          "effort": "medium",
+          "images": 10,
+          "input_tokens": 30040,
+          "key": "P1_gateB",
+          "model_requested": "claude-opus-5-5",
+          "model_resolved": "claude-opus-5-5",
+          "output_tokens": 4292,
+          "prompt": "qa.review@1.2.0",
+          "provider": "claude_cli",
+          "started_at": "2026-11-29T11:04:18+01:00",
           "task": "qa.review"
         }
       ],

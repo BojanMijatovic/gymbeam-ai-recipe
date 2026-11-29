@@ -21,8 +21,8 @@
      {
 -      "body": "Neovisni laboratorijski test (Cologne List) iz 2026. proveden je na varijanti bez okusa.",
 -      "headline": "Uvršten na *Cologne List®*",
-+      "body": "Popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
-+      "headline": "Uvršteno na *Cologne List®*",
++      "body": "✓ Da. Uvršten je na popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
++      "headline": "Je li na *Cologne List®*?",
        "label": "1",
        "refs": [
          "F-026",
@@ -34,8 +34,9 @@
      },
      {
 -      "body": "Zaseban neovisni test na kreatinin iz 2026. proveden je na varijanti bez okusa.",
-+      "body": "Neovisna provjera u njemačkim laboratorijima: u pakiranju je samo čisti kreatin monohidrat, bez punila.",
-       "headline": "Testirano metodom *HPLC*",
+-      "headline": "Testirano metodom *HPLC*",
++      "body": "✓ Da. Neovisna provjera u njemačkim laboratorijima: u pakiranju je samo čisti kreatin, bez punila.",
++      "headline": "Je li testiran metodom *HPLC*?",
        "label": "2",
        "refs": [
          "F-027",
@@ -48,8 +49,9 @@
      },
      {
 -      "body": "Sastav: 100 % mikronizirani kreatin monohidrat, 200 mesh.",
-+      "body": "Neovisno testiranje u akreditiranim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
-       "headline": "Provjerena *čistoća* svake serije",
+-      "headline": "Provjerena *čistoća* svake serije",
++      "body": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
++      "headline": "Testira li se *svaka serija*?",
        "label": "3",
        "refs": [
          "F-028",
@@ -62,8 +64,9 @@
      },
      {
 -      "body": "Proizvedeno u Njemačkoj, s oznakama IFS, ISO i HACCP.",
-+      "body": "Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
-       "headline": "*IFS · ISO · HACCP*",
+-      "headline": "*IFS · ISO · HACCP*",
++      "body": "✓ Da. Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
++      "headline": "Zadovoljava li standarde *IFS · ISO · HACCP*?",
        "label": "4",
        "refs": [
          "F-025",

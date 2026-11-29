@@ -4,7 +4,7 @@ _Generated 2026-11-28T21:41:35+01:00_
 
 | Post | Status | Retries | Kept version | Rubric mean | Failed blocker / major / minor |
 |---|---|---|---|---|---|
-| P1 | passed_with_majors | 1 | edited at Gate B | 3.8 | 0 / 1 / 0 |
+| P1 | passed | 1 | edited at Gate B | 4.0 | 0 / 0 / 0 |
 | P2 | passed | 0 | edited at Gate B | 4.5 | 0 / 0 / 0 |
 | P3 | passed_with_majors | 0 | edited at Gate B | 3.7 | 0 / 1 / 0 |
 
@@ -27,18 +27,18 @@ _Generated 2026-11-28T21:41:35+01:00_
 | QA-LNG-01 | blocker | ✅ | 0 non-standard form(s) (re-checked on the caption edited at Gate B) |
 | QA-LNG-01 | minor | ✅ | 0 'prefer' form(s) (re-checked on the caption edited at Gate B) |
 | QA-LNG-02 | blocker | ✅ | address form vi (re-checked on the caption edited at Gate B) |
-| QA-BRD-02 | blocker | ✅ | 64 distinct characters, missing glyphs: [] (re-checked on the caption edited at Gate B) |
+| QA-BRD-02 | blocker | ✅ | 63 distinct characters, missing glyphs: [] (re-checked on the caption edited at Gate B) |
 | QA-BRD-04 | major | ✅ | logo on every feed slide (re-checked on the caption edited at Gate B) |
 | QA-AST-01 | blocker | ✅ | 3 source asset(s) unchanged (re-checked on the caption edited at Gate B) |
 | QA-AST-02 | major | ✅ | no upscaling (re-checked on the caption edited at Gate B) |
 | QA-TRU-05 | blocker | ✅ | unsupported effect/health statements |
-| QA-TRU-05 | major | ✅ | other claim issues — 1 caption finding(s) settled by the Gate B caption edit (diff) |
+| QA-TRU-05 | major | ✅ | other claim issues |
 | QA-LNG-03 | major | ✅ | proofreading |
-| QA-LNG-03 | minor | ✅ | proofreading (minor) — 3 caption finding(s) settled by the Gate B caption edit (diff) |
-| QA-AST-03 | blocker | ✅ | Every slide shows the same GymBeam Creatine Monohydrate 100% Pure micronised Unflavoured pouch. The GymBeam logo and product name are easy to read at feed size. The pack is never covered by text. On slides 2 and 4 the circle frame almost touches the bottom edge, but the pack itself is not cut off. The product is shown as a pouch, not a tub, and the copy never says tub, so there is no conflict. |
-| QA-CRE-01 | major | ❌ | rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 3, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.8 — Goal fit: the numbered proof cards and the summary checklist with the save button work well for saves. Hook: the cover „4 provjere prije kupnje kreatina“ promises a checklist the reader can use on any creatine, but cards 1–4 just state this product's features. That is less useful to save and slightly mismatched with the cover. Readability: body text and headlines are large and high-contrast. Slides 5 and 6 have a lot of empty space between the headline or body and the product or list. Brand fit: GymBeam orange and black, a heavy condensed sans in all caps with orange accent words, and the real pouch. The closest reference is the BLACK FRIDAY tile in 00_grid.jpg (bold orange and black caps headline). The biggest difference is the treatment: this post uses flat studio graphic cards with the product cut out on a white circle, while the feed uses photo or video scenes with the product in a real setting and text overlaid. Only the wet product shot on the cover comes close to that. The caption is more factual and has fewer emojis than the casual tone in 02.jpg and 11.jpg, but it is still recognisably on-brand. |
+| QA-LNG-03 | minor | ✅ | proofreading (minor) — 2 caption finding(s) settled by the Gate B caption edit (diff) |
+| QA-AST-03 | blocker | ✅ | The GymBeam Creatine Monohydrate 100% Pure micronised (Unflavoured) pack fits '100% Kreatin – GymBeam'. The GymBeam name on the pack is clearly readable on all six slides. The pack is never covered: on slide 1 the headline sits above it, and on slides 2–6 it sits fully inside the circle. |
+| QA-CRE-01 | major | ✅ | rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 4, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 4.0 — The question-and-answer cards plus the recap slide work well for saves, and the save CTA appears both on the last slide and in the caption. The orange/black/white palette, bold condensed caps with an accent-coloured keyword, and GymBeam wordmark fit the brand. Closest reference: 11.jpg (orange GymBeam shaker plus products, bold caps text in white with the accent in orange). Biggest difference: the feed is people-led reels with a casual tone, while this post is a clean graphic carousel without people. The brief rules out people, so this is not marked down. Weaknesses: slides 2–5 repeat the same packshot (shown at the same size, alternating left and right), so the four proof points look alike and none shows evidence. On slide 6 there is a large empty gap between the headline and the checklist. The plan said the last slide would list 'what is in the tub', but the final slide recaps the four checks instead, and the product is a pouch, not a tub. The cover headline '4 provjere prije kupnje kreatina' is clear and specific, but the caption hook ('Što znači „provjereno“…') frames the post differently, so the two do not fully match. |
 
-**Reviewer's top improvement:** Rewrite the cover and cards 1–4 as questions a reader can check themselves (e.g. „Je li na Cologne List®?“, „Je li testiran metodom HPLC?“, „Testira li se svaka serija?“, „IFS · ISO · HACCP?“), with a ✓ answer for 100% Kreatin – GymBeam on each card. That makes the cover's promise of „4 provjere prije kupnje“ true and gives people a stronger reason to save the post.
+**Reviewer's top improvement:** On slides 2–5, replace the identical packshot with a close crop of the matching proof on the pack. For example, show the 'HPLC tested' badge on slide 3, the 'Lab tested' badge on slide 4, and the IFS badge with 'Made in Germany' on slide 5. Each card would then show its own evidence instead of the same image four times.
 
 ## P2 — Koji okus Just Wheya prvi isprobavate?
 
@@ -125,5 +125,5 @@ Deferred checks (documented, not run in v1): QA-TRU-06 (folded into QA-TRU-05), 
 
 ## Run
 
-- LLM calls: 31 · Σ API time: 1304 s · API-equivalent cost estimate: $6.70
+- LLM calls: 33 · Σ API time: 1381 s · API-equivalent cost estimate: $7.20
 - Models: claude-opus-5-5

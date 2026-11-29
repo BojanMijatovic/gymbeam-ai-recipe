@@ -3,9 +3,9 @@
 ```json
 {
   "run": {
-    "llm_calls": 31,
-    "api_seconds": 1303.511,
-    "cost_usd": 6.699183,
+    "llm_calls": 33,
+    "api_seconds": 1381.332,
+    "cost_usd": 7.1985808,
     "models": [
       "claude-opus-5-5"
     ]
@@ -18,7 +18,7 @@
       "edits_diff": "04_plan.edits.diff"
     },
     "B_posts": {
-      "at": "2026-11-29T10:52:57+01:00",
+      "at": "2026-11-29T11:04:58+01:00",
       "decision": "edited",
       "edits": [
         {

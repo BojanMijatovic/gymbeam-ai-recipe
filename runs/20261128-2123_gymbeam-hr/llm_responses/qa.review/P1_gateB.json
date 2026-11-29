@@ -1,32 +1,18 @@
 {
-  "claims": [
-    {
-      "where": "caption.body[3]",
-      "text": "100 % mikronizirani kreatin monohidrat (200 mesh), pogodan za vegane.",
-      "issue": "The source for F-031 only says „Kreatin nije životinjskog podrijetla“. Saying the product is „pogodan za vegane“ goes further than that: it is a vegan-suitability claim, and the source text does not support it, even though the fact summary does. Use the source wording instead: „kreatin nije životinjskog podrijetla“.",
-      "severity": "major"
-    }
-  ],
+  "claims": [],
   "language": [
     {
       "where": "caption.cta",
       "span": "da vam provjera bude pri ruci",
-      "issue": "Uses „da“ + present tense to express purpose. Standard Croatian prefers „kako bi“ + conditional.",
+      "issue": "A purpose clause built as 'da + present' is a Serbian-leaning construction. Standard Croatian prefers 'kako bi' + conditional.",
       "fix": "kako bi vam provjera bila pri ruci",
       "severity": "minor"
     },
     {
       "where": "caption.cta",
       "span": "kod sljedeće kupnje kreatina",
-      "issue": "Using „kod“ for time („when buying“) is a Germanism. Standard Croatian uses „pri“ + locative.",
+      "issue": "'Kod' used to mean 'at the time of' is a calque (Germanism). Standard Croatian uses 'pri' + locative.",
       "fix": "pri sljedećoj kupnji kreatina",
-      "severity": "minor"
-    },
-    {
-      "where": "caption.body[2]",
-      "span": "s oznakama IFS, ISO i HACCP",
-      "issue": "IFS, ISO and HACCP are standards and certifications, not „oznake“ (labels/marks). The phrase reads like a calque and doesn't match slide 5, which says „prema standardima“.",
-      "fix": "u skladu sa standardima IFS, ISO i HACCP",
       "severity": "minor"
     }
   ],
@@ -34,16 +20,16 @@
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "Every slide shows the same GymBeam Creatine Monohydrate 100% Pure micronised Unflavoured pouch. The GymBeam logo and product name are easy to read at feed size. The pack is never covered by text. On slides 2 and 4 the circle frame almost touches the bottom edge, but the pack itself is not cut off. The product is shown as a pouch, not a tub, and the copy never says tub, so there is no conflict."
+    "note": "The GymBeam Creatine Monohydrate 100% Pure micronised (Unflavoured) pack fits '100% Kreatin – GymBeam'. The GymBeam name on the pack is clearly readable on all six slides. The pack is never covered: on slide 1 the headline sits above it, and on slides 2–6 it sits fully inside the circle."
   },
   "rubric": {
     "goal_fit": 4,
     "brand_fit": 4,
-    "hook": 3,
+    "hook": 4,
     "clarity": 4,
     "readability": 4,
     "coherence": 4,
-    "notes": "Goal fit: the numbered proof cards and the summary checklist with the save button work well for saves. Hook: the cover „4 provjere prije kupnje kreatina“ promises a checklist the reader can use on any creatine, but cards 1–4 just state this product's features. That is less useful to save and slightly mismatched with the cover. Readability: body text and headlines are large and high-contrast. Slides 5 and 6 have a lot of empty space between the headline or body and the product or list. Brand fit: GymBeam orange and black, a heavy condensed sans in all caps with orange accent words, and the real pouch. The closest reference is the BLACK FRIDAY tile in 00_grid.jpg (bold orange and black caps headline). The biggest difference is the treatment: this post uses flat studio graphic cards with the product cut out on a white circle, while the feed uses photo or video scenes with the product in a real setting and text overlaid. Only the wet product shot on the cover comes close to that. The caption is more factual and has fewer emojis than the casual tone in 02.jpg and 11.jpg, but it is still recognisably on-brand."
+    "notes": "The question-and-answer cards plus the recap slide work well for saves, and the save CTA appears both on the last slide and in the caption. The orange/black/white palette, bold condensed caps with an accent-coloured keyword, and GymBeam wordmark fit the brand. Closest reference: 11.jpg (orange GymBeam shaker plus products, bold caps text in white with the accent in orange). Biggest difference: the feed is people-led reels with a casual tone, while this post is a clean graphic carousel without people. The brief rules out people, so this is not marked down. Weaknesses: slides 2–5 repeat the same packshot (shown at the same size, alternating left and right), so the four proof points look alike and none shows evidence. On slide 6 there is a large empty gap between the headline and the checklist. The plan said the last slide would list 'what is in the tub', but the final slide recaps the four checks instead, and the product is a pouch, not a tub. The cover headline '4 provjere prije kupnje kreatina' is clear and specific, but the caption hook ('Što znači „provjereno“…') frames the post differently, so the two do not fully match."
   },
-  "top_improvement": "Rewrite the cover and cards 1–4 as questions a reader can check themselves (e.g. „Je li na Cologne List®?“, „Je li testiran metodom HPLC?“, „Testira li se svaka serija?“, „IFS · ISO · HACCP?“), with a ✓ answer for 100% Kreatin – GymBeam on each card. That makes the cover's promise of „4 provjere prije kupnje“ true and gives people a stronger reason to save the post."
+  "top_improvement": "On slides 2–5, replace the identical packshot with a close crop of the matching proof on the pack. For example, show the 'HPLC tested' badge on slide 3, the 'Lab tested' badge on slide 4, and the IFS badge with 'Made in Germany' on slide 5. Each card would then show its own evidence instead of the same image four times."
 }

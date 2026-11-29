@@ -4,7 +4,7 @@ PRODID:-//gymbeam-ai-recipe//publishing slots//HR
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:P1-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T095433Z
+DTSTAMP:20261129T100508Z
 DTSTART:20261202T170000Z
 DTEND:20261202T171500Z
 SUMMARY:Objava 1 (karusel): Što znači „provjereno“? 100% Kreatin – 
@@ -15,7 +15,7 @@ DESCRIPTION:Mapa: objava_1_karusel\nOpis: caption.txt\nAlt tekst: Napredne
 END:VEVENT
 BEGIN:VEVENT
 UID:P2-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T095433Z
+DTSTAMP:20261129T100508Z
 DTSTART:20261201T170000Z
 DTEND:20261201T171500Z
 SUMMARY:Objava 2 (slika): Koji okus Just Wheya prvi isprobavate?
@@ -25,7 +25,7 @@ DESCRIPTION:Mapa: objava_2_slika\nOpis: caption.txt\nAlt tekst: Napredne po
 END:VEVENT
 BEGIN:VEVENT
 UID:P3-20261130@gymbeam-ai-recipe
-DTSTAMP:20261129T095433Z
+DTSTAMP:20261129T100508Z
 DTSTART:20261130T170000Z
 DTEND:20261130T171500Z
 SUMMARY:Objava 3 (reel): Što stane u mjericu od 30 g?

@@ -500,11 +500,13 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **CI:** `RECIPE_REQUIRE_E2E` turns a skipped replay into a failure.
   - **Submission:** the public repository link replaces the ZIP. The task accepts GitHub code, and the PDF header links the repository.
   - **Authorship (README and PDF):** "Claude Code wrote the code to my requirements; I made the decisions in every phase and at both gates."
-  - **P1 at Gate B (the author's edit, one AI re-review):**
+  - **P1 at Gate B (the author's edits, three AI re-reviews):**
     - The cover became „4 provjere *prije kupnje* kreatina“, with the product name as its label instead of a second "kupnju".
     - Card 3 took the page's wording: „… na sadržaj aktivne tvari, teške metale i mikrobiologiju“.
+    - The reviewer then said the cover promised a buyer's checklist while the cards stated product features, so cards 1–4 became the buyer's questions. Each is answered with ✓ in the page's words: „Je li na Cologne List®?“, „Je li testiran metodom HPLC?“, „Testira li se svaka serija?“, „Zadovoljava li standarde IFS · ISO · HACCP?“.
+    - The last fix came from the reviewer: the verb needs its noun, „zadovoljava standarde“.
+    - Each edit was rehearsed on a copy of the run with the stub before the real call.
 - **Effect:**
-  - The grammar major is gone, and card 3's text no longer nears the ring.
-  - The AI hook score stayed 3. The reviewer suggests turning cards 1–4 into questions a buyer checks.
-  - The mean moved from 4.0 to 3.8: readability changed on slides 5–6, which were not edited, within the reviewer's ±0.2.
-  - P1 has no blocker; its one major is the rubric below 4.0.
+  - After the cover alone, the AI hook score stayed 3 and the mean read 3.8.
+  - With the question cards, the hook score is 4 and P1 passes with no finding at all: 4 on all six criteria, mean 4.0. Before, it passed with one language major.
+  - The reviewer's next idea is a visual one: show each card's own proof (the badge on the pack) instead of the same packshot four times.

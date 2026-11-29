@@ -79,10 +79,10 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-003",
-   "body": "Popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
+   "body": "✓ Da. Uvršten je na popis dodataka prehrani s minimaliziranim dopinškim rizikom.",
    "cta": null,
    "duration_s": null,
-   "headline": "Uvršteno na *Cologne List®*",
+   "headline": "Je li na *Cologne List®*?",
    "items": [],
    "label": "1",
    "refs": [
@@ -94,10 +94,10 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-002",
-   "body": "Neovisna provjera u njemačkim laboratorijima: u pakiranju je samo čisti kreatin monohidrat, bez punila.",
+   "body": "✓ Da. Neovisna provjera u njemačkim laboratorijima: u pakiranju je samo čisti kreatin, bez punila.",
    "cta": null,
    "duration_s": null,
-   "headline": "Testirano metodom *HPLC*",
+   "headline": "Je li testiran metodom *HPLC*?",
    "items": [],
    "label": "2",
    "refs": [
@@ -110,10 +110,10 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-003",
-   "body": "Neovisno testiranje u akreditiranim laboratorijima na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
+   "body": "✓ Da: neovisno, u akreditiranim laboratorijima, na sadržaj aktivne tvari, teške metale i mikrobiologiju.",
    "cta": null,
    "duration_s": null,
-   "headline": "Provjerena *čistoća* svake serije",
+   "headline": "Testira li se *svaka serija*?",
    "items": [],
    "label": "3",
    "refs": [
@@ -125,10 +125,10 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-002",
-   "body": "Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
+   "body": "✓ Da. Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
    "cta": null,
    "duration_s": null,
-   "headline": "*IFS · ISO · HACCP*",
+   "headline": "Zadovoljava li standarde *IFS · ISO · HACCP*?",
    "items": [],
    "label": "4",
    "refs": [

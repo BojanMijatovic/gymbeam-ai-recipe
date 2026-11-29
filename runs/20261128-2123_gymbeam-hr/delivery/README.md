@@ -13,7 +13,7 @@ The plan as approved at Gate A (concepts and rationale, written before the posts
 - **Format:** carousel · **Cilj (goal):** saves · **KPI:** Saves (and saves per reach). Baseline is unknown because no saves data exists (A-021, A-027), so this post sets it.
 - **Why this post:** A save-worthy checklist before buying creatine: the four checks GymBeam's product page documents (Cologne List®, HPLC testing, purity checked on every batch, IFS · ISO · HACCP), one per slide and summed up on the last. The audience wants verified information, yet the feed barely shows these proofs (A-003) and is mostly promotions (A-007). It opens on GymBeam's own product photo, in the feed's text style: capitals with one word in orange (A-013).
 - **Files:** slide_01.png, slide_02.png, slide_03.png, slide_04.png, slide_05.png, slide_06.png, caption.txt
-- **QA:** passed_with_majors, rubric mean 3.8
+- **QA:** passed, rubric mean 4.0
 - **Alt text:** Karusel od 6 slajdova: fotografija proizvoda 100% Kreatin – GymBeam s naslovom o 4 provjere, četiri numerirane kartice s pakiranjem proizvoda i završni popis provjera s gumbom za spremanje.
 - **Predloženi termin:** dan 3, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
