@@ -18,7 +18,6 @@ the reason; with RECIPE_REQUIRE_E2E set (CI does), it fails instead, so a green 
 from __future__ import annotations
 
 import json
-import mimetypes
 import os
 import shlex
 import shutil
@@ -32,12 +31,12 @@ from typer.testing import CliRunner
 
 from recipe import gates, pipeline
 from recipe.cli import app
-from recipe.fetch import FetchResult
 from recipe.phases import brief as brief_phase
 from recipe.phases import research
 from recipe.phases.production import REEL_MAX_S, REEL_MIN_S
 from recipe.phases.research import value_within_quote
 from recipe.render.engine import FEED, REEL
+from recipe.replay import ReplayWeb  # the same replay the web app's demo uses (docs/15_web_app.md)
 from recipe.settings import REPO_ROOT, load_settings
 from recipe.textnorm import quote_found
 
@@ -71,32 +70,6 @@ def _missing() -> str | None:
     if not _chromium_installed():
         return "Chromium for Playwright is not installed: uv run playwright install chromium"
     return None
-
-
-class ReplayWeb:
-    """The website as the delivered run saw it: every page, stylesheet and image it saved, by URL."""
-
-    def __init__(self, run_dir: Path):
-        index = json.loads((run_dir / "02_sources" / "index.json").read_text(encoding="utf-8"))
-        self.saved = {s["url"]: (s.get("http_status") or 200, run_dir / s["raw_path"]) for s in index["sources"]
-                      if s["type"] in ("web", "image") and s["status"] == "VERIFIED" and s.get("raw_path")}
-        self.missing: list[str] = []
-
-    def fetcher(self, *args, **kwargs) -> ReplayWeb:  # stands in for Fetcher(user_agent, interval, timeout, retries)
-        return self
-
-    def get(self, url: str) -> FetchResult:
-        if url not in self.saved:
-            self.missing.append(url)
-            return FetchResult(url, 404, b"", "", unavailable_reason="not saved by the delivered run")
-        status, path = self.saved[url]
-        return FetchResult(url, status, path.read_bytes(), mimetypes.guess_type(path.name)[0] or "")
-
-    def close(self) -> None:
-        pass
-
-    def check_url(self, client: httpx.Client, url: str) -> int | str:  # stands in for the brief's URL check
-        return self.saved[url][0] if url in self.saved else "not saved by the delivered run"
 
 
 def _json(path: Path):

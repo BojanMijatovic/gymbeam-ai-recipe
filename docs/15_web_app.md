@@ -36,6 +36,10 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 
 **Later (not in this sprint):** brief form and evidence upload; slide-text edit and add-fact in the UI; hosted version; the Anthropic API provider; desktop package.
 
+**Known, older than the app:** in the CLI, `recipe approve --gate posts` after `--edit-post` records a new gate decision and drops the list of caption edits (`record_gate` replaces the record). The app does not do this: once a caption is edited, approving keeps the edit as the decision. The CLI is left as it is during the sprint.
+
+**Demo and Gate A:** the demo's recorded AI drafts were written for the plan the author approved in the delivered run. So the demo's Gate A always applies that recorded edit (stored as `04_plan.edits.diff`), as the end-to-end test does; in the automatic demo the server does it and continues.
+
 ## 4. Architecture
 
 - **Backend `recipe/api/`** (FastAPI, uvicorn):
@@ -119,3 +123,5 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | Time | Phase | State |
 |---|---|---|
 | 14:30 | 0 | Branch `web-app`, tag `v1.0-submission`, `dist/v1.0/`, this plan, the working rules, folders |
+| 14:32 | 0 | Done: FastAPI server, `recipe app`, Next.js 16 static export with shadcn/ui in the brand theme, blocked file types refused by `check.py` and `package.py` |
+| 14:41 | 1, 1b | Done: jobs, events, gate actions without an editor, `recipe/replay.py`, the API with W1–W4 data; the demo runs through both gates to the delivery through the API in a test (117 tests, all checks green; `check.py` now ≈ 70 s) |

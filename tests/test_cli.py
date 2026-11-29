@@ -57,4 +57,5 @@ def test_the_app_serves_health_and_no_ui_route_shadows_the_api():
     from recipe.api.app import create_app
 
     body = TestClient(create_app()).get("/api/health").json()
-    assert set(body) == {"provider", "claude_on_path", "nested_session", "ui_built"}
+    assert {"provider", "claude_on_path", "nested_session", "ui_built", "demo_available", "active_run"} <= set(body)
+    assert body["demo_available"] is True and body["active_run"] is None

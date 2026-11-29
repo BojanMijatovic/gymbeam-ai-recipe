@@ -71,6 +71,10 @@ def run(
         typer.echo(f"--from must be one of {PHASES}")
         raise typer.Exit(1)
     settings = load_settings(model_override=model, provider_override=provider)
+    from recipe import replay
+
+    if replay.install_from_env():  # demo: a run's saved pages instead of the live site (docs/15_web_app.md)
+        typer.echo(f"Replaying the saved pages of {replay.source_label()}")
     if brief:
         ctx = pipeline.new_run(brief, settings, auto_approve)
         typer.echo(f"Run: {shown(ctx.run_dir)}")

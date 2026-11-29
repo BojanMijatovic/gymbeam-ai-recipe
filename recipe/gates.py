@@ -48,18 +48,22 @@ def ensure_gate_a(ctx: RunContext) -> bool:
     return False
 
 
-def approve_plan(ctx: RunContext, edit: bool) -> str:
+def approve_plan(ctx: RunContext, edit: bool, edited: dict | None = None) -> str:
+    """Approve the plan, or edit it first: in $EDITOR (the CLI) or, from the web app, as `edited`, the plan JSON as
+    the author changed it. Both paths validate, store the diff and record the gate the same way."""
     plan_path = ctx.path("04_plan.json")
     if not plan_path.exists():
         raise GateError("No plan yet — run the pipeline until the plan phase first.")
     approved = ctx.path("04_plan.approved.json")
-    if not edit:
+    if not edit and edited is None:
         shutil.copy2(plan_path, approved)
         ctx.manifest.record_gate("A_plan", "approved")
         return "approved"
     working = ctx.path("04_plan.edit.json")
     shutil.copy2(plan_path, working)
-    if subprocess.run(editor_command(working), check=False).returncode != 0:
+    if edited is not None:
+        write_json_atomic(working, edited)
+    elif subprocess.run(editor_command(working), check=False).returncode != 0:
         working.unlink(missing_ok=True)
         raise GateError("The editor exited with an error, so nothing was approved.")
     data = read_json(working)
@@ -91,9 +95,10 @@ def ensure_gate_b(ctx: RunContext, blockers_failed: bool) -> bool:
 
 
 def approve_posts(ctx: RunContext, edit_post: str | None, edit_slides: str | None = None,
-                  rerender: str | None = None) -> str:
+                  rerender: str | None = None, caption_text: str | None = None) -> str:
     """Approve all posts, edit one caption by hand, edit the text on one post's images (diffs stored), or re-render
-    one post with the current templates."""
+    one post with the current templates. A caption is edited in $EDITOR (the CLI) or, from the web app, given as
+    `caption_text`; both store the same cumulative diff and gate record."""
     post_id = edit_slides or rerender
     if post_id:
         from recipe.phases.qa import edit_slides as _edit_slides  # qa imports gates
@@ -108,7 +113,11 @@ def approve_posts(ctx: RunContext, edit_post: str | None, edit_slides: str | Non
     original = caption.with_suffix(".ai.txt")
     if not original.exists():
         shutil.copy2(caption, original)
-    if subprocess.run(editor_command(caption), check=False).returncode != 0:
+    if caption_text is not None:
+        if not caption_text.strip():
+            raise GateError("An empty caption is not a caption, so nothing was recorded.")
+        write_text_atomic(caption, caption_text.strip() + "\n")
+    elif subprocess.run(editor_command(caption), check=False).returncode != 0:
         raise GateError("The editor exited with an error, so nothing was recorded.")
     diff = _diff(original, caption)
     write_text_atomic(ctx.path("05_posts", edit_post, "caption.edits.diff"), diff or "(no changes)\n")
