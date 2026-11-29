@@ -104,7 +104,7 @@ Default for **every** task is `claude-opus-5-5`. A cheaper model (e.g. `claude-s
 
 Effort values are starting points. Tuning rule: lower effort only if the QA pass rate and rubric scores do not drop on the demo run; raise it where QA keeps failing.
 
-**Load per full run (measured):** 21–23 AI calls in each of the three unattended runs ([unattended_runs/](../evolution/unattended_runs/)). The delivered run made 46: 2 fact extractions, 5 visual batches, 1 synthesis, 2 plan calls (one repair round), 4 copy calls (one retry) and 32 reviews, most of them re-reviews after the author's Gate B edits. There is no separate art-direction call: the copy call picks each slide's template, and code does the layout (D19). A reel of 12–15 s at 30 fps renders up to 450 frames. Reviewers on a smaller subscription can run with `--model sonnet` to use less of their plan; the README states the expected time and usage.
+**Load per full run (measured):** 18–23 AI calls in each of the four unattended full runs ([unattended_runs/](../evolution/unattended_runs/)). The delivered run made 46: 2 fact extractions, 5 visual batches, 1 synthesis, 2 plan calls (one repair round), 4 copy calls (one retry) and 32 reviews, most of them re-reviews after the author's Gate B edits. There is no separate art-direction call: the copy call picks each slide's template, and code does the layout (D19). A reel of 12–15 s at 30 fps renders up to 450 frames. Reviewers on a smaller subscription can run with `--model sonnet` to use less of their plan; the README states the expected time and usage.
 
 ## 5. Cost & time reference
 

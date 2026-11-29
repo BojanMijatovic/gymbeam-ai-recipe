@@ -34,7 +34,7 @@ const MODES = [
   {
     id: "gates" as const,
     icon: ShieldCheckIcon,
-    title: "Sa mojim provjerama",
+    title: "S mojim provjerama",
     text: "Staje na planu i na gotovim objavama: odobrite ih ili izmijenite opis prije isporuke.",
   },
 ];

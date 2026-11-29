@@ -4,7 +4,7 @@
 
 1. Pick the **project** (the brand), the **mode** and, for real AI, the **model**:
    - **Automatski:** one click to three posts. The gates pass on their own only when no QA blocker failed (D16).
-   - **Sa mojim provjerama:** the run stops at the plan (Gate A) and at the finished posts (Gate B).
+   - **S mojim provjerama:** the run stops at the plan (Gate A) and at the finished posts (Gate B).
    - **Demo bez AI:** the delivered run replayed offline (see [running.md](running.md)).
    - **Model:** `claude-opus-5-5` as in `recipe.yaml`, or `sonnet` for a smaller subscription plan (the CLI's `--model`).
 2. **Napravi 3 objave** creates the run folder and starts `recipe run` in the background. One job runs at a time.

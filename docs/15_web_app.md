@@ -12,7 +12,7 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | Mode (UI) | What runs | Time |
 |---|---|---|
 | Automatski | Real AI (`claude-opus-5-5` through `claude -p`). The gates pass on their own only when no blocker failed (D16) | ~18 min |
-| Sa mojim provjerama | Real AI; stops at Gate A (plan) and Gate B (posts) | ~18 min + the author's time |
+| S mojim provjerama | Real AI; stops at Gate A (plan) and Gate B (posts) | ~18 min + the author's time |
 | Demo bez AI | The stub replays the delivered run's recorded AI answers on its saved pages, offline | ~1 min |
 
 ## 3. Scope
@@ -168,3 +168,5 @@ The author approved this scope at 15:55. Branch `web-app`; at each milestone, on
 | 16:45 | M1/M2 green in CI (9f22674). W5 built (ahead of time): the new posts above the profile grid on the delivery |
 | 16:55 | Fixes from the author's look at the tabs. A server started before the change served the new UI with its old routes, so the tabs looked empty: the health answer now carries the API version, the UI names an older server, and a failed load shows as an error, not as an empty tab. The calendar was not empty (three slots from 30.11, 18:00): the delivery screen now lists them, and the link downloads the file. 128 tests green |
 | 17:00 | Found while restarting the author's server: with a run page open, Ctrl+C (even twice) never stopped it, because Python 3.12 waits for every open connection. The event stream now ends when the server stops, with a 2 s limit for anything else; a test stops a real `recipe app` with an open stream (129 tests) |
+| 17:15 | **Feature freeze** (the author's decision, moved from 20:45): every planned feature is built; from now on only fixes, docs, the PDF, the package and the e-mail. The author approved the real AI test of S4: started from the app at 17:16 on the delivered run, automatic |
+| 17:34 | The real AI test of S4: `20261129-1716`, started in the app on the delivered run's delivery screen, automatic. 10 min 8 s (plan 1:32, production 4:23, QA 4:13), 13 AI calls, $2.59; AI reviewer 4.0 / 4.3 / 3.7, no blocker. It made the same three topics in new wording (same brief; the plan does not see earlier posts): the app and the docs now say so, and new topics lead the roadmap. The delivered run is unchanged: its 181 tracked files equal the commit by content, and no file in it changed |

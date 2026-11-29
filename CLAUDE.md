@@ -28,7 +28,7 @@ Plan and status: [docs/15_web_app.md](docs/15_web_app.md).
 ### Sprint 2 (approved 15:55): the app as a product
 
 9. **Scope** is §11 of the plan: S1 tabs, S2 Projekti, S3 Konkurencija, S4 new posts from the same analysis, S5 Postavke, S6 Dokumentacija, S7 docs. **No search for new clients** (the author's decision). The engine rule (2) still holds: S4 reuses a finished run's files in a new run folder from the app layer, it does not change the phases.
-10. **Feature freeze at 20:45.** After it only fixes, docs, the PDF, the package and the e-mail.
+10. **Feature freeze from 17:15** (the author moved it from 20:45). After it only fixes, docs, the PDF, the package and the e-mail.
 11. **Milestones M1–M4:** fast-forward `main`, push, and wait for CI to be green, so `main` is always ready to submit.
 12. **The ZIP stays under 20 MB:** new docs as text; a new screenshot replaces or shrinks an existing one.
 13. **No real AI run without the author's OK** (S4's real test comes later).

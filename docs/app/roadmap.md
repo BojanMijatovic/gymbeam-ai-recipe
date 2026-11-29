@@ -4,7 +4,7 @@ Ordered by value for the person who makes the posts. Estimates are for one devel
 
 | # | Next | Why | Estimate |
 |---|---|---|---|
-| 1 | **A real measurement of new posts from the same analysis** | The 11 minutes are an estimate from the phase times | 15 min, one real run |
+| 1 | **New topics from the same analysis:** the plan gets the concepts of the brand's earlier runs and must choose others | Measured once (10 min instead of 18), the reuse made the same three topics in new wording: the brief and the analysis are the same, and the plan does not see earlier posts | 2–3 hours with tests (a plan-phase change) |
 | 2 | **Parallel AI calls** in production, QA and the screenshot reading | 7–9 minutes less a run; needs care with rendering and the retry rule (never keep a worse retry) | 1 day with tests |
 | 3 | **Instagram evidence in the app:** upload screenshots, add each post's link and caption, write `posts.yaml` | Today a person edits files for about 25 minutes; Instagram stays unscraped (D15) | half a day |
 | 4 | **An AI draft of the brief** from the shop's pages, confirmed by a person | About 10 minutes less per new brand | half a day |

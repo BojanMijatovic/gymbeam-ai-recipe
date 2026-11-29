@@ -41,11 +41,13 @@ The first real run from the app (automatic, 2026-11-29): **18 min 19 s, 18 AI ca
 
 The delivered run made 46 calls ($10.20), because each Gate B edit was re-reviewed (32 reviews).
 
+New posts from the same analysis, measured once (`20261129-1716`, automatic, on the delivered run's analysis): **10 min 8 s, 13 AI calls, $2.59**. Plan 1:32; production 4:23 (three posts, two repair rounds); QA 4:13 (three reviews, and for P1 and P2 one QA retry each: a rewrite and its review, which scored worse and was not kept). AI reviewer 4.0 / 4.3 / 3.7, no blocker. The plan works from the same brief and does not see earlier posts, so it made the same three topics as the delivered run, in new wording.
+
 ## Making a set of posts faster
 
 | Lever | Saves | Status |
 |---|---|---|
-| **New posts from the same analysis:** reuse brief, research and analysis, start at the plan | 7.5 of 18.3 min, $1.94 of $4.51 | **Built** (D59); the time is an estimate until a real run measures it |
+| **New posts from the same analysis:** reuse brief, research and analysis, start at the plan | 8.2 of 18.3 min, $1.92 of $4.51 (measured: 10 min 8 s, $2.59) | **Built** (D59); the same brief gives the same topics in new wording (roadmap: new topics) |
 | The three copy calls and the three reviews in parallel | 5–6 min | Roadmap: the engine stayed frozen this sprint |
 | The five screenshot readings in parallel | 2–3 min | Roadmap |
 | Lower effort for the synthesis, measured on frozen briefs | 1–2 min | Roadmap, only with a quality check |
