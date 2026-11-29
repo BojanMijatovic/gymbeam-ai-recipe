@@ -19,7 +19,7 @@ uv run recipe app            # builds web/out the first time, then serves http:/
 uv run recipe app --port 8001 --no-open
 ```
 
-The server listens on 127.0.0.1 only. Ctrl+C stops it.
+The server listens on 127.0.0.1 only. Ctrl+C stops it within about a second, also with a run page open; a run that is working goes on, and the next start adopts it.
 
 ## Real AI or the demo
 

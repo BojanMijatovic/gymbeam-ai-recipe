@@ -275,6 +275,46 @@ def test_a_restarted_server_adopts_a_job_that_is_still_working(tmp_path):
             proc.kill()
 
 
+def test_ctrl_c_stops_the_app_while_a_run_page_is_open():
+    """A run page keeps its event stream open, and Python 3.12's Server.wait_closed() waits for every connection: without
+    a shutdown limit, Ctrl+C (even twice) never stopped the server. Now the stream ends when the server stops; a job is
+    not affected (its own process group, adopted on restart)."""
+    import signal
+    import socket
+    import subprocess
+    import sys
+
+    import httpx
+
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    base = f"http://127.0.0.1:{port}"
+    proc = subprocess.Popen([sys.executable, "-m", "recipe.cli", "app", "--no-open", "--port", str(port)],
+                            cwd=REPO_ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    try:
+        deadline = time.monotonic() + 30
+        while True:
+            try:
+                httpx.get(f"{base}/api/health", timeout=1)
+                break
+            except httpx.TransportError:
+                assert time.monotonic() < deadline and proc.poll() is None, "the app did not start"
+                time.sleep(0.2)
+        with httpx.stream("GET", f"{base}/api/runs/{DELIVERED.name}/events", timeout=10) as events:
+            lines = events.iter_lines()  # held, so the connection stays open, as a browser's EventSource keeps it
+            assert next(lines).startswith("data: ")
+            started = time.monotonic()
+            proc.send_signal(signal.SIGINT)
+            out, _ = proc.communicate(timeout=10)  # TimeoutExpired: the server never stops
+        assert time.monotonic() - started < 6
+        assert "Traceback" not in out  # the stream ended; nothing had to be cancelled
+    finally:
+        if proc.poll() is None:
+            proc.kill()
+            proc.wait()
+
+
 def test_the_human_edits_of_the_delivered_run_are_shown_as_their_diffs():
     """W6 on the delivered run: the author's Gate A plan edit and Gate B text edits, each once, re-renders left out."""
     from recipe.api.insights import human_edits

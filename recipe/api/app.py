@@ -190,10 +190,11 @@ def create_app() -> FastAPI:
     @app.get("/api/runs/{run_id}/events")
     async def events(run_id: str, request: Request) -> StreamingResponse:
         d = run_dir(run_id)
+        stopping = getattr(request.app.state, "stopping", lambda: False)  # set by `recipe app`: the server is stopping
 
         async def stream() -> AsyncIterator[str]:
             last, quiet = "", 0
-            while not await request.is_disconnected():
+            while not stopping() and not await request.is_disconnected():
                 body = json.dumps({"status": status(d), "feed": insights.feed(d)}, ensure_ascii=False)
                 if body != last:
                     last, quiet = body, 0

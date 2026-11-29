@@ -195,7 +195,16 @@ def web_app(
     typer.echo(f"AI recept: {url}  (Ctrl+C stops it)")
     if open_browser:
         threading.Timer(1.0, webbrowser.open, [url]).start()
-    uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
+    # An open run page keeps its event stream open, and Python 3.12's Server.wait_closed() waits for every connection:
+    # Ctrl+C never stopped the server. Now the streams end when it stops (app.state.stopping), and after 2 s any other
+    # open request is cancelled. A job runs on in its own process group; a restarted server adopts it (app.pid).
+    api = create_app()
+    server = uvicorn.Server(uvicorn.Config(api, host="127.0.0.1", port=port, log_level="warning",
+                                           timeout_graceful_shutdown=2))
+    api.state.stopping = lambda: server.should_exit
+    server.run()
+    if not server.started:
+        raise typer.Exit(3)  # as uvicorn.run: the server did not start
 
 
 learn_app = typer.Typer(help="Learning loop: signals from finished runs → validated proposals → human-approved changes.")

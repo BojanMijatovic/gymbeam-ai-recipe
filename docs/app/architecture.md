@@ -58,7 +58,7 @@ The OpenAPI description is at `/api/docs`.
 ## UI: `web/`
 
 - **Routes:** `/` (Pokretanja), `/run/?id=` (a run), `/projects/`, `/competitors/`, `/settings/`, `/docs/?doc=`. A static export has no dynamic routes, so the run is a query parameter, read inside a Suspense boundary.
-- **State:** the run page subscribes to `/api/runs/{id}/events`; a reload or a second tab sees the same state, because it lives in the run folder.
+- **State:** the run page subscribes to `/api/runs/{id}/events`; a reload or a second tab sees the same state, because it lives in the run folder. The stream ends when the server stops: Python 3.12 waits for every open connection before it exits, so an open run page kept the server from stopping on Ctrl+C.
 - **Look:** the brand tokens of the delivered run (#FF4100, #000000, #E9E9E9, #FFFFFF), the delivery viewer's status colours, D39 contrast (black text on orange under 48 px), the posts' own Inter font file, headlines in capitals with one orange keyword (`*word*`, as in `copy.json`), Croatian text.
 - **Package rule:** no `.js` or `.mjs` file in the repository (Gmail refuses them inside a ZIP): `next.config.ts`, and Tailwind through its Turbopack loader without a PostCSS file.
 
