@@ -61,7 +61,7 @@ For every ledger entry, the report compares two shares of posts that failed its 
 
 Next step (not built, needs the brand's account): add reach, saves and comments per post from the Instagram Graph API as signals, and compare versions on a frozen set of briefs before live use (PDF, "Next version").
 
-## 7. Sessions so far
+## 6. Sessions so far
 
 | Session | Runs | Applied by the author | Rejected by code | Measured afterwards |
 |---|---|---|---|---|
@@ -71,7 +71,7 @@ Next step (not built, needs the brand's account): add reach, saves and comments 
 | 20261128-1746 | final run 1, version 2 | certification wording, alt text without colours, a reel opens on a concrete fact (applied before final run 2) | one pattern | effects of all eight earlier changes |
 | 20261128-1941 | final runs 1 and 2 | applied on 2026-11-28 evening after an unattended D42 run repeated the errors: product-name inflection (-03), a fact about one variant must not read as the whole range (-04, from the author's P2 edit), the language list applied before QA in the copy and plan checks (-05, manual). The reel background rhythm (-06, manual) is covered by D42's reel changes but is not recorded as applied | three patterns | QA-TRU-05 test-scope errors 0/6 posts over two runs |
 
-## 6. Acceptance criteria
+## 7. Acceptance criteria
 
 - [x] Signals and proposals are reproducible from the run folders alone.
 - [x] No proposal reaches the rules without passing validation and a human decision.

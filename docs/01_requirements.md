@@ -4,7 +4,7 @@ Every requirement in the task, extracted into a numbered list so nothing is miss
 
 - **Source:** [00_task/task_translation_en.md](00_task/task_translation_en.md) (original: [Zadatak_AI_recept.pdf](00_task/Zadatak_AI_recept.pdf))
 - **Type:** `MUST` = explicitly required · `SHOULD` = explicitly desirable / recommended · `VALUE` = stated evaluation criterion
-- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-28 20:00
+- **Status:** `todo` · `in progress` · `done` · `verified` (checked in a clean re-run) — updated 2026-11-28 22:00
 - The "Planned evidence" column names the file or section that will prove the requirement is met. Paths refer to the planned repository layout in [06_architecture.md](06_architecture.md).
 
 ---

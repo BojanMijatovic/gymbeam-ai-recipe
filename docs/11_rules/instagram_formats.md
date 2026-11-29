@@ -1,7 +1,7 @@
 # Rules — Instagram formats
 
 > **Status:** canvases and caption length are common production specs (`ASSUMPTION`). The **hashtag limit** and **reel safe zones** were checked against secondary sources on 2026-11-27 (see Sources) — Meta does not publish pixel values for safe zones, so the reel margins below follow the widely cited figures from Meta's ads guide, which are stricter than typical organic guidance.
-> Machine-readable version (build): `rules/instagram_formats.yaml`.
+> In code: the sizes and limits below are checked by the QA format checks (QA-FMT-*); there is no `instagram_formats.yaml`.
 
 ---
 
@@ -35,7 +35,7 @@ The reel's usable text area is therefore about 875 × 980 px in the upper-middle
 | Duration | 10–20 s allowed; target 12–15 s (D42; was 15–18 s) |
 | Audio | AAC track present (silent; designed for sound-off viewing — music is added in-app, licensing out of scope) |
 | Container | MP4 with `+faststart` |
-| Reading time | Each on-screen text stays ≥ 1.5 s + 0.3 s per word; the sum over scenes must fit the duration — checked at art direction |
+| Reading time | Each on-screen text stays ≥ 1.5 s + 0.3 s per word; code computes each scene's duration from its text, and QA-FMT-02 checks the reel's total length |
 
 ## 4. Caption
 

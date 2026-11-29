@@ -158,7 +158,7 @@ Considered and rejected for this deadline: **Remotion** (React video) — powerf
 | gymbeam.hr product & category pages | HTTP fetch + HTML parsing | ✅ server-rendered, HTTP 200 |
 | gymbeam.hr product images | Direct download from `/media/` | ✅ allowed in `robots.txt` |
 | gymbeam.hr `robots.txt` | Respected by the scraper | ✅ `ClaudeBot` allowed; `/media/` allowed |
-| Instagram (profile, posts, captions, visuals) | **Human action only:** screenshots + post URLs → `inputs/<brand>/instagram/`; Claude vision transcribes them in Phase 2 | ⛔ **not fetched by the recipe** — `instagram.com/robots.txt`: `User-agent: *` → `Disallow: /`, plus a notice that automated collection requires Meta's express written permission (checked 2026-11-27) |
+| Instagram (profile, posts, captions, visuals) | **Human action only:** screenshots + post URLs → `inputs/<brand>/instagram/`; Claude vision reads them in Phase 3 (analysis) | ⛔ **not fetched by the recipe** — `instagram.com/robots.txt`: `User-agent: *` → `Disallow: /`, plus a notice that automated collection requires Meta's express written permission (checked 2026-11-27) |
 
 All fetched sources are cached into the run folder (`02_sources/`) with timestamps, so later phases and re-runs work from the snapshot.
 

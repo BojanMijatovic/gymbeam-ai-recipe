@@ -23,14 +23,14 @@ A Python CLI (or its web app) runs six resumable phases; each writes to `runs/<i
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended), or `uv run recipe app` (browser, offline demo); `recipe brief` asks a new brand's briefing questions. Human inputs: Instagram screenshots with captions and the Croatian EU-claim wording from EUR-Lex (no scraping). Settings: `recipe.yaml` (effort per task), `.env` (provider), `inputs/<brand>/brief.yaml` (one folder per brand; Croatian shops with schema.org data; only GymBeam run).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg; Node.js 22+ for the app. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended), or `uv run recipe app` (browser, offline demo); `recipe brief` asks a new brand's briefing questions. Human inputs: Instagram screenshots with captions and the Croatian EU-claim wording from EUR-Lex (no scraping). Settings: `recipe.yaml` (effort per task), `.env` (provider), `inputs/<brand>/brief.yaml` (one folder per brand; Croatian shops with schema.org data; only GymBeam run).
 
 ## Key decisions
 
 - **Real assets, rendered text.** Product photos and logo are the official files, unmodified (image models distort labels); text is typeset in the brand's font and colours.
 - **Facts vs claims.** Every fact needs a verified quote; health statements may only use EU-authorised wording (Reg. 432/2012), so until a human enters it from EUR-Lex the posts state facts only.
 - **The brand's idiom.** Its caption length, its captions as tone examples, capitals with one orange keyword, the product on every slide.
-- **No people** (D7): real people need image rights, generated ones invent likenesses; the main gap to the brand's people-led feed.
+- **No people:** real people need image rights, generated ones invent likenesses; the main gap to the brand's people-led feed.
 - **Claude Code headless**, `claude-opus-5-5` for every task; reproducibility comes from structure: schemas, fact store, templates, checks, gates.
 
 ## Verification
@@ -55,6 +55,6 @@ Measured from session logs: **{{ time.author_active }} author work**, **{{ time.
 ## Next version: learning from results
 
 - **Data:** Instagram Graph API on the brand's account (reach, saves, comments per post); gate edits; QA failures; competitors' EU ads (Meta Ad Library).
-- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far (29 November): two changes cut their errors (2 of 6 posts → 5 of 24; 3 of 12 → 0 of 15), most moved nothing measurable.
+- **Built as a prototype:** `recipe learn` turns gate edits, failed checks and reviewer notes into rule or prompt changes that code validates and I approve; later runs measure the effect: {{ sessions }} sessions, {{ applied }} changes. Mixed so far (29 November): two changes cut their errors (2/6 posts → 5/24; 3/12 → 0/15), most moved nothing measurable.
 - **What changes next:** approved posts become few-shot examples, format and topic weights follow reach, Higgsfield adds backgrounds.
 - **How to know it is better:** frozen briefs scored offline by a judge calibrated on human ratings (`tools/calibrate.py`), with zero blocker regressions; then alternating versions on live posts, compared on saves and comments per reach.

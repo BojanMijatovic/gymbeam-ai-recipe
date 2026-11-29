@@ -36,7 +36,7 @@ Entries HC-01…HC-05 as listed in [../05_health_claims_compliance.md](../05_hea
 - `verified: false` ⇒ the claim may not be used; QA blocks it.
 - Text is used verbatim; allowed edits: sentence-initial capitalisation and joining the claim with its condition (the condition also verbatim from the HR text). QA compares after normalising case, whitespace and punctuation — no fuzzy similarity.
 - `applies_to` must match the product category of the post.
-- A post that uses an HC also carries the balanced-diet statement (`rules/required_statements.yaml`, Croatian text written once and reviewed at Gate B).
+- A post that uses an HC also carries the balanced-diet statement (`rules/claims_allowlist.yaml`, Croatian text written once and reviewed at Gate B).
 - In reels, HCs appear only in the caption (D18).
 - HC-01 carries a restriction ("only for foods targeting adults performing high intensity exercise", EN verified 2026-11-27): a post using it addresses adults who train at high intensity — never minors or a general "everyone" audience.
 - HC-02 is excluded for the demo brief (audience 18–40).

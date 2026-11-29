@@ -138,9 +138,9 @@ Time accounting for the PDF (R-29):
 | `.env` | Secrets and provider switches: `LLM_PROVIDER`, `IMAGE_PROVIDER`, `ANTHROPIC_API_KEY`; for the deferred image providers `HF_API_KEY_ID` + `HF_API_KEY_SECRET` (Higgsfield, D34), `GEMINI_API_KEY`, `OPENAI_API_KEY` | ❌ (only `.env.example`) |
 | `recipe.yaml` | Non-secret run settings: model and effort per task, retries, QA thresholds, fetch rate limits | ✅ (defaults) |
 | `inputs/<brand>/brief.yaml` | Everything brand-specific: URLs, products, goals, formats, audience, assets, Instagram evidence | ✅ (demo brand) |
-| `rules/*.yaml` | Machine-readable rules (claims, language, brand voice, formats) | ✅ |
+| `rules/*.yaml` | Machine-readable rules: claims allow- and denylist, the Croatian language list, fact attributes | ✅ |
 
-There is no per-brand code or per-brand settings file: a new brand = a new `inputs/<brand>/` folder.
+A new brand is a new `inputs/<brand>/` folder, with no code change, when its shop publishes schema.org product data. Shop-specific readings (a long-description selector, a manufacturer field) go into the brief's `site` settings (D53); the app's demo replays GymBeam's delivered run only.
 
 ## 11. CLI (canonical)
 

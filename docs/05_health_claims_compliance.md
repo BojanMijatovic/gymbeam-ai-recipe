@@ -3,7 +3,7 @@
 GymBeam sells food supplements. In the EU, what may be said about their health effects is regulated. The task also says "do not invent properties". This document defines the standard the recipe applies to every caption and on-image text.
 
 > **Disclaimer:** this is a self-imposed content standard for a demo, not legal advice.
-> **Status:** wording below is from prior knowledge and secondary sources — **must be verified verbatim against EUR-Lex (EN and HR versions) during the build.** Items marked `TO VERIFY` must not be used in final posts until checked.
+> **Status:** the wording below comes from prior knowledge and secondary sources and was **not** verified against EUR-Lex. v1 uses no health claim: a claim reaches a post only after a person enters its official Croatian wording from EUR-Lex (`rules/claims_allowlist.yaml`, `verified: true`; D22), so none of this text is used. Items marked `TO VERIFY` stay unused until checked.
 
 ---
 
@@ -74,8 +74,8 @@ The task's "own refinement of an AI suggestion" (R-29) must be the **author's** 
    - any failure → regenerate copy (bounded retries) → still failing → block delivery and report
 4. **Human gate** reviews the QA report before final delivery.
 
-## 6. To do during build
+## 6. Build checklist (status 2026-11-29)
 
-- [ ] Pull HC-01…HC-05 verbatim from EUR-Lex **HR** and **EN** versions; record URLs and access date
-- [ ] Confirm final text of Regulation 2026/1118
-- [ ] Write Croatian denylist patterns (incl. inflected forms)
+- [ ] Pull HC-01…HC-05 verbatim from EUR-Lex **HR** and **EN** versions; record URLs and access date — not done in v1: EUR-Lex refuses automated requests, and no post uses a health claim (D22)
+- [ ] Confirm final text of Regulation 2026/1118 — not done in v1, for the same reason
+- [x] Write Croatian denylist patterns (incl. inflected forms) — `rules/claims_denylist.yaml`

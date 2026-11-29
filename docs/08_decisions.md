@@ -46,7 +46,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Consequences:** Intermediate results double as deliverables and audit trail.
 
 ### D6 — Form of address: formal/plural "Vi"
-- **Status:** Accepted; re-confirmed 2026-11-28 on the 15-post evidence: 13 'vi' forms vs 3 'ti', and 'ti' appears only in an influencer's own caption (finding A-003 of the final run)
+- **Status:** Accepted; re-confirmed 2026-11-28 on the 15-post evidence: 13 'vi' forms vs 3 'ti', and 'ti' appears only in an influencer's own caption (finding A-004 of the delivered run)
 - **Context:** 3/3 sampled captions and webshop copy use "Vi".
 - **Decision:** "Vi" is a brand token; QA checks consistency.
 - **Rejected:** Informal "ti" (common in fitness, but not this brand's voice).
@@ -371,7 +371,7 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Reel template:** the first scene is visible from frame 0 on the reel's dark colour, and the keyword pops with a short vertical bounce instead of growing.
   - **Re-render:** `recipe approve --gate posts --rerender P<n>` re-renders a post with the current templates, re-checks it and repeats the AI review. It is recorded as a Gate B entry.
   - **Competitors:** rule 13 applies only when the brief names competitors. The delivery leaves out reasons that rest only on DIM-12, and labels the remaining reasons as the approved plan's.
-  - **Fact values:** research replaces any value with a content word its quote lacks by the quote (it generalises D44; 4 of the final run's 96 facts would have changed).
+  - **Fact values:** research replaces any value with a content word its quote lacks by the quote (it generalises D44; of the delivered run's 96 extracted facts it narrows 10 values, as the end-to-end test asserts).
   - **Wording:** the PDF, README and evolution doc were corrected. The refinement now says the author decided while QA flagged, three tests, and "the gates are for correctness, not scores".
 - **Not fixed:** the posts are still templates on official packshots and one official photo. The reviewer's main point ("show a real scoop", "real-scene footage") needs photography or video the recipe does not have (D7, D34).
 - **Evidence:** `test_any_fact_value_word_missing_from_the_quote_falls_back_to_the_quote`; the smallest gap between neighbouring words during the reel's hook animation is 21 px (measured frame by frame).
@@ -382,7 +382,7 @@ Architecture Decision Records in short form. Each decision states context, the c
 - **Decision:**
   - **Flavour board:** each tile gets a colour cue: the number circle and a band along the bottom. The colour comes from a fixed code mapping of words in the shop's flavour name (chocolate, vanilla, caramel, banana, blueberry…). It is illustrative only, never a claim, and a flavour no word matches gets no colour.
   - **Justification:** a post may carry the author's short justification (`05_posts/P<n>/justification.md`), written after Gate B from the finished post and the analysis findings it cites. The delivery README and the viewer show it as "Why this post (the author)" above the plan's rationale, which stays labelled as the approved plan's. Writing it is recorded as a human action in the manifest.
-- **Effect:** after `--rerender P2` the image scored 4.5 with no finding (was 3.8). The other two posts keep their rubric findings.
+- **Effect:** after `--rerender P2` the AI reviewer scored the image 4.5 with no finding (was 3.8). The other two posts keep their rubric findings.
 
 ### D47 — Facts a person adds with their quote, and slide text tied to its sources
 - **Status:** Accepted (2026-11-28, after the fourth AI review)
@@ -541,7 +541,7 @@ Architecture Decision Records in short form. Each decision states context, the c
     - its origin sentence now names its subject („Just Whey proizveden je u Njemačkoj…“), closing a language note.
 - **Effect:**
   - P3 moved from 3.67 to 3.83, because readability rose from 4 to 5.
-  - Its one major stays: brand fit and hook are 3, because the reel never shows a scoop and repeats one packshot. No official photo or video of a scoop exists, and the recipe does not generate product images.
+  - Its one major stays: brand fit and hook are 3 (AI rubric), because the reel never shows a scoop and repeats one packshot. No official photo or video of a scoop exists, and the recipe does not generate product images.
   - P1 (4.0) and P2 (4.5) have no finding.
 
 ### D55 — An unattended run with the code through D54; a percentage stays with its word
@@ -638,6 +638,6 @@ Architecture Decision Records in short form. Each decision states context, the c
   - **Postavke** shows the settings read-only; the model can be chosen per run. **Dokumentacija** shows the app's docs in the app.
   - **W5:** the delivery shows the three new posts above the brand's profile grid, in their publishing order.
   - **Before a real run:** the app checks the project's shop (the check of Projekti) and its Instagram evidence, names what failed, and asks; real AI never starts on one click (added after the author's check of the whole flow, 2026-11-29).
-- **Rejected:** a search for new clients (off the task, and collecting contacts is a privacy risk); parallel AI calls inside the engine (5–8 min less a run, but the engine stays frozen this sprint; roadmap).
+- **Rejected:** a search for new clients (off the task, and collecting contacts is a privacy risk); parallel AI calls inside the engine (7–9 min less a run, the roadmap's estimate, but the engine stays frozen this sprint; roadmap).
 - **Evidence:** `tests/test_app_tabs.py` (projects, a new brief validated and never overwritten, the brand-fit check on saved pages, the benchmark, the docs) and `tests/test_web_app.py` (new posts from the same analysis through the API with the demo's autopilot, Chromium through every tab). In the first real run the reused phases took 7.5 of 18.3 minutes and $1.94 of $4.51. The real test of the reuse (the author's OK; `20261129-1716`, automatic, on the delivered run's analysis) took 10 min 8 s, 13 AI calls and $2.59, with no blocker. It made the same three topics in new wording: the plan works from the same brief and does not see earlier posts ([unattended_runs/](evolution/unattended_runs/)).
 - **Docs:** [app/](app/README.md).

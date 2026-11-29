@@ -92,7 +92,7 @@ Resume or re-run from any phase: `uv run recipe run --run runs/<run-id> --from <
 | Gate A | Approve or edit the plan | Strategic choice |
 | Gate B | Approve, edit a caption, or edit the text and sources on a post's images | Final brand/legal sign-off; edits are stored as diffs; an image edit is re-rendered, re-checked and re-reviewed by the AI reviewer (an edit that breaks a copy rule changes nothing; the post is restored if rendering or the review fails) |
 | Gate B (when needed) | `recipe add-fact` for a page sentence the extraction missed; `recipe approve --gate posts --rerender P<n>` after a template fix | Code verifies the fact's quote on the saved page; the manifest records both |
-| After Gate B (optional) | A short justification per post (`05_posts/P<n>/justification.md`) | Shown in the delivery as the author's "why this post" |
+| After Gate B (optional) | A short justification per post (`05_posts/P<n>/justification.md`) | Shown in the delivery as the author's "why this post" (written with the assistant, approved by the author) |
 
 ## Learning loop (prototype)
 

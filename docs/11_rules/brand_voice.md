@@ -1,7 +1,7 @@
 # Rules — Brand voice (GymBeam HR)
 
 > **Seed values** from the preliminary research ([../04_brand_research.md](../04_brand_research.md), 3 captions + webshop). Phase 3 produces `brand_tokens.json` from the full sample; where tokens and this file disagree, **tokens win** and the difference is reported.
-> Machine-readable: only the brand-agnostic parts (caption structure, CTA patterns per goal, address-form rules) go into `rules/brand_voice.yaml`. GymBeam-specific values are never hard-coded — they are derived per run into `brand_tokens.json`; the seeds below are used only to sanity-check that analysis.
+> Where it lives: the brand-agnostic parts (caption structure, CTA patterns per goal, address-form rules) are in the prompts (`prompts/`) and the language checks; there is no `brand_voice.yaml`. GymBeam-specific values are never hard-coded — they are derived per run into `brand_tokens.json`; the seeds below are used only to sanity-check that analysis.
 
 ---
 

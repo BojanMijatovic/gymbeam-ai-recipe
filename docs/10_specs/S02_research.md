@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Input** | `01_brief.json`, `inputs/<brand>/instagram/` (screenshots + `posts.yaml`), `rules/claims_*.yaml` |
-| **Does** | Fetches and caches the brand's **website** pages, downloads brand assets, extracts **verifiable** facts with provenance, detects conflicts; transcribes the human-provided Instagram screenshots |
+| **Does** | Fetches and caches the brand's **website** pages, downloads brand assets, extracts **verifiable** facts with provenance, detects conflicts; loads the human-provided Instagram evidence (`posts.yaml`; the screenshots are read in Phase 3) |
 | **Output** | `02_sources/` (+ `index.json`), `facts.json`, `assets/` (+ `index.json`), `palette_candidates.json`, `font_candidates.json`, `instagram_posts.json`, claims snapshot |
 | **AI** | `research.extract_facts` (every fact backed by a verbatim quote that code verifies). Instagram needs no AI here: captions come verbatim from `posts.yaml`; screenshots are read in Phase 3 |
 | **Covers** | R-06, R-07, R-08, R-15 (asset sourcing), R-17, I-05, I-07 |
@@ -18,9 +18,9 @@
 | User-Agent | Generic, identifiable: `content-recipe/1.0 (+demo research)`; no personal data |
 | Rate | ≤ 1 request/second per host |
 | Timeout / retries | 20 s; 2 retries with exponential backoff on 5xx/timeouts; no retry on 4xx |
-| Cache | Raw response saved before parsing; re-runs reuse the cache unless `--refresh-sources` |
+| Cache | Raw response saved before parsing (`02_sources/`); a re-run of research fetches the pages again |
 | Scope | Only URLs from the brief + URLs discovered on those pages that are needed (images, CSS) |
-| Bot protection | A challenge/captcha page means the source is `UNAVAILABLE` — the recipe does not try to get around it. A human may save the page manually into `inputs/<brand>/pages/` as a substitute source |
+| Bot protection | A challenge/captcha page means the source is `UNAVAILABLE` — the recipe does not try to get around it. Saving such a page by hand as a substitute source is not built |
 | **Instagram** | **Never fetched by the recipe.** `instagram.com/robots.txt` has `User-agent: *` → `Disallow: /` and states that automated collection requires Meta's express written permission (checked 2026-11-27). Instagram data comes only from human-provided screenshots and post URLs ([S01 §5](S01_brief.md)). |
 
 ## 2. Steps
@@ -36,7 +36,7 @@
 9. **Instagram (manual inputs, no fetching)**: read `posts.yaml` → `instagram_posts.json` with one record per post: `url`, `caption` (verbatim, `VERIFIED` — human-provided copy with URL), hashtags parsed from the caption by code, `screenshot` source ID (`type: screenshot`). Post type, visible counts and visual observations are added in Phase 3 by `analysis.visual` and labelled `ASSUMPTION`.
 10. **Missing screenshots**: Instagram-derived findings become `UNAVAILABLE`; the phase continues and the report lists the missing human action.
 11. **Palette candidates** (code): dominant colours from the logo and packshots (Pillow quantise, k = 6 per image) plus the colours declared in the site's CSS (frequency-weighted; the five most used are always kept) → `palette_candidates.json` with frequency per source. Instagram screenshots are **not** measured (D36): most of their pixels are the app's interface and photos of people. Phase 3 assigns roles to these measured colours and uses the screenshots to see which of them the feed uses; the model does not guess hex values.
-12. **Font candidates** (code) — *deferred*: fetch linked CSS from the homepage, collect `font-family` and `@font-face` names → `font_candidates.json`. **MVP:** the font is set in the tokens (brand font if identifiable and licensed, else an open-licence fallback with Croatian glyphs) and labelled accordingly.
+12. **Font candidates** (code, D21): fetch linked CSS from the homepage, collect `font-family` and `@font-face` names → `font_candidates.json`; the analysis takes the brand font from them (brand font if identifiable and licensed, else an open-licence fallback with Croatian glyphs), labelled accordingly.
 13. **Rules snapshot**: copy `rules/claims_allowlist.yaml`, `rules/claims_denylist.yaml`, `rules/fact_attributes.yaml` and (since D42) `rules/croatian_language.yaml` into `rules_snapshot/` (the run must not change if rules change later, e.g. when `recipe learn apply` adds a language rule).
 
 ## 3. Schemas
