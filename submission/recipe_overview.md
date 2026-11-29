@@ -1,6 +1,6 @@
 # AI recipe: from an Instagram brand to three finished posts
 
-**Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · **Author:** Bojan Mijatović · **Date:** 2026-11-28
+**Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · **Author:** Bojan Mijatović · [bojan.freelance.jobs@gmail.com](mailto:bojan.freelance.jobs@gmail.com) · [github.com/BojanMijatovic](https://github.com/BojanMijatovic) · **Date:** 2026-11-29
 
 **Package:** `gymbeam-ai-recipe.zip` — code, prompts, rules and the delivered run; the three posts are in `runs/20261128-2123_gymbeam-hr/delivery/` (open `index.html` first).
 
@@ -49,7 +49,7 @@ Wording and concept choice vary between runs; product images, claim wording, bra
 
 ## Time and my refinement
 
-Measured from session logs: **4:43 author work**, **9:45 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 30 AI calls, 1258 s AI time, ≈ $6.41 API-equivalent (covered by the subscription).
+Measured from session logs: **5:22 author work**, **10:07 AI generation/waiting** over two days (breaks over 30 min excluded). The delivered run: 30 AI calls, 1258 s AI time, ≈ $6.41 API-equivalent (covered by the subscription).
 
 **Refinement:** At Gate A I had three one-off 2026 lab tests taken out of P1's per-batch and Cologne List messages; at Gate B I removed the creatinine test the copy had put back. When a review found P1 only named its checks, I added five page sentences the extraction had missed as code-verified facts, so every card explains its check (3.5 → 4.0).
 

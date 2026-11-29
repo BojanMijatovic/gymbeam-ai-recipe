@@ -1,6 +1,6 @@
 # AI recipe: from an Instagram brand to three finished posts
 
-**Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · **Author:** {{ author }} · **Date:** {{ date }}
+**Brand:** GymBeam Hrvatska — [@gymbeamhr](https://www.instagram.com/gymbeamhr/) · **Author:** {{ author }}{% if email %} · [{{ email }}](mailto:{{ email }}){% endif %}{% if github %} · [{{ github.split("://")[-1] }}]({{ github }}){% endif %} · **Date:** {{ date }}
 
 **Package:** `gymbeam-ai-recipe.zip` — code, prompts, rules and the delivered run; the three posts are in `runs/{{ run_id }}/delivery/` (open `index.html` first).
 

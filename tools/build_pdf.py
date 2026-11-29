@@ -1,6 +1,7 @@
 """Build submission/recipe_overview.pdf from the template + the demo run (S08 §1).
 
 Usage:  uv run python tools/build_pdf.py --run runs/<run-id> --author "Name" --refinement "…" [--clean-room "passed"]
+        [--email you@example.com] [--github https://github.com/you]
 Fails if the PDF has more than 2 pages, the text exceeds 1,000 words, or a TODO placeholder remains.
 """
 
@@ -62,6 +63,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--run", type=Path, required=True)
     ap.add_argument("--author", default="TODO author")
+    ap.add_argument("--email", default="", help="author contact shown next to the name (optional)")
+    ap.add_argument("--github", default="", help="author GitHub URL shown next to the name (optional)")
     ap.add_argument("--refinement", default="TODO: a real edit made at Gate A/B (see the run's *.diff files)")
     ap.add_argument("--clean-room", default="TODO: result of the clean-room test")
     ap.add_argument("--out", type=Path, default=ROOT / "submission" / "recipe_overview.pdf")
@@ -92,7 +95,7 @@ def main() -> int:
     tests = int(m.group(1)) if m else 0
     md = Environment(undefined=StrictUndefined).from_string(
         (ROOT / "submission" / "recipe_overview.md.j2").read_text()).render(
-        author=a.author, date=date.today().isoformat(), run_id=run.name, posts=posts, time=time, run=qa["run"],
+        author=a.author, email=a.email, github=a.github, date=date.today().isoformat(), run_id=run.name, posts=posts, time=time, run=qa["run"],
         model=", ".join(models) or "claude-opus-5-5", checks_mvp=20, assets_total=len(review),
         assets_excluded=sum(1 for v in review.values() if not v.get("usable_in_posts")),
         refinement=a.refinement, clean_room=a.clean_room, self_tests=str(tests), thumbs=thumbs.name,
