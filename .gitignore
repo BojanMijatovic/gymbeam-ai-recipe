@@ -32,3 +32,10 @@ spike/results/
 
 # built PDF is committed only in its final form (tools/build_pdf.py)
 submission/*.pdf
+
+# web app (Next.js, docs/15_web_app.md): sources only, never builds or dependencies
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo

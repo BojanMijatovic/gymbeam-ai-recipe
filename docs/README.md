@@ -50,6 +50,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | [12_review_log.md](12_review_log.md) | Findings of the self-review and the independent AI review, each with its resolution |
 | [13_evolution.md](13_evolution.md) | Six development runs, the final run, five learning sessions and seven independent AI reviews: what the checks found, what changed, before/after images |
 | [14_competitor_benchmark.md](14_competitor_benchmark.md) | The competitor benchmark (D41) demonstrated on Polleo Sport: statistics, DIM-12 findings, how the plan used them, limits |
+| [15_web_app.md](15_web_app.md) | The web app (MVP): modes, scope, architecture, API, look, timeline, status |
 
 **Submission package:** internal planning documents (02, 07, 09, 12) are excluded from the ZIP — see [S08 §2](10_specs/S08_submission.md).
 

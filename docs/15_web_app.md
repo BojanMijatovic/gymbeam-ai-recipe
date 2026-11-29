@@ -1,0 +1,121 @@
+# 15 — Web app (MVP): plan, scope, rules, status
+
+**Sprint:** 2026-11-29, 14:20–22:45 CET (hard stop). **Branch:** `web-app`, merged into `main` only when every check is green.
+**Fallback:** tag `v1.0-submission` (045babf) and `dist/v1.0/` (the verified ZIP and e-mail). Working rules for this sprint: [CLAUDE.md](../CLAUDE.md).
+
+## 1. Goal
+
+The recruiter's e-mail prefers an application. The recipe runs as a CLI with interactive gates; the web app puts the same recipe behind a browser UI: one click to three posts, with the AI's work visible as it happens. It is a thin layer. Every action calls the same functions or CLI commands as the terminal path, so the checks, the diffs and the manifest stay identical (R-27).
+
+## 2. Modes
+
+| Mode (UI) | What runs | Time |
+|---|---|---|
+| Automatski | Real AI (`claude-opus-5-5` through `claude -p`). The gates pass on their own only when no blocker failed (D16) | ~18 min |
+| Sa mojim provjerama | Real AI; stops at Gate A (plan) and Gate B (posts) | ~18 min + the author's time |
+| Demo bez AI | The stub replays the delivered run's recorded AI answers on its saved pages, offline | ~1 min |
+
+## 3. Scope
+
+**MVP (must ship):**
+- `uv run recipe app` → http://127.0.0.1:8000 (API and UI on one port).
+- Home: the brand card from `inputs/<brand>/brief.yaml`, the three modes, the list of runs.
+- Progress: phases live, AI calls, cost, log; cancel.
+- Gate A: plan cards (format, goal, concept, messages with fact chips, rationale with finding chips); approve.
+- Gate B: phone-frame preview (carousel, image, reel), captions, check results, AI rubric; caption edit; approve.
+- Delivery: the delivery viewer (`index.html`), the delivery as a ZIP, the calendar file.
+- Tests (API, UI end to end in demo mode), CI, docs, ZIP.
+
+**AI wow (MVP, built into the screens above, from files every run already writes):**
+- **W1 Live AI feed:** every AI call as it happens (task, model, effort, time, tokens, cost) and, when it ends, a short excerpt of what the AI returned (findings, concepts, headlines, rubric).
+- **W2 Brand DNA:** after the analysis, the colours with their evidence status, the font, the tone, the caption length range and the top findings.
+- **W3 Proof on hover:** a fact chip shows its verbatim quote highlighted in the saved product-page text, with the link.
+- **W4 The reviewer's eye:** per post the six rubric scores as bars, the reviewer's note, and the feed image it compared the post with, side by side.
+
+**Stretch (only if on time at checkpoint 1):** W5 the three new posts inside the brand's profile grid; W6 the author's Gate A/B edits as a diff; plan edit in a form.
+
+**Later (not in this sprint):** brief form and evidence upload; slide-text edit and add-fact in the UI; hosted version; the Anthropic API provider; desktop package.
+
+## 4. Architecture
+
+- **Backend `recipe/api/`** (FastAPI, uvicorn):
+  - *jobs:* a run is a subprocess of the same CLI (`python -m recipe.cli run --run <dir> [--auto-approve] [--provider stub]`), logged to `runs/<id>/app.log`; one active job at a time; cancel terminates it.
+  - *events:* a server-sent-events stream built from `manifest.json` and the log, once per second.
+  - *gates:* approve and edit through the functions in `recipe/gates.py`, without an editor.
+  - *insights:* W1–W4 from the run's own files (`manifest.json`, `llm_responses/`, `brand_tokens.json`, `03_analysis.json`, `facts.json` with `02_sources/`, `06_qa_report.json`, `inputs/instagram/`).
+  - *files:* run files, served only from inside the run folder.
+- **Frontend `web/`** (Next.js App Router, TypeScript strict, Tailwind, shadcn/ui), built as a static export that FastAPI serves; `next dev` proxies `/api` during development.
+- **Allowed engine changes** (each with tests; the CLI keeps its behaviour):
+  1. `recipe/gates.py`: plan and caption edits can arrive as data, not only from `$EDITOR`, with the same validation, diff and manifest record.
+  2. `recipe/replay.py`: the end-to-end test's `ReplayWeb` moves into the package; `RECIPE_REPLAY_WEB=<run>` makes the brief and research phases read that run's saved pages (demo mode). The test uses the same class.
+
+## 5. API
+
+| Method | Path | Purpose |
+|---|---|---|
+| GET | `/api/health` | Provider, `claude` on PATH, nested session, version |
+| GET | `/api/brands` | Briefs under `inputs/` |
+| GET / POST | `/api/runs` | List / start (brand, mode) |
+| GET | `/api/runs/{id}` | Status: phases, gates, AI calls, cost, current step |
+| GET | `/api/runs/{id}/events` | Server-sent events |
+| POST | `/api/runs/{id}/cancel` | Stop the job |
+| GET | `/api/runs/{id}/plan` | Posts, facts (quote, link), findings |
+| POST | `/api/runs/{id}/gate-a` | Approve (edit: stretch); the run continues |
+| GET | `/api/runs/{id}/posts` | Media, captions, checks, rubric, reference image |
+| POST | `/api/runs/{id}/gate-b` | Caption edit or approve; approve builds the delivery |
+| GET | `/api/runs/{id}/insights` | W1, W2 |
+| GET | `/api/runs/{id}/proof/{fact_id}` | W3 |
+| GET | `/api/runs/{id}/files/{path}` | Run files |
+| GET | `/api/runs/{id}/delivery.zip` | The delivery |
+
+## 6. Look
+
+- Colours from `brand_tokens.json`: #FF4100 primary; #000000 ink and the dark progress screen (the reel's rhythm); #E9E9E9 and #FFFFFF surfaces. Status colours of the delivery viewer: #1f8a4c, #b26a00, #c0392b, #6b6b6b, #e6e6e6, #f6f6f4.
+- D39: text under 48 px on orange is black (6:1); white on orange only for large headlines (3.5:1).
+- Inter Variable from `templates/fonts` (the posts' own file): 800 for headings, 400 for text.
+- Headlines in capitals with one orange keyword, marked `*word*` as in `copy.json` (D42).
+- Pill buttons like the posts' call to action; UI text in Croatian; AI scores labelled „AI ocjena“.
+- No `.js`, `.mjs` or other Gmail-blocked file types in the repository: `next.config.ts`, `postcss.config.json`.
+
+## 7. Done means
+
+- API tests in demo mode, offline: gates mode (plan → approve → posts → caption edit → approve → delivery), auto mode, a bad run ID or path → 404.
+- A UI end-to-end test: Python Playwright clicks through the demo in Chromium and saves screenshots (skipped without a UI build, required in CI).
+- `pnpm build` (type check) and `uv run tools/check.py` green; CI builds the UI and runs both.
+- One real AI run through the app (auto mode) from a clean Terminal; its QA report kept as evidence.
+- The delivered run `runs/20261128-2123_gymbeam-hr/` stays the official result.
+- Docs: D58, README (app section and screenshots), 06, the index; the PDF gets one line only if it stays within 1,000 words.
+- Merged into `main`, CI green, the ZIP rebuilt and checked unpacked, the e-mail updated.
+
+## 8. Timeline and checkpoints (CET)
+
+| Time | Phase |
+|---|---|
+| 14:20–15:00 | 0 Setup: branch, tag, backup, plan, rules, folders, dependencies, scaffolds, theme |
+| 15:00–16:15 | 1 Backend: jobs, events, gate actions, demo mode, API tests |
+| 16:15–16:45 | 1b Insights for W1–W4 |
+| 16:45–19:00 | 2 Screens with W1–W4 |
+| **19:00** | **Checkpoint 1:** the demo runs end to end in the browser and the author clicks through it. If not: cut the caption edit, keep approve only. Stretch only if on time |
+| 19:00–19:45 | 3 UI test, CI |
+| 19:45–20:30 | 4 The real AI run through the app |
+| 20:30–21:30 | 5 Docs, screenshots |
+| **21:30** | **Checkpoint 2:** the real run passed; else ship demo-only with the limitation stated, or v1.0 |
+| 21:30–22:30 | 6 Merge, CI, ZIP, clean room, e-mail |
+| **22:45** | **Hard stop:** send what passed, or v1.0 |
+
+## 9. Risks
+
+| Risk | Answer |
+|---|---|
+| Time | Checkpoints at 19:00 and 21:30; v1.0 is ready |
+| Reviewers without Node | The CLI stays the main path; `recipe app` builds the UI on first start when pnpm or npm exists, otherwise it says how |
+| Long steps, page reloads | The state lives in the run folder; the UI reconnects; after a server restart it offers to continue |
+| Nested Claude Code session | A banner in the UI and a clear error |
+| Gmail blocks `.js` in ZIPs | Naming rules; `package.py` refuses blocked file types |
+| Breaking what is verified | The engine stays as it is, apart from the two planned changes; every existing test stays green |
+
+## 10. Status
+
+| Time | Phase | State |
+|---|---|---|
+| 14:30 | 0 | Branch `web-app`, tag `v1.0-submission`, `dist/v1.0/`, this plan, the working rules, folders |
