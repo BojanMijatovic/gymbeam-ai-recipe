@@ -7,7 +7,7 @@ from pathlib import Path
 
 from recipe.context import RunContext
 from recipe.manifest import PHASES, Manifest
-from recipe.settings import REPO_ROOT, RUNS_DIR, Settings
+from recipe.settings import REPO_ROOT, RUNS_DIR, Settings, shown
 from recipe.util import run_id_now
 
 # Phase modules are imported lazily so unfinished phases don't break earlier ones.
@@ -50,9 +50,9 @@ def execute(ctx: RunContext, start: str | None = None, stop_after: str | None = 
         if ctx.manifest.is_done(phase):
             continue
         if phase == "production" and not gates.ensure_gate_a(ctx):
-            print(f"\n⏸  Gate A: review {ctx.run_dir.relative_to(REPO_ROOT)}/04_plan.md, then:")
-            print(f"   recipe approve --run {ctx.run_dir.relative_to(REPO_ROOT)} --gate plan [--edit]")
-            print(f"   recipe run --run {ctx.run_dir.relative_to(REPO_ROOT)}")
+            print(f"\n⏸  Gate A: review {shown(ctx.run_dir)}/04_plan.md, then:")
+            print(f"   recipe approve --run {shown(ctx.run_dir)} --gate plan [--edit]")
+            print(f"   recipe run --run {shown(ctx.run_dir)}")
             return EXIT_GATE
         module = importlib.import_module(PHASE_MODULES[phase])
         try:
@@ -62,7 +62,7 @@ def execute(ctx: RunContext, start: str | None = None, stop_after: str | None = 
                 module.run(ctx)
         except WaitingAtGate as wait:
             print(f"\n⏸  Waiting at gate {wait.gate}: {wait}")
-            print(f"   Review, then: recipe approve --run {ctx.run_dir.relative_to(REPO_ROOT)} --gate "
+            print(f"   Review, then: recipe approve --run {shown(ctx.run_dir)} --gate "
                   f"{'plan' if wait.gate == 'A_plan' else 'posts'}")
             return EXIT_GATE
         print(f"✓ {phase}")

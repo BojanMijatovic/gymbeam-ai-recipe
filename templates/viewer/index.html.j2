@@ -157,7 +157,9 @@ footer { color: var(--muted); font-size: 13px; text-align: center; padding: 20px
 <section class="block evo" id="razvoj">
   <h2>Razvoj recepta: stvarna pokretanja</h2>
   <p>Svako pokretanje otkrilo je slabost (provjere i AI recenzent), ispravak je ušao u kod, predloške ili pravila, a sljedeće pokretanje pokazalo je je li pomogao. Cijela priča: <code>docs/13_evolution.md</code>.</p>
-  {% for e in evolution %}<p><b>{{ e.caption }}</b></p><img src="{{ e.src }}" alt="{{ e.caption }}">{% endfor %}
+  <details class="evo-list"><summary>Prikaži slike prije i poslije ({{ evolution|length }})</summary>
+  {% for e in evolution %}<p><b>{{ e.caption }}</b></p><img src="{{ e.src }}" alt="{{ e.caption }}" loading="lazy">{% endfor %}
+  </details>
 </section>
 {% endif %}
 {% if learning %}

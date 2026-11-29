@@ -26,6 +26,17 @@ def run_rules(run_dir: Path, name: str) -> Path:
     snap = run_dir / "rules_snapshot" / name
     return snap if snap.exists() else RULES_DIR / name
 RUNS_DIR = REPO_ROOT / "runs"
+
+
+def shown(path: Path) -> Path:
+    """A path for messages: relative to the repository when it lies inside it, else as it is (a run may live
+    elsewhere, e.g. the end-to-end test's temporary folder)."""
+    try:
+        return path.relative_to(REPO_ROOT)
+    except ValueError:
+        return path
+
+
 FIXTURES_DIR = REPO_ROOT / "tests" / "fixtures"
 
 VALID_PROVIDERS = {"claude_cli", "anthropic_api", "stub"}

@@ -28,8 +28,10 @@ from pathlib import Path
 import httpx
 import pytest
 from PIL import Image
+from typer.testing import CliRunner
 
 from recipe import gates, pipeline
+from recipe.cli import app
 from recipe.fetch import FetchResult
 from recipe.phases import brief as brief_phase
 from recipe.phases import research
@@ -211,4 +213,12 @@ def test_delivered_run_replays_offline(tmp_path, monkeypatch):
     for folder in sorted(p for p in delivery.glob("objava_*") if p.is_dir()):
         assert (folder / "caption.txt").is_file() and any(folder.glob("*.png")), folder.name
     assert len(list(delivery.glob("objava_*"))) == len(plan["posts"])
+    assert '<details class="evo-list">' in (delivery / "index.html").read_text(encoding="utf-8")  # history folded
+
+    # 4. The command line on a run outside the repository (this temporary folder): status, and delivery rebuilt.
+    runner = CliRunner()
+    status = runner.invoke(app, ["status", "--run", str(ctx.run_dir)])
+    assert status.exit_code == 0 and status.output.count(" done ") == len(manifest["phases"]), status.output
+    rebuilt = runner.invoke(app, ["deliver", "--run", str(ctx.run_dir)])
+    assert rebuilt.exit_code == 0 and "Rebuilt" in rebuilt.output, rebuilt.output
     assert network == [] and web.missing == []

@@ -11,7 +11,7 @@ import yaml
 
 from recipe import pipeline
 from recipe.manifest import PHASES
-from recipe.settings import REPO_ROOT, load_settings
+from recipe.settings import REPO_ROOT, load_settings, shown
 
 app = typer.Typer(add_completion=False, help="GymBeam HR AI recipe — Instagram brand → three finished posts.")
 
@@ -73,7 +73,7 @@ def run(
     settings = load_settings(model_override=model, provider_override=provider)
     if brief:
         ctx = pipeline.new_run(brief, settings, auto_approve)
-        typer.echo(f"Run: {ctx.run_dir.relative_to(REPO_ROOT)}")
+        typer.echo(f"Run: {shown(ctx.run_dir)}")
     else:
         assert run_dir is not None  # exactly one of the two, checked above
         ctx = pipeline.open_run(run_dir.resolve(), settings, auto_approve)
@@ -81,7 +81,7 @@ def run(
         code = pipeline.execute(ctx, start=from_phase, stop_after=until)
     except Exception as exc:  # top level: report and exit non-zero
         typer.echo(f"✗ {type(exc).__name__}: {exc}", err=True)
-        typer.echo(f"  Details: {ctx.run_dir.relative_to(REPO_ROOT)}/manifest.json", err=True)
+        typer.echo(f"  Details: {shown(ctx.run_dir)}/manifest.json", err=True)
         raise typer.Exit(pipeline.EXIT_ERROR) from exc
     raise typer.Exit(code)
 
@@ -143,7 +143,7 @@ def deliver(run_dir: Path = typer.Option(..., "--run")) -> None:
         typer.echo("✗ Gate B is not passed yet: approve the posts first.")
         raise typer.Exit(1)
     outputs = _deliver(ctx)
-    typer.echo(f"Rebuilt {ctx.run_dir.relative_to(REPO_ROOT)}/delivery/ ({len(outputs)} files)")
+    typer.echo(f"Rebuilt {shown(ctx.run_dir)}/delivery/ ({len(outputs)} files)")
 
 
 @app.command("add-fact")
