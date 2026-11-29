@@ -125,3 +125,4 @@ The recruiter's e-mail prefers an application. The recipe runs as a CLI with int
 | 14:30 | 0 | Branch `web-app`, tag `v1.0-submission`, `dist/v1.0/`, this plan, the working rules, folders |
 | 14:32 | 0 | Done: FastAPI server, `recipe app`, Next.js 16 static export with shadcn/ui in the brand theme, blocked file types refused by `check.py` and `package.py` |
 | 14:41 | 1, 1b | Done: jobs, events, gate actions without an editor, `recipe/replay.py`, the API with W1–W4 data; the demo runs through both gates to the delivery through the API in a test (117 tests, all checks green; `check.py` now ≈ 70 s) |
+| 14:54 | 2, 3 | Done: the five screens with W1–W4, checked screen by screen in Chromium; a browser test clicks through the demo; CI builds the UI first (118 tests, all checks green, ≈ 1:45). Next: checkpoint 1, the author clicks through the demo |
