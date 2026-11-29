@@ -2,6 +2,8 @@
 
 [![checks](https://github.com/BojanMijatovic/gymbeam-ai-recipe/actions/workflows/checks.yml/badge.svg)](https://github.com/BojanMijatovic/gymbeam-ai-recipe/actions/workflows/checks.yml)
 
+**Start here:** the two-page overview [submission/recipe_overview.pdf](submission/recipe_overview.pdf), then the posts below, then the offline demo of the app (`uv run recipe app`, „Demo bez AI“).
+
 1. **What it is:** a recipe (Python and Claude) that turns a brand's website and Instagram evidence into three finished Instagram posts. Here: a carousel, an image and a reel for GymBeam Hrvatska ([@gymbeamhr](https://www.instagram.com/gymbeamhr/), [gymbeam.hr](https://gymbeam.hr/)).
 2. **The posts:** shown below. Their files and captions are in [`objava_1_karusel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_1_karusel/), [`objava_2_slika/`](runs/20261128-2123_gymbeam-hr/delivery/objava_2_slika/) and [`objava_3_reel/`](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/) (the [reel video](runs/20261128-2123_gymbeam-hr/delivery/objava_3_reel/reel.mp4)). After cloning or unpacking the ZIP, open `runs/20261128-2123_gymbeam-hr/delivery/index.html` in a browser for a phone-frame preview with every fact's source. GitHub shows that page as code.
 3. **How to run it:** with Claude Code logged in (no API key), `uv` and ffmpeg: `uv sync`, `uv run playwright install chromium`, then `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml`. It stops twice for a person: at the plan (Gate A) and at the finished posts (Gate B). Or `uv run recipe app`: the same recipe as a web app in the browser, with a demo that needs no AI ([Web app](#web-app)).
@@ -74,7 +76,7 @@ Optional: smaller subscription plans can use a lighter model for the whole run: 
 
 | # | Phase | Input | Does | Output |
 |---|---|---|---|---|
-| 1 | Brief | `inputs/<brand>/brief.yaml` (+ Instagram evidence, logo) | Validates the brief, checks URLs, normalises screenshots | `01_brief.json` |
+| 1 | Brief | `inputs/<brand>/brief.yaml` (+ Instagram evidence, logo) | Validates the brief, checks that each URL answers (one request each; robots.txt is read in research), normalises screenshots | `01_brief.json` |
 | 2 | Research | brief | Fetches the website (robots.txt respected), extracts facts with **verbatim quotes verified by code**, downloads product images, logo, site fonts/colours | `facts.json`, `assets/`, `02_sources/`, `instagram_posts.json` |
 | 3 | Analysis | sources, facts, screenshots | Code statistics → vision observations → evidence-linked findings → brand tokens | `03_brand_analysis.md`, `brand_tokens.json` |
 | 4 | Plan | analysis, facts, claims | 3 posts: goal, format, concept, grounded messages, rationale; code checks | `04_plan.md` → **Gate A** |
