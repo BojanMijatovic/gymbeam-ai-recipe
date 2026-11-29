@@ -29,7 +29,7 @@
   ],
   "format": "carousel",
   "post_id": "P1",
-  "rendered_at": "2026-11-29T12:24:43+01:00",
+  "rendered_at": "2026-11-29T13:04:55+01:00",
   "slides": [
     {
       "file": "slide_01.png",
@@ -407,7 +407,7 @@
           "h": 112.78125,
           "overflow": false,
           "scene": null,
-          "text": "✓ Da. Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
+          "text": "✓ Da. Proizveden je u Njemačkoj, prema standardima IFS, ISO i HACCP.",
           "w": 900,
           "x": 64,
           "y": 465.34375
@@ -522,7 +522,7 @@
           "overflow": false,
           "scene": null,
           "text": "Spremite za sljedeću kupnju",
-          "w": 662.3125,
+          "w": 952,
           "x": 64,
           "y": 1134
         }

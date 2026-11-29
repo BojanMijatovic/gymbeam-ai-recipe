@@ -14,7 +14,7 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | 05 | [05_health_claims_compliance.md](05_health_claims_compliance.md) | EU health-claims allowlist/denylist and how the recipe enforces it |
 | 06 | [06_architecture.md](06_architecture.md) | Phases, inputs/outputs, folders, providers, resume, QA overview |
 | 07 | [07_content_plan_draft.md](07_content_plan_draft.md) | Draft of the three posts (goal, format, concept, rationale) |
-| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D56) |
+| 08 | [08_decisions.md](08_decisions.md) | Decision log (D1–D57) |
 | 09 | [09_project_plan.md](09_project_plan.md) | Timeline, cut-line, risks, open questions, human actions, time log |
 
 ### Specifications — [10_specs/](10_specs/)
@@ -68,8 +68,8 @@ Project documentation for the **GymBeam HR AI Instagram recipe**: the task, its 
 | Task understanding & requirements | ✅ done |
 | Preliminary brand research | ✅ done (to be extended by the pipeline) |
 | Tech stack & architecture (overview) | ✅ done |
-| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D56 (changes are always recorded in the decision log first) |
-| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 106 tests, among them an offline end-to-end replay of the delivered run and tests of the real AI provider against a fake `claude`; 83% statement coverage; ruff- and mypy-clean; `uv run tools/check.py` runs every check, locally and in CI (D51–D56) |
+| Specifications & rules | ✅ v1.2 — reviewed ([12_review_log.md](12_review_log.md)); updated after the build for D19–D57 (changes are always recorded in the decision log first) |
+| Build | ✅ all six phases, gates, delivery with a visual overview (`delivery/index.html`), submission tooling, learning-loop prototype (`recipe learn`); 107 tests, among them an offline end-to-end replay of the delivered run and tests of the real AI provider against a fake `claude`; 83% statement coverage; ruff- and mypy-clean; `uv run tools/check.py` runs every check, locally and in CI (D51–D57) |
 | Real AI runs | ✅ six development runs; final run 1 (`20261128-1701`: palette bug caught before Gate A, learning in the loop); an independent AI review (6/10) and its fixes (D38–D40); final run 2 (`20261128-1849`); competitor benchmark run (`20261128-1940`, D41); a second independent review (6/10) → D42/D43; two unattended dry runs; **final run 3, delivered** (`20261128-2123`): carousel 4.0, image 4.5, reel 3.7, no blocker, author's edits at Gate A and Gate B; third and fourth independent reviews (6.5/10, 7/10) and their fixes (D45–D47); five learning sessions, fourteen changes applied |
 | Next-version research | ✅ Higgsfield (2026-11-28): first candidate for generated still and motion backgrounds; the product, logo and text stay real ([03 §3.3](03_tech_stack.md), D34) |
 | **Next** | ⏳ final PDF and ZIP after the author's review, clean-room check of the ZIP → e-mail |

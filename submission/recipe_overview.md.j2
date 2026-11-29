@@ -23,7 +23,7 @@ A Python CLI runs six resumable phases; each writes to `runs/<id>/`, so a run is
 
 ## How to run
 
-Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended, ~20 min); `recipe brief` asks a new brand's briefing questions. Human inputs (no scraping or bot-bypassing): Instagram screenshots with captions, and the Croatian EU-claim wording from EUR-Lex. Settings: `recipe.yaml` (model `claude-opus-5-5`, effort per task), `.env` (provider), `inputs/<brand>/brief.yaml` (one folder per brand; Croatian shops with schema.org data; only GymBeam run).
+Requirements: Claude Code (logged in — **no API key**), `uv`, ffmpeg. Then: `uv sync` · `uv run playwright install chromium` · `uv run recipe run --brief inputs/gymbeam-hr/brief.yaml` (stops at both gates; `--auto-approve` runs unattended); `recipe brief` asks a new brand's briefing questions. Human inputs: Instagram screenshots with captions and the Croatian EU-claim wording from EUR-Lex (no scraping). Settings: `recipe.yaml` (model `claude-opus-5-5`, effort per task), `.env` (provider), `inputs/<brand>/brief.yaml` (one folder per brand; Croatian shops with schema.org data; only GymBeam run).
 
 ## Key decisions
 
@@ -44,7 +44,7 @@ Code checks formats, safe zones, references, claims, language and image integrit
 
 ## Limitations — what may vary
 
-Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0, 4.0 / 4.0 / 3.8). The AI reviewer is the writer's model family, not calibrated against people, and moves ±0.2 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
+Wording and concept choice vary between runs; product images, claim wording, brand colours, formats and rules do not. Instagram data is a hand-captured 15-post sample (13 captions transcribed, labelled ASSUMPTION). No native Croatian proofreader; rules and an AI proofreader check language. The gates are for correctness, not scores: unattended runs scored similarly (4.0 / 3.3 / 3.7, 4.0 / 3.7 / 4.0, 4.0 / 4.0 / 3.8). The AI reviewer is the writer's model family, not calibrated against people, and moves up to 0.3 between re-reviews. Not built: the API-key provider and AI backgrounds (no keys to test). Reels are silent (music is added in-app).
 
 ## Time and my refinement
 

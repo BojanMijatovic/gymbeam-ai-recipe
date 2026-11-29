@@ -2,11 +2,6 @@
   "created_at": "2026-11-28T21:41:35+01:00",
   "gate_b_edits": [
     {
-      "diff": "05_posts/P2/slides.edits.diff",
-      "kind": "slides",
-      "post": "P2"
-    },
-    {
       "diff": "05_posts/P3/slides.edits.diff",
       "kind": "slides",
       "post": "P3"
@@ -16,18 +11,8 @@
       "post": "P2"
     },
     {
-      "diff": "05_posts/P2/slides.edits.diff",
-      "kind": "rerender",
-      "post": "P2"
-    },
-    {
       "diff": "05_posts/P3/caption.edits.diff",
       "post": "P3"
-    },
-    {
-      "diff": "05_posts/P1/slides.edits.diff",
-      "kind": "rerender",
-      "post": "P1"
     },
     {
       "diff": "05_posts/P3/slides.edits.diff",
@@ -35,8 +20,23 @@
       "post": "P3"
     },
     {
+      "diff": "05_posts/P2/slides.edits.diff",
+      "kind": "rerender",
+      "post": "P2"
+    },
+    {
       "diff": "05_posts/P1/caption.edits.diff",
       "post": "P1"
+    },
+    {
+      "diff": "05_posts/P1/slides.edits.diff",
+      "kind": "rerender",
+      "post": "P1"
+    },
+    {
+      "diff": "05_posts/P2/slides.edits.diff",
+      "kind": "slides",
+      "post": "P2"
     },
     {
       "diff": "05_posts/P1/slides.edits.diff",
@@ -62,7 +62,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 403 chars (re-checked on the caption edited at Gate B)",
+          "message": "caption 419 chars (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "blocker",
           "target": "copy"
@@ -70,7 +70,7 @@
         {
           "check": "QA-FMT-03",
           "details": [],
-          "message": "caption 403 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
+          "message": "caption 419 chars (brand maximum 450) (re-checked on the caption edited at Gate B)",
           "passed": true,
           "severity": "major",
           "target": "copy"
@@ -221,9 +221,11 @@
         },
         {
           "check": "QA-LNG-03",
-          "details": [],
+          "details": [
+            "slide5.headline: 'Zadovoljava li standarde IFS · ISO · HACCP?' → 'Zadovoljava li standarde IFS, ISO i HACCP?' (Interpuncts (badge notation) used inside a full interrogative sentence; in running Croatian text a list takes commas and 'i'.)"
+          ],
           "message": "proofreading",
-          "passed": true,
+          "passed": false,
           "severity": "major",
           "target": "copy"
         },
@@ -238,7 +240,7 @@
         {
           "check": "QA-AST-03",
           "details": [],
-          "message": "GymBeam Creatine Monohydrate pack (Unflavoured) is clearly readable on all slides, large on slide 1 and in the circle crops on 2–6; never cut off or covered by text. No flavour or variant is named in the copy, so the unflavoured pack fits.",
+          "message": "Unflavoured GymBeam Creatine Monohydrate pouch on every slide; the 'GymBeam' wordmark and 'Creatine Monohydrate' are clearly readable on the cover and in the circular crops. No text or graphics cover the pack. Copy names no flavour, so the unflavoured pack is fine.",
           "passed": true,
           "severity": "blocker",
           "target": "layout"
@@ -246,26 +248,26 @@
         {
           "check": "QA-CRE-01",
           "details": [],
-          "message": "rubric {'goal_fit': 4, 'brand_fit': 4, 'hook': 4, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 4.0 — Closest reference: the BLACK FRIDAY tile in 00_grid.jpg (bold black/white uppercase headline, key word in GymBeam orange). The pack-plus-shaker product shot on slide 1 also echoes 11.jpg. Biggest difference: the feed is mostly people-led reels with casual, emoji-heavy captions; this post is a cleaner static infographic, but people are excluded by the brief, so not marked down. Strengths: numbered 1–4 cards, x/6 counters, question headline + short '✓ Da.' answer, summary checklist and save CTA = good saves structure. Weaknesses: slides 2–5 reuse the identical packshot, so no card visually shows its proof (Cologne List entry, lab report, IFS seal), which weakens save value; the cover promises a general buyer's guide but delivers single-product checks; slide 6 has a large empty band between headline and checklist; the caption opens with 'Četiri provjere' but lists five points (the vegan line); slide 5 headline asks about standards while its answer leads with 'Proizvedeno u Njemačkoj'. Lighter body text on the orange slides 3 and 5 is readable but the thinnest element at feed size.",
-          "passed": true,
+          "message": "rubric {'goal_fit': 4, 'brand_fit': 3, 'hook': 4, 'clarity': 4, 'readability': 4, 'coherence': 4} mean 3.8 — Strong save-oriented structure: numbered question cards (1–4), alternating white and orange backgrounds, and a checklist summary with a save CTA. Every proof point gets its own slide. Large bold uppercase headlines and body text are readable on mobile. Slide 6 has a large empty band between the headline and the checklist. Closest reference: the 'BLACK FRIDAY' tile in 00_grid.jpg (bold uppercase headline with orange accent on a dark/photo background). Biggest difference: the brand feed is dominated by people-led reels and lifestyle scenes, while this is a clean product-only graphic carousel. Colours and type are on-brand, but it reads more like a shop graphic than the current feed. Minor hook/content mismatch: the cover promises general 'checks before buying creatine', while the slides are yes/no answers for this one product.",
+          "passed": false,
           "severity": "major",
           "target": "copy"
         }
       ],
       "retries": 1,
-      "reviewed_caption_sha": "sha256:b158ead8d81d835376a3db0542b056e85ded4b004bbd1a92d927a036783611a2",
+      "reviewed_caption_sha": "sha256:97a4afe3e7515019001c6dbfbab33372804894e654fdc486175fa794cbcf1ec6",
       "rubric": {
-        "brand_fit": 4,
+        "brand_fit": 3,
         "clarity": 4,
         "coherence": 4,
         "goal_fit": 4,
         "hook": 4,
-        "notes": "Closest reference: the BLACK FRIDAY tile in 00_grid.jpg (bold black/white uppercase headline, key word in GymBeam orange). The pack-plus-shaker product shot on slide 1 also echoes 11.jpg. Biggest difference: the feed is mostly people-led reels with casual, emoji-heavy captions; this post is a cleaner static infographic, but people are excluded by the brief, so not marked down. Strengths: numbered 1–4 cards, x/6 counters, question headline + short '✓ Da.' answer, summary checklist and save CTA = good saves structure. Weaknesses: slides 2–5 reuse the identical packshot, so no card visually shows its proof (Cologne List entry, lab report, IFS seal), which weakens save value; the cover promises a general buyer's guide but delivers single-product checks; slide 6 has a large empty band between headline and checklist; the caption opens with 'Četiri provjere' but lists five points (the vegan line); slide 5 headline asks about standards while its answer leads with 'Proizvedeno u Njemačkoj'. Lighter body text on the orange slides 3 and 5 is readable but the thinnest element at feed size.",
+        "notes": "Strong save-oriented structure: numbered question cards (1–4), alternating white and orange backgrounds, and a checklist summary with a save CTA. Every proof point gets its own slide. Large bold uppercase headlines and body text are readable on mobile. Slide 6 has a large empty band between the headline and the checklist. Closest reference: the 'BLACK FRIDAY' tile in 00_grid.jpg (bold uppercase headline with orange accent on a dark/photo background). Biggest difference: the brand feed is dominated by people-led reels and lifestyle scenes, while this is a clean product-only graphic carousel. Colours and type are on-brand, but it reads more like a shop graphic than the current feed. Minor hook/content mismatch: the cover promises general 'checks before buying creatine', while the slides are yes/no answers for this one product.",
         "readability": 4
       },
-      "rubric_mean": 4,
-      "status": "passed",
-      "top_improvement": "On slides 2–5, replace the repeated identical packshot with a visual of each card's specific proof: the Cologne List® entry or logo (slide 2), a crop of the 2026 independent HPLC / active-ingredient lab report (slide 3), the 2026 heavy-metals and microbiology batch test (slide 4), and a close-up of the pack's IFS / HPLC seals and 'Made in Germany' mark (slide 5). Each card should show the proof rather than only state it, which is what makes the carousel worth saving."
+      "rubric_mean": 3.8333333333333335,
+      "status": "passed_with_majors",
+      "top_improvement": "Reframe the cover headline to match the Q&A structure and the product focus, e.g. '4 pitanja *prije kupnje* kreatina'. The slides are yes/no questions answered for 100% Kreatin – GymBeam, not a general check that buyers can run themselves."
     },
     {
       "caption_reviewed": true,
@@ -452,7 +454,7 @@
         {
           "check": "QA-AST-03",
           "details": [],
-          "message": "The 'JUST WHEY' wordmark on the tub is readable at feed size, and the whole pack sits uncovered in its white card. It looks like the chocolate-milkshake tub, but the post is about all flavours and doesn't name one pack flavour, so the generic pack shot is fine.",
+          "message": "The 'JUST WHEY' name on the white label is readable at feed size, and the jar sits whole on its own white card. The flavour line is tiny; it appears to be chocolate milkshake. Because the post is about the whole range, a single-flavour pack is acceptable.",
           "passed": true,
           "severity": "blocker",
           "target": "layout"
@@ -460,7 +462,7 @@
         {
           "check": "QA-CRE-01",
           "details": [],
-          "message": "rubric {'goal_fit': 5, 'brand_fit': 4, 'hook': 4, 'clarity': 5, 'readability': 5, 'coherence': 5} mean 4.7 — Built for comments: there's one question, nine numbered options that match F-084/F-085 exactly, and the image CTA and caption CTA both ask for a number. The headline hierarchy is clear: all caps, with white and black words on GymBeam orange. The tile labels are large and readable on mobile. Closest reference: 11.jpg, which uses an all-caps two-tone overlay ('APSOLUTNO NIŠTA,' in white and orange) and the GymBeam-orange product. The biggest difference is that the feed is made of lifestyle photo and video frames with products in real settings, while this is a flat graphic card with a small cut-out pack. It is still clearly on-brand through the orange, the logo and the type. Smaller layout weakness: the black CTA pill is left-aligned and leaves an empty orange area at the bottom right, so the bottom feels unbalanced. Caption tone (short lines, emojis, #gymbeamhr #gbfit) matches the feed.",
+          "message": "rubric {'goal_fit': 5, 'brand_fit': 3, 'hook': 4, 'clarity': 5, 'readability': 4, 'coherence': 5} mean 4.3 — The comment mechanic is very clear: one question, nine numbered tiles and a black CTA pill. The headline hierarchy is strong. The colour-coded tile underlines add flavour cues without clutter. The subline and tile labels are readable on mobile, but the jar label is small. The closest reference is 11.jpg: an orange GymBeam product shot with a bold uppercase caption-style overlay. The biggest difference is that the feed is almost all lifestyle and creator reels with real settings and white text with orange accents. This post is a flat orange infographic with black accent words. GymBeam orange, the logo and the caption tone (emoji and #gymbeamhr #gbfit) keep it recognisable, but the format is new to this grid. The caption's first line, 'Devet opcija. Jedno pitanje. 👀', is a decent hook.",
           "passed": true,
           "severity": "major",
           "target": "copy"
@@ -469,17 +471,17 @@
       "retries": 0,
       "reviewed_caption_sha": "sha256:b5ee346a13e8cd4e5db3736cb0c0f79f19a424d4edaf9dd0669cff20eae2dd7f",
       "rubric": {
-        "brand_fit": 4,
+        "brand_fit": 3,
         "clarity": 5,
         "coherence": 5,
         "goal_fit": 5,
         "hook": 4,
-        "notes": "Built for comments: there's one question, nine numbered options that match F-084/F-085 exactly, and the image CTA and caption CTA both ask for a number. The headline hierarchy is clear: all caps, with white and black words on GymBeam orange. The tile labels are large and readable on mobile. Closest reference: 11.jpg, which uses an all-caps two-tone overlay ('APSOLUTNO NIŠTA,' in white and orange) and the GymBeam-orange product. The biggest difference is that the feed is made of lifestyle photo and video frames with products in real settings, while this is a flat graphic card with a small cut-out pack. It is still clearly on-brand through the orange, the logo and the type. Smaller layout weakness: the black CTA pill is left-aligned and leaves an empty orange area at the bottom right, so the bottom feels unbalanced. Caption tone (short lines, emojis, #gymbeamhr #gbfit) matches the feed.",
-        "readability": 5
+        "notes": "The comment mechanic is very clear: one question, nine numbered tiles and a black CTA pill. The headline hierarchy is strong. The colour-coded tile underlines add flavour cues without clutter. The subline and tile labels are readable on mobile, but the jar label is small. The closest reference is 11.jpg: an orange GymBeam product shot with a bold uppercase caption-style overlay. The biggest difference is that the feed is almost all lifestyle and creator reels with real settings and white text with orange accents. This post is a flat orange infographic with black accent words. GymBeam orange, the logo and the caption tone (emoji and #gymbeamhr #gbfit) keep it recognisable, but the format is new to this grid. The caption's first line, 'Devet opcija. Jedno pitanje. 👀', is a decent hook.",
+        "readability": 4
       },
-      "rubric_mean": 4.666666666666667,
+      "rubric_mean": 4.333333333333333,
       "status": "passed",
-      "top_improvement": "Fix the bottom of the layout. Either stretch the 'Napišite broj u komentarima' pill to the full grid width, or make the Just Whey pack bigger and move it into the empty bottom-right corner. Right now the pack is a small cut-out inside a card, and the bottom right is dead space. Giving the product more room would also bring the post closer to the product-forward look of the feed."
+      "top_improvement": "Replace the single chocolate-milkshake jar in the top-right card with a small fan or row of several Just Whey flavour jars. The visual then shows 'nine options' at a glance, stops the scroll better, and comes closer to the feed's product-led look."
     },
     {
       "caption_reviewed": true,
@@ -713,14 +715,14 @@
     }
   ],
   "run": {
-    "api_seconds": 1670.401,
-    "cost_usd": 9.1966788,
-    "llm_calls": 41,
+    "api_seconds": 1836.934,
+    "cost_usd": 10.199462,
+    "llm_calls": 46,
     "models": [
       "claude-opus-5-5"
     ]
   },
   "schema": "qa_report",
   "schema_version": "1.0.0",
-  "updated_at": "2026-11-29T12:58:00+01:00"
+  "updated_at": "2026-11-29T13:05:47+01:00"
 }

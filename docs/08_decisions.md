@@ -567,3 +567,37 @@ Architecture Decision Records in short form. Each decision states context, the c
     - P1 4.0 and P2 4.67 with no finding;
     - P3 3.83 with one major, its look (brand fit and hook 3);
     - every review covers the published caption.
+
+### D57 — The third AI review's findings, and where re-reviewing stops
+- **Status:** Accepted (2026-11-29, after the seventh independent AI review: 7/10, posts 5)
+- **Context:**
+  - The task asks for the models; neither the README nor the PDF named them.
+  - The PDF's phase table had no input column.
+  - The e-mail implied the posts use EU-approved health claims, but they use none.
+  - The replay test was described as reproducing "AI drafts" that it replays.
+  - The analysis legend called VERIFIED findings not inferred.
+  - P1's caption promised four checks and listed five lines.
+  - P2's call-to-action left a dead corner.
+- **Decision:**
+  - **Fixed in text:** the model (`claude-opus-5-5`, effort per task) is named in the README, the PDF and the e-mail. Also fixed:
+    - the PDF's phase table has inputs;
+    - the e-mail says the posts contain no health claims;
+    - the replay test is described as proving code determinism;
+    - the analysis legend says the labels describe evidence, not its reading;
+    - the QA report says when the AI read an edited caption.
+  - **Templates:** the flavour grid and the end slide put the call-to-action across the full content width.
+  - **At Gate B, P1's caption:**
+    - it lists exactly the four checks, with suitability for vegans as a separate line;
+    - every line now agrees in gender with the masculine subject;
+    - card 4 reads „Proizveden je u Njemačkoj…“.
+  - **At Gate B, P2's alt text:** it uses Croatian quotation marks „…“.
+  - **A rule set in advance, then changed by the author after seeing the evidence:**
+    - The rule set in advance: keep only if no new finding appears and the score does not drop by more than 0.2.
+    - P1 and P2 failed it once. The analysis showed the new findings were old text issues the reviewer had only now noticed, plus score swings on unchanged visuals: P1's brand fit went 4, 3, 4, 3 over four re-reviews of the same slides, and P2 scored 4.67, 4.5 and 4.33.
+    - The author chose to keep the real fixes and correct card 4.
+- **Where it stops:** every re-review also finds one new small style point. The last one prefers „IFS, ISO i HACCP“ to the badge notation „IFS · ISO · HACCP“ in card 4's question. That notation is the pack's and the page's own (F-025), and slide 6 uses it as well, so it stays. Further rounds would re-roll a noisy judge, not improve the posts.
+- **Final:**
+  - P1 3.83: a style major, plus the rubric below 4.0 because brand fit is 3 in this sample;
+  - P2 4.33 with no finding;
+  - P3 3.83: its look;
+  - no blocker, and every review covers the published caption.

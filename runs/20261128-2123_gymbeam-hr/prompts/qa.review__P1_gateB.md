@@ -20,7 +20,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
 <copy>
 {
  "caption": {
-  "text": "Četiri provjere. Jedan kreatin. 🔍\n\n100% Kreatin – GymBeam uvršten je na Cologne List®.\nLaboratorijski testirano metodom HPLC.\nProvjerena čistoća svake serije.\nProizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.\nPogodno za vegane: kreatin nije životinjskog podrijetla. 🌱\n\nSpremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kreatin!\n\n#gymbeamhr #gbfit #gbnutrition #kreatin"
+  "text": "Četiri provjere. Jedan kreatin. 🔍\n\n100% Kreatin – GymBeam uvršten je na Cologne List®.\nLaboratorijski je testiran metodom HPLC.\nProvjerena je čistoća svake serije.\nProizveden je u Njemačkoj, prema standardima IFS, ISO i HACCP.\n\nUsto je pogodan za vegane: kreatin nije životinjskog podrijetla. 🌱\n\nSpremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kreatin!\n\n#gymbeamhr #gbfit #gbnutrition #kreatin"
  },
  "slides": [
   {
@@ -85,7 +85,7 @@ Goal: saves · Format: carousel · Concept: Što znači „provjereno“? 100% K
   },
   {
    "asset": "AS-002",
-   "body": "✓ Da. Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.",
+   "body": "✓ Da. Proizveden je u Njemačkoj, prema standardima IFS, ISO i HACCP.",
    "cta": null,
    "duration_s": null,
    "headline": "Zadovoljava li standarde *IFS · ISO · HACCP*?",

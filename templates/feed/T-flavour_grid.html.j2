@@ -19,8 +19,8 @@
 .few .tile { height: 290px; padding: 28px 28px 36px; }
 .few .tile .n { width: 84px; height: 84px; font-size: 46px; }
 .few .tile .name { font-size: 46px; height: 104px; }
-.cta { position: absolute; left: var(--m); bottom: 64px; }
-.cta .pill { background: var(--primary); color: var(--on-primary); font-size: 42px; }
+.cta { position: absolute; left: var(--m); right: var(--m); bottom: 64px; }   /* as wide as the grid: no dead corner (D57) */
+.cta .pill { display: block; text-align: center; background: var(--primary); color: var(--on-primary); font-size: 42px; }
 {% endblock %}
 {% block content %}
 <div class="{{ 'few' if s['items'] | length <= 4 else '' }}" style="position: absolute; inset: 0;">

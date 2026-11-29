@@ -1,5 +1,12 @@
 --- P2 slides (AI)
 +++ P2 slides (edited at Gate B)
+@@ -1,5 +1,5 @@
+ {
+-  "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu.",
++  "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?“, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima“ pri dnu.",
+   "note": "Change only the text values and each slide's refs (fact IDs behind its text). Templates, the order and the number of slides stay as they are.",
+   "post": "P2",
+   "slides": [
 @@ -22,7 +22,7 @@
          "F-085"
        ],

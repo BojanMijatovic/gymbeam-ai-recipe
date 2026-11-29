@@ -1,20 +1,28 @@
 {
   "claims": [],
-  "language": [],
+  "language": [
+    {
+      "where": "slide5.headline",
+      "span": "Zadovoljava li standarde IFS · ISO · HACCP?",
+      "issue": "Interpuncts (badge notation) used inside a full interrogative sentence; in running Croatian text a list takes commas and 'i'.",
+      "fix": "Zadovoljava li standarde IFS, ISO i HACCP?",
+      "severity": "minor"
+    }
+  ],
   "label": {
     "legible": true,
     "overlapped_or_cropped": false,
     "wrong_variant_or_label": false,
-    "note": "GymBeam Creatine Monohydrate pack (Unflavoured) is clearly readable on all slides, large on slide 1 and in the circle crops on 2–6; never cut off or covered by text. No flavour or variant is named in the copy, so the unflavoured pack fits."
+    "note": "Unflavoured GymBeam Creatine Monohydrate pouch on every slide; the 'GymBeam' wordmark and 'Creatine Monohydrate' are clearly readable on the cover and in the circular crops. No text or graphics cover the pack. Copy names no flavour, so the unflavoured pack is fine."
   },
   "rubric": {
     "goal_fit": 4,
-    "brand_fit": 4,
+    "brand_fit": 3,
     "hook": 4,
     "clarity": 4,
     "readability": 4,
     "coherence": 4,
-    "notes": "Closest reference: the BLACK FRIDAY tile in 00_grid.jpg (bold black/white uppercase headline, key word in GymBeam orange). The pack-plus-shaker product shot on slide 1 also echoes 11.jpg. Biggest difference: the feed is mostly people-led reels with casual, emoji-heavy captions; this post is a cleaner static infographic, but people are excluded by the brief, so not marked down. Strengths: numbered 1–4 cards, x/6 counters, question headline + short '✓ Da.' answer, summary checklist and save CTA = good saves structure. Weaknesses: slides 2–5 reuse the identical packshot, so no card visually shows its proof (Cologne List entry, lab report, IFS seal), which weakens save value; the cover promises a general buyer's guide but delivers single-product checks; slide 6 has a large empty band between headline and checklist; the caption opens with 'Četiri provjere' but lists five points (the vegan line); slide 5 headline asks about standards while its answer leads with 'Proizvedeno u Njemačkoj'. Lighter body text on the orange slides 3 and 5 is readable but the thinnest element at feed size."
+    "notes": "Strong save-oriented structure: numbered question cards (1–4), alternating white and orange backgrounds, and a checklist summary with a save CTA. Every proof point gets its own slide. Large bold uppercase headlines and body text are readable on mobile. Slide 6 has a large empty band between the headline and the checklist. Closest reference: the 'BLACK FRIDAY' tile in 00_grid.jpg (bold uppercase headline with orange accent on a dark/photo background). Biggest difference: the brand feed is dominated by people-led reels and lifestyle scenes, while this is a clean product-only graphic carousel. Colours and type are on-brand, but it reads more like a shop graphic than the current feed. Minor hook/content mismatch: the cover promises general 'checks before buying creatine', while the slides are yes/no answers for this one product."
   },
-  "top_improvement": "On slides 2–5, replace the repeated identical packshot with a visual of each card's specific proof: the Cologne List® entry or logo (slide 2), a crop of the 2026 independent HPLC / active-ingredient lab report (slide 3), the 2026 heavy-metals and microbiology batch test (slide 4), and a close-up of the pack's IFS / HPLC seals and 'Made in Germany' mark (slide 5). Each card should show the proof rather than only state it, which is what makes the carousel worth saving."
+  "top_improvement": "Reframe the cover headline to match the Q&A structure and the product focus, e.g. '4 pitanja *prije kupnje* kreatina'. The slides are yes/no questions answered for 100% Kreatin – GymBeam, not a general check that buyers can run themselves."
 }

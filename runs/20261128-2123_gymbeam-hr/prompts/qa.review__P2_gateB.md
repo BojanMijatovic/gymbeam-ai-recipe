@@ -49,7 +49,7 @@ Goal: comments · Format: image · Concept: Koji okus Just Wheya prvi isprobavat
    "template": "T-flavour_grid"
   }
  ],
- "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu."
+ "alt_text": "Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?“, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima“ pri dnu."
 }
 </copy>
 In headlines, `*word*` marks the keyword that the template sets in the accent colour; the asterisks are not visible.

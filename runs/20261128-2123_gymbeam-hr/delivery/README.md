@@ -13,7 +13,7 @@ The plan as approved at Gate A (concepts and rationale, written before the posts
 - **Format:** carousel · **Cilj (goal):** saves · **KPI:** Saves (and saves per reach). Baseline is unknown because no saves data exists (A-021, A-027), so this post sets it.
 - **Why this post:** A save-worthy checklist before buying creatine: the four checks GymBeam's product page documents (Cologne List®, HPLC testing, purity checked on every batch, IFS · ISO · HACCP), one per slide and summed up on the last. The audience wants verified information, yet the feed barely shows these proofs (A-003) and is mostly promotions (A-007). It opens on GymBeam's own product photo, in the feed's text style: capitals with one word in orange (A-013).
 - **Files:** slide_01.png, slide_02.png, slide_03.png, slide_04.png, slide_05.png, slide_06.png, caption.txt
-- **QA:** passed, rubric mean 4.0
+- **QA:** passed_with_majors, rubric mean 3.8
 - **Alt text:** Karusel od 6 slajdova: fotografija proizvoda 100% Kreatin – GymBeam s naslovom o 4 provjere, četiri numerirane kartice s pakiranjem proizvoda i završni popis provjera s gumbom za spremanje.
 - **Predloženi termin:** dan 3, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
@@ -21,10 +21,11 @@ The plan as approved at Gate A (concepts and rationale, written before the posts
 Četiri provjere. Jedan kreatin. 🔍
 
 100% Kreatin – GymBeam uvršten je na Cologne List®.
-Laboratorijski testirano metodom HPLC.
-Provjerena čistoća svake serije.
-Proizvedeno u Njemačkoj, prema standardima IFS, ISO i HACCP.
-Pogodno za vegane: kreatin nije životinjskog podrijetla. 🌱
+Laboratorijski je testiran metodom HPLC.
+Provjerena je čistoća svake serije.
+Proizveden je u Njemačkoj, prema standardima IFS, ISO i HACCP.
+
+Usto je pogodan za vegane: kreatin nije životinjskog podrijetla. 🌱
 
 Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kreatin!
 
@@ -36,8 +37,8 @@ Spremite objavu 📌 i imajte sve provjere pri ruci kad sljedeći put birate kre
 - **Format:** image · **Cilj (goal):** comments · **KPI:** Comments, i.e. the number of replies naming a flavour number
 - **Why this post:** One question with every answer in view: nine numbered Just Whey options, each with its flavour colour, so a reply is a single number. It reuses the only comment prompt the brand has used, "Koji okus prvi isprobavate?" (A-021, A-025), on the brand orange (A-012); a single image shows every option at once, which a carousel would hide.
 - **Files:** image.png, caption.txt
-- **QA:** passed, rubric mean 4.7
-- **Alt text:** Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?”, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima” pri dnu.
+- **QA:** passed, rubric mean 4.3
+- **Alt text:** Grafika s pitanjem „Just Whey: koji okus prvi isprobavate?“, pakiranje Just Whey gore desno, devet numeriranih pločica s okusima i gumb „Napišite broj u komentarima“ pri dnu.
 - **Predloženi termin:** dan 2, 18:00 (glavni termin brenda: 6 od 12 objava u 18:00; vrijeme objava dekodirano iz linkova; koji termin donosi najviše, nije izmjereno)
 
 ```

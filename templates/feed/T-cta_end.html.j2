@@ -15,8 +15,8 @@
                    border-width: 0 6px 6px 0; transform: rotate(45deg); }  /* drawn, not a font glyph */
 .list .tx { font-weight: 800; font-size: 40px; line-height: 1.08; letter-spacing: -0.015em; color: var(--on-primary); }
 .with-list .asset { left: 650px; top: 590px; width: 380px; height: 380px; }
-.cta { position: absolute; left: var(--m); bottom: 110px; max-width: 952px; }
-.cta .pill { background: var(--accent); color: var(--on-accent-small); font-size: 44px; padding: 26px 44px; }
+.cta { position: absolute; left: var(--m); right: var(--m); bottom: 110px; }   /* full width: no empty band beside it (D57) */
+.cta .pill { display: block; text-align: center; background: var(--accent); color: var(--on-accent-small); font-size: 44px; padding: 26px 44px; }
 {% endblock %}
 {% block content %}
 <div class="logo on-dark" style="left: var(--m); top: var(--m);"><img src="{{ logo_url }}"></div>
